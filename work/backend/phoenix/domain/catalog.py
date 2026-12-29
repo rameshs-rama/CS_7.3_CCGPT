@@ -4,7 +4,7 @@ import re
 import unicodedata
 
 from ..errors import STALE, Conflict, Denied, NotFound, Refused
-from ..js import canonical, has_hidden, same_look, squash, trim
+from ..js import canonical, has_hidden, same_look, size, squash, trim
 from .access import has_grant
 from .admin import admin_log
 from .config import BRAND, COUNTRIES
@@ -189,7 +189,7 @@ def save_category(ws, user, node_id, values, revision=None):
     name = visible(values.get("name"), "category name", (node or {}).get("name"))
     if not name:
         raise Refused("Enter a category name.")
-    if len(name) > 80:
+    if size(name) > 80:
         raise Refused("Use at most 80 characters for the category name.")
     if re.search(r"[<>]", name):
         raise Refused("Use the name only. The portal builds the parent–child path.")
@@ -273,7 +273,7 @@ def save_product(ws, user, product_id, values, revision=None):
         raise Refused("Enter a product name.")
     if not sku:
         raise Refused("Enter a SKU.")
-    if len(name) > 100 or len(sku) > 50:
+    if size(name) > 100 or size(sku) > 50:
         raise Refused("Use at most 100 characters for the name and 50 for the SKU.")
     if any(not p.get("deleted") and p["id"] != product_id and same_look(p["sku"]) == same_look(sku) for p in ws.products):
         raise Refused("This SKU already exists. Use a unique product code.")
@@ -331,7 +331,7 @@ def save_master(ws, user, section, record_id, name, revision=None):
         current_version(rows, record, revision)
     if not name:
         raise Refused("Enter a meaningful display name.")
-    if len(name) > 100:
+    if size(name) > 100:
         raise Refused("Use at most 100 characters for the name.")
     if any(r["id"] != record_id and same_look(r["name"]) == same_look(name) for r in rows):
         raise Refused("A record with this name already exists.")

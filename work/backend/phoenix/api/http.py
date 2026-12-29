@@ -15,6 +15,7 @@ def client_label(request: Request) -> str:
 
 def signed_in(request: Request) -> dict:
     session = auth.resolve(request.cookies.get(auth.COOKIE), active=request.headers.get("x-background") != "1")
+    request.state.person = session["user_id"]
     if request.method not in ("GET", "HEAD") and request.headers.get("x-csrf-token") != session["csrf_token"]:
         raise Denied("This page is out of date. Reload it and try again.", code="csrf")
     return session

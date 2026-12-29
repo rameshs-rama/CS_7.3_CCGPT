@@ -1,7 +1,7 @@
 {
  "suite": "session",
- "at": "2026-12-29T19:37:33.528Z",
- "passed": 18,
+ "at": "2026-12-29T21:52:39.456Z",
+ "passed": 19,
  "failed": 0,
  "rows": [
   {
@@ -35,6 +35,11 @@
    "seen": ""
   },
   {
+   "label": "the password prompt survives the same person signing in again elsewhere; one save",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "an invited account shows New invitation; changing it says the link was replaced",
    "result": "pass",
    "seen": ""
@@ -45,7 +50,7 @@
    "seen": ""
   },
   {
-   "label": "the password prompt survives the same person signing in again elsewhere; one save",
+   "label": "answers meant for someone who signed in from another tab never show under the first name",
    "result": "pass",
    "seen": ""
   },
@@ -75,12 +80,12 @@
    "seen": ""
   },
   {
-   "label": "demo: quick role choices end on the last one, with a working session",
+   "label": "late answers from the last person’s session do not touch the next person’s work",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "late answers from the last person’s session do not touch the next person’s work",
+   "label": "demo: quick role choices end on the last one, with a working session",
    "result": "pass",
    "seen": ""
   },

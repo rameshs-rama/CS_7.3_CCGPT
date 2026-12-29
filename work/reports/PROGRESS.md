@@ -22,7 +22,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 10 | M08 Follow-ups | Built; **passed** its independent check | Deadlines are checked only while a tab is open | MD-03, MD-04, MD-05, MD-06, MD-07 | read plus the task-specific grant | `operations.js`, `workflow-access.js`, `portal.js` |
 | 11 | M01 My work | Built; checked independently, one defect fixed and tested | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
 | 12 | M02 Email inbox | Built; checked independently, five defects fixed and tested, not independently rechecked | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
-| 13 | M03 Calls | Not started | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
+| 13 | M03 Calls | Built; checked independently by two agents, all confirmed defects fixed and tested, not independently rechecked | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
 | 14 | M07 Ticket Requests | Only the Protected corrections tab (with M04) | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
 | 15 | M09 Logistics | Not started | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
 | 16 | M15 Connections | Not started | Connections are browser-local; no secret storage | MD-12 | integrationsManage | `v7-ui.js`, `onboarding-v7.js`, `onboarding-ui-v7.js`, `v7-config.js`, `shopify-v7.js`, `cloudtalk-v7.js` |
@@ -40,9 +40,9 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 540 passed, 0 failed |
+| Backend suite, all modules built so far | 609 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
-| Browser: session, focus, second tab, late replies, quick demo switching | 18 passed, 0 failed |
+| Browser: session, focus, second tab, late replies, quick demo switching | 19 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
 | Browser: customers and corrections | 14 passed, 0 failed |
 | Browser: New Query | 20 passed, 0 failed |
@@ -51,6 +51,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Browser: slow or failing line, all screens | 12 passed, 0 failed |
 | Browser: My work | 7 passed, 0 failed |
 | Browser: Email inbox | 19 passed, 0 failed |
+| Browser: Calls | 13 passed, 0 failed |
 
 `work/scripts/browser.sh` runs every browser check in order on freshly reset records. Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
@@ -285,7 +286,7 @@ A separate agent compared random email work with the approved code (25 runs, no 
 
 Also corrected from its minor notes: the browser's Back closes a dialog that belongs to the page just left; the inbox filters return when coming back through the menu; a reply made only of invisible characters is refused.
 
-Found while retesting: Escape pressed in the same instant a dialog changed could bring the dialog back and block the page. It affected every screen and caused two follow-up browser checks to fail once. Reproduced with a test, then fixed. In that same run one session check also failed once; it passed in the seven runs since, and its cause was not established.
+Found while retesting: Escape pressed in the same instant a dialog changed could bring the dialog back and block the page. It affected every screen and caused two follow-up browser checks to fail once. Reproduced with a test, then fixed. In that same run one session check also failed once; it passed in the seven runs since, and its cause was found while testing M03 (see below).
 
 Staff cases C01, C02, C05, C06, C10, C11, C13 to C17, C32 and C38 were replayed. Staff acceptance stays blank.
 
@@ -303,3 +304,47 @@ Staff cases C01, C02, C05, C06, C10, C11, C13 to C17, C32 and C38 were replayed.
 ### Not checked for M02
 
 Real delivery, a real screen reader, browsers other than Chromium, and the backup person acknowledging an archived-market referral first.
+
+## Independent check of M03 Calls
+
+Two separate agents checked this module, one on the server rules and one on the screens. The server agent compared more than 100 random days of calls with the approved code, tried every role on every call action, repeated and raced actions, and sent hostile input. It found no wrong permission and no lost or duplicated record. The screen agent compared the text, buttons and fields of every call screen and dialog side by side. The confirmed defects are fixed and each has a test. The agents have not rechecked the fixes.
+
+| Defect | Level | Now |
+|---|---|---|
+| A query started from a call stayed tied to that call when the agent later pressed "+ New query" for something else. The wrong ticket could carry the call | High | "+ New query" lets go of the call. The form names the call and offers "Not from this call" |
+| A ticket waiting for the caller check had no button to open the call | Medium | "Review call" added, as approved |
+| "Save and start a separate ticket" was offered on a call query | Medium | Hidden, as approved |
+| "Save as a separate ticket" led nowhere for a call query | Low | Not offered |
+| "Capture call questions" did not name the call | Low | Named |
+| A changed channel was not set back to Call when the contact changed | Low | Set back |
+| Text limits counted an emoji as one character; the approved code counts two | Low | Counted as approved, in every module that has such a limit |
+| The call list and pilot setup read every stored call: 1.2 and 6.4 seconds at 12,000 calls | Speed | Only the page shown and the unfinished calls are read. A test holds both under two seconds together at 12,000 calls |
+
+Also corrected from the minor notes: the question form refuses a call that is not on that ticket; a request naming both an email and a call is refused; every audit entry about a call is filed under that call; the list refreshes at once after a refused save.
+
+Found while retesting everything:
+
+- **Email conversation dialog.** The M03 work broke it: it could not open. The existing Inbox checks caught it before anything was saved to the branch. Fixed.
+- **Two people in one browser.** When someone signed in from a second tab, automatic refreshes in the first tab could load the new person's records while it still showed the first name. Saving was already refused. Each answer now says whose it is, and a tab drops answers meant for someone else. It affected every module. A new check fails on the old code and passes now.
+- **The unexplained session check.** An automatic refresh can fall between one person signing out in a second tab and the next signing in. The first tab then rightly asks for a sign-in and keeps the form covered. The check did not expect that. The server log shows it, it was reproduced on purpose, and it now has its own check.
+- The session checks open many pages at once and now run on their own. Sharing the machine made them time out.
+
+Staff cases for calls were replayed in the browser suite. Staff acceptance stays blank.
+
+### M03 differences to review
+
+- Calls are listed newest first, 25 to a page. The reference shows one page, oldest first.
+- A query started from a call names the call and can be released from it. The reference shows neither. "+ New query" keeps ordinary unfinished work; the reference starts blank.
+- The call note is a private draft kept on the server for 14 days. The reference keeps it only while the page is open.
+- If a call moved on elsewhere, it reopens showing where it is now. The activity list also shows the reason for a correction or handover.
+- "Review pending ticket" opens that ticket for anyone who can read it. The reference sends people who are not the call agent to New Query.
+- One live conversation per agent is enforced by the database as well as the desk. Events that arrive at the same moment are retried, not lost.
+
+### Not in M03 yet
+
+- "Export call logs" arrives with M14, and the CloudTalk connection card with M15.
+- No telephone provider is connected. Raw call events are accepted only by the test desk, unsigned. Verifying a real provider's signature is a release item.
+
+### Not checked for M03
+
+Real calls, French calls in the browser, more than one page of calls in the browser, a real screen reader, and browsers other than Chromium.

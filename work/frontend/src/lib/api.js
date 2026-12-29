@@ -38,6 +38,9 @@ export async function api(method,path,body,{key,params,background,owner,keepaliv
   if(owner)throw new ApiError('This entry belongs to someone else.',0,'other_person');
   return new Promise(()=>{});
  }
+ // Another tab let someone else in: what the server now answers is theirs. Only the session itself is read across that change.
+ const whose=reply.headers.get('x-person');
+ if(who&&!write&&whose&&whose!==who&&path!=='/me'&&path!=='/session'){onSomeoneElse();if(owner)throw new ApiError('This entry belongs to someone else.',0,'other_person');return new Promise(()=>{});}
  if(reply.ok)return data;
  const error=data?.error||{message:'The desk is unavailable. Your entries are still here. Try again shortly.',code:'unavailable'};
  if(error.code==='csrf'&&who&&!again){ // the same person signed in again in another tab: carry on with that session

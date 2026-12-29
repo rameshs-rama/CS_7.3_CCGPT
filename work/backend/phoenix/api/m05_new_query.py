@@ -53,6 +53,7 @@ class NewContact(BaseModel):
     proof: Proof | None = None
     relatedId: str = Field("", max_length=60)
     relatedVersion: int | None = None
+    fromCallId: str = Field("", max_length=60)
 
 
 def choices(ws, user, country):

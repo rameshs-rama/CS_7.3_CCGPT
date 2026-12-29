@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {useNavigate,useSearchParams} from 'react-router-dom';
 import {keepPreviousData,useQuery,useQueryClient} from '@tanstack/react-query';
-import {del,get,leaving,newKey,post,put,reload} from '../lib/api.js';
+import {del,get,idIn,leaving,newKey,post,put,reload} from '../lib/api.js';
 import {fmt} from '../lib/format.js';
 import {spot} from '../lib/spot.js';
 import {ProofPanel,QuestionEditor,REVIEW,blankProof,newRow,proofForServer} from '../questions.jsx';
@@ -17,7 +17,9 @@ let waiting=null; // the newest entry and its writer, until it is known to be st
 const settled=()=>Promise.race([sent,new Promise(go=>{setTimeout(go,4000);})]); // a stuck store blocks neither saving nor opening
 const start=(v={})=>({lookup:'',phoneCode:'auto',step:1,...v});
 // Fields tied to a person never cross to someone else, even in a household that shares an address.
-const forPerson=(d,id)=>d.boundId&&d.boundId!==id?start({lookup:d.lookup,phoneCode:d.phoneCode,customerId:id,boundId:id}):{...d,customerId:id,boundId:id};
+// The call an entry began with stays with it, whoever the caller turns out to be.
+const onCall=d=>d.fromCallId?{fromCallId:d.fromCallId,callChannelId:d.callChannelId,channelId:d.callChannelId}:{};
+const forPerson=(d,id)=>d.boundId&&d.boundId!==id?start({...onCall(d),lookup:d.lookup,phoneCode:d.phoneCode,customerId:id,boundId:id}):{...d,customerId:id,boundId:id};
 const Steps=({step})=><div className="stepper"><div className={'step '+(step===2?'done':'active')}><b>{step===2?'✓':1}</b>{step===2?'Customer checked':'Check customer'}</div><div className={'step '+(step===2?'active':'')}><b>2</b>Select issue details</div></div>;
 
 export default function NewQuery(){
@@ -52,7 +54,7 @@ function Desk(){
   leaving.add(flush);addEventListener('pagehide',closing);
   return()=>{leaving.delete(flush);removeEventListener('pagehide',closing);flush();};
  },[store,owner]);
- const customer=params.get('customer'),linked=params.get('linked')||'',fresh=params.get('fresh');
+ const customer=params.get('customer'),linked=params.get('linked')||'',fresh=params.get('fresh'),call=params.get('call'),apart=params.get('apart');
  useEffect(()=>{
   let gone=false,next;
   // A stored entry that could not be read is asked for again. A blank form would replace it unseen.
@@ -60,13 +62,18 @@ function Desk(){
    if(customer){
     const {customer:c}=await get('/intake/'+customer);
     if(!gone)edit(start({lookup:c.email||c.phone,customerId:c.id,boundId:c.id,step:linked?2:1,relatedId:linked}));
+   }else if(call){
+    const from=await get(`/calls/${idIn(call)}/intake`);
+    if(gone)return;
+    if(from.ticketId){toast('Review this pending ticket first. Use Different conversation if it is unrelated.');return navigate('/tickets/'+from.ticketId,{replace:true});}
+    edit(start({lookup:from.phone,fromCallId:from.id,callChannelId:from.channelId,channelId:from.channelId}));toast('Verify the caller. Link the call after creating and claiming the correct ticket.');
    }else if(fresh)edit(start());
-   else{await settled();const kept=waiting?.owner===owner?waiting.body:(await get(DRAFT)).body;if(!gone)setUnread(false);if(!gone&&!latest.current){latest.current=kept?.lookup!==undefined?kept:start();setDraft(latest.current);}}
-   if((customer||fresh)&&!gone)setParams({},{replace:true});
-  })().catch(e=>{if(gone)return;if(customer){toast(e.message);setParams({},{replace:true});}else{setUnread(true);next=setTimeout(read,3000);}});
+   else{await settled();const kept=waiting?.owner===owner?waiting.body:(await get(DRAFT)).body;if(!gone)setUnread(false);if(!gone&&!latest.current){if(apart&&kept?.fromCallId)edit(start());else{latest.current=kept?.lookup!==undefined?kept:start();setDraft(latest.current);}}}
+   if((customer||fresh||call||apart)&&!gone)setParams({},{replace:true});
+  })().catch(e=>{if(gone)return;if(customer||call){toast(e.message);setParams({},{replace:true});}else{setUnread(true);next=setTimeout(read,3000);}});
   read();
   return()=>{gone=true;clearTimeout(next);};
- },[customer,linked,fresh,edit,setParams,toast,owner]);
+ },[customer,linked,fresh,call,apart,edit,setParams,toast,owner,navigate]);
  if(!draft)return unread?<DraftUnread/>:<p role="status">Loading…</p>;
  const clear=()=>{show(null);waiting=null;sent=sent.then(()=>del(DRAFT)).catch(()=>{});return settled();};
  // `here`: the person has not opened anything else over the entry. Whoever has moved on is told, and left where they are.
@@ -83,7 +90,9 @@ function Desk(){
  };
  const back=async()=>{if(draft.relatedId){const id=draft.relatedId;await clear();if(live.current)navigate('/tickets/'+id);}else edit({step:1});};
  const openSaved=async id=>{await clear();if(live.current)navigate('/tickets/'+id);};
- return <>{draft.step===2&&draft.customerId?<Issue key={draft.customerId+(draft.relatedId||'')} draft={draft} edit={edit} back={back} done={done} keep={keep} store={store} openSaved={openSaved}/>:<Lookup draft={draft} edit={edit}/>}
+ // Kept entries outlive a page, so a call that belongs to one is always named and can be let go.
+ return <>{draft.fromCallId&&<div className="callout spaced" id="draft-call">Started from call {draft.fromCallId}. The ticket will wait for this caller to be verified. <Btn label="Not from this call" action="intake-uncall" cls="small quiet" onClick={()=>edit({fromCallId:'',callChannelId:'',channelId:''})}/></div>}
+  {draft.step===2&&draft.customerId?<Issue key={draft.customerId+(draft.relatedId||'')} draft={draft} edit={edit} back={back} done={done} keep={keep} store={store} openSaved={openSaved}/>:<Lookup draft={draft} edit={edit}/>}
   <div role="status">{unkept&&<div className="callout warn" id="draft-unkept">{unkept}</div>}</div></>;
 }
 
@@ -93,13 +102,13 @@ function Lookup({draft,edit}){
  useEffect(()=>{const t=setTimeout(()=>setAsked([draft.lookup,draft.phoneCode]),250);return()=>clearTimeout(t);},[draft.lookup,draft.phoneCode]);
  const {data,error}=useQuery({queryKey:['match',...asked],queryFn:()=>get('/customers/match',{value:asked[0],code:asked[1]}),placeholderData:keepPreviousData});
  const settled=data&&asked[0]===draft.lookup&&asked[1]===draft.phoneCode;
- const change=v=>edit(d=>start({lookup:d.lookup,phoneCode:d.phoneCode,...v}));
+ const change=v=>edit(d=>start({...onCall(d),lookup:d.lookup,phoneCode:d.phoneCode,...v}));
  const select=id=>{if(draft.boundId&&draft.boundId!==id)toast('Different customer selected. Previous order and questions cleared.');edit(d=>forPerson(d,id));};
  const only=settled&&data.matches.length===1?data.matches[0].id:'';
  useEffect(()=>{if(only&&draft.customerId!==only)edit(d=>forPerson(d,only));},[only,draft.customerId,edit]);
  const chosen=data?.matches.find(c=>c.id===draft.customerId);
  const add=()=>modal('Add a customer',<AddCustomer countries={data.countries} pausedMarkets={data.pausedMarkets} prefill={{email:data.email,phone:data.phone}} after={async(id,at)=>{
-  const {customer:c}=await get('/intake/'+id),here=at.here();at.close();if(here)edit(start({lookup:c.email||c.phone,customerId:id,boundId:id,step:2}));toast('Customer added to the shared directory.');}}/>);
+  const {customer:c}=await get('/intake/'+id),here=at.here();at.close();if(here)edit(d=>start({...onCall(d),lookup:c.email||c.phone,customerId:id,boundId:id,step:2}));toast('Customer added to the shared directory.');}}/>);
  return <><Head title="New Query" sub="Check the customer’s history before recording a new issue."/><Steps step={1}/>
   <Card title="Find the customer"><div className="form-grid"><div><label htmlFor="intake-contact">Email ID or mobile number</label><input id="intake-contact" placeholder="Paste email or mobile number..." value={draft.lookup} autoComplete="off" onChange={e=>change({lookup:e.target.value})}/><div className="field-hint">Checks automatically as you paste. Email case and phone spacing are ignored.</div></div>
    <div><label htmlFor="intake-phone-code">Country code · for a local mobile number</label><select id="intake-phone-code" value={draft.phoneCode} onChange={e=>change({phoneCode:e.target.value})}>{CODES.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div></div>
@@ -173,12 +182,12 @@ function IssueForm({data,readAt,draft,edit,back,done,keep,store,openSaved}){
   try{
    const questions=editor.current.check();
    await keep();
-   const reply=await post('/contacts?rev='+entry.rev,{customerId:c.id,channelId,queryTypeId,mainCategoryId,childCategoryId,productId,capacity,order:draft.order||'',received,description:draft.description||'',questions,proof:needsProof?proofForServer(proof):null,relatedId:linked?.id||'',relatedVersion:linked?.version??null},entry.key);
+   const reply=await post('/contacts?rev='+entry.rev,{customerId:c.id,channelId,queryTypeId,mainCategoryId,childCategoryId,productId,capacity,order:draft.order||'',received,description:draft.description||'',questions,proof:needsProof?proofForServer(proof):null,fromCallId:draft.fromCallId||'',relatedId:linked?.id||'',relatedVersion:linked?.version??null},entry.key);
    await done(reply,another,entry,()=>at.here()||spot.id>0&&spot.id===past.current);
   }catch(problem){
    if(!live.current)return missed(problem);
    const saved=problem.code==='idempotency_mismatch'&&problem.details?.saved;
-   setAlready(saved||'');setError(saved?`This contact was already saved as ${saved}. Open it to check, or save this version as a separate ticket.`:problem.message);
+   setAlready(saved||'');setError(saved?`This contact was already saved as ${saved}. Open it to check, or ${draft.fromCallId?'add what changed there':'save this version as a separate ticket'}.`:problem.message);
    store(); // the answer may have been lost after the save removed the stored entry
   }
   finally{saving.current=false;setBusy(false);}
@@ -203,7 +212,7 @@ function IssueForm({data,readAt,draft,edit,back,done,keep,store,openSaved}){
    {needsProof&&<ProofPanel proof={proof} choices={choices} onChange={p=>set({proof:p})}/>}
    <div className="wide"><label htmlFor="description">Customer message / extra details (optional)</label><textarea id="description" name="description" maxLength={10000} value={draft.description||''} onChange={e=>set({description:e.target.value})}/></div>
    <div className="wide"><div className="form-error" id="new-error" role="alert">{error}</div>
-    {already&&<div className="actions spaced"><Btn label={'Open '+already} action="intake-open-saved" cls="primary" onClick={()=>openSaved(already)}/><Btn label="Save as a separate ticket" action="intake-save-separate" onClick={()=>{const next={key:newKey(),rev:Math.max((draft.rev||0)+1,Date.now())};edit(next);save(false,next);}}/></div>}<div className="form-footer"><Btn label={linked?'Cancel linked ticket':'Back to customer check'} action="intake-change" onClick={back}/>
-    {!linked&&<button type="submit" name="mode" value="another" aria-disabled={busy}>Save and start a separate ticket</button>}<button type="submit" name="mode" value="open" className="primary" aria-disabled={busy}>{data.paused?'Send to monitored queue':busy?'Saving…':'Save and open ticket'}</button></div></div>
+    {already&&<div className="actions spaced"><Btn label={'Open '+already} action="intake-open-saved" cls="primary" onClick={()=>openSaved(already)}/>{!draft.fromCallId&&<Btn label="Save as a separate ticket" action="intake-save-separate" onClick={()=>{const next={key:newKey(),rev:Math.max((draft.rev||0)+1,Date.now())};edit(next);save(false,next);}}/>}</div>}<div className="form-footer"><Btn label={linked?'Cancel linked ticket':'Back to customer check'} action="intake-change" onClick={back}/>
+    {!linked&&!draft.fromCallId&&<button type="submit" name="mode" value="another" aria-disabled={busy}>Save and start a separate ticket</button>}<button type="submit" name="mode" value="open" className="primary" aria-disabled={busy}>{data.paused?'Send to monitored queue':busy?'Saving…':'Save and open ticket'}</button></div></div>
   </div></form></Card></>;
 }

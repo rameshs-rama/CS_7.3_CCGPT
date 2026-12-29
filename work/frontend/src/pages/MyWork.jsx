@@ -21,7 +21,7 @@ function Work(){
  const {data,error,refetch,isFetching}=useQuery({queryKey:['work'],queryFn:()=>get('/work',undefined,!!client.getQueryData(['work'])),refetchInterval:30000}),list=data&&(mine?data.own:data.team);
  const tasks=view=>navigate('/tasks?view='+view);
  const tile=(label,count,action,arg,help,onClick)=><button type="button" className="stat" data-act={action} data-arg={arg} onClick={onClick}><span>{label}</span><strong>{count}</strong><span className="meta">{help} →</span></button>;
- return <><Head title="My work today" sub={(data?DAY.format(new Date(data.now))+' · ':'')+'Shared team workspace'}><Btn label="Email inbox" action="v7-go" arg="inbox" cls="primary" onClick={()=>navigate('/inbox')}/>{me.grants.includes('work')&&<Btn label="+ New query" action="new" onClick={()=>navigate('/new')}/>}</Head>
+ return <><Head title="My work today" sub={(data?DAY.format(new Date(data.now))+' · ':'')+'Shared team workspace'}><Btn label="Email inbox" action="v7-go" arg="inbox" cls="primary" onClick={()=>navigate('/inbox')}/>{me.grants.includes('work')&&<Btn label="+ New query" action="new" onClick={()=>navigate('/new?apart=1')}/>}</Head>
   {error&&<div className="callout error" role="alert">{error.message} <Btn label="Try again" action="work-retry" cls="small" aria-disabled={isFetching} onClick={()=>refetch()}/></div>}
   {data?<>
    {data.notices.length>0&&<div className="callout spaced"><strong>Work handovers</strong>{data.notices.map(n=><div key={n.ticketId}><Btn label={n.ticketId} action="ticket" arg={n.ticketId} cls="link" onClick={()=>navigate('/tickets/'+n.ticketId)}/> · {n.text} · {n.worker||'No active worker'}</div>)}</div>}

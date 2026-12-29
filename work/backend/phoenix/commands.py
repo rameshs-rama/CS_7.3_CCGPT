@@ -20,6 +20,7 @@ from .workspace import PgStore, Workspace
 
 log = logging.getLogger("phoenix")
 RETRIES = 8
+REPLAYED = {"call_events_event_id_key", "calls_uuid", "calls_request"}  # one provider event delivered twice at the same moment
 TOGETHER = 3  # attempts made alongside other saves before taking a turn alone
 REFUSAL_RETRIES = 30  # a refusal has no user waiting to retry it, so it tries for longer
 
@@ -91,8 +92,8 @@ def command(action, session, body, fn, *, request=None):
         except IntegrityError as error:
             state = getattr(error.orig, "sqlstate", "")
             name = getattr(getattr(error.orig, "diag", None), "constraint_name", "") or ""
-            if key and name == "idempotency_keys_pkey" and attempt < RETRIES:
-                continue  # the same request committed in parallel; the next pass returns its result
+            if (key and name == "idempotency_keys_pkey" or name in REPLAYED) and attempt < RETRIES:
+                continue  # the same request or event committed in parallel; the next pass returns its result
             refusal = Conflict("Another person completed this change first. Review the current version." if state == "23505" else "A linked record changed or is missing. Refresh and try again.",
                                code="duplicate" if state == "23505" else "conflict", details={"constraint": name})
             record_refusal(action, session, ctx, refusal, request)

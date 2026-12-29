@@ -15,6 +15,7 @@ from ..domain.customers import require_read
 from ..domain.markets import acknowledge_market, market_paused, monitor_ok, pending_market
 from ..domain.orders import history_available, verified_context
 from ..domain.replacements import scope_confirmed
+from ..domain.questions import check_call
 from ..domain.tasks import TaskBook
 from ..domain.tickets import current_requests, question_summary, staff_label, ticket_row
 from ..domain.timing import HISTORY_REASONS, case_timing
@@ -83,6 +84,7 @@ class FollowUp(Versioned):
 
 class Questions(Versioned):
     messageId: str = Field("", max_length=250)
+    callId: str = Field("", max_length=60)
     questions: list[Question] = Field(max_length=200)
     proof: Proof | None = None
 
@@ -303,7 +305,7 @@ def ticket_page(ticket_id: str, session=Session):
 
 
 @router.get("/tickets/{ticket_id}/forms/{form}")
-def form_choices(ticket_id: str, form: Literal["assign", "handover", "classification", "followup", "questions", "order"], message: str = "", session=Session):
+def form_choices(ticket_id: str, form: Literal["assign", "handover", "classification", "followup", "questions", "order"], message: str = "", call: str = "", session=Session):
     """What one dialog offers right now. The save checks every choice again."""
     def build(ctx):
         ws, user = ctx.ws, ctx.user
@@ -328,12 +330,14 @@ def form_choices(ticket_id: str, form: Literal["assign", "handover", "classifica
             lines = (order or {}).get("lines") or [] if order and order["storeId"] == link.get("storeId") else []
             return {**out, "order": t.get("order") or link.get("orderName") or "", "customerId": t["customerId"], "lines": [{"id": x["id"], "title": x["title"]} for x in lines if x["id"] != link.get("lineId") and x.get("eligible") and x.get("brand") == t["brand"]]}
         if form == "questions":
-            source = followups.question_message(ws, t, user, message)
+            if call:
+                check_call(ws, t, user, call)
+            source = None if call else followups.question_message(ws, t, user, message)
             first = {"id": source["id"], "at": source.get("receivedAt") or source.get("recordedAt"), "text": source.get("text") or t.get("description") or ""} if source else None
             initial = bool((t.get("email") or {}).get("initialClassification"))
-            if initial and not can(ws, user, "emailSend"):
+            if initial and (call or not can(ws, user, "emailSend")):
                 raise Denied("Complete the incoming email classification with an authorised agent first.")
-            return {**out, "choices": choices(ws, user, t["country"]), "channel": t["channel"], "existing": len(t.get("questions") or []), "created": t["created"], "manual": not source and followups.email_intake(t), "message": first, "initial": initial,
+            return {**out, "choices": choices(ws, user, t["country"]), "channel": "Call" if call else t["channel"], "existing": len(t.get("questions") or []), "created": t["created"], "manual": not source and not call and followups.email_intake(t), "message": first, "initial": initial,
                     "manualAnswer": followups.email_intake(t) and not t.get("email"), "waiting": [q["id"] for q, _ in followups.waiting_questions(ws, t)]}
         if not classification.may_classify(ws, user, t):
             raise Denied("Edit classification is not allowed for your current role.")
@@ -400,7 +404,7 @@ def add_followup(ticket_id: str, body: FollowUp, request: Request, session=Sessi
 
 @router.post("/tickets/{ticket_id}/questions")
 def add_questions(ticket_id: str, body: Questions, request: Request, session=Session):
-    return _change(request, session, ticket_id, "ticket.questions", body, lambda ctx, t: followups.add_questions(ctx.ws, t, ctx.user, version=body.version, rows=[q.model_dump() for q in body.questions], proof=body.proof and body.proof.model_dump(), message_id=body.messageId),
+    return _change(request, session, ticket_id, "ticket.questions", body, lambda ctx, t: followups.add_questions(ctx.ws, t, ctx.user, version=body.version, rows=[q.model_dump() for q in body.questions], proof=body.proof and body.proof.model_dump(), message_id=body.messageId, call_id=body.callId),
                    lambda t, summary: {"summary": summary})
 
 
@@ -464,7 +468,7 @@ def task_detail(task_id: str, session=Session):
         may_edit, may_finish = followups.may_manage_task(ws, user, task), followups.may_complete_task(ws, user, task)
         out = {**task_row(ws, task, ws.now), **{k: task.get(k) for k in ("originalDueAt", "caseDueAt", "questionDueAt", "questionId", "remindAt", "completedAt", "outcome", "coverage", "ownerId")}, "history": history, "version": followups.task_version(task),
                "mayEdit": may_edit, "mayComplete": may_finish, "maySnooze": task["step"] not in followups.FIXED and task["ownerId"] == user["id"] and task["status"] == "open", "remindDefault": ist_local(future(.5, ws.now)), "now": ist_local(ws.now),
-               "opens": "conversation" if task["step"] == "email-escalation" and not any((m.get("escalation") or {}).get("taskId") == task["id"] for m in concerns.notes(ticket or {})) else None,
+               "opens": "conversation" if task["step"] == "email-escalation" and not any((m.get("escalation") or {}).get("taskId") == task["id"] for m in concerns.notes(ticket or {})) else "call" if task["sourceType"] == "call" else None,
                "needsClassification": bool(ticket) and bool(classification.completion_issue(task, ticket))}
         if may_edit:
             out["people"] = _people(ws, [u for u in ws.users if task_owner_eligible(ws, u, task)])

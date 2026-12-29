@@ -4,7 +4,7 @@ Notes, customer replies, sent updates and verified remedies are separate kinds o
 desk sends nothing: a sent update is a person's statement that the customer was told elsewhere.
 """
 from ..errors import Conflict, Refused
-from ..js import ist_local, ms, shown, stamp, trim
+from ..js import ist_local, ms, shown, size, stamp, trim
 from .access import require_action
 from .classification import classification_task, completion_issue
 from .concerns import add_contact, hold_safety
@@ -116,7 +116,7 @@ def record_update(ws, ticket, user, values):
 def flag_safety(ws, ticket, user, *, version, report):
     """A person noticed a safety concern that the screening did not."""
     user, report = require_action(ws, user, "work", ticket), trim(report)
-    if ticket["version"] != version or not report or len(report) > 2000:
+    if ticket["version"] != version or not report or size(report) > 2000:
         raise Conflict("Check the latest ticket and enter the reported concern.")
     add_contact(ws, ticket, user, report, ws.now, force_safety=True)
 

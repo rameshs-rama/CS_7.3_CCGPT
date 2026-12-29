@@ -218,6 +218,12 @@ def test_worker_retries_recovers_from_a_killed_worker_and_stops_after_the_limit(
     assert worker.run_one() and seen[-1] == 3
 
 
+def test_every_answer_says_whose_it_is(desk):
+    for person in (desk.person("U3"), desk.person("U7")):
+        for path, status in (("/me", 200), ("/work", 200), ("/admin/users", 403), ("/tickets/NONE", 404)):
+            assert person.call("GET", path, expect=status).headers["x-person"] == person.id
+
+
 def test_errors_carry_a_reason_code_and_correlation(desk):
     person = desk.person("U2")
     reply = person.http.get("/v1/me", headers={"x-correlation-id": "abc-123"})

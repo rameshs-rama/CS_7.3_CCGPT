@@ -7,7 +7,8 @@ fresh(){ ./scripts/stack.sh reset test >/dev/null & ./scripts/stack.sh reset dem
 bad=0
 together(){ local pids=(); for s in "$@"; do { timeout 260 node "browser/$s.cjs" | grep -A6 'FAIL\|passed,'; exit "${PIPESTATUS[0]}"; } & pids+=($!); done; for p in "${pids[@]}"; do wait "$p" || bad=1; done; }
 fresh; together followups; together slow
-together new-query session tickets
+together session # opens many pages at once: it needs the machine to itself
+together new-query tickets
 together admin masters customers
-fresh; together my-work; together inbox
+fresh; together my-work; together inbox calls
 fresh; exit $bad

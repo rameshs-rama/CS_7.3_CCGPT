@@ -10,7 +10,10 @@ const lock=async(p,name)=>{
 };
 const signBack=async(p,id)=>{await p.fill('#signed-out #email',EMAIL[id]);await p.fill('#signed-out #password',PASSWORD);await p.click('#signed-out [type=submit]');await p.waitForSelector('#signed-out',{state:'detached'});};
 // Another tab signs in without telling this one, as a browser without BroadcastChannel would. look() is the next refresh.
-const silent=async(p,id)=>{const two=await p.context().newPage();two.setDefaultTimeout(8000);await two.addInitScript(()=>{delete globalThis.BroadcastChannel;});await two.goto(DESK);await two.click('[data-act=sign-out]');await two.fill('#email',EMAIL[id]);await two.fill('#password',PASSWORD);await two.click('button[type=submit]');await two.waitForSelector('.nav-item');await two.close();};
+const silent=async(p,id)=>{const two=await p.context().newPage();two.setDefaultTimeout(8000);await two.addInitScript(()=>{delete globalThis.BroadcastChannel;});await two.goto(DESK);
+ // An automatic refresh of this tab must not fall between the two sign-ins: then it rightly asks for a sign-in. That case has its own check.
+ let open;const gate=new Promise(f=>{open=f;}),wait=async r=>{await gate;await r.fallback().catch(()=>{});};await p.route('**/v1/**',wait);
+ await two.click('[data-act=sign-out]');await two.fill('#email',EMAIL[id]);await two.fill('#password',PASSWORD);await two.click('button[type=submit]');await two.waitForSelector('.nav-item');open();await two.close();await p.unroute('**/v1/**',wait);};
 const look=p=>p.evaluate(()=>{document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('visibilitychange'));});
 suite('session',async({signIn,open,check,shot})=>{
  await Promise.all([
@@ -43,20 +46,37 @@ suite('session',async({signIn,open,check,shot})=>{
    await q.click('#edit-form [type=submit]');await q.waitForSelector('#modal',{state:'hidden'});await q.click('[data-arg="Roles & permissions"]');await q.waitForSelector('text='+kept);assert(!(await q.locator('#main').innerText()).includes(name));
   }),
   check('another tab signs in as someone else: the form, the typed password and the first name all go',async()=>{
-   for(const prompt of [true,false]){
+   for(const [prompt,between] of [[true,false],[false,false],[false,true]]){
     const p=await signIn('U1'),name='Other tab '+stamp;let asked=0;
     if(prompt)await p.route('**/v1/admin/roles',r=>r.request().method()==='POST'&&!asked++?r.fulfill({status:403,json:{error:{code:'step_up_required',message:'Confirm your password to continue with this change.'}}}):r.continue());
     await p.click('[data-nav=users]');await p.click('[data-act=role-add]');await p.fill('#edit-form [name=name]',name);
     if(prompt){await p.check('[name=grant-read]');await p.click('#edit-form [type=submit]');await p.waitForSelector('#password-check[open]');await p.fill('#confirm-password','typed-by-first-person');}
     // The other tab changes the person without telling this one, as an older browser would.
-    const two=await p.context().newPage();two.setDefaultTimeout(8000);await two.addInitScript(()=>{delete globalThis.BroadcastChannel;});await two.goto(DESK);await two.click('[data-act=sign-out]');await two.fill('#email',EMAIL.U5);await two.fill('#password',PASSWORD);await two.click('button[type=submit]');await two.waitForSelector('.nav-item');
+    const two=await p.context().newPage();two.setDefaultTimeout(8000);await two.addInitScript(()=>{delete globalThis.BroadcastChannel;});await two.goto(DESK);await two.click('[data-act=sign-out]');await two.waitForSelector('#email');
+    if(between){await look(p);await p.waitForSelector('#signed-out[open] #email');} // this tab looked while nobody was signed in, so it asks for a sign-in
+    await two.fill('#email',EMAIL.U5);await two.fill('#password',PASSWORD);await two.click('button[type=submit]');await two.waitForSelector('.nav-item');
     await p.evaluate(()=>{globalThis.mixed=false;new MutationObserver(()=>{if(/Divya/.test(document.querySelector('.account-summary')?.textContent||'')&&(document.querySelector('#edit-form')||document.querySelector('#confirm-password')))globalThis.mixed=true;}).observe(document.body,{subtree:true,childList:true,characterData:true});document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('visibilitychange'));});
-    await p.waitForFunction(()=>/Divya/.test(document.querySelector('.account-summary')?.textContent||''));
+    await p.waitForFunction(()=>/Divya/.test(document.querySelector('.account-summary')?.textContent||'')||document.querySelector('#signed-out[open]')); // an automatic refresh can also fall between the two sign-ins
+    if(await p.locator('#signed-out').count()){assert(!/Divya/.test(await p.locator('.account-summary').textContent()));await signBack(p,'U5');await p.waitForFunction(()=>/Divya/.test(document.querySelector('.account-summary')?.textContent||''));}
     assert.equal(await p.evaluate(()=>globalThis.mixed),false);assert.equal(await p.locator('#confirm-password').count(),0);assert(!(await p.isVisible('#modal')));assert(!(await p.content()).includes(name));
     // The tab now works properly as the new person.
-    await p.click('[data-nav=profile]');await p.waitForSelector('.fact-list');await p.click('[data-nav=customers]');await p.click('[data-act=customer-add]');await p.fill('#edit-form [name=name]','Tab '+stamp);await p.fill('#edit-form [name=email]',`tab${prompt}.${stamp}@example.com`);await p.click('#edit-form [type=submit]');await p.waitForSelector('#modal',{state:'hidden'});
+    await p.click('[data-nav=profile]');await p.waitForSelector('.fact-list');await p.click('[data-nav=customers]');await p.click('[data-act=customer-add]');await p.fill('#edit-form [name=name]','Tab '+stamp);await p.fill('#edit-form [name=email]',`tab${prompt}${between}.${stamp}@example.com`);await p.click('#edit-form [type=submit]');await p.waitForSelector('#modal',{state:'hidden'});
     await p.context().close();
    }
+  }),
+  check('answers meant for someone who signed in from another tab never show under the first name',async()=>{
+   const p=await signIn('U1');await p.click('[data-nav=customers]');await p.waitForSelector('#customer-search');
+   const marked=r=>r.fetch().then(async a=>r.fulfill({response:a,body:(await a.text()).replaceAll('Maya Rao','Second reader')}));
+   const watch=()=>p.evaluate(()=>{globalThis.mixed=false;new MutationObserver(()=>{if(!/Divya/.test(document.querySelector('.account-summary')?.textContent||'Divya')&&/Second reader/.test(document.body.textContent))globalThis.mixed=true;}).observe(document.body,{subtree:true,childList:true,characterData:true});});
+   // Covered by the sign-in page with a form behind it, while the other tab goes on as someone else.
+   await p.click('[data-act=customer-add]');await p.fill('#edit-form [name=name]','Kept entry');await endSession(p);await look(p);await p.waitForSelector('#signed-out[open] #email');
+   await p.route('**/v1/customers*',marked);await watch();const two=await p.context().newPage();two.setDefaultTimeout(8000);await two.addInitScript(()=>{delete globalThis.BroadcastChannel;});await two.goto(DESK);await two.fill('#email',EMAIL.U5);await two.fill('#password',PASSWORD);await two.click('button[type=submit]');await two.waitForSelector('.nav-item');await two.close();
+   await look(p);await p.waitForTimeout(900);assert.equal(await p.evaluate(()=>globalThis.mixed),false);assert.equal(await p.locator('#signed-out[open]').count(),1);
+   await p.unroute('**/v1/customers*');await signBack(p,'U1');assert.equal(await p.inputValue('#edit-form [name=name]'),'Kept entry');assert.match(await p.locator('.account-summary').textContent(),/Ramesh/);await p.keyboard.press('Escape');
+   // Not covered: the first request after the change shows whose desk it is now.
+   await p.click('[data-nav=dashboard]');await silent(p,'U5');await p.route('**/v1/customers*',marked);await watch();await p.click('[data-nav=customers]');
+   await p.waitForFunction(()=>/Divya/.test(document.querySelector('.account-summary')?.textContent||''));assert.equal(await p.evaluate(()=>globalThis.mixed),false);
+   await p.unroute('**/v1/customers*');await p.click('[data-nav=customers]');await p.waitForSelector('#customer-search');await p.context().close();
   }),
   check('late answers from the last person’s session do not touch the next person’s work',async()=>{
    for(const late of [{status:401,json:{error:{code:'sign_in_required',message:'Your session has ended.'}}},{status:403,json:{error:{code:'step_up_required',message:'Confirm your password.'}}},{status:200,json:{id:'x'}}]){

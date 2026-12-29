@@ -45,7 +45,7 @@ SPECS = {
     "customers": Spec("customers", "customers", columns={"mergedInto": "merged_into"}),
     "tickets": Spec("tickets", "tickets",
                     columns={"customerId": "customer_id", "status": "status", "ownerId": "owner_id", "workerId": "worker_id",
-                             "contactId": "contact_id", "productId": "product_id", "categoryId": "category_id", "country": "country"},
+                             "contactId": "contact_id", "productId": "product_id", "categoryId": "category_id", "country": "country", "pendingCallId": "pending_call_id"},
                     children=(Child("questions", "questions", "ticket_id"),
                               Child("events", "ticket_events", "ticket_id", append_only=True))),
     "tasks": Spec("tasks", "tasks", columns={"ticketId": "ticket_id", "status": "status", "sourceType": "source_type",
@@ -70,8 +70,8 @@ SPECS = {
     "knowledge": Spec("knowledge_articles", "v7.knowledge"),
     "ai_drafts": Spec("ai_drafts", "v7.ai.drafts", columns={"ticketId": "ticket_id"}),
     "ai_events": Spec("ai_events", "v7.ai.events", columns={"ticketId": "ticket_id"}),
-    "calls": Spec("calls", "v7.cloudtalk.calls", columns={"ticketId": "ticket_id"}),
-    "call_events": Spec("call_events", "v7.cloudtalk.events", key=""),
+    "calls": Spec("calls", "v7.cloudtalk.calls", columns={"ticketId": "ticket_id", "phone": "phone", "agentUserId": "agent_id", "callUuid": "call_uuid", "requestId": "request_id", "settled": "settled"}),
+    "call_events": Spec("call_events", "v7.cloudtalk.events", key="", columns={"eventId": "event_id"}),
     "reviews": Spec("reviews", "v7.reviews", columns={"ticketId": "ticket_id"}),
     "review_suppressions": Spec("review_suppressions", "v7.reviewSuppressions", key=""),
     "service_audit": Spec("service_audit", "v7.audit", key=""),
@@ -83,7 +83,7 @@ SETTINGS = {  # single-record configuration documents
     "ai": "v7.ai.settings", "ai_provider": "v7.onboarding.ai", "calls": "v7.cloudtalk.config",
     "reviews": "v7.reviewSettings", "shopify": "v7.shopifyClock",
 }
-SEQUENCES = {"record": "next", "task": "taskNext", "email": "v7.emailNext"}
+SEQUENCES = {"record": "next", "task": "taskNext", "email": "v7.emailNext", "call": "v7.cloudtalk.next"}
 MISSING = object()
 
 
@@ -124,6 +124,13 @@ class Collection:
         elif not self.complete:
             self.all()
         return self._ordered(r for r in self.rows.values() if all((r.get(k) or "") == (v or "") for k, v in match.items()))
+
+    def latest(self, page, size):
+        """One page, newest first: (records, page shown, pages, total). For lists that only grow."""
+        total = self.ws.store.count(self)
+        pages = max(1, -(-total // size))
+        page = min(max(1, page), pages)
+        return [r for _, r, _ in self.ws.store.fetch(self, {}, newest=(size, (page - 1) * size))], page, pages, total
 
     def either(self, **match):
         """Records matching any of the fields, in stored order."""
@@ -248,7 +255,10 @@ class PgStore:
     def next_id(self, sequence):
         return self._q(f"SELECT nextval('{sequence}_ids')").scalar_one()
 
-    def fetch(self, col, match):
+    def count(self, col):
+        return self._q(f"SELECT count(*) FROM {col.spec.table}").scalar_one()
+
+    def fetch(self, col, match, newest=None):
         spec, where, params = col.spec, [], {}
         if col.section:
             where.append("section=:section")
@@ -262,7 +272,7 @@ class PgStore:
                 where.append(f"{column}=:p{n}")
                 params[f"p{n}"] = value
         clause = " WHERE " + " AND ".join(where) if where else ""
-        rows = self._q(f"SELECT {key_column} AS k,seq,row_version,data FROM {spec.table}{clause} ORDER BY seq", **params).all()
+        rows = self._q(f"SELECT {key_column} AS k,seq,row_version,data FROM {spec.table}{clause} ORDER BY seq{' DESC LIMIT :size OFFSET :skip' if newest else ''}", **params, **(dict(zip(("size", "skip"), newest)) if newest else {})).all()
         if not rows:
             return []
         found = [(r.k, dict(r.data), {"seq": r.seq, "row_version": r.row_version}) for r in rows]

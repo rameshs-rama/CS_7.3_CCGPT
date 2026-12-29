@@ -11,6 +11,7 @@ const announce=()=>others?.postMessage('changed');
 const home=()=>{history.replaceState(null,'','/');dispatchEvent(new PopStateEvent('popstate'));};
 const forget=client=>{forgetKept();client.removeQueries({type:'inactive'});return client.resetQueries();};
 export const useSession=()=>useContext(Session);
+// Dialog bodies are drawn outside this provider: pass what they need in from the page.
 export const useMe=()=>useContext(Session).me;
 
 export function SessionProvider({children,signedOut}){
@@ -44,7 +45,7 @@ export function SessionProvider({children,signedOut}){
  },[enter,switchTo,isOpen]);
  const me=useQuery({queryKey:['me'],queryFn:()=>get('/me',undefined,true),enabled:phase==='in',refetchOnWindowFocus:true,refetchInterval:q=>q.state.data?60000:3000});
  const {refetch}=me;
- useEffect(()=>{setSomeoneElse(()=>{if(!switching.current)refetch();});},[refetch]);
+ useEffect(()=>{setSomeoneElse(()=>{if(!switching.current&&phase==='in')refetch();});},[refetch,phase]); // a covered desk waits for its own sign-in
  // Another tab of this browser may sign out or let a different person in. This tab follows at once.
  useEffect(()=>{if(phase!=='in')return;const hear=async()=>{const s=await get('/session').catch(()=>null);if(s?.userId===holder)setCsrf(s.csrfToken);else if(s)refetch();};others?.addEventListener('message',hear);return()=>others?.removeEventListener('message',hear);},[phase,refetch,holder]);
  const changed=phase==='in'&&!!me.data&&me.data.id!==holder;
@@ -66,7 +67,7 @@ export function SessionProvider({children,signedOut}){
  const signOut=useCallback(async()=>{await beforeLeaving();await del('/session').catch(()=>{});setCsrf('');setPerson('');spot.cancel();close();toast('');setPhase('out');announce();forget(client);},[client,close,toast]);
  // Signing in again as the same person returns to the open form. Anyone else starts clean.
  const signedIn=async session=>{
-  const same=phase==='locked'&&session.userId===me.data?.id;
+  const same=phase==='locked'&&session.userId===holder;
   const last=holder||sessionStorage.getItem('phoenix-last'); // also after a reload
   if(!same){close();toast('');if(last&&session.userId!==last)home();} // the next person does not open the last one's page
   enter(session);announce();

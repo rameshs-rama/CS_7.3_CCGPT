@@ -19,6 +19,7 @@ export const Area=({label,name,value='',...rest})=>
  <div className="wide"><label htmlFor={name}>{label}</label><textarea id={name} name={name} defaultValue={value} {...rest}/></div>;
 export const Head=({title,sub,children})=>
  <div className="page-head"><div><h1>{title}</h1><p>{sub}</p></div><div className="actions">{children}</div></div>;
+export const Note=({warn,children,...rest})=><div className={'wide callout'+(warn?' warn':'')} {...rest}>{children}</div>;
 export const Card=({title,actions,children})=>
  <section className="card"><div className="card-head"><h2>{title}</h2><div className="actions">{actions}</div></div><div className="card-body">{children}</div></section>;
 export const Table=({headers,children})=>{

@@ -176,16 +176,18 @@ def question_message(ws, ticket, user, message_id=""):
     return message
 
 
-def add_questions(ws, ticket, user, *, version, rows, proof=None, message_id=""):
-    """Questions on the same contact, linked to the email they came from. The first one classifies a new email."""
+def add_questions(ws, ticket, user, *, version, rows, proof=None, message_id="", call_id=""):
+    """Questions on the same contact, linked to the email or call they came from. The first one classifies a new email."""
     user = check_question_access(ws, ticket, user, version)
     initial = bool((ticket.get("email") or {}).get("initialClassification"))
-    if initial and not can(ws, user, "emailSend"):
+    if initial and (call_id or not can(ws, user, "emailSend")):
         raise Refused("Complete the incoming email classification with an authorised agent first.")
-    message = question_message(ws, ticket, user, message_id)
-    prepared = prepare_questions(ws, ticket, user, rows, initial=initial, message_id=message["id"] if message else "")
+    if call_id and message_id:
+        raise Refused("Review the selected email before capturing questions.")
+    message = None if call_id else question_message(ws, ticket, user, message_id)
+    prepared = prepare_questions(ws, ticket, user, rows, initial=initial, call_id=call_id, message_id=message["id"] if message else "")
     assert_no_repeats(rows)
-    if not message:
+    if not message and not call_id:
         attach_proof(ticket, prepared, proof, user, ws.now)
     if initial:
         first = rows[0]

@@ -1,0 +1,73 @@
+{
+ "suite": "calls",
+ "at": "2026-12-29T21:56:52.392Z",
+ "passed": 13,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "the page explains the simulation and offers a sample only to the mapped agent",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C18 a missed call is recorded once with a callback, and a colleague may only read it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a call needs a claimed ticket and shows the recorded number only",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an outbound call goes from the agent to the customer, and its questions reach the ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C03 an unknown caller is linked only with evidence of who they are",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C19 a new ticket from a call keeps the caller, waits for the check, then links",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a query about something else never carries the call with it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C15 a safety report is not lost while its ticket is found, and then waits for a manager",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C04 a wrong number needs a reason, blocks calls, and can be corrected without losing its history",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C18 follow-up is accounted for by a task whose owner agreed",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a call that moved on elsewhere is shown again, not overwritten",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C20 markets are opted in, and work is handed over with a reason",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "small screens and other roles read the same history",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

@@ -110,3 +110,10 @@ MAIL = page("", "MODE='save';({receive:()=>receiveEmail(db,input.values,user(),n
             "result:()=>simulateReplyResult(db,input.item,user(),input.result,now()),other:()=>recordAlternativeContact(db,input.id,user(),input.values,now()),topic:()=>linkExistingTopic(db,input.id,user(),input.values,now()),"
             "courtesy:()=>recordCourtesy(db,input.id,user(),input.values,now()),flag:()=>flagEmailConcern(db,input.id,user(),input.values,now()),decide:()=>reviewEmailConcern(db,input.id,user(),input.values,now()),"
             "outside:()=>recordOutsideReply(db,input.id,user(),input.values,now()),ack:()=>acknowledgeMarket(db,ticket(input.id),user(),now()),routes:()=>checkRoutes(db,now())})[input.call]();")
+
+# ---- calls (M03)
+CALL = page("", "MODE='save';const v=input.values;({setup:()=>configureCloudTalk(db,user(),v,now()),start:()=>startOutboundCall(db,input.id,user(),v,now()),event:()=>simulateCallEvent(db,input.id,user(),v,now()),"
+                "incoming:()=>receiveIncomingCall(db,user(),v,now()),link:()=>linkCallToTicket(db,input.id,user(),v,now()),wrap:()=>recordCallDisposition(db,input.id,user(),v,now()),correct:()=>correctWrongNumber(db,input.id,user(),v,now()),"
+                "follow:()=>completeCallFollowup(db,input.id,user(),v,now())})[input.call]();")
+CALL_QUESTIONS = opened(_WORK, "openQuestions(input.id,input.callId)", "input.values||{}", "{}")
+UNRELATED = opened("function act(a,arg){switch(a){" + cut("case 'call-unrelated':{", " case 'questions-open'") + "}}", "act('call-unrelated',input.id)")

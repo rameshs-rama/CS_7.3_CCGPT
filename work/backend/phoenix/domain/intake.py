@@ -8,6 +8,7 @@ import re
 from ..errors import Refused
 from ..js import from_ms, future, ist_local, ms, trim
 from .access import has_grant, manager_may_decide, require_action
+from .calls import call_channel, check_intake
 from .catalog import capacity_choices, capture_snapshot, category_path, usable_category
 from .concerns import hold_safety
 from .config import BRAND
@@ -68,6 +69,9 @@ def record_contact(ws, user, values):
     country = customer["country"]
     require_action(ws, user, "work", {"country": country})
     market = market_row(ws, country)
+    call = check_intake(ws, values["fromCallId"], user, customer) if values.get("fromCallId") else None
+    if call and (call_channel(ws) or {"id": None})["id"] != values.get("channelId"):
+        raise Refused("Use the active call channel for an incoming call. Review the call before starting a separate enquiry.")
     order = clean_order(values.get("order"))
     if trim(values.get("order")) and not order:
         raise Refused("Enter an order number or clear the field.")
@@ -124,6 +128,8 @@ def record_contact(ws, user, values):
               "created": ws.now, "received": received, "recorded": ws.now, "creator": user["name"], "lastEditor": user["name"], "status": "Open", "owner": user["name"], "ownerId": user["id"], "worker": "", "workerId": "", "version": 1,
               "nextAction": "Classify customer issue" if unknown else "Review customer issue", "taskOwner": manager["name"] if manager else user["name"], "due": future(24, from_ms(received_ms)), "resolutionDue": future(CASE_HOURS, from_ms(received_ms)),
               "slaBasis": "Customer receipt · 72 hours", "resolvedAt": None, "events": [], "evidence": [], "test": False}
+    if call:
+        ticket["pendingCallId"] = call["id"]  # held until the caller is verified and the call is linked
     classify_by = ticket["due"]
     ticket_log(ws, ticket, user, "Created", "Customer history checked. Issue recorded using approved selections.")
     capture_snapshot(ws, ticket)

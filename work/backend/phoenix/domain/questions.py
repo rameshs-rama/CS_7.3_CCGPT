@@ -6,7 +6,7 @@ is held by one follow-up, due at the earlier of the case deadline and the promis
 import json
 
 from ..errors import Conflict, Denied, Refused
-from ..js import ms, trim
+from ..js import ms, size, trim
 from .access import eligible_user, require_action
 from .catalog import capture_snapshot, category_path, usable_category
 from .timing import future_time
@@ -50,7 +50,7 @@ def _prepare(ws, ticket, actor, row, *, first, number, allow_review, initial, ca
     if any(not p or not p["active"] or p.get("deleted") or p["brand"] not in (ticket["brand"], "Both brands") for p in products):
         raise Refused("Choose active products for this brand.")
     text = trim(row.get("text"))
-    if len(text) > 500:
+    if size(text) > 500:
         raise Refused("Keep the optional question under 501 characters.")
     if row.get("status") not in ("Follow-up", "Answered"):
         raise Refused("Choose a valid outcome.")
@@ -68,15 +68,19 @@ def _prepare(ws, ticket, actor, row, *, first, number, allow_review, initial, ca
     return question
 
 
+def check_call(ws, ticket, user, call_id):
+    call = ws.calls.get(call_id)
+    if not call or call.get("ticketId") != ticket["id"] or call.get("agentUserId") != user["id"]:
+        raise Refused("Check the linked call before continuing.")
+
+
 def prepare_questions(ws, ticket, user, rows, *, allow_review=False, initial=False, call_id="", message_id=""):
     """Validate every question before anything is saved."""
     actor = require_action(ws, user, "work", ticket)
     if not rows:
         raise Refused("Add at least one question.")
     if call_id:
-        call = ws.calls.get(call_id)
-        if not call or call.get("ticketId") != ticket["id"] or call.get("agentUserId") != actor["id"]:
-            raise Refused("Check the linked call before continuing.")
+        check_call(ws, ticket, actor, call_id)
     prepared, held = [], len(ticket.get("questions") or [])
     for index, row in enumerate(rows):
         number = held + index + 1

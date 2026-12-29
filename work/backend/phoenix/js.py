@@ -15,6 +15,11 @@ def iso(value: datetime) -> str:
     return value.strftime("%Y-%m-%dT%H:%M:%S.") + f"{value.microsecond // 1000:03d}Z"
 
 
+def size(text):
+    """Length as the browser and the reference count it: an emoji is two."""
+    return len((text or "").encode("utf-16-le", "surrogatepass")) // 2
+
+
 def stamp(value: str) -> str:
     """Form times without a zone are IST."""
     return value if _ZONED.search(value or "") else (value or "") + "+05:30"

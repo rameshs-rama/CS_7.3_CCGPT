@@ -6,6 +6,7 @@ import {get,idIn,post,reload} from '../lib/api.js';
 import {useDraft} from '../lib/draft.js';
 import {fmt,local} from '../lib/format.js';
 import {EarlierTime,Note,TaskRows,people,useFollowups} from '../followups.jsx';
+import {useCalls} from '../calls.jsx';
 import {useCapture} from '../capture.jsx';
 import {useConversation} from '../conversation.jsx';
 import {ProofPanel,blankProof,proofForServer} from '../questions.jsx';
@@ -30,7 +31,7 @@ function List(){
  const set=(v,typed)=>{const next=new URLSearchParams(window.location.search);if(v.page&&(changing||(next.get('q')||'')!==filter.q))return;next.delete('page');for(const [k,x] of Object.entries(v))if(x)next.set(k,x);else next.delete(k);setParams(next,{replace:true,state:{typed}});};
  const pick=status=>set({status,...(!status||['Resolved','Closed'].includes(status)?{open:''}:{})});
  const clear=()=>setParams({},{replace:true});
- return <><Head title="All Tickets" sub="Search across every team member, customer and linked reference.">{data?.mayWork&&<Btn label="+ New query" action="new" cls="primary" onClick={()=>navigate('/new')}/>}</Head>
+ return <><Head title="All Tickets" sub="Search across every team member, customer and linked reference.">{data?.mayWork&&<Btn label="+ New query" action="new" cls="primary" onClick={()=>navigate('/new?apart=1')}/>}</Head>
   <div className="toolbar"><SearchBox key={box.n} id="ticket-search" placeholder="Search any ticket attribute..." aria-label="Search tickets" style={{maxWidth:400}} value={filter.q} onChange={q=>set({q},true)}/>
    <select id="ticket-status" className="date-filter" aria-label="Filter by status" value={filter.status} onChange={e=>pick(e.target.value)}><option value="">All statuses</option>{(data?.statuses||[filter.status].filter(Boolean)).map(s=><option key={s}>{s}</option>)}</select>
    <Btn label="Clear filters" action="clear-filters" onClick={clear}/></div>
@@ -62,16 +63,16 @@ function useActions(t){
 const HANDED='Handover recorded. Assigned owner and deadlines unchanged.';
 
 function Page({t}){
- const navigate=useNavigate(),[params]=useSearchParams(),here=useLocation(),follow=useFollowups(),mail=useConversation(),capture=useCapture(),a=useActions(t),{may}=t;
- // "Open related action" on an email task leads straight to the conversation, once.
- const wanted=here.state?.open==='conversation';
- useEffect(()=>{if(wanted){navigate(here.pathname+here.search,{replace:true,state:null});mail.open(t.id);}},[wanted]); // eslint-disable-line react-hooks/exhaustive-deps
+ const navigate=useNavigate(),[params]=useSearchParams(),here=useLocation(),follow=useFollowups(),mail=useConversation(),calls=useCalls(),capture=useCapture(),a=useActions(t),{may}=t;
+ // "Open related action" on an email task, or "Capture call questions" on a call, leads straight to its dialog, once.
+ const wanted=here.state?.open,from=here.state?.call;
+ useEffect(()=>{if(wanted){navigate(here.pathname+here.search,{replace:true,state:null});if(wanted==='conversation')mail.open(t.id);else if(wanted==='questions')capture(t.id,'',from);}},[wanted]); // eslint-disable-line react-hooks/exhaustive-deps
  const handover=useHandover(t,a);
  const work=()=>t.mine||!t.worker?a.press('/work',{start:!t.mine}):handover.ask();
  const assign=()=>a.form('assign',f=>a.modal('Assign ticket '+t.id,<EditForm save="Save ticket owner" submit={(v,{key})=>a.send('/assignment',{version:f.version,ownerId:v.ownerId},'',key)}>
   <Select label="Ticket owner" name="ownerId" id="ticket-owner" options={people(f.people)} value={f.ownerId}/><Note>Each follow-up has its own responsible person. Change those in Follow-ups when a task also needs handover.</Note></EditForm>));
  return <>{params.get('from')==='new'&&<Btn label="← Back to new query" action="intake-resume" cls="back-link" onClick={()=>navigate('/new')}/>}
-  <Head title={t.id+' · '+t.subject} sub={[t.customer.name,t.brand,t.orderName||'No order linked'].join(' · ')}><Btn label="Email conversation" action="v7-conversation" arg={t.id} onClick={()=>mail.open(t.id)}/><Btn label="Customer history" action="customer" arg={t.customerId} onClick={()=>navigate('/customers/'+t.customerId)}/></Head>
+  <Head title={t.id+' · '+t.subject} sub={[t.customer.name,t.brand,t.orderName||'No order linked'].join(' · ')}><Btn label="Email conversation" action="v7-conversation" arg={t.id} onClick={()=>mail.open(t.id)}/><Btn label="Call customer" action="ct-outbound" arg={t.id} onClick={()=>calls.dial(t)}/><Btn label="Customer history" action="customer" arg={t.customerId} onClick={()=>navigate('/customers/'+t.customerId)}/></Head>
   {!t.active&&<div className="callout warn spaced">Reopen this ticket using Change status before adding a follow-up or requesting a service action.</div>}
   <Referral t={t}/>
   <div className="v7-context">{t.context.map(([label,strong,detail])=><div key={label}><span className="meta">{label}</span><strong>{strong}</strong><span>{detail}</span></div>)}</div>
@@ -82,7 +83,7 @@ function Page({t}){
    <div className="actions" style={{marginLeft:'auto'}}>{may.work&&t.active&&!t.handover&&<Btn label={t.mine?'Stop working':t.worker?'Request takeover':'Start working'} action="claim" arg={t.id} onClick={work}/>}{may.assign&&<Btn label="Assign ticket" action="assign" arg={t.id} onClick={assign}/>}</div></div>
   {t.notice&&<div className="callout spaced">{t.notice} · Now working: {t.worker}</div>}
   <Contacts t={t} a={a}/>{handover.panel}
-  {t.call&&<div className="callout spaced">Verify the caller and link {t.call} after you start working. {t.mine&&<Btn label="Different conversation" action="call-unrelated" arg={t.id} cls="small quiet" onClick={()=>a.modal('Different conversation',<EditForm save="Keep separate" submit={(v,{key})=>a.send('/separate-conversation',{reason:v.reason},'',key)}><Area label="Why is this ticket unrelated to the call?" name="reason" required maxLength={2000}/><Note>The call and its open actions will remain in Calls.</Note></EditForm>)}/>}</div>}
+  {t.call&&<div className="callout spaced">Verify the caller and link {t.call} after you start working. <Btn label="Review call" action="ct-detail" arg={t.call} cls="small" onClick={()=>calls.open(t.call)}/> {t.mine&&<Btn label="Different conversation" action="call-unrelated" arg={t.id} cls="small quiet" onClick={()=>a.modal('Different conversation',<EditForm save="Keep separate" submit={(v,{key})=>a.send('/separate-conversation',{reason:v.reason},'',key)}><Area label="Why is this ticket unrelated to the call?" name="reason" required maxLength={2000}/><Note>The call and its open actions will remain in Calls.</Note></EditForm>)}/>}</div>}
   <Questions t={t} a={a} follow={follow}/>
   <div className="details-grid spaced">
    <Card title="Conversation & activity">{t.description&&<div className="callout"><strong>Customer message</strong><p>{t.description}</p></div>}

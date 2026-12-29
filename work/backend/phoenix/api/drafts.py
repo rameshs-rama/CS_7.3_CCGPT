@@ -23,6 +23,8 @@ def _known(session, kind, ref):
         return
     if kind in ("ticket", "reply") and read(session, lambda ctx: can(ctx.ws, ctx.user, "read") and ctx.ws.tickets.get(ref) is not None):
         return
+    if kind == "call" and read(session, lambda ctx: can(ctx.ws, ctx.user, "work") and ctx.ws.calls.get(ref) is not None):
+        return
     raise NotFound("Draft not found.")
 
 

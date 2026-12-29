@@ -28,6 +28,8 @@ async def correlate(request: Request, call_next):
     request.state.correlation_id = supplied if supplied.replace("-", "").isalnum() and len(supplied) <= 64 else str(uuid.uuid4())
     response = await call_next(request)
     response.headers["X-Correlation-Id"] = request.state.correlation_id
+    if getattr(request.state, "person", None):
+        response.headers["X-Person"] = request.state.person  # whose answer this is: another tab may have let someone else in
     if request.url.path.startswith("/v1/") and "cache-control" not in response.headers:
         response.headers["Cache-Control"] = "no-store"
     return response

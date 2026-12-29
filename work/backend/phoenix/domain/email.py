@@ -8,7 +8,7 @@ import re
 import unicodedata
 
 from ..errors import Conflict, Denied, NotFound, Refused
-from ..js import can_be_seen, from_ms, future, js_json, ms, stamp, trim
+from ..js import can_be_seen, from_ms, future, js_json, ms, size, stamp, trim
 from .access import current_user, eligible_user, has_grant, task_owner_eligible, terminal
 from .catalog import capture_snapshot, category_path, usable_category
 from .classification import FIELDS
@@ -432,7 +432,7 @@ def record_alternative(ws, ticket_id, user, *, version, attempt_id, channel, evi
     item, evidence = pending_reply(ws, ticket_id), trim(evidence)
     if not item or item["id"] != attempt_id:
         raise Refused("Reply status changed. Review the latest conversation.")
-    if channel not in OTHER_CHANNELS or not evidence or len(evidence) > 2000 or confirmed is not True:
+    if channel not in OTHER_CHANNELS or not evidence or size(evidence) > 2000 or confirmed is not True:
         raise Refused("Confirm the alternative contact and provide evidence of the answer shared with the customer.")
     if ms(ws.now) < ms(item.get("updatedAt") or item["queuedAt"]):
         raise Refused("Contact cannot predate the latest email update.")

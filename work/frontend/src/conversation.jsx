@@ -13,8 +13,8 @@ import {Area,Badge,Btn,DraftUnread,EditForm,Field,Select,useDialogs,useLive} fro
 export const ARCHIVED='Archived market - review';
 
 export function useConversation(){
- const {modal,close,toast,start,once,opening}=useDialogs(),client=useQueryClient(),navigate=useNavigate(),me=useMe();
- const open=async id=>{try{await opening(()=>get(`/tickets/${idIn(id)}/conversation`),c=>modal('Email conversation · '+id,<Conversation c={c} me={me.id} open={open} result={result}/>,<Actions c={c} go={go} review={review} close={close}/>));}catch(e){toast(e.message);}};
+ const {modal,close,toast,start,once,opening}=useDialogs(),client=useQueryClient(),navigate=useNavigate(),me=useMe(),follow=useFollowups();
+ const open=async id=>{try{await opening(()=>get(`/tickets/${idIn(id)}/conversation`),c=>modal('Email conversation · '+id,<Conversation c={c} me={me.id} open={open} result={result} follow={follow}/>,<Actions c={c} go={go} review={review} close={close}/>));}catch(e){toast(e.message);}};
  const go=id=>{close();navigate('/tickets/'+id);};
  const review=c=>once('mail-review-'+c.id,async()=>{
   const at=start();
@@ -44,12 +44,12 @@ export function useConversation(){
 const Actions=({c,go,review,close})=><><Btn label="Open ticket workspace" action="ticket" arg={c.id} cls="primary" onClick={()=>go(c.id)}/>
  {c.may.read&&c.messages.length>0&&<Btn label="Mark conversation reviewed" action="v7-email-reviewed" arg={c.id+'|'+c.version} onClick={()=>review(c)}/>}<Btn label="Close" action="close" onClick={close}/></>;
 
-function Conversation({c,me,open,result}){
+function Conversation({c,me,open,result,follow}){
  const navigate=useNavigate(),{close}=useDialogs(),history=()=>{close();navigate('/customers/'+c.customer.id);};
  const forms=useForms(c,open),capture=useCapture(),{may}=c;
  return <><div className="v7-modal-context"><Badge>{c.status}</Badge> <Badge>{c.inbox||'No country mailbox'}</Badge><p><strong>{c.subject}</strong></p><p>Assigned to {c.owner} · Working now: {c.worker||'Nobody'}</p></div>
   {!c.active&&c.messages.length>0&&<div className="callout warn spaced">A reply to a {c.status.toLowerCase()} ticket needs review. Reopen through the existing ticket controls before sending a response.</div>}
-  <div className="v7-thread">{c.messages.length?c.messages.map(m=><Message key={m.direction+m.id} m={m} forms={forms} capture={()=>capture(c.id,m.id)}/>):<p>No imported email is attached to this sample ticket. Use the original ticket update controls.</p>}</div>
+  <div className="v7-thread">{c.messages.length?c.messages.map(m=><Message key={m.direction+m.id} m={m} forms={forms} follow={follow} capture={()=>capture(c.id,m.id)}/>):<p>No imported email is attached to this sample ticket. Use the original ticket update controls.</p>}</div>
   {c.messages.length>0&&<div className="callout spaced">Customer history: {c.customer.others} other tickets. <Btn label="View history" action="customer" arg={c.customer.id} cls="small" onClick={history}/></div>}
   {c.topics>0&&<div className="callout warn spaced">Check topic · {c.topics} customer message(s). Above, record each new question or link it to an existing question before closing.</div>}
   <QuestionReview rows={c.questions}/>
@@ -58,8 +58,8 @@ function Conversation({c,me,open,result}){
   {may.send?<Composer c={c} me={me} open={open} result={result}/>:c.messages.length>0&&<p className="field-hint">This role can read the shared conversation. Sending needs the separate email permission.</p>}</>;
 }
 
-function Message({m,forms,capture}){
- const follow=useFollowups(),{risk,topic,outcome,needs}=m,act=(label,action,run)=><Btn label={label} action={action} arg={m.id} cls="small" onClick={run}/>;
+function Message({m,forms,follow,capture}){
+ const {risk,topic,outcome,needs}=m,act=(label,action,run)=><Btn label={label} action={action} arg={m.id} cls="small" onClick={run}/>;
  return <article className="v7-message" data-message={m.id}><Badge>{m.label}</Badge>{m.direction==='outbound'&&<> <Badge>{m.state||'Stored outbound'}</Badge><span className="sub">{m.sentBy?'Queued by '+m.sentBy:'Staff author not verified'}{m.checkedBy&&' · Reviewed by '+m.checkedBy}</span></>}
   {m.firstRead&&<span className="sub">First reviewed by {m.firstRead.by} · {fmt(m.firstRead.at)}</span>}
   <strong>{m.fromName||m.from}</strong><span className="sub">{m.from} · {fmt(m.at)}</span><p className="q-email">{m.text}</p>{m.attachments.map((f,i)=><span key={i} className="badge amber">{f.name} · {f.status}</span>)}
