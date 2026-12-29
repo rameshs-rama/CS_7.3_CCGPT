@@ -1,0 +1,195 @@
+[
+  {
+    "scenario": "01 Open every visible module for each built-in identity",
+    "status": "pass",
+    "details": {
+      "unique": 24,
+      "counts": [
+        {
+          "user": "U1",
+          "menus": 24,
+          "limited": []
+        },
+        {
+          "user": "U2",
+          "menus": 16,
+          "limited": [
+            "exports"
+          ]
+        },
+        {
+          "user": "U3",
+          "menus": 16,
+          "limited": [
+            "exports"
+          ]
+        },
+        {
+          "user": "U4",
+          "menus": 17,
+          "limited": []
+        },
+        {
+          "user": "U5",
+          "menus": 17,
+          "limited": []
+        },
+        {
+          "user": "U6",
+          "menus": 16,
+          "limited": [
+            "new",
+            "exports"
+          ]
+        },
+        {
+          "user": "U7",
+          "menus": 16,
+          "limited": [
+            "new"
+          ]
+        },
+        {
+          "user": "U-DEVELOPER",
+          "menus": 4,
+          "limited": []
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "02 Dashboard 5 cards equal recomputation from all tickets and tasks for each reader",
+    "status": "pass",
+    "details": {
+      "tickets": 28,
+      "openTasks": 30,
+      "users": 7
+    }
+  },
+  {
+    "scenario": "03 Every open ticket has an active, addressable owner in people directory",
+    "status": "pass"
+  },
+  {
+    "scenario": "04 Case-insensitive email, UK local number, international number, shared family and explicit selection",
+    "status": "pass"
+  },
+  {
+    "scenario": "05 Empty email or phone does not make two unrelated contacts duplicate candidates",
+    "status": "pass"
+  },
+  {
+    "scenario": "06 New shared email requires explicit different-person confirmation",
+    "status": "pass"
+  },
+  {
+    "scenario": "07 Protected customer email correction retains old alias while enabling new lookup",
+    "status": "pass"
+  },
+  {
+    "scenario": "08 No duplicate imports or false questions after publishing twice",
+    "status": "pass",
+    "details": [
+      "CUS-104",
+      "Resolved"
+    ]
+  },
+  {
+    "scenario": "09 Reopen seeded history, add question, import safe row without copying mutable source state",
+    "status": "pass"
+  },
+  {
+    "scenario": "10 Ticket owner and task owner are separate and reassignment is audited",
+    "status": "pass"
+  },
+  {
+    "scenario": "11 Another executive cannot answer without recorded takeover, owner stays unchanged",
+    "status": "pass"
+  },
+  {
+    "scenario": "12 Active worker is not shown as working on a confirmed closed ticket",
+    "status": "pass"
+  },
+  {
+    "scenario": "13 Cannot create unresolved questions on a closed ticket; deliberate reopen creates follow-up",
+    "status": "pass"
+  },
+  {
+    "scenario": "14 Linked independent order retains both directions, independent tasks and conversation ID",
+    "status": "pass"
+  },
+  {
+    "scenario": "15 Partial answer, per-question ownership, completion and customer-confirmed closure",
+    "status": "pass"
+  },
+  {
+    "scenario": "16 Task handoff and deadline change reflected on ticket, export and history",
+    "status": "check",
+    "message": "Expected values to be strictly equal:\n\n'U2' !== 'U3'\n",
+    "source": [
+      "    at 16 Task handoff and deadline change reflected on ticket, export and history (file:///C:/Users/Admin/Documents/Codex/SupportDeskV7/V74Approved/replay/evidence/desk-journeys.mjs:57:286)",
+      "    at run (file:///C:/Users/Admin/Documents/Codex/SupportDeskV7/V74Approved/replay/evidence/desk-fixture.mjs:41:152)"
+    ]
+  },
+  {
+    "scenario": "17 Search by ticket, customer, question incl whitespace-normalised phone, exact task",
+    "status": "pass"
+  },
+  {
+    "scenario": "18 Same email cannot be entered as two work accounts",
+    "status": "pass"
+  },
+  {
+    "scenario": "19 A custom role supplies selected grants and removal revokes demo access",
+    "status": "pass"
+  },
+  {
+    "scenario": "20 Last active Super Admin protected",
+    "status": "pass"
+  },
+  {
+    "scenario": "21 Developer has diagnostics without operational records or question exports",
+    "status": "pass"
+  },
+  {
+    "scenario": "22 Profile reset reaches admin; verified request records no real link",
+    "status": "pass"
+  },
+  {
+    "scenario": "23 Parent and child creation, duplicate rejection, archive, restore and unused tree deletion",
+    "status": "pass"
+  },
+  {
+    "scenario": "24 Product creation, SKU duplicate, archive and delete unused product",
+    "status": "pass"
+  },
+  {
+    "scenario": "25 Query types, channels, filters, outreach, countries and stores support validated add, edit and archive, statuses fixed",
+    "status": "pass",
+    "details": [
+      "Query Channels",
+      "Query Types",
+      "Query Filters",
+      "Customer Outreach",
+      "Purchase Stores",
+      "Countries"
+    ]
+  },
+  {
+    "scenario": "26 Old email alias changes to new email without corrupting history or activity on a second request",
+    "status": "check",
+    "message": "Missing [data-act=\"correction-review\"][data-arg=\"CR-1001\"] on Maya Rao Demo view: Ramesh. Your records are kept. Reopen the request to continue. Another correction is pending for this value. Review or reject it before resubmitting.",
+    "source": [
+      "    at get (file:///C:/Users/Admin/Documents/Codex/SupportDeskV7/V74Approved/replay/evidence/desk-fixture.mjs:22:56)",
+      "    at Object.act (file:///C:/Users/Admin/Documents/Codex/SupportDeskV7/V74Approved/replay/evidence/desk-fixture.mjs:30:38)"
+    ]
+  },
+  {
+    "scenario": "27 Contact marked different person cannot accidentally reuse another draft on shared number",
+    "status": "pass"
+  },
+  {
+    "scenario": "28 Return to ticket after changing role should keep the correct permission set",
+    "status": "pass"
+  }
+]

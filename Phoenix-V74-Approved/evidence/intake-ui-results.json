@@ -1,0 +1,104 @@
+[
+  {
+    "id": "MD-03 UI · open missed-period CSV via both routes",
+    "resultsText": [
+      "DEMO-1001",
+      1,
+      1,
+      "Rithika",
+      "2026-12-27T06:12:00.000Z",
+      "open",
+      "Missed",
+      "7200",
+      "",
+      ""
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "MD-03 UI · answered missed-period CSV via both routes",
+    "resultsText": [
+      "DEMO-1001",
+      1,
+      1,
+      "Rithika",
+      "2026-12-27T06:12:00.000Z",
+      "completed",
+      "Missed",
+      "7200",
+      "7200",
+      "2880"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "MD-03 UI · overdue case, immediate alert and recovery",
+    "resultsText": [
+      "DEMO-1001",
+      7200,
+      "Missed",
+      "2026-12-27T06:12:00.000Z",
+      "2026-12-30T11:47+05:30"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "MD-04 UI · old reply blocked and corrected",
+    "resultsText": [
+      "DEMO-1001",
+      "2026-12-29T11:42+05:30",
+      "2026-12-29T06:12:45.044Z"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "MD-04 UI · genuine earlier contact",
+    "resultsText": [
+      "DEMO-1001",
+      "2026-12-28T11:42+05:30",
+      "2026-12-29T06:12:45.288Z",
+      "MSG-113"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "MD-04 UI · historical answer after historical manual note still requires proof",
+    "resultsText": [
+      "DEMO-1001",
+      "2026-12-28T07:52:00.000Z",
+      "2026-12-29T06:12:45.577Z",
+      "Earlier email"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "MD-04 UI · immediate historic email proof",
+    "resultsText": [
+      "DEMO-1001",
+      "2026-12-29T06:12:45.815Z",
+      "2026-12-28T10:12:00.000Z",
+      "Email · 2026-12-28T10:12:00.000Z · MAIL-153 · Earlier email"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "MD-05 UI · cancelled unconfirmed disposition keeps both tasks",
+    "resultsText": [
+      "CALL-DEMO-1",
+      [
+        "disposition",
+        "callback"
+      ]
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "MD-05 UI · suppress and restore once",
+    "resultsText": [
+      "CALL-DEMO-1",
+      "TASK-33",
+      "Reviewed the customer phone number"
+    ],
+    "status": "Pass"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "scenario": "SD04 uk escalation in the existing email forms",
+    "status": "pass",
+    "details": {
+      "id": "EMAIL-9",
+      "market": "uk"
+    }
+  },
+  {
+    "scenario": "SD04 fr escalation in the existing email forms",
+    "status": "pass",
+    "details": {
+      "id": "EMAIL-9",
+      "market": "fr"
+    }
+  },
+  {
+    "scenario": "SD05 failed reply blocks email answer, phone evidence permits closure",
+    "status": "pass",
+    "details": {
+      "id": "EMAIL-9",
+      "state": "Failed",
+      "alternative": {
+        "at": "2026-12-29T06:11:28.623Z",
+        "actorId": "U2",
+        "actor": "Rithika",
+        "status": "Failed",
+        "action": "Alternative contact confirmed",
+        "text": "Phone · Customer confirmed receipt on callback 122",
+        "reason": "",
+        "channel": "Phone",
+        "evidence": "Customer confirmed receipt on callback 122"
+      }
+    }
+  },
+  {
+    "scenario": "SD29 new provider must pass a fresh setup in Connections",
+    "status": "pass"
+  }
+]

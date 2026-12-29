@@ -1,0 +1,65 @@
+[
+  {
+    "id": "H01",
+    "module": "My work",
+    "scenario": "A colleague requests takeover of a two-topic call. The active agent declines.",
+    "expected": "Notify the requester and retain the original worker and both tasks.",
+    "observed": "Decline visible true, worker U2, tasks 2",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "H02",
+    "module": "My work",
+    "scenario": "Requester withdraws a takeover while the original agent is away.",
+    "expected": "The original agent sees the withdrawal and remains responsible.",
+    "observed": "Withdrawal visible true, worker U2",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "H03",
+    "module": "All Tickets",
+    "scenario": "Before takeover is accepted a new agent records another customer reply. Accept takeover.",
+    "expected": "Keep the incoming reply available for the successor and preserve task deadlines.",
+    "observed": "Update visible true, worker U3, original deadlines retained true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "H04",
+    "module": "Follow-ups",
+    "scenario": "A second agent tries to add a new customer commitment while requesting takeover.",
+    "expected": "Prevent a third follow-up while takeover is pending.",
+    "observed": "Task count 2. Complete or decline the pending takeover before changing the status, owner or deadline.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "H05",
+    "module": "Follow-ups",
+    "scenario": "The new worker answers both pending questions on one call after an accepted takeover.",
+    "expected": "Original task owners remain recorded. Both answers show the new worker.",
+    "observed": "Answer IDs U3, U3, original owners U2, U2, task states completed, completed",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "H06",
+    "module": "All Tickets",
+    "scenario": "Log a customer reply on a brand-new ticket with an accidental event date in 1999.",
+    "expected": "Flag impossible reply ordering or require confirmation of historical evidence.",
+    "observed": "Incoming replies dated 1999 on this new call ticket: 0. This activity predates the ticket. Correct the date or choose Record earlier contact and select a reason.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "H07",
+    "module": "All Tickets",
+    "scenario": "A call agent accidentally enters a future time when entering a customer update.",
+    "expected": "Reject the time and do not log the update.",
+    "observed": "Select a valid occurrence time up to now (IST).",
+    "result": "Pass",
+    "priority": ""
+  }
+]

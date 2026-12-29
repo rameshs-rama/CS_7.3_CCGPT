@@ -1,0 +1,40 @@
+[
+  {
+    "id": "QA17",
+    "result": "Pass",
+    "evidence": {
+      "operationalTickets": 68,
+      "diagnosticTickets": 69,
+      "seededTests": 1,
+      "visibleCustomerFields": 0,
+      "hiddenMenus": 6
+    }
+  },
+  {
+    "id": "QA18",
+    "result": "Pass",
+    "evidence": {
+      "agent": "Email inbox",
+      "developer": "Permission needed"
+    }
+  },
+  {
+    "id": "QA20",
+    "result": "Pass",
+    "evidence": {
+      "unusedChildRemoved": true,
+      "unusedTreeRemoved": true,
+      "existingSizesPreserved": true
+    }
+  },
+  {
+    "id": "QA21",
+    "result": "Pass",
+    "evidence": {
+      "selectableAfterCreate": true,
+      "archived": false,
+      "restored": true,
+      "deleted": false
+    }
+  }
+]

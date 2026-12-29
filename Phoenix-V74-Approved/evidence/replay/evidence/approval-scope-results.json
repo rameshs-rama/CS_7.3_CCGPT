@@ -1,0 +1,3033 @@
+{
+  "mode": "V7.4 in-memory approval functions, synthetic fixtures, no UI. LOCAL-CM and INACTIVE-CM are added controls with local market scope.",
+  "total": 210,
+  "allowed": 70,
+  "denied": 140,
+  "failed": 0,
+  "rows": [
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Cancellation",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Return first, then replace",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace now, return later",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Replace without a return",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Partial RMA waiver",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United Kingdom",
+      "check": "Refund allocation",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active current user is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Cancellation",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Return first, then replace",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace now, return later",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Replace without a return",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Partial RMA waiver",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "United States",
+      "check": "Refund allocation",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United States",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active current user is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Cancellation",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Return first, then replace",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace now, return later",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must approve this request.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "Your current role and country scope do not permit this action. Ask an eligible team member to continue.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Replace without a return",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this waiver.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Partial RMA waiver",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active staff account is required.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "U1",
+      "roles": [
+        "super"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "U2",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "U3",
+      "roles": [
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "U4",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "United Kingdom",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "U5",
+      "roles": [
+        "head",
+        "cs"
+      ],
+      "scope": "All markets",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "U6",
+      "roles": [
+        "logistics"
+      ],
+      "scope": "All warehouses",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "U7",
+      "roles": [
+        "finance"
+      ],
+      "scope": "All markets",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "U-DEVELOPER",
+      "roles": [
+        "developer"
+      ],
+      "scope": "Test environment",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An eligible Country Manager, Head of CS or Super Admin must decide this refund.",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "LOCAL-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "allow",
+      "actual": "allow",
+      "reason": "",
+      "result": "PASS",
+      "failure": ""
+    },
+    {
+      "country": "France",
+      "check": "Refund allocation",
+      "identity": "INACTIVE-CM",
+      "roles": [
+        "cm",
+        "cs"
+      ],
+      "scope": "France",
+      "expected": "deny",
+      "actual": "deny",
+      "reason": "An active current user is required.",
+      "result": "PASS",
+      "failure": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+12 / 12 supplemental checks passed. Distinct from metrics-results.json.
+PASS R7 16 tied and untied categories, ticket parent/child top 10, full totals
+PASS R7C 16 topics, question complaints tiebreak by volume at rank 10 and CSV parity
+PASS R7E 16 topics, question enquiries tiebreak by volume at rank 10 and CSV parity
+PASS R30 16 tied and untied categories, ticket parent/child top 10, full totals
+PASS R30C 16 topics, question complaints tiebreak by volume at rank 10 and CSV parity
+PASS R30E 16 topics, question enquiries tiebreak by volume at rank 10 and CSV parity
+PASS R60 16 tied and untied categories, ticket parent/child top 10, full totals
+PASS R60C 16 topics, question complaints tiebreak by volume at rank 10 and CSV parity
+PASS R60E 16 topics, question enquiries tiebreak by volume at rank 10 and CSV parity
+PASS Rtails Summary exports retain all 32 topics, 230 tickets, 240 questions and repetitions
+PASS Sedge SLA target +1 ms, exact and -1 ms, one missing target, even median
+PASS Sempty No matching cohort gives empty rankings, null on-time rate and median

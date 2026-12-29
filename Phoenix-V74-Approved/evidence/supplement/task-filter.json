@@ -1,0 +1,33 @@
+[
+  {
+    "id": "FP-01",
+    "name": "Find the opt-out task by review source in Follow-ups and Insights",
+    "taskType": "review",
+    "idSearch": true,
+    "taskOptions": [
+      "All",
+      "ticket",
+      "request",
+      "return",
+      "waiver",
+      "refund",
+      "dispute",
+      "parcel",
+      "call",
+      "review"
+    ],
+    "insightOptions": [
+      "All",
+      "ticket",
+      "request",
+      "return",
+      "waiver",
+      "refund",
+      "dispute",
+      "parcel",
+      "call",
+      "review"
+    ],
+    "result": "PASS"
+  }
+]

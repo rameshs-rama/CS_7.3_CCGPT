@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "results": [
+    {
+      "name": "support-tickets.csv",
+      "bytes": 113716,
+      "immediateHistory": true,
+      "repeatMatches": true
+    },
+    {
+      "name": "support-v7-complete-demo-data.json",
+      "bytes": 433829,
+      "immediateHistory": true,
+      "repeatMatches": true
+    }
+  ],
+  "restricted": [
+    "U4",
+    "U5",
+    "U7"
+  ],
+  "ownerRestore": true,
+  "emptyNoFile": true
+}

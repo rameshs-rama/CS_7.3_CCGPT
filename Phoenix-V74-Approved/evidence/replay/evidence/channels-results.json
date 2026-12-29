@@ -1,0 +1,364 @@
+{
+  "build": "V7.4",
+  "counts": {
+    "GM": {
+      "PASS": 18,
+      "FAIL": 0
+    },
+    "AI": {
+      "PASS": 16,
+      "FAIL": 0
+    },
+    "KB": {
+      "PASS": 2,
+      "FAIL": 0
+    },
+    "ON": {
+      "PASS": 3,
+      "FAIL": 0
+    },
+    "CT": {
+      "PASS": 15,
+      "FAIL": 0
+    }
+  },
+  "total": 54,
+  "pass": 54,
+  "fail": 0,
+  "samples": [
+    {
+      "id": "GM-01-uk",
+      "label": "Review, confirm and answer a customer with the correct local sender",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-01-us",
+      "label": "Review, confirm and answer a customer with the correct local sender",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-01-fr",
+      "label": "Review, confirm and answer a customer with the correct local sender",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-02",
+      "label": "Same event IDs in three country inboxes stay separate. Deduplicate within one mailbox.",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-03",
+      "label": "Quarantine spam, domestic business, auto-replies and an unfamiliar sender on the same thread",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-04",
+      "label": "Block an outdated reply and block resolution for a new incoming message",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-05",
+      "label": "Handover blocks the outgoing owner, and a different staff member cannot finalise the sender’s reply",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-06-queued",
+      "label": "Hold unresolved service reply before case closure and a new review invitation",
+      "status": "PASS",
+      "details": {
+        "reply": "Queued",
+        "ticket": "Open",
+        "gate": "Reply OUT-EMAIL-10 is queued. Check the email outbox, retry a failed reply or record verified alternative contact in Email conversation.",
+        "review": "Resolve the enquiry or complaint before preparing a review invitation."
+      }
+    },
+    {
+      "id": "GM-06-unknown",
+      "label": "Hold unresolved service reply before case closure and a new review invitation",
+      "status": "PASS",
+      "details": {
+        "reply": "Outcome unknown",
+        "ticket": "Open",
+        "gate": "Reply OUT-EMAIL-10 is outcome unknown. Check the email outbox, retry a failed reply or record verified alternative contact in Email conversation.",
+        "review": "Resolve the enquiry or complaint before preparing a review invitation."
+      }
+    },
+    {
+      "id": "GM-06-failed",
+      "label": "Hold unresolved service reply before case closure and a new review invitation",
+      "status": "PASS",
+      "details": {
+        "reply": "Failed",
+        "ticket": "Open",
+        "gate": "Reply OUT-EMAIL-10 is failed. Check the email outbox, retry a failed reply or record verified alternative contact in Email conversation.",
+        "review": "Resolve the enquiry or complaint before preparing a review invitation."
+      }
+    },
+    {
+      "id": "GM-06-accepted",
+      "label": "Hold unresolved service reply before case closure and a new review invitation",
+      "status": "PASS",
+      "details": {
+        "reply": "Accepted",
+        "ticket": "Closed",
+        "gate": "",
+        "review": "Queued locally"
+      }
+    },
+    {
+      "id": "GM-07",
+      "label": "Reject a result timestamp before its queue timestamp",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-08",
+      "label": "A reviewed second email does not overwrite who reviewed the first",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-09",
+      "label": "Legacy email case with no V7.1 questions must also block closure on unread customer reply",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-10",
+      "label": "Preserve unknown outcome through retry, then allow the same agent to retry after failure reconciliation",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-11",
+      "label": "Blocked attachments, malformed senders, subject and email length boundaries",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-01",
+      "label": "Verify real per-actor attribution, edited prompt and final text, event counts and no automatic closure",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-02-refund",
+      "label": "New customer message triggers human review after the previous enquiry was classified",
+      "status": "PASS",
+      "details": {
+        "detail": "The size does not work for me. I would like a refund.",
+        "handoff": true,
+        "status": "Draft"
+      }
+    },
+    {
+      "id": "AI-02-return",
+      "label": "New customer message triggers human review after the previous enquiry was classified",
+      "status": "PASS",
+      "details": {
+        "detail": "Please send me a return label.",
+        "handoff": true,
+        "status": "Draft"
+      }
+    },
+    {
+      "id": "AI-02-chargeback",
+      "label": "New customer message triggers human review after the previous enquiry was classified",
+      "status": "PASS",
+      "details": {
+        "detail": "I am opening a chargeback unless I hear from you.",
+        "handoff": true,
+        "status": "Draft"
+      }
+    },
+    {
+      "id": "AI-02-sick",
+      "label": "New customer message triggers human review after the previous enquiry was classified",
+      "status": "PASS",
+      "details": {
+        "detail": "I was sick after using the filter.",
+        "handoff": true,
+        "status": "Draft"
+      }
+    },
+    {
+      "id": "AI-02-hospital",
+      "label": "New customer message triggers human review after the previous enquiry was classified",
+      "status": "PASS",
+      "details": {
+        "detail": "My daughter was hospitalised after drinking this water. She developed a rash.",
+        "handoff": true,
+        "status": "Draft"
+      }
+    },
+    {
+      "id": "AI-02-french",
+      "label": "New customer message triggers human review after the previous enquiry was classified",
+      "status": "PASS",
+      "details": {
+        "detail": "Mon fils a été hospitalisé après avoir bu cette eau.",
+        "handoff": true,
+        "status": "Draft"
+      }
+    },
+    {
+      "id": "AI-02-mould",
+      "label": "New customer message triggers human review after the previous enquiry was classified",
+      "status": "PASS",
+      "details": {
+        "detail": "There is mould and bacteria in our filtered water. What should we do?",
+        "handoff": true,
+        "status": "Draft"
+      }
+    },
+    {
+      "id": "AI-02-damaged",
+      "label": "New customer message triggers human review after the previous enquiry was classified",
+      "status": "PASS",
+      "details": {
+        "detail": "The tap arrived cracked and is leaking. Can you help?",
+        "handoff": true,
+        "status": "Draft"
+      }
+    },
+    {
+      "id": "AI-03",
+      "label": "Do not allow a stale AI draft after the customer introduces a new complication",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-04",
+      "label": "Reject approval/use when an original knowledge source is archived",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-05",
+      "label": "No safety or automation action changes when a preference is toggled, and a global pause invalidates the composer link",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-06",
+      "label": "IST dates on the minute before and at midnight, capability and market filters, approved / rejected / handoff metrics",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-07",
+      "label": "Reject automation provider test history after switching providers",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-08",
+      "label": "Provider rehearsal enforces budget, refuses live keys and rejects non-administrators and stale settings",
+      "status": "PASS"
+    },
+    {
+      "id": "KB-01",
+      "label": "Editor to publisher journey, stale article, market isolation and end-of-day review deadline",
+      "status": "PASS"
+    },
+    {
+      "id": "KB-02",
+      "label": "Knowledge editor cannot publish without review rights, invalid dates rejected, developer cannot access customer AI",
+      "status": "PASS"
+    },
+    {
+      "id": "ON-uk",
+      "label": "Gmail separate sign-in and routing, failed checks, retry, pause submit, and no live connection",
+      "status": "PASS"
+    },
+    {
+      "id": "ON-us",
+      "label": "Gmail separate sign-in and routing, failed checks, retry, pause submit, and no live connection",
+      "status": "PASS"
+    },
+    {
+      "id": "ON-fr",
+      "label": "Gmail separate sign-in and routing, failed checks, retry, pause submit, and no live connection",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-01",
+      "label": "Missed call, no duplicate, confirmed ticket, successful later outbound callback, disposition and account for follow-up",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-02",
+      "label": "Provider outcome unknown prevents a second call, reconciliation requires evidence and disallows time reversal",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-03",
+      "label": "Required handover moves live call to unknown and transfers open obligations to new owner",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-04",
+      "label": "No further calls to an opted-out or wrong number",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-05",
+      "label": "An outstanding callback must have an actionable route after a later explicit do-not-call instruction",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-06",
+      "label": "A missed call cannot be assigned to an unrelated approval decision as if that were a customer callback",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-07",
+      "label": "Unlinked incoming call must use the known caller identity and active staff account",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-08",
+      "label": "50-call pilot day with repeated delivery notifications reconciles unique calls, tasks and exported rows",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-09",
+      "label": "Call through one agent cannot proceed simultaneously for two different incoming callers",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-10",
+      "label": "No provider backdating of active handover state",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-11",
+      "label": "A later successful callback covers a missed-call obligation even when disposition is recorded later",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-12",
+      "label": "Transactional email remains available after a review opt-out, but the review request stays blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "GM-13",
+      "label": "An invitation waiting in the local queue pauses on a new complaint after resolution",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-09",
+      "label": "A revoked AI source cannot be used and previous draft status is retained when a fresh human reply starts",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-12",
+      "label": "Explicit review of a delayed callback with a real customer contact task retains the earlier deadline and task history",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-13",
+      "label": "An incoming active call cannot be backdated through an event nor reassigned to an unqualified member",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-14",
+      "label": "A French call is blocked by default but works with opt-in and identity evidence",
+      "status": "PASS"
+    },
+    {
+      "id": "CT-15",
+      "label": "A non-connected call cannot be misclassified as a confirmed answer",
+      "status": "PASS"
+    }
+  ]
+}

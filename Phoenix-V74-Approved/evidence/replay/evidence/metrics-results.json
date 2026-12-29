@@ -1,0 +1,244 @@
+{
+  "source": "V7.4",
+  "tickets": 360,
+  "questions": 900,
+  "checks": 47,
+  "pass": 47,
+  "rows": [
+    {
+      "id": "T0",
+      "name": "Tickets, SLA, current and previous periods 1 days {}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q1",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 1 days {}",
+      "result": "PASS"
+    },
+    {
+      "id": "T2",
+      "name": "Tickets, SLA, current and previous periods 1 days {\"country\":\"France\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q3",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 1 days {\"country\":\"France\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T4",
+      "name": "Tickets, SLA, current and previous periods 1 days {\"channel\":\"Call\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q5",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 1 days {\"channel\":\"Call\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T6",
+      "name": "Tickets, SLA, current and previous periods 1 days {\"queryTypeId\":\"C\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q7",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 1 days {\"queryTypeId\":\"C\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T8",
+      "name": "Tickets, SLA, current and previous periods 1 days {\"country\":\"United States\",\"channel\":\"Email\",\"queryTypeId\":\"E\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q9",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 1 days {\"country\":\"United States\",\"channel\":\"Email\",\"queryTypeId\":\"E\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "Tickets, SLA, current and previous periods 7 days {}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q11",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 7 days {}",
+      "result": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "Tickets, SLA, current and previous periods 7 days {\"country\":\"France\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q13",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 7 days {\"country\":\"France\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T14",
+      "name": "Tickets, SLA, current and previous periods 7 days {\"channel\":\"Call\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q15",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 7 days {\"channel\":\"Call\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T16",
+      "name": "Tickets, SLA, current and previous periods 7 days {\"queryTypeId\":\"C\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q17",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 7 days {\"queryTypeId\":\"C\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T18",
+      "name": "Tickets, SLA, current and previous periods 7 days {\"country\":\"United States\",\"channel\":\"Email\",\"queryTypeId\":\"E\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q19",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 7 days {\"country\":\"United States\",\"channel\":\"Email\",\"queryTypeId\":\"E\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T20",
+      "name": "Tickets, SLA, current and previous periods 30 days {}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q21",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 30 days {}",
+      "result": "PASS"
+    },
+    {
+      "id": "T22",
+      "name": "Tickets, SLA, current and previous periods 30 days {\"country\":\"France\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q23",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 30 days {\"country\":\"France\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "Tickets, SLA, current and previous periods 30 days {\"channel\":\"Call\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q25",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 30 days {\"channel\":\"Call\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T26",
+      "name": "Tickets, SLA, current and previous periods 30 days {\"queryTypeId\":\"C\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q27",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 30 days {\"queryTypeId\":\"C\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T28",
+      "name": "Tickets, SLA, current and previous periods 30 days {\"country\":\"United States\",\"channel\":\"Email\",\"queryTypeId\":\"E\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q29",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 30 days {\"country\":\"United States\",\"channel\":\"Email\",\"queryTypeId\":\"E\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T30",
+      "name": "Tickets, SLA, current and previous periods 60 days {}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q31",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 60 days {}",
+      "result": "PASS"
+    },
+    {
+      "id": "T32",
+      "name": "Tickets, SLA, current and previous periods 60 days {\"country\":\"France\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q33",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 60 days {\"country\":\"France\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T34",
+      "name": "Tickets, SLA, current and previous periods 60 days {\"channel\":\"Call\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q35",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 60 days {\"channel\":\"Call\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T36",
+      "name": "Tickets, SLA, current and previous periods 60 days {\"queryTypeId\":\"C\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q37",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 60 days {\"queryTypeId\":\"C\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "T38",
+      "name": "Tickets, SLA, current and previous periods 60 days {\"country\":\"United States\",\"channel\":\"Email\",\"queryTypeId\":\"E\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "Q39",
+      "name": "Question outcomes, distinct tickets, comparisons and CSV ranking source 60 days {\"country\":\"United States\",\"channel\":\"Email\",\"queryTypeId\":\"E\"}",
+      "result": "PASS"
+    },
+    {
+      "id": "B1",
+      "name": "Leap day, preceding dates and invalid windows",
+      "result": "PASS"
+    },
+    {
+      "id": "B2",
+      "name": "First missed task IST midnight, old owner and history retained",
+      "result": "PASS"
+    },
+    {
+      "id": "M01",
+      "name": "Unclassified complaint and enquiry must not both become complaints in the category CSV",
+      "result": "PASS"
+    },
+    {
+      "id": "M02",
+      "name": "Renaming Call to Telephone should preserve source linkage and correct attribution",
+      "result": "PASS"
+    },
+    {
+      "id": "M03",
+      "name": "Missed follow-up count and export should honour selected ticket attributes or explicitly disclose a separate filter scope",
+      "result": "PASS"
+    },
+    {
+      "id": "M04",
+      "name": "Renaming Enquiry should leave quick topic picks available to agents",
+      "result": "PASS"
+    },
+    {
+      "id": "M05",
+      "name": "Malformed history where resolvedAt precedes creation must not inflate valid on-time SLA",
+      "result": "PASS"
+    }
+  ]
+}

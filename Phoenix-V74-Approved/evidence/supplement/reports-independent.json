@@ -1,0 +1,163 @@
+[
+  {
+    "id": "RP-01",
+    "module": "Insights",
+    "scenario": "UK and Chat combined filter",
+    "expect": "Filtered cohort matches fresh JSON by creation date, country and channel.",
+    "status": "PASS",
+    "details": {
+      "from": "2026-11-29",
+      "to": "2026-12-28",
+      "expected": [
+        "DEMO-801",
+        "DEMO-804",
+        "DEMO-810",
+        "DEMO-819",
+        "DEMO-828",
+        "DEMO-837",
+        "DEMO-843",
+        "DEMO-846"
+      ],
+      "got": [
+        "DEMO-801",
+        "DEMO-804",
+        "DEMO-810",
+        "DEMO-819",
+        "DEMO-828",
+        "DEMO-837",
+        "DEMO-843",
+        "DEMO-846"
+      ]
+    }
+  },
+  {
+    "id": "RP-02",
+    "module": "Insights",
+    "scenario": "Rank drill into All Tickets with UK and Chat",
+    "expect": "Displayed ranking count, filtered rows and CSV rows agree. The displayed scope should identify the selected country, channel and category.",
+    "status": "PASS",
+    "details": {
+      "expected": 2,
+      "count": 2,
+      "scope": [
+        "United Kingdom · Chat · Complaint · Product · 2026-11-29 to 2026-12-28 IST · Ticket creation date"
+      ],
+      "match": true,
+      "tickets": [
+        "DEMO-804",
+        "DEMO-843"
+      ]
+    }
+  },
+  {
+    "id": "RP-03",
+    "module": "Insights",
+    "scenario": "France no matches",
+    "expect": "An empty cohort must not download UK rows.",
+    "status": "PASS",
+    "details": {
+      "n": 0,
+      "toast": "There are no matching rows to export."
+    }
+  },
+  {
+    "id": "RP-04",
+    "module": "Insights",
+    "scenario": "Applied order search, then a single topic drill",
+    "expect": "Both selected question rows must match the order. Selected topic exports just one question.",
+    "status": "PASS",
+    "details": {
+      "a": "DEMO-1001",
+      "b": "DEMO-1002",
+      "all": [
+        "DEMO-1001-Q1",
+        "DEMO-1001-Q2"
+      ],
+      "selected": [
+        "DEMO-1001-Q2"
+      ]
+    }
+  },
+  {
+    "id": "RP-05",
+    "module": "Insights",
+    "scenario": "Typed ticket search then status selector before Apply",
+    "expect": "Either retain pending input until Apply or apply it when changing an attribute. Do not silently lose the entered ticket number.",
+    "status": "PASS",
+    "details": {
+      "entered": "DEMO-1001",
+      "searchAfterFilter": "DEMO-1001",
+      "selected": [],
+      "otherTicket": "DEMO-1002"
+    }
+  },
+  {
+    "id": "RP-06",
+    "module": "Insights",
+    "scenario": "Ticket vs Questions filter context",
+    "expect": "Determine whether country and date filters should carry across report tabs.",
+    "status": "PASS",
+    "details": {
+      "selected": "France",
+      "country": "France",
+      "downloaded": []
+    }
+  },
+  {
+    "id": "RP-07",
+    "module": "Exports",
+    "scenario": "Customer lookup by ticket across directory and export",
+    "expect": "The same linked ticket search should find the same customer in the directory and the customer export.",
+    "status": "PASS",
+    "details": {
+      "found": true,
+      "rows": 1,
+      "toast": "Export ready · 1 matching row."
+    }
+  },
+  {
+    "id": "RP-08",
+    "module": "Exports",
+    "scenario": "Download another copy after a filtered export",
+    "expect": "Preserve the dataset and search between downloads or explicitly warn when resetting to every ticket.",
+    "status": "PASS",
+    "details": {
+      "requested": "Questions",
+      "ticket": "DEMO-1001",
+      "first": 2,
+      "dataset": "Questions",
+      "q": "DEMO-1001",
+      "next": 2,
+      "otherTicket": "DEMO-1002"
+    }
+  },
+  {
+    "id": "RP-09",
+    "module": "Exports",
+    "scenario": "Question search by exact customer order and ticket across two countries",
+    "expect": "Both searches must return the same two question IDs, excluding the other country.",
+    "status": "PASS",
+    "details": {
+      "byOrder": [
+        "DEMO-1001-Q1",
+        "DEMO-1001-Q2"
+      ],
+      "byTicket": [
+        "DEMO-1001-Q1",
+        "DEMO-1001-Q2"
+      ]
+    }
+  },
+  {
+    "id": "RP-10",
+    "module": "Exports",
+    "scenario": "Ticket CSV versus complete JSON with Unicode and line breaks",
+    "expect": "Preserve commas, quotes, Unicode and line breaks in a multiline customer message.",
+    "status": "PASS",
+    "details": {
+      "note": "Livraison, \"merci\"\nRésumé du client — modèle 8 L",
+      "csv": "Livraison, \"merci\"\nRésumé du client — modèle 8 L",
+      "json": "Livraison, \"merci\"\nRésumé du client — modèle 8 L"
+    }
+  }
+]

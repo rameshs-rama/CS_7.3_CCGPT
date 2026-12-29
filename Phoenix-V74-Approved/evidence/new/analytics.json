@@ -1,0 +1,200 @@
+[
+  {
+    "id": "R01",
+    "module": "Insights",
+    "scenario": "Click a seven-day main-category ranking, then switch from Tickets to Questions.",
+    "expected": "The selected seven-day drill period should carry over like a custom date selection.",
+    "observed": "Ticket drill 2026-12-17 to 2026-12-23. Question period 2026-12-17 to 2026-12-23",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R02",
+    "module": "Exports",
+    "scenario": "Export missed tasks from Insights, then export the same set via View all missed tasks.",
+    "expected": "Both files state the applied missed deadline window, market and task source.",
+    "observed": "Insights scope All countries · All channels · 2026-11-24 to 2026-12-23 IST · All · ticket. Via task list Missed in period · All countries · All channels · 2026-11-24 to 2026-12-23 IST · All · ticket · All · All. Row counts 1 and 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R03",
+    "module": "Insights",
+    "scenario": "Type a pending order search, switch to the ranking view without Apply, then download rankings.",
+    "expected": "An entered search should remain pending, be applied or prevent export.",
+    "observed": "Entered DEMO-1001, search after switch \"DEMO-1001\", ranking rows 3 across three periods.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R04",
+    "module": "Insights",
+    "scenario": "Enter an inverted custom date interval for questions and try to download.",
+    "expected": "Alert and no export until the selection is valid.",
+    "observed": "The To date must be on or after the From date. Exported 0",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R05",
+    "module": "Insights",
+    "scenario": "An enquiry spans two linked orders. Count both topics on one conversation.",
+    "expected": "Two tickets, two questions, one conversation and one topic pair.",
+    "observed": "Linked DEMO-1001 and DEMO-1002. Tickets 2, conversations 1, paired conversations 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R06",
+    "module": "Exports",
+    "scenario": "After linking two orders, search Questions by one exact ticket ID.",
+    "expected": "Question rows should correspond to the requested ticket or clearly signal related records.",
+    "observed": "Searching DEMO-1001 returns question rows for DEMO-1001. Related order is DEMO-1002",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R07",
+    "module": "Insights",
+    "scenario": "One customer compares two products while enquiring about a model.",
+    "expected": "One question, two product groups, one comparison.",
+    "observed": "Product rows 2, pair rows 1, tickets for pair 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R08",
+    "module": "Insights",
+    "scenario": "Two identical questions deliberately recorded, plus a different question.",
+    "expected": "Count two size enquiries on one ticket for that topic, count only one pair with models.",
+    "observed": "Sizes 2 on 1 ticket, paired conversations 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R09",
+    "module": "Insights",
+    "scenario": "Twelve immediate enquiries span two table pages. Export while viewing page two.",
+    "expected": "Each page contains the correct number of rows and CSV includes the whole cohort once.",
+    "observed": "Page sizes 10 and 2, exported 12",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R10",
+    "module": "Insights",
+    "scenario": "Two calls one second apart on opposite sides of IST midnight.",
+    "expected": "Today’s ticket export contains the second of those two calls only. Default windows use the documented cutoffs.",
+    "observed": "Yesterday includes DEMO-1001, today DEMO-1002, matching questions DEMO-1002",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R11",
+    "module": "Insights",
+    "scenario": "Group a complaint with a pending answer alongside two immediately answered topics.",
+    "expected": "Question reports show two thirds immediate and one third pending.",
+    "observed": "3 questions. Immediate 66.7%, pending 33.3%",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R12",
+    "module": "Exports",
+    "scenario": "Search for the additional ticket topic through Tickets, Questions and the customer directory.",
+    "expected": "All three locate the same case, allowing different row units.",
+    "observed": "Counts by dataset 1, 1, 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R13",
+    "module": "Insights",
+    "scenario": "Filter a report to Product and Available sizes, move that child to Order, then revisit the same report.",
+    "expected": "A visible parent filter must not conceal a conflicting stale child filter.",
+    "observed": "Filters · Enquiry > Product with child selector All. 1 results although Available models still belongs to Product.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R14",
+    "module": "Insights",
+    "scenario": "Select Available sizes in Questions before changing the filter to a different main category.",
+    "expected": "The dependent child filter clears on a deliberate main-category change.",
+    "observed": "After change All children, matching questions 0",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R15",
+    "module": "Insights",
+    "scenario": "Enter this week’s dates then switch to a different topic chart before Apply.",
+    "expected": "Retain or warn about edited dates to prevent accidentally downloading a wider period.",
+    "observed": "From changed from 18 Dec to 2026-12-18 after switching to Products. Export starts 2026-12-18",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R16",
+    "module": "Insights",
+    "scenario": "Three topics in one conversation. Test each pair drill and CSV row count.",
+    "expected": "Three unique pairs, two question rows per pair, one conversation each.",
+    "observed": "3 unique pairs, drill rows 2/2/2",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R17",
+    "module": "Insights",
+    "scenario": "Check each default category ranking against the queue drill and all matching exported tickets.",
+    "expected": "The ranked count, queue and CSV agree for every selectable group.",
+    "observed": "31 drilldowns, 135 overlapping ticket rows, 0 differences",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R18",
+    "module": "Exports",
+    "scenario": "Export a logged contact with leading formula-like text and embedded quotation marks.",
+    "expected": "Spreadsheet opens as text and JSON retains the original field unmodified.",
+    "observed": "CSV leading quote true, JSON intact true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R19",
+    "module": "Insights",
+    "scenario": "Select Product and Available sizes on ticket metrics, move Available sizes to Order and revisit the report.",
+    "expected": "The visible Product and All children selection should still find the other model enquiry.",
+    "observed": "Filter categories, products and channels · Enquiry > Product with all children. Export 3. After clearing and selecting the same parent, 3 (DEMO-1002,V7-RESOLVED,V7-CLOSED).",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R20",
+    "module": "Insights",
+    "scenario": "Caller asks about a model on 24 December. Manager opens a one-day custom cohort for 23 December, then checks default rankings.",
+    "expected": "Custom period excludes the new call. Calendar rankings should still include it and use their own date labels.",
+    "observed": "Custom cohort 0 questions. Ranking CSV 3 rows. Seven-day scope All countries · All channels · Question recorded · IST · 2026-12-18 to 2026-12-24 IST · Enquiry > Product > Available sizes",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R21",
+    "module": "Exports",
+    "scenario": "After changing a ticket owner, compare the ticket export with its independent question and follow-up owners.",
+    "expected": "Ticket reassignment does not transfer separately assigned answer commitments.",
+    "observed": "Owners by ticket / question / task U3 / U1 / U1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "R22",
+    "module": "Insights",
+    "scenario": "Set the inquiry phone channel and country, apply custom dates, then switch from question to ticket view and back.",
+    "expected": "Identical period, country and call channel in both views.",
+    "observed": "UK ticket IDs DEMO-1001. Question ticket IDs DEMO-1001",
+    "result": "Pass",
+    "priority": ""
+  }
+]

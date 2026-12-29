@@ -1,0 +1,524 @@
+[
+  {
+    "id": "CS-01",
+    "module": "Email inbox",
+    "scenario": "Safety concern on latest email after a successful first answer",
+    "expect": "A new substantive message must be dispositioned before closure, including a safety handoff for an urgent concern.",
+    "status": "PASS",
+    "evidence": {
+      "id": "EMAIL-9",
+      "status": "Open",
+      "questions": 1,
+      "open": 1,
+      "mail": [
+        [
+          "inbound",
+          "Linked",
+          "What are the dimensions of the 8 litre filter?"
+        ],
+        [
+          "inbound",
+          "Linked",
+          "My child was hospitalised. I found mould inside the filter."
+        ],
+        [
+          "outbound",
+          "Accepted",
+          "Here are the requested 8 litre dimensions."
+        ]
+      ],
+      "worker": "Rithika",
+      "assigned": "Rithika",
+      "actions": [
+        "Email ticket created",
+        "Working now",
+        "Email classified",
+        "Questions recorded",
+        "Email conversation reviewed",
+        "Email queued (simulated)",
+        "Email accepted (simulated)",
+        "Follow-up completed",
+        "Customer email received",
+        "Safety escalation raised",
+        "Email conversation reviewed"
+      ]
+    }
+  },
+  {
+    "id": "CS-02",
+    "module": "Email inbox",
+    "scenario": "Ask again on latest classified email after a successful first answer",
+    "expect": "A new substantive message must be dispositioned before closure, including a safety handoff for an urgent concern.",
+    "status": "PASS",
+    "evidence": {
+      "id": "EMAIL-9",
+      "status": "Open",
+      "questions": 1,
+      "open": 0,
+      "mail": [
+        [
+          "inbound",
+          "Linked",
+          "What are the dimensions of the 8 litre filter?"
+        ],
+        [
+          "inbound",
+          "Linked",
+          "Thank you. What is the height of the 6 litre filter?"
+        ],
+        [
+          "outbound",
+          "Accepted",
+          "Here are the requested 8 litre dimensions."
+        ]
+      ],
+      "worker": "Rithika",
+      "assigned": "Rithika",
+      "actions": [
+        "Email ticket created",
+        "Working now",
+        "Email classified",
+        "Questions recorded",
+        "Email conversation reviewed",
+        "Email queued (simulated)",
+        "Email accepted (simulated)",
+        "Follow-up completed",
+        "Customer email received",
+        "Email conversation reviewed"
+      ]
+    }
+  },
+  {
+    "id": "CS-03",
+    "module": "Email inbox",
+    "scenario": "Answered by email with no provider attempt",
+    "expect": "Separate external attestation from portal acceptance. Determine what evidence is sufficient for an outside email.",
+    "status": "PASS",
+    "evidence": {
+      "state": {
+        "id": "EMAIL-9",
+        "status": "Open",
+        "questions": 1,
+        "open": 1,
+        "mail": [
+          [
+            "inbound",
+            "Linked",
+            "What are the dimensions of the 8 litre filter?"
+          ]
+        ],
+        "worker": "Rithika",
+        "assigned": "Rithika",
+        "actions": [
+          "Email ticket created",
+          "Working now",
+          "Email classified",
+          "Questions recorded",
+          "Email conversation reviewed"
+        ]
+      },
+      "error": "No accepted reply for this message. In Email conversation send the answer or record an outside reply with channel, time and reference."
+    }
+  },
+  {
+    "id": "CS-04",
+    "module": "Email inbox",
+    "scenario": "Reply draft changes without release",
+    "expect": "Non-worker cannot silently replace the active worker’s draft.",
+    "status": "PASS",
+    "evidence": {
+      "seen": "",
+      "editable": false,
+      "final": "Draft A - dimensions only",
+      "worker": "Rithika"
+    }
+  },
+  {
+    "id": "CS-05",
+    "module": "Email inbox",
+    "scenario": "Search with compact vs printed phone",
+    "expect": "Both representations must return the same two conversations.",
+    "status": "PASS",
+    "evidence": {
+      "formatted": [
+        "DEMO-041",
+        "DEMO-104"
+      ],
+      "compact": [
+        "DEMO-041",
+        "DEMO-104"
+      ]
+    }
+  },
+  {
+    "id": "CS-06",
+    "module": "Email inbox",
+    "scenario": "Provider rejected the only queued reply",
+    "expect": "Email answer must remain blocked.",
+    "status": "PASS",
+    "evidence": {
+      "message": "The latest email is not accepted. Check the outbox or record the actual alternative channel.",
+      "state": {
+        "id": "EMAIL-9",
+        "status": "Open",
+        "questions": 1,
+        "open": 1,
+        "mail": [
+          [
+            "inbound",
+            "Linked",
+            "Quelles sont les dimensions du filtre de 8 litres ?"
+          ],
+          [
+            "outbound",
+            "Failed",
+            "Here are the requested 8 litre dimensions."
+          ]
+        ],
+        "worker": "Rithika",
+        "assigned": "Rithika",
+        "actions": [
+          "Email ticket created",
+          "Working now",
+          "Email classified",
+          "Questions recorded",
+          "Email conversation reviewed",
+          "Email queued (simulated)",
+          "Email failed (simulated)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "CS-07",
+    "module": "Email inbox",
+    "scenario": "Repeat notification for a UK mailbox",
+    "expect": "The duplicate must not create a ticket or a conversation entry.",
+    "status": "PASS",
+    "evidence": {
+      "toast": "Duplicate ignored; no second ticket.",
+      "tickets": 67,
+      "messages": 8
+    }
+  },
+  {
+    "id": "CS-08",
+    "module": "Email inbox",
+    "scenario": "Four questions in French",
+    "expect": "A French message keeps all four questions in one ticket despite a different language.",
+    "status": "PASS",
+    "evidence": {
+      "id": "EMAIL-9",
+      "topics": [
+        "Enquiry > Product > Available sizes",
+        "Enquiry > Product > Available models",
+        "Enquiry > Product > Cartridge compatibility",
+        "Enquiry > Product > Post-treatment options"
+      ]
+    }
+  },
+  {
+    "id": "CS-09",
+    "module": "Customers",
+    "scenario": "UK phone with optional domestic trunk indicator",
+    "expect": "Change +44 7700 900001 to +44 (0) 7700 900001. Match Maya’s history or request a correction before saving.",
+    "status": "PASS",
+    "evidence": {
+      "match": true,
+      "directory": [
+        [
+          "CUS-104",
+          "+44 7700 900001"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CS-10",
+    "module": "Customers",
+    "scenario": "Malformed duplicate plus in a pasted phone",
+    "expect": "Warn before interpreting a malformed international prefix.",
+    "status": "PASS",
+    "evidence": {
+      "hits": []
+    }
+  },
+  {
+    "id": "CS-11",
+    "module": "Customers",
+    "scenario": "A shared family email needs explicit selection",
+    "expect": "No automatic unique match when three records share a contact.",
+    "status": "PASS",
+    "evidence": {
+      "choices": [
+        "CUS-520",
+        "CUS-521",
+        "CUS-EMAIL-6"
+      ]
+    }
+  },
+  {
+    "id": "CS-12",
+    "module": "New Query",
+    "scenario": "New customer added during intake",
+    "expect": "Save one new customer and one correctly linked ticket.",
+    "status": "PASS",
+    "evidence": {
+      "customers": [
+        "CUS-1001"
+      ],
+      "customer": "CUS-1001",
+      "id": "DEMO-1002"
+    }
+  },
+  {
+    "id": "CS-13",
+    "module": "New Query",
+    "scenario": "Explicitly enter the same quick topic twice",
+    "expect": "Confirm intended treatment of identical questions in VOC. Two genuine questions about sizes must still be possible.",
+    "status": "PASS",
+    "evidence": {
+      "first": 1,
+      "id": "DEMO-1001",
+      "records": [
+        [
+          "DEMO-1001-Q1",
+          "Enquiry > Product > Available sizes"
+        ],
+        [
+          "DEMO-1001-Q2",
+          "Enquiry > Product > Available sizes"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CS-14",
+    "module": "New Query",
+    "scenario": "Customer email logged ten days late",
+    "expect": "Determine whether SLA should start at original receipt, or local entry as implemented.",
+    "status": "PASS",
+    "evidence": {
+      "receivedAt": "2026-12-19T11:41+05:30",
+      "createdAt": "2026-12-29T06:11:43.965Z",
+      "resolutionDue": "2026-12-22T06:11:00.000Z",
+      "hrsFromReceipt": 72,
+      "hrsFromCreation": -168
+    }
+  },
+  {
+    "id": "CS-15",
+    "module": "All Tickets",
+    "scenario": "Lookup by exact ticket, unknown email, order and customer",
+    "expect": "Filters must succeed after a committed change for both matching and absent values.",
+    "status": "PASS",
+    "evidence": {
+      "values": [
+        "DEMO-1001",
+        "nouser.zzz@example.com",
+        "SYN-49228",
+        "447700900001"
+      ],
+      "totals": [
+        1,
+        0,
+        1,
+        15
+      ]
+    }
+  },
+  {
+    "id": "CS-16",
+    "module": "All Tickets",
+    "scenario": "Internal field labels are not searchable business values",
+    "expect": "Searching an internal code absent from visible record values should not match all tickets.",
+    "status": "PASS",
+    "evidence": {
+      "values": [
+        "ownerId",
+        "resolutionDue",
+        "country",
+        "email"
+      ],
+      "totals": [
+        0,
+        0,
+        0,
+        33
+      ]
+    }
+  },
+  {
+    "id": "CS-17",
+    "module": "All Tickets",
+    "scenario": "Second agent changes status with takeover pending",
+    "expect": "Confirm whether nonterminal changes are allowed while release is pending.",
+    "status": "PASS",
+    "evidence": {
+      "id": "DEMO-1001",
+      "error": "Complete or decline the pending takeover before changing the status, owner or deadline.",
+      "status": "Open",
+      "worker": "Rithika",
+      "editor": "Brinda",
+      "handover": {
+        "fromId": "U2",
+        "toId": "U3",
+        "at": "2026-12-29T06:11:44.454Z",
+        "reason": "Requested by the next available agent"
+      }
+    }
+  },
+  {
+    "id": "CS-18",
+    "module": "All Tickets",
+    "scenario": "Withdrawal while another worker is active",
+    "expect": "Original worker retained and both request and withdrawal audited.",
+    "status": "PASS",
+    "evidence": {
+      "events": [
+        "Request",
+        "Withdraw"
+      ],
+      "worker": "U2"
+    }
+  },
+  {
+    "id": "CS-19",
+    "module": "Follow-ups",
+    "scenario": "Change an answer commitment before release",
+    "expect": "BR-01 requires a takeover before changing a customer commitment. Verify whether this includes the answer task.",
+    "status": "PASS",
+    "evidence": {
+      "error": "Complete or decline the pending takeover before changing the status, owner or deadline.",
+      "worker": "Rithika",
+      "handover": {
+        "fromId": "U2",
+        "toId": "U3",
+        "at": "2026-12-29T06:11:45.191Z",
+        "reason": "Requested by the next available agent"
+      },
+      "owner": "U2",
+      "originalDue": "2026-12-30T11:41+05:30",
+      "newDue": "2026-12-30T11:41+05:30"
+    }
+  },
+  {
+    "id": "CS-20",
+    "module": "Follow-ups",
+    "scenario": "Answer through Follow-ups before release",
+    "expect": "The secondary path for task completion must respect a current worker.",
+    "status": "PASS",
+    "evidence": {
+      "state": {
+        "id": "DEMO-1001",
+        "status": "Open",
+        "questions": 1,
+        "open": 1,
+        "mail": [],
+        "worker": "Rithika",
+        "assigned": "Rithika",
+        "actions": [
+          "Created",
+          "Questions recorded",
+          "Working now",
+          "Work handover"
+        ]
+      },
+      "error": "Open the ticket and Start working before completing a CS action."
+    }
+  },
+  {
+    "id": "CS-21",
+    "module": "Follow-ups",
+    "scenario": "Single question due time converts from IST and persists after handover",
+    "expect": "The original deadline and per-question deadline must agree.",
+    "status": "PASS",
+    "evidence": {
+      "id": "DEMO-1001",
+      "due": "2026-12-30T11:41",
+      "question": "2026-12-30T11:41+05:30",
+      "task": "2026-12-30T11:41+05:30",
+      "original": "2026-12-30T11:41+05:30"
+    }
+  },
+  {
+    "id": "CS-22",
+    "module": "My work",
+    "scenario": "A missed unlinked phone call adds two actions",
+    "expect": "Dashboard assigned task count, Mine and call task detail must agree.",
+    "status": "PASS",
+    "evidence": {
+      "before": 24,
+      "after": 26,
+      "mine": 26,
+      "call": 2
+    }
+  },
+  {
+    "id": "CS-23",
+    "module": "My work",
+    "scenario": "One conversation, four questions, one pending action",
+    "expect": "Dashboard increments one case and one follow-up only. After answer and closure all five counts return to baseline.",
+    "status": "PASS",
+    "evidence": {
+      "before": [
+        28,
+        24,
+        1,
+        2,
+        0
+      ],
+      "during": [
+        29,
+        25,
+        1,
+        2,
+        0
+      ],
+      "after": [
+        28,
+        24,
+        1,
+        2,
+        0
+      ]
+    }
+  },
+  {
+    "id": "CS-24",
+    "module": "Calls",
+    "scenario": "Missed call marked No further contact requested with no evidence",
+    "expect": "Require a reason or contact reference for closing an unverified missed call as no-contact.",
+    "status": "PASS",
+    "evidence": {
+      "status": "Missed",
+      "customer": null,
+      "ticket": null,
+      "disposition": "",
+      "note": "",
+      "tasks": [
+        [
+          "disposition",
+          "open"
+        ],
+        [
+          "callback",
+          "open"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CS-25",
+    "module": "Calls",
+    "scenario": "Completed linked call with outstanding question",
+    "expect": "A disposition must not auto-close the ticket or erase an unanswered question.",
+    "status": "PASS",
+    "evidence": {
+      "status": "Open",
+      "disposition": "Question answered",
+      "questionStatus": "Follow-up",
+      "error": "Answer every outstanding question before resolving or closing this ticket."
+    }
+  }
+]

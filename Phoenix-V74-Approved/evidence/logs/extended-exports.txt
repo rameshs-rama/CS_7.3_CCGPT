@@ -1,0 +1,34 @@
+Entered dispute DEMO-1009 true
+Ticket-level refund [
+  [ 'requestId', '' ],
+  [ 'currency', 'GBP' ],
+  [ 'goods', '' ],
+  [ 'shipping', '0' ],
+  [ 'approverId', 'U4' ],
+  [ 'checkedOrder', 'on' ]
+]
+ref RF-1011
+Refund allocation · RF-1011✕ApprovedRequested by Rithika · Standard · United Kingdom
+ 
+ 
+ 
+ Finance evidence · GBP 109 a
+Return waivers.csv 2054 ﻿"id","returnId","rma","ticketId","requestId","revision","scope","snapshot","lines","reason","evidence","requesterId","requestedBy","requestedAt","ownerId","dueAt","status","h
+Calls.csv 1596 ﻿"id","callUuid","direction","marketId","phone","agentUserId","providerAgentId","ticketId","customerId","candidateCustomerIds","identityState","status","version","createdAt","
+Disputes.csv 3641 ﻿"id","ticketId","status","owner","due","proof","submitted","providerDeadline","ownerId","orderReference","brand","country","version","history","kind","sourceOrderId","storeId
+Service requests.csv 30133 ﻿"id","ticketId","kind","revision","status","reason","condition","items","owner","due","actor","final","itemLines","replacementLines","requesterId","approverId","ownerId","ord
+Returns.csv 9901 ﻿"id","ticketId","requestId","rma","warehouse","stage","tracking","owner","due","items","proof","sent","dispatch","receiptHistory","waivers","receiptVersion","ownerId","balanc
+Refunds.csv 13080 ﻿"id","ticketId","currency","goods","shipping","paid","attempt","history","order","customerId","brand","requestId","status","final","revision","requesterId","attempts","source
+Follow-ups.csv 43316 ﻿"task_id","created_at","ticket_id","question_id","source_type","source_id","stage","action","owner_id","owner","original_due","current_due","ticket_entry_minutes","customer_w
+Tickets.csv 124779 ﻿"ticket_id","contact_id","related_ticket_ids","question_ids","question_coverage","question_count","immediate_answer_count","open_question_count","customer_id","customer","ema
+Questions.csv 12972 ﻿"question_id","ticket_id","contact_id","related_ticket_ids","customer_id","customer","email","phone","country","channel","channel_id","ticket_channel","brand","order_number",
+Customers.csv 944 ﻿"id","name","email","phone","country","aliases","version","provisional"
+"CUS-104","Maya Rao","maya.demo@example.com","'+44 7700 900001","United Kingdom","[]","1",""
+"CUS-20
+Communications.csv 8562 ﻿"record_type","direction","ticket_id","related_ticket_id","customer_id","customer","customer_email","customer_phone","market_route","mailbox_id","thread_id","source_message_i
+Activities.csv 18694 ﻿"ticket_id","customer_id","at","recordedAt","actorId","actor","type","text","emailMessageId"
+"DEMO-1033","CUS-104","2026-12-29T06:11:35.144Z","2026-12-29T06:11:35.144Z","U2"
+whole.json 635262 {
+  "metadata": {
+    "schemaVersion": 1,
+    "questionPolicy": "One row per recorded question. Null ticket totals indicate missing question coverage. Ticket and contact count

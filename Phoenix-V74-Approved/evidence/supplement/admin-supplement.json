@@ -1,0 +1,182 @@
+[
+  {
+    "method": "Accept",
+    "result": "pass",
+    "id": "DEMO-1001",
+    "initial": {
+      "status": "Open",
+      "assigned": "U2",
+      "worker": "U2",
+      "questionOwner": "U2",
+      "due": "2026-12-30T11:41+05:30"
+    },
+    "after": {
+      "status": "Waiting for finance",
+      "assigned": "U3",
+      "worker": "U3",
+      "questionOwner": "U3",
+      "due": "2026-12-29T14:11+05:30"
+    },
+    "history": [
+      {
+        "action": "Request",
+        "fromId": "U2",
+        "requestedBy": "U3",
+        "toId": "U3",
+        "activeId": "U2",
+        "actorId": "U3",
+        "reason": "Requested by the next available agent",
+        "at": "2026-12-29T06:11:34.995Z"
+      },
+      {
+        "action": "Accept",
+        "fromId": "U2",
+        "requestedBy": "U3",
+        "toId": "U3",
+        "activeId": "U3",
+        "actorId": "U2",
+        "reason": "Current agent released the case",
+        "at": "2026-12-29T06:11:35.320Z"
+      }
+    ]
+  },
+  {
+    "method": "Supervisor transfer",
+    "result": "pass",
+    "id": "DEMO-1001",
+    "initial": {
+      "status": "Open",
+      "assigned": "U2",
+      "worker": "U2",
+      "questionOwner": "U2",
+      "due": "2026-12-30T11:41+05:30"
+    },
+    "after": {
+      "status": "Waiting for finance",
+      "assigned": "U3",
+      "worker": "U3",
+      "questionOwner": "U3",
+      "due": "2026-12-29T14:11+05:30"
+    },
+    "history": [
+      {
+        "action": "Request",
+        "fromId": "U2",
+        "requestedBy": "U3",
+        "toId": "U3",
+        "activeId": "U2",
+        "actorId": "U3",
+        "reason": "Requested by the next available agent",
+        "at": "2026-12-29T06:11:35.860Z"
+      },
+      {
+        "action": "Supervisor transfer",
+        "fromId": "U2",
+        "requestedBy": "U3",
+        "toId": "U3",
+        "activeId": "U3",
+        "actorId": "U5",
+        "reason": "Shift handover",
+        "at": "2026-12-29T06:11:36.149Z"
+      }
+    ]
+  },
+  {
+    "method": "Independent and delegated user changes",
+    "result": "pass",
+    "refused": [
+      {
+        "why": "New account · super",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "New account · head",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "New account · cm",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "New account · role-1003",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "New account · role-1001",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "Add Super Admin to manager",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "Deactivate existing manager",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "Replace manager email",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "Rename standing Super Admin",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      },
+      {
+        "why": "Change own scope",
+        "message": "Ask another Super Admin to change your own access or login email."
+      },
+      {
+        "why": "Self-appoint Head of CS",
+        "message": "Ask another Super Admin to change your own access or login email."
+      },
+      {
+        "why": "Out-of-scope account",
+        "message": "Choose an account within your market scope."
+      },
+      {
+        "why": "CS receives powers not held by delegate",
+        "message": "A Super Admin must assign or change access beyond your own permissions."
+      },
+      {
+        "why": "Edit own assigned role",
+        "message": "Ask another Super Admin to change permissions for a role you hold."
+      },
+      {
+        "why": "Edit peer to export",
+        "message": "Only a separate Super Admin may change protected roles, privileged users or assignments outside your market."
+      },
+      {
+        "why": "Change built-in CS role",
+        "message": "Only a separate Super Admin may change protected roles, privileged users or assignments outside your market."
+      },
+      {
+        "why": "New reset manager",
+        "message": "Only a separate Super Admin may change protected roles, privileged users or assignments outside your market."
+      },
+      {
+        "why": "Grant email send beyond own permissions",
+        "message": "A Super Admin must grant or change access beyond your own permissions."
+      },
+      {
+        "why": "Promote ordinary newly created colleague",
+        "message": "Only a separate Super Admin can assign or change privileged accounts."
+      }
+    ],
+    "granted": [
+      "Edit ordinary role within own permissions",
+      "Create ordinary role within own permissions",
+      "Invite UK staff",
+      "Activate UK staff",
+      "Deactivate UK staff",
+      "Reactivation and Country Manager appointment by Super Admin"
+    ],
+    "subject": "U1006",
+    "actor": "U1004"
+  },
+  {
+    "method": "Super Admin self-review blocked, independent reviewer completed simulated verification",
+    "result": "pass",
+    "reviewer": "U1002",
+    "id": "RESET-1003"
+  }
+]

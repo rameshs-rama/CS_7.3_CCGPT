@@ -1,0 +1,9 @@
+﻿Role,View scope,Default export scope,Fields and purpose,Complete review JSON
+CS Executive,Authorised shared queue,No downloads by default,No operational file by default,No
+Country Manager,Authorised shared queue,Assigned markets,Permitted service and reporting fields in assigned countries only,No
+Head of CS,Authorised shared queue,All authorised markets,Approved management projections,No
+Logistics,Relevant shared work,Only explicitly authorised logistics scope,Operational fulfilment fields needed for assigned work only,No
+Finance,Relevant shared work,Only explicitly authorised financial scope,"Approved payment, refund and dispute projections only",No
+Data Steward,Authorised customer data,Only explicitly approved data tasks,Reviewed data-management projection only,No
+Developer,Synthetic test environment only,Synthetic only,No operational data. Only synthetic artefacts for authorised development,No
+Super Admin,All authorised records,Full authorised scope,"Authorised projections. May assign wider rights explicitly, with history",Only with full authorised scope

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "D01",
+    "module": "New Query",
+    "scenario": "By phone, ask about sizes, models, cartridges and post-treatment. Answer three now.",
+    "expected": "One call, four topics, one open task. Closure blocked until the last answer.",
+    "observed": "DEMO-1001 Closed, immediate 3 of 4, blocked before last answer true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D02",
+    "module": "New Query",
+    "scenario": "Enter a manual email enquiry and mark it answered immediately. No answer reference or customer reply is entered.",
+    "expected": "An email recorded as answered needs an accepted message or identifiable outside outcome.",
+    "observed": "Enter the reply reference for the answered questions or select Follow-up. After recording MAIL-115, DEMO-1001 Closed with evidence.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D03",
+    "module": "New Query",
+    "scenario": "Caller reports a serious problem in the original details. Choose a product enquiry topic and mark it answered.",
+    "expected": "A serious safety report should be held for manager review on intake.",
+    "observed": "DEMO-1001 Open, 1 tasks pending manager review.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D04",
+    "module": "Customers",
+    "scenario": "Two different family members use a shared email. Switch after recording an order and issue.",
+    "expected": "The first person’s order and questions must clear.",
+    "observed": "Shared choices CUS-520, CUS-521, CUS-EMAIL-6. Prior selections cleared true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D05",
+    "module": "New Query",
+    "scenario": "The customer asks two questions. Check a previous ticket before saving the new query.",
+    "expected": "Return to the same draft with channel, order, topics and answer states intact.",
+    "observed": "Chat, CHAT-1, 2 topics, 1 immediate",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D06",
+    "module": "New Query",
+    "scenario": "An agent enters tomorrow as the received date.",
+    "expected": "Refuse future receipt and create no ticket.",
+    "observed": "Received time cannot be in the future.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D07",
+    "module": "Customers",
+    "scenario": "Add a new French customer, then query the same number locally and with the international trunk code.",
+    "expected": "Both formats must find the same person.",
+    "observed": "DEMO-1002 local true and international true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D08",
+    "module": "Customers",
+    "scenario": "Paste a UK number including its country code while the UK prefix is selected.",
+    "expected": "Do not offer a duplicate record when the number already exactly matches an existing contact.",
+    "observed": "Auto matched Maya true. With UK selected Maya Raomaya.demo@example.com · +44 7700 900001Existing customerThis customer already has 14 past tickets · 10",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D09",
+    "module": "Customers",
+    "scenario": "Import history twice and search for the old order.",
+    "expected": "One source ticket, a stable original timestamp and one batch record.",
+    "observed": "1 ticket, 1 batch, found true, Enquiry > Product > Compatibility",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D10",
+    "module": "All Tickets",
+    "scenario": "One conversation is split into two orders. Close the completed enquiry, leave the second awaiting an answer.",
+    "expected": "Separate outcomes and order IDs must retain a shared conversation ID.",
+    "observed": "DEMO-1001 Closed, DEMO-1002 Open, conversation DEMO-1001",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D11",
+    "module": "All Tickets",
+    "scenario": "Close a resolved case as a second agent with no review confirmation, then confirm review.",
+    "expected": "The first attempt must fail and the second must be logged.",
+    "observed": "Initial attempt blocked, after review Closed",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D12",
+    "module": "New Query",
+    "scenario": "Record a phone enquiry five days late and leave a question for follow-up.",
+    "expected": "The 72-hour case deadline should have expired. Check when the question reminder starts.",
+    "observed": "Case due 72 h after receipt. First question due 72 h after receipt.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D13",
+    "module": "My work",
+    "scenario": "Create two scheduled answers, filter tasks and reopen My next actions from the dashboard.",
+    "expected": "The card, click-through and actual open assigned tasks agree.",
+    "observed": "Card 26, detail 26 matching tasks · Page 1 of 3PreviousNext, data 26",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D14",
+    "module": "Follow-ups",
+    "scenario": "A customer with two outstanding phone questions receives just one answer.",
+    "expected": "Recording a selected answer must leave the other task pending and prevent resolution.",
+    "observed": "Open questions 1, resolved false",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D15",
+    "module": "Follow-ups",
+    "scenario": "After two questions on a call, type the second question ID in the task queue.",
+    "expected": "Only its own answer task appears.",
+    "observed": "1 matching tasks · Page 1 of 1PreviousNext",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "D16",
+    "module": "All Tickets",
+    "scenario": "An agent starts working and closes a case with no outstanding question. The agent reopens it after a customer calls again.",
+    "expected": "The prior resolution is preserved, current resolution cleared and a new task created.",
+    "observed": "Open with 1 new tasks",
+    "result": "Pass",
+    "priority": ""
+  }
+]

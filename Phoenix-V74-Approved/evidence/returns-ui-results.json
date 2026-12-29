@@ -1,0 +1,32 @@
+[
+  {
+    "id": "MD-01 · F05",
+    "status": "Pass",
+    "evidence": "AR-1005 · U4 · U5 · SELF-REPLACE"
+  },
+  {
+    "id": "MD-02 · F08",
+    "status": "Pass",
+    "evidence": "DEMO-1001 + DEMO-1005 one linked contact. AR-1011 approved only with proof and acknowledgement of DUP-1"
+  },
+  {
+    "id": "MD-12 · V-02",
+    "status": "Pass",
+    "evidence": "CR-1001 own decision denied, approved by U3 and CR-1002 approved by U1. Previous email retained."
+  },
+  {
+    "id": "MD-12 · Finance",
+    "status": "Pass",
+    "evidence": "CR-1001 U2 requested, U1 reviewed, U7 verified. Refunds unchanged."
+  },
+  {
+    "id": "MD-12 · Merge",
+    "status": "Pass",
+    "evidence": "CR-1001 and CR-1002 · independent merge and reversal with preserved source identities."
+  },
+  {
+    "id": "MD-12 · Note",
+    "status": "Pass",
+    "evidence": "DEMO-1001 normal note accepted. Attempt to write email through the same form had no effect."
+  }
+]

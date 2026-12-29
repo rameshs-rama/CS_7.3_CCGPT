@@ -1,0 +1,33 @@
+[
+  {
+    "scenario": "BR09 local invitation on hold until full history access returns",
+    "status": "pass",
+    "details": {
+      "state": "Submitted to Judge.me (demo)"
+    }
+  },
+  {
+    "scenario": "BR09 skip unverified product with reason and retain order",
+    "status": "pass",
+    "details": {
+      "status": "Skipped"
+    }
+  },
+  {
+    "scenario": "BR10 unknown, opt-out, late provider acceptance, closure, follow-up and proof",
+    "status": "pass",
+    "details": {
+      "ticket": "Closed",
+      "followUp": "completed",
+      "review": "Invitation recorded (demo)",
+      "check": "Confirmed"
+    }
+  },
+  {
+    "scenario": "BR10 unresolved product reminder to Head of CS, verified as already sent",
+    "status": "pass",
+    "details": {
+      "outcome": "Already sent, future requests stopped"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "scenario": "BR04 Standard",
+    "status": "pass"
+  },
+  {
+    "scenario": "BR04 Discretionary early refund",
+    "status": "pass"
+  },
+  {
+    "scenario": "BR04 Earlier entitlement",
+    "status": "pass"
+  },
+  {
+    "scenario": "BR04 Inspected items only",
+    "status": "pass"
+  },
+  {
+    "scenario": "BR05/08 active dispute hold, same receipt twice and existing bank credit",
+    "status": "pass"
+  },
+  {
+    "scenario": "BR06/07 filtered requester, missing balance and independent manual proof",
+    "status": "pass"
+  },
+  {
+    "scenario": "BR03 Shopify outage preserves the pending attempt and accepts evidence, settlement follows recovery",
+    "status": "pass"
+  }
+]

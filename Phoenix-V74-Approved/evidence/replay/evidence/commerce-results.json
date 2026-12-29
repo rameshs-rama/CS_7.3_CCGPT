@@ -1,0 +1,266 @@
+{
+  "revision": "V7.2",
+  "counts": {
+    "total": 42,
+    "observations": 0,
+    "pass": 42,
+    "fail": 0
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "description": "Mismatched UK SKU cannot silently validate and create unrelated product invitation",
+      "result": "PASS"
+    },
+    {
+      "id": "D01",
+      "description": "Dispute owner and next reminder survive reassignment and a subsequent evidence update",
+      "result": "PASS"
+    },
+    {
+      "id": "F01",
+      "description": "Rejected amendment must show evidence and reason corresponding to original approved amount",
+      "result": "PASS"
+    },
+    {
+      "id": "R01",
+      "description": "Provider opt-out check survives reconciliation and closes only with evidence",
+      "result": "PASS",
+      "value": {
+        "optedOut": true,
+        "stopCheck": "Confirmed",
+        "task": "completed"
+      }
+    },
+    {
+      "id": "F02",
+      "description": "Approved amount for one unallocated refund must not independently clear two unrelated promised service refunds",
+      "result": "PASS"
+    },
+    {
+      "id": "F03",
+      "description": "A shared ledger acquiring its first Shopify ID from ticket B keeps fully paid manual allocation A valid",
+      "result": "PASS"
+    },
+    {
+      "id": "F04",
+      "description": "Reconciliation during a Shopify outage",
+      "result": "PASS"
+    },
+    {
+      "id": "S02",
+      "description": "120-day UK order becomes history-only when store access is limited to 60 days",
+      "result": "PASS",
+      "value": {
+        "orderAgeDays": 120,
+        "shopifyHistoryDays": 60,
+        "eligibleForProductReview": false,
+        "eligibleAfterRestore": true
+      }
+    },
+    {
+      "id": "F05",
+      "description": "Custom cash amounts parse to exact minor units over 1,000 varied values including £0.01",
+      "result": "PASS"
+    },
+    {
+      "id": "F06",
+      "description": "Partial £11.59 + £17.21 pending; release after failure, retry once, exactly £28.80 paid",
+      "result": "PASS"
+    },
+    {
+      "id": "F07",
+      "description": "GBP binding, order currency lock, unsupported precision, zero and overflow",
+      "result": "PASS"
+    },
+    {
+      "id": "F08",
+      "description": "Manager requests information, stale decision blocked and Finance-only settlement",
+      "result": "PASS"
+    },
+    {
+      "id": "F09",
+      "description": "Verified order reference variants share a single cap, attempts and customer IDs remain distinct",
+      "result": "PASS"
+    },
+    {
+      "id": "F10",
+      "description": "Completed attempt cannot be overwritten, duplicated or moved between unrelated records",
+      "result": "PASS"
+    },
+    {
+      "id": "F11",
+      "description": "Partial already paid, proposed reduction below paid rejected; amended total cannot be paid before approval",
+      "result": "PASS"
+    },
+    {
+      "id": "D02",
+      "description": "Carrier dispute creation, draft, evidence, provider closure and customer notification",
+      "result": "PASS"
+    },
+    {
+      "id": "D03",
+      "description": "Duplicate references normalised per provider, evidence and market authority required",
+      "result": "PASS"
+    },
+    {
+      "id": "D04",
+      "description": "Stale dispute draft, future evidence and invalid timing fail without state mutation",
+      "result": "PASS"
+    },
+    {
+      "id": "D05",
+      "description": "Customer evidence recorded after deadline counts on-time only if actually submitted before deadline",
+      "result": "PASS"
+    },
+    {
+      "id": "D06",
+      "description": "Original submission timestamp after repeated outcome updates",
+      "result": "PASS",
+      "value": {
+        "originalOutcome": "2026-12-23T14:00:00.000Z",
+        "secondOutcome": "2026-12-23T14:00:00.000Z",
+        "savedHistoryRows": 3
+      }
+    },
+    {
+      "id": "S03",
+      "description": "Duplicate #1001 from UK and US stays scoped and France outage is explicit",
+      "result": "PASS"
+    },
+    {
+      "id": "S04",
+      "description": "Complete international phone, email alias and short-number avoidance",
+      "result": "PASS"
+    },
+    {
+      "id": "S05",
+      "description": "Excluded item, guest contact, redacted customer and US history limits",
+      "result": "PASS"
+    },
+    {
+      "id": "S06",
+      "description": "Wrong owner, obsolete source and mismatching ticket version all block Shopify links",
+      "result": "PASS"
+    },
+    {
+      "id": "S07",
+      "description": "Explicit approved service scope blocks a mismatched Shopify SKU and unrelated contact",
+      "result": "PASS"
+    },
+    {
+      "id": "S08",
+      "description": "Guest identity requires evidence and invalidation retains purchase audit without permitting reviews",
+      "result": "PASS"
+    },
+    {
+      "id": "R02",
+      "description": "French product feedback is neutral and optional; store and product requests count separately",
+      "result": "PASS"
+    },
+    {
+      "id": "R03",
+      "description": "Customer opt-out pauses queued invitation and blocks resubmission",
+      "result": "PASS"
+    },
+    {
+      "id": "R04",
+      "description": "New unresolved question and customer reply block dispatch after queuing",
+      "result": "PASS"
+    },
+    {
+      "id": "R05",
+      "description": "Store queue requires a resolved, classified ticket and a permitted user",
+      "result": "PASS"
+    },
+    {
+      "id": "R06",
+      "description": "Unknown provider result blocks duplicate, confirmed failure allows one retry",
+      "result": "PASS"
+    },
+    {
+      "id": "R07",
+      "description": "Expired or out-of-scope purchase source and product restrictions are enforced before dispatch",
+      "result": "PASS"
+    },
+    {
+      "id": "F12",
+      "description": "Linked refund before RMA receipt or inspection",
+      "result": "PASS",
+      "value": {
+        "order": "UK-501",
+        "received": [
+          0,
+          0
+        ],
+        "expected": [
+          1,
+          1
+        ],
+        "paid": 0,
+        "closure": "Open Email conversation, capture any new questions and mark the conversation reviewed before closure."
+      }
+    },
+    {
+      "id": "F13",
+      "description": "Customer disputes charge at bank while also asking for refund",
+      "result": "PASS",
+      "value": {
+        "dispute": "Evidence needed",
+        "paid": 0,
+        "closure": "A payment dispute is still unresolved. Record the actual provider outcome before resolving."
+      }
+    },
+    {
+      "id": "F14",
+      "description": "Manager raises and decides own request",
+      "result": "PASS",
+      "value": {
+        "requestedBy": "U4",
+        "approvedBy": "U5",
+        "status": "Approved"
+      }
+    },
+    {
+      "id": "F15",
+      "description": "Money comparison relies on manual source total attestation",
+      "result": "PASS",
+      "value": {
+        "shopifyTotalAvailable": false,
+        "sourceOrder": "#1001",
+        "approvedCap": 0,
+        "moneySent": false
+      }
+    },
+    {
+      "id": "D07",
+      "description": "At chargeback evidence deadline the provider clock stays fixed and missed owner is captured",
+      "result": "PASS"
+    },
+    {
+      "id": "F16",
+      "description": "Order currency mismatch, version drift and redaction disable unapproved changes",
+      "result": "PASS"
+    },
+    {
+      "id": "F17",
+      "description": "Repeated pennies settle exactly and one extra penny stays blocked",
+      "result": "PASS"
+    },
+    {
+      "id": "R08",
+      "description": "A French customer can choose French or English and the sender follows the French store",
+      "result": "PASS"
+    },
+    {
+      "id": "S09",
+      "description": "User permissions revoked after lookup are rechecked before linking",
+      "result": "PASS"
+    },
+    {
+      "id": "R09",
+      "description": "Review blocked on unresolved dispute even when ticket was prematurely set to Resolved",
+      "result": "PASS"
+    }
+  ]
+}

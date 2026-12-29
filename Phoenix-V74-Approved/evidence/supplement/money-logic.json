@@ -1,0 +1,194 @@
+[
+  {
+    "id": "MC01",
+    "customer": "I only know order #1001. Which store?",
+    "expected": "Show three markets distinctly after France recovers. Retain appropriate manager scope.",
+    "result": "PASS",
+    "detail": {
+      "before": [
+        "UNAVAILABLE"
+      ],
+      "stores": [
+        "uk",
+        "us",
+        "fr"
+      ],
+      "managerStores": [
+        "uk"
+      ]
+    }
+  },
+  {
+    "id": "MC02",
+    "customer": "I have an international phone number and no order ID.",
+    "expected": "Accept formatting equivalents but not an unqualified number or an unrelated last-six match.",
+    "result": "PASS",
+    "detail": {
+      "nums": [
+        "+44 7700 900001",
+        "0044 7700 900001",
+        "+44 (7700) 900001",
+        "+44 (0) 7700 900001",
+        "++44 7700 900001",
+        "7700900001",
+        "900001"
+      ],
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "MC03",
+    "customer": "Please find my domestic product in the UK service portal.",
+    "expected": "Domestic items are excluded from Shopify lookup.",
+    "result": "PASS",
+    "detail": {
+      "count": 0
+    }
+  },
+  {
+    "id": "MC04",
+    "customer": "Please resend the invitation on the last day.",
+    "expected": "Accept an eligible product request just before expiry.",
+    "result": "PASS",
+    "detail": {
+      "state": "Submitted to Judge.me (demo)",
+      "submittedAt": "2026-12-25T08:59:59.999Z"
+    }
+  },
+  {
+    "id": "MC05",
+    "customer": "The invitation is exactly one day old.",
+    "expected": "Skip at the exact 24-hour cutoff.",
+    "result": "PASS",
+    "detail": {
+      "state": "Skipped",
+      "msg": "The demo send cutoff passed. This request was skipped."
+    }
+  },
+  {
+    "id": "MC06",
+    "customer": "I still have a question on my resolved case.",
+    "expected": "Pause the review when a customer response is unread.",
+    "result": "PASS",
+    "detail": {
+      "state": "Paused for customer reply",
+      "msg": "This invitation cannot be submitted or reconciled from its current state."
+    }
+  },
+  {
+    "id": "MC07",
+    "customer": "I changed email since the review was queued.",
+    "expected": "Do not send to the old address using stale identity evidence.",
+    "result": "PASS",
+    "detail": {
+      "state": "Queued locally",
+      "msg": "The customer, store or linked product changed. Cancel this local invitation and prepare it again."
+    }
+  },
+  {
+    "id": "MC08",
+    "customer": "The store is unavailable when the review should be sent.",
+    "expected": "Keep pending while offline, then resume before deadline with a verified order.",
+    "result": "PASS",
+    "detail": {
+      "msg": "Restore Shopify source access and verify the current order before continuing.",
+      "state": "Submitted to Judge.me (demo)"
+    }
+  },
+  {
+    "id": "MC09",
+    "customer": "Please stop reminders at 23:59 IST.",
+    "expected": "Open a provider check by end of the same IST day.",
+    "result": "PASS",
+    "detail": {
+      "due": "2026-12-24T18:29:59.999Z"
+    }
+  },
+  {
+    "id": "MC10",
+    "customer": "I opted out, but the previous invitation was accepted later.",
+    "expected": "The provider stop issue must stay open until proof, even after the invoice is reconciled.",
+    "result": "PASS",
+    "detail": {
+      "held": true,
+      "stop": "Confirmed",
+      "msg": "This customer has opted out or is blocked. A review invitation cannot override that preference."
+    }
+  },
+  {
+    "id": "MC11",
+    "customer": "The provider said the invitation was stopped, but it then sent a later acceptance.",
+    "expected": "A confirmation newer than the recorded stop evidence requires a further provider check.",
+    "result": "PASS",
+    "detail": {
+      "status": "Submitted to Judge.me (demo)",
+      "confirmation": "2026-12-24T13:00:00.000Z",
+      "laterUpdate": "2026-12-24T14:00:00.000Z",
+      "verificationReopened": true,
+      "followupClosedAt": "2026-12-24T15:00:00.000Z",
+      "customerOptedOut": true
+    }
+  },
+  {
+    "id": "MC12",
+    "customer": "We already requested feedback on this order yesterday.",
+    "expected": "Duplicate review requests are blocked.",
+    "result": "PASS",
+    "detail": {
+      "msg": "A review invitation for this customer and target already exists. Open its history before creating another."
+    }
+  },
+  {
+    "id": "MC13",
+    "customer": "My order is exactly 60 days old during restricted access.",
+    "expected": "Allow verification at day 60, hold after the boundary.",
+    "result": "PASS",
+    "detail": {
+      "msg": "Historical purchase only. This order is outside current Shopify history. Restore access before requesting a product review."
+    }
+  },
+  {
+    "id": "MC14",
+    "customer": "I want to verify an 8 litre filter after returning a tap.",
+    "expected": "A refund explicitly for a different product on the same order should not suppress the unrelated verified product.",
+    "result": "PASS",
+    "detail": {
+      "reason": ""
+    }
+  },
+  {
+    "id": "MC15",
+    "customer": "I received a replacement but the two parcels and waiver quantities overlap.",
+    "expected": "Effective collection waiver cannot exceed original ordered remainder.",
+    "result": "PASS",
+    "detail": {
+      "checks": 10415
+    }
+  },
+  {
+    "id": "MC16",
+    "customer": "Can you confirm my exact refund amount to the penny?",
+    "expected": "For 5,000 varied payments, balance always equals goods plus shipping less paid and pending. Failed payments have no effect.",
+    "result": "PASS",
+    "detail": {
+      "checks": 5000
+    }
+  },
+  {
+    "id": "MC17",
+    "customer": "I entered fractions of pennies, negative values and a large amount by mistake.",
+    "expected": "Reject malformed values and amounts above the demo limit. Retain exact cents at the maximum.",
+    "result": "PASS",
+    "detail": {
+      "rejected": 8
+    }
+  }
+]

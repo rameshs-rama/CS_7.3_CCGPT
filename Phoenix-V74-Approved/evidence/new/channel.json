@@ -1,0 +1,344 @@
+[
+  {
+    "id": "C01",
+    "module": "Email inbox",
+    "scenario": "UI · 8 L answer accepted. Customer then asks for 6 L height. Review, send an answer and close without opening Questions.",
+    "expected": "Both questions captured for VOC or agent asked to log the second one.",
+    "observed": "EMAIL-9 Open, 2 incoming messages, 1 question(s), EMAIL-9-Q1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C02",
+    "module": "Email inbox",
+    "scenario": "UI · Insert acknowledgement, add only a signature and record acceptance. Attempt to finish the question by email.",
+    "expected": "A signature alone should not turn the acknowledgement into an answer.",
+    "observed": "No accepted reply for this message. In Email conversation send the answer or record an outside reply with channel, time and reference.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C03",
+    "module": "Calls",
+    "scenario": "UI · Verified US call about sizes. Customer reports child hospitalised in disposition note. Select Question answered, resolve and close.",
+    "expected": "Safety concern should require a manager decision before closure.",
+    "observed": "DEMO-1001 Open · CALL-DEMO-1 retained My child was hospitalised. I found mould inside the filter. Safety tasks 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C04",
+    "module": "Calls",
+    "scenario": "UI · Log missed US call, select Wrong number and leave note blank.",
+    "expected": "Require evidence to suppress future callbacks when nobody was reached.",
+    "observed": "CALL-DEMO-1 ·  · 2 open tasks. Note length 0",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C05",
+    "module": "Email inbox",
+    "scenario": "UI · Two messages pending. Submit without selecting which one the reply answers.",
+    "expected": "Refuse the submission and preserve both questions.",
+    "observed": "Select the messages this reply answers or mark it as an acknowledgement only.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C06",
+    "module": "Email inbox",
+    "scenario": "UI · Customer thanks staff after proper resolution. Review the thanks and record a courtesy-only outcome.",
+    "expected": "Allow closure and avoid inflating VOC.",
+    "observed": "EMAIL-9 Closed · 1 question",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C07",
+    "module": "Automation settings",
+    "scenario": "UI · Change final text after confirming the reply.",
+    "expected": "A fresh human confirmation is required.",
+    "observed": "Final confirmation false",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C08",
+    "module": "AI insights",
+    "scenario": "UI · Approve and use a draft but do not queue a reply. Compare metrics, sent mail and exports.",
+    "expected": "One use in composer, zero outbox items.",
+    "observed": "AI event rows 3; outbound 0",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C09",
+    "module": "Review requests",
+    "scenario": "UI · UK review queued, result unknown. Customer opts out. Inspect stop task, original status and reminder flag.",
+    "expected": "Preserve the unknown outcome and create one follow-up.",
+    "observed": "Submission outcome unknown · stop tasks 1 · vendor check true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C10",
+    "module": "Email inbox",
+    "scenario": "UI · Customer asks another question. Record both answers separately and close.",
+    "expected": "Both question records and contact outcomes are retained.",
+    "observed": "Closed · 2 question rows, 2 linked outcomes",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C11",
+    "module": "Email inbox",
+    "scenario": "UI · Tick Acknowledgement only for a custom holding reply. Close and reopen the composer and send the restored text.",
+    "expected": "Preserve the acknowledgement choice with the text or explicitly require reclassification.",
+    "observed": "Restored acknowledgement flag true, linked outcome undefined",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C12",
+    "module": "Automation settings",
+    "scenario": "UI · Add only a signature to an AI acknowledgement and queue it.",
+    "expected": "An AI acknowledgement alone should not settle the customer query.",
+    "observed": "Accepted AI holding reply + signature generated evidence undefined",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C13",
+    "module": "Email inbox",
+    "scenario": "Logic · A 6 L question arrives just before the 8 L reply is accepted, then the same acceptance repeats.",
+    "expected": "Only 8 L receives evidence. The acceptance is idempotent.",
+    "observed": "Outstanding size-2; outbound messages 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C14",
+    "module": "Email inbox",
+    "scenario": "Logic · Another sender replies on an existing customer thread.",
+    "expected": "Quarantine different sender without rewriting the original reply address.",
+    "observed": "Exception true; recipient trial@example.com",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C15",
+    "module": "Email inbox",
+    "scenario": "Logic · Receive a late safety concern and an older message delivered out of order.",
+    "expected": "The concern stays open even if marked read.",
+    "observed": "A manager must record a decision on each open escalation before a reply can be queued.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C16",
+    "module": "Email inbox",
+    "scenario": "Logic · Customer asks about a water dispenser.",
+    "expected": "Plain product-name questions should not require approval.",
+    "observed": "Detected no escalation for dispenser",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C17",
+    "module": "Email inbox",
+    "scenario": "Logic · Customer writes about a water filter causing burns or bleeding.",
+    "expected": "Consider flagging explicit injuries for a manager.",
+    "observed": "Safety alerts 3/3. Agent can flag manually.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C18",
+    "module": "Calls",
+    "scenario": "Logic · 50 missed calls, each delivered twice with the same event ID.",
+    "expected": "Exactly 50 calls and 100 tasks, one disposition and callback per call.",
+    "observed": "50 calls, 100 unique task records",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C19",
+    "module": "Calls",
+    "scenario": "Logic · Transfer an active call during a shift change and try an old-agent event.",
+    "expected": "Preserve deadline, require reconciliation and reject the previous agent.",
+    "observed": "Outcome unknown · U3 · old agent refused true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C20",
+    "module": "Calls",
+    "scenario": "Logic · Repeat an event identifier with conflicting caller details.",
+    "expected": "Reject mismatch and preserve original call and tasks.",
+    "observed": "This event identifier conflicts with a previously recorded call event.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C21",
+    "module": "Knowledge Base",
+    "scenario": "Logic · An approved article is archived after draft generation.",
+    "expected": "Do not approve the obsolete reply.",
+    "observed": "Published guidance changed, expired or was archived. Generate a fresh draft.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C22",
+    "module": "Knowledge Base",
+    "scenario": "Logic · An editor publishes a corrected version while another editor still sees the previous revision.",
+    "expected": "Reject stale changes. The old draft must be regenerated.",
+    "observed": "This article changed. Refresh it before saving this decision. Published guidance changed, expired or was archived. Generate a fresh draft.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C23",
+    "module": "Knowledge Base",
+    "scenario": "Logic · Set a review due date of 24 December, test 23:59 IST and next midnight.",
+    "expected": "Current on day of review, expired at midnight.",
+    "observed": "Visible at 23:59 and 00:00 IST = true,false",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C24",
+    "module": "AI insights",
+    "scenario": "Logic · Generate a draft 23:59 IST, approve and use it after midnight.",
+    "expected": "Daily totals must count the action, respecting local time.",
+    "observed": "[[1,0,0],[0,1,1]]",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C25",
+    "module": "Automation settings",
+    "scenario": "Logic · Generate an AI draft, receive another email and try to approve the older draft.",
+    "expected": "Block outdated approval.",
+    "observed": "The ticket or customer message changed. Generate a fresh draft.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C26",
+    "module": "Automation settings",
+    "scenario": "Logic · Try to switch automatic sending, closure and review requests on individually.",
+    "expected": "All three disallowed, original settings preserved.",
+    "observed": "3 refused, settings revision 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C27",
+    "module": "Connections",
+    "scenario": "Logic · Disconnect each Gmail mailbox in turn, reject new mail, then restore by passing all setup steps.",
+    "expected": "Each mailbox resumes only after final confirmation. No live connection.",
+    "observed": "3 isolated reconnects passed",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C28",
+    "module": "Connections",
+    "scenario": "Logic · Try authorising each of the three Gmail inboxes against either of the other two addresses.",
+    "expected": "Reject every incorrect country mapping.",
+    "observed": "6 of 6 refused",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C29",
+    "module": "Review requests",
+    "scenario": "Logic · Unknown result, opt-out, confirmed stop at minute 5 and late acceptance with event time at minute 4.",
+    "expected": "Older acceptance does not require a second stop check.",
+    "observed": "Status Confirmed · vendor check false",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C30",
+    "module": "Review requests",
+    "scenario": "Logic · Unknown result, opt-out, confirmation then a provider acceptance at exactly the confirmation time.",
+    "expected": "Conservative tie handling requires a new check.",
+    "observed": "Status Open · prior 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C31",
+    "module": "Review requests",
+    "scenario": "Logic · Customer opts out while locally queued and later consents again.",
+    "expected": "Old request cannot send after renewed consent.",
+    "observed": "Paused for customer preference · This invitation cannot be submitted or reconciled from its current state.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C32",
+    "module": "Email inbox",
+    "scenario": "UI · Hold a French automatic reply. Select Exceptions, switch to US and search for an unrelated message.",
+    "expected": "The held row should be absent for both non-matching filters.",
+    "observed": "French reply visible after US filter false and after unrelated search false",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C33",
+    "module": "AI insights",
+    "scenario": "UI · Generate a UK draft. Change the report store to France and click Export before Apply dates.",
+    "expected": "Apply current selection or warn if the visible filter differs from exported scope.",
+    "observed": "Download blocked while the France report refreshes",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C34",
+    "module": "Calls",
+    "scenario": "Logic · Halfway through a US call the customer says it is a wrong number. Try calling that number again.",
+    "expected": "Retain the stop and prevent redial.",
+    "observed": "This number has a wrong-number or no-further-contact disposition. Review the customer contact before making any new call.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C35",
+    "module": "Connections",
+    "scenario": "Logic · Three #1001 order records in different countries. Restore France and repeat lookup as UK manager.",
+    "expected": "Global agent sees three stores. UK manager gets only the UK order.",
+    "observed": "Global fr,uk,us. UK manager uk",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C36",
+    "module": "Review requests",
+    "scenario": "Logic · Customer opts out after submission, then asks to re-enable. Provider stop check is unfinished.",
+    "expected": "No additional review invitation while stop is being verified.",
+    "observed": "Complete the provider opt-out follow-up before preparing another invitation.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C37",
+    "module": "Knowledge Base",
+    "scenario": "Logic · Draft an article scoped to France, then use UK and global access to look it up.",
+    "expected": "UK employee does not see the article. A global employee can read it.",
+    "observed": "UK visible false · global true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "C38",
+    "module": "Email inbox",
+    "scenario": "Logic · Customer reports BANK CHARGEBACK and urgent safety issue together.",
+    "expected": "Escalate safety and ensure a separate payment-dispute assessment is not overlooked.",
+    "observed": "Review incoming email classification / Safety escalation · review customer email / Urgent · Finance to verify bank dispute and actual provider deadline",
+    "result": "Pass",
+    "priority": ""
+  }
+]

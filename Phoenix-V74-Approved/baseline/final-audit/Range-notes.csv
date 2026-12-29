@@ -1,0 +1,276 @@
+﻿Source,Line,Module hints,Source scope,Distinct positive inner spans,UTF16 spans excluding end,Interpretation
+admin.js,94,M19 M20 M21 M22 M23 M24,resetIdentity,1,7615-7810,Nested positive range
+ai-assist-v7.js,139,M02 M11 M13 M16,generateAIDraft,0,,No nested positive range detected
+ai-assist-v7.js,144,M02 M11 M13 M16,generateAIDraft,1,14876-14953,Nested positive range
+ai-ui-v7.js,32,M02 M11 M13 M16 M17,createAIUI > guide,0,,No nested positive range detected
+ai-ui-v7.js,55,M02 M11 M13 M16 M17,createAIUI > archiveArticle,0,,No nested positive range detected
+cancellations.js,15,M06 M07 M09,cancellationResolutionIssue,1,1793-1806,Nested positive range
+cancellations.js,25,M06 M07 M09,recordCancellation,0,,No nested positive range detected
+cancellations.js,30,M06 M07 M09,recordCancellation,2,3621-3707 3687-3706,Nested positive range
+catalog.js,56,M04 M05 M19 M20 M21,contactMatches,1,4936-5032,Nested positive range
+catalog.js,57,M04 M05 M19 M20 M21,contactMatches,1,5068-5172,Nested positive range
+category-analytics.js,42,M06 M12 M14,channelIdentity,0,,No nested positive range detected
+cloudtalk-v7.js,48,M03 M05 M06 M08 M15,configureCloudTalk,3,6103-6601 6273-6335 6297-6335,Nested positive range
+cloudtalk-v7.js,70,M03 M05 M06 M08 M15,checkedSafety,0,,No nested positive range detected
+cloudtalk-v7.js,71,M03 M05 M06 M08 M15,checkedSafety,0,,No nested positive range detected
+cs-records.js,52,M04 M05 M06 M14,recordMatches,0,,No nested positive range detected
+disputes.js,68,M06 M08 M09,updateDispute,0,,No nested positive range detected
+disputes.js,72,M06 M08 M09,updateDispute,0,,No nested positive range detected
+disputes.js,77,M06 M08 M09,updateDispute,0,,No nested positive range detected
+finance-ledger.js,108,M06 M07 M09,refundRoute,1,7918-7947,Nested positive range
+finance-ledger.js,167,M06 M07 M09,exceedsLineLimits,1,12245-12257,Nested positive range
+finance-ledger.js,176,M06 M07 M09,otherServiceHold,0,,No nested positive range detected
+finance-ledger.js,416,M06 M07 M09,reviseRefund,1,43061-43081,Nested positive range
+finance-ledger.js,417,M06 M07 M09,reviseRefund,1,43677-43694,Nested positive range
+finance-ledger.js,437,M06 M07 M09,refundRequirementIssue,1,49365-49375,Nested positive range
+finance-ledger.js,444,M06 M07 M09,refundRequirementIssue,1,49939-50000,Nested positive range
+market-routing.js,15,M02 M08 M19,checkMarketStaff,0,,No nested positive range detected
+market-routing.js,34,M02 M08 M19,setMarket,0,,No nested positive range detected
+market-routing.js,35,M02 M08 M19,setMarket,0,,No nested positive range detected
+market-routing.js,36,M02 M08 M19,setMarket,0,,No nested positive range detected
+market-routing.js,37,M02 M08 M19,setMarket,0,,No nested positive range detected
+market-routing.js,38,M02 M08 M19,setMarket,0,,No nested positive range detected
+market-routing.js,65,M02 M08 M19,routeContact,0,,No nested positive range detected
+market-routing.js,83,M02 M08 M19,checkRoutes,0,,No nested positive range detected
+market-routing.js,84,M02 M08 M19,checkRoutes,0,,No nested positive range detected
+market-routing.js,85,M02 M08 M19,checkRoutes,0,,No nested positive range detected
+onboarding-ui-v7.js,15,M15 M16,createOnboardingUI > gmailForm,0,,No nested positive range detected
+onboarding-v7.js,42,M15 M16,gmailSetupAction,0,,No nested positive range detected
+operations.js,33,M07 M08 M09,validateRevision,1,2858-2995,Nested positive range
+operations.js,116,M07 M08 M09,TaskBook > revise,1,11576-11587,Nested positive range
+portal.js,38,M02 M19,archiveCountry,0,,No nested positive range detected
+portal.js,39,M02 M19,archiveCountry,0,,No nested positive range detected
+portal.js,155,Shared,parseItems,0,,No nested positive range detected
+portal.js,204,M05,newQuery,1,39186-39225,Nested positive range
+portal.js,235,M05,newQuery,0,,No nested positive range detected
+portal.js,237,M05,newQuery,0,,No nested positive range detected
+portal.js,239,M05,newQuery,1,51479-51668,Nested positive range
+portal.js,245,M06,classifyTicket,0,,No nested positive range detected
+portal.js,246,M06,classifyTicket,0,,No nested positive range detected
+portal.js,247,M06,classifyTicket,0,,No nested positive range detected
+portal.js,248,M06,classifyTicket,0,,No nested positive range detected
+portal.js,249,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,250,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,251,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,252,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,253,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,254,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,255,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,256,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,257,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,258,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,259,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,260,M06,classifyTicket > draw,0,,No nested positive range detected
+portal.js,261,M06,classifyTicket,0,,No nested positive range detected
+portal.js,262,M06,classifyTicket,0,,No nested positive range detected
+portal.js,278,M06,ticketPage,3,64306-64487 64383-64442 64453-64486,Nested positive range
+portal.js,280,M06,ticketPage,0,,No nested positive range detected
+portal.js,281,M06,ticketPage,0,,No nested positive range detected
+portal.js,282,M06,ticketPage,0,,No nested positive range detected
+portal.js,283,M06,ticketPage,0,,No nested positive range detected
+portal.js,284,M06,ticketPage,0,,No nested positive range detected
+portal.js,314,M07,requestService,0,,No nested positive range detected
+portal.js,316,M07,requestService,1,73470-73487,Nested positive range
+portal.js,320,M07,requestService,0,,No nested positive range detected
+portal.js,325,M07,requestService,0,,No nested positive range detected
+portal.js,326,M07,requestService,0,,No nested positive range detected
+portal.js,327,M07,requestService,0,,No nested positive range detected
+portal.js,353,M07,approval,1,83047-83332,Nested positive range
+portal.js,354,M07,approval > owners,23,83347-85362 83805-84100 84100-84103 84317-84757 84404-84416 84404-84423 84416-84423 84440-84460 84440-84509 84460-84509 84468-84498 84468-84509 84498-84509 84585-84756 84719-84755 84793-84805 84835-85360 84968-84980 84968-84987 84980-84987 84996-85013 85075-85097 85097-85117,Nested positive range
+portal.js,355,M07,approval,8,85377-86092 85500-85550 85500-85599 85550-85599 85636-85670 85670-85857 85670-85860 85857-85860,Nested positive range
+portal.js,366,M07,saveDecision,0,,No nested positive range detected
+portal.js,368,M07,saveDecision,0,,No nested positive range detected
+portal.js,369,M07,saveDecision,0,,No nested positive range detected
+portal.js,370,M07,saveDecision,0,,No nested positive range detected
+portal.js,371,M07,saveDecision,0,,No nested positive range detected
+portal.js,373,M07,saveDecision,0,,No nested positive range detected
+portal.js,374,M07,saveDecision,2,88186-88291 88220-88275,Nested positive range
+portal.js,375,M07,saveDecision,0,,No nested positive range detected
+portal.js,376,M07,saveDecision,0,,No nested positive range detected
+portal.js,377,M07,saveDecision,0,,No nested positive range detected
+portal.js,378,M07,saveDecision,0,,No nested positive range detected
+portal.js,379,M07,saveDecision,0,,No nested positive range detected
+portal.js,387,M07,saveDecision,1,89805-89852,Nested positive range
+portal.js,388,M07,saveDecision,0,,No nested positive range detected
+portal.js,389,M07,saveDecision,0,,No nested positive range detected
+portal.js,439,M07 M09,answerWaiver,0,,No nested positive range detected
+portal.js,440,M07 M09,withdrawWaiver,0,,No nested positive range detected
+portal.js,448,M07 M09,syncReturnWork,1,110517-110629,Nested positive range
+portal.js,452,M07 M09,syncReturnWork,1,110893-110960,Nested positive range
+portal.js,453,M07 M09,syncReturnWork,0,,No nested positive range detected
+portal.js,476,M09,finishReceipt,0,,No nested positive range detected
+portal.js,488,M09,reviewReceiptDate,0,,No nested positive range detected
+portal.js,503,M09,receipt,0,,No nested positive range detected
+portal.js,504,M09,receipt,0,,No nested positive range detected
+portal.js,505,M09,receipt,0,,No nested positive range detected
+portal.js,506,M09,receipt,0,,No nested positive range detected
+portal.js,507,M09,receipt,0,,No nested positive range detected
+portal.js,508,M09,receipt,0,,No nested positive range detected
+portal.js,612,M09,refundAnswer,0,,No nested positive range detected
+portal.js,613,M09,refundAnswer,0,,No nested positive range detected
+portal.js,614,M09,refundAnswer,0,,No nested positive range detected
+portal.js,651,M12,ranking,0,,No nested positive range detected
+portal.js,652,M12,rate,0,,No nested positive range detected
+portal.js,709,M06,statusChange,0,,No nested positive range detected
+portal.js,713,M06,statusChange,0,,No nested positive range detected
+portal.js,718,M06,statusChange,0,,No nested positive range detected
+portal.js,719,M06,statusChange,0,,No nested positive range detected
+portal.js,720,M06,statusChange,0,,No nested positive range detected
+portal.js,721,M06,statusChange,0,,No nested positive range detected
+portal.js,739,Shared,help,0,,No nested positive range detected
+portal.js,761,M09,action > case refund-credit | action > case refund-source | action > case refund-new | action > case refund-decide | action > case refund-answer | action > case refund-revise | action > case refund-attempt-new | action > case refund-attempt-result,15,197290-197337 197290-197472 197337-197384 197337-197424 197337-197472 197384-197424 197384-197472 197424-197472 197518-197614 197518-197666 197518-197768 197564-197577 197614-197666 197614-197768 197666-197768,Nested positive range
+portal.js,762,Shared,action > case close | action > case menu | action > case search-close,1,197771-197799,Nested positive range
+portal.js,763,Shared,action > case reset | action > case reset-confirm | action > case help,0,,No nested positive range detected
+portal.js,764,M01 M04 M06 M07 M08 M09 M12 M14 M22,action > case dashboard | action > case customers | action > case tickets | action > case requests | action > case tasks | action > case logistics | action > case insights | action > case exports | action > case users,0,,No nested positive range detected
+portal.js,766,M04 M05,action > case new | action > case new-customer | action > case customer-add,0,,No nested positive range detected
+portal.js,767,M01 M06,action > case work-tab | action > case tab | action > case clear-filters | action > case prev-page | action > case next-page,4,198646-198686 198686-198721 198721-198779 198823-198867,Nested positive range
+portal.js,772,M06,action > case contact-flag | action > case contact-reviewed | action > case contact-escalation | action > case contact-courtesy,5,199159-199183 199159-199269 199183-199209 199183-199269 199209-199269,Nested positive range
+portal.js,775,M06,action > case classify-ticket,0,,No nested positive range detected
+portal.js,776,M06,action > case assign | action > case copy-update,1,200420-200459,Nested positive range
+portal.js,777,M06 M07,action > case status | action > case service | action > case requests-ticket | action > case approval | action > case approval-next | action > case approval-back | action > case decision-save | action > case revise,10,200785-200824 200785-200866 200824-200866 200921-200958 200921-201002 200958-201002 201046-201092 201046-201182 201092-201182 201130-201143,Nested positive range
+portal.js,778,M07 M09,action > case answer-request | action > case cancellation | action > case rma | action > case return | action > case waiver-request | action > case waiver | action > case waiver-answer | action > case waiver-withdraw | action > case date-check | action > case receipt | action > case return-follow | action > case dispatch | action > case refund | action > case dispute | action > case dispute-new,19,201185-201233 201233-201278 201233-201313 201278-201313 201278-201350 201278-201437 201313-201350 201350-201398 201350-201437 201533-201581 201533-201616 201581-201616 201581-201662 201616-201662 201662-201699 201699-201732 201732-201767 201732-201809 201767-201809,Nested positive range
+portal.js,791,M20,action > case category-add-main | action > case category-add-child | action > case category-edit | action > case category-delete,5,205955-206018 206018-206088 206074-206080 206088-206136 206136-206186,Nested positive range
+portal.js,794,M21,action > case product-add | action > case product-edit | action > case product-delete,3,207274-207316 207274-207362 207362-207462,Nested positive range
+portal.js,796,M12,action > case date-range | action > case rank,1,208040-208080,Nested positive range
+portal.js,797,M14,action > case copy-csv,0,,No nested positive range detected
+portal.js,799,M20 M21,action > case masters-categories | action > case masters-products,0,,No nested positive range detected
+portal.js,800,M19,action > case market-route,0,,No nested positive range detected
+portal.js,802,M22,action > case user-add | action > case user-edit | action > case role-add | action > case role-edit,7,209388-209422 209388-209460 209388-209494 209422-209460 209460-209494 209460-209532 209494-209532,Nested positive range
+portal.js,804,M04,action > case correction | action > case correction-review | action > case merge | action > case merge-separate,3,210367-210462 210408-210462 210462-210499,Nested positive range
+portal.js,815,M07,action > case journey-approval,0,,No nested positive range detected
+portal.js,816,M09,action > case journey-return,0,,No nested positive range detected
+portal.js,817,M09,action > case journey-refund,0,,No nested positive range detected
+portal.js,818,M22,action > case journey-admin,0,,No nested positive range detected
+portal.js,859,M08,addFollowup,0,,No nested positive range detected
+portal.js,879,M01,operationAction > case open-team,0,,No nested positive range detected
+portal.js,880,M01,operationAction > case dashboard-all,0,,No nested positive range detected
+portal.js,882,M08,operationAction > case task-prev | operationAction > case task-next,0,,No nested positive range detected
+portal.js,883,M08,operationAction > case task-complete | operationAction > case task-open | operationAction > case task-edit | operationAction > case task-add | operationAction > case task-source,4,236543-236631 236592-236631 236592-236668 236707-236752,Nested positive range
+portal.js,884,M08 M12,operationAction > case tasks-export | operationAction > case report-export,2,236755-237018 237018-237171,Nested positive range
+portal.js,888,Shared,operationAction > case copy-value,0,,No nested positive range detected
+portal.js,889,Shared,operationAction,0,,No nested positive range detected
+portal.js,931,Shared,(module),0,,No nested positive range detected
+portal.js,932,Shared,(module),0,,No nested positive range detected
+portal.js,933,Shared,(module),0,,No nested positive range detected
+question-analytics.js,96,M05 M06 M12 M14,questionMatches,1,5881-5900,Nested positive range
+question-editor.js,178,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,179,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,180,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,181,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,182,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,201,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,210,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,212,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,213,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,214,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,215,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,216,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,229,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,230,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,231,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,232,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,233,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,234,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,236,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,237,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,258,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,259,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,260,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,261,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,262,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,263,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,264,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,265,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,266,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,267,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-editor.js,268,M02 M03 M05 M06,createQuestionEditor,0,,No nested positive range detected
+question-insights.js,10,M12 M14,refreshCategoryScope,1,778-792,Nested positive range
+question-insights.js,21,M12 M14,applyPending,0,,No nested positive range detected
+question-insights.js,23,M12 M14,applyPending,0,,No nested positive range detected
+question-insights.js,210,M12 M14,renderQuestionInsights,0,,No nested positive range detected
+question-insights.js,211,M12 M14,renderQuestionInsights,0,,No nested positive range detected
+question-insights.js,212,M12 M14,renderQuestionInsights,0,,No nested positive range detected
+question-suggestions.js,100,M02 M05 M06,questionReview,1,6407-6431,Nested positive range
+question-suggestions.js,101,M02 M05 M06,questionReview,0,,No nested positive range detected
+question-suggestions.js,102,M02 M05 M06,questionReview,1,6613-6865,Nested positive range
+question-suggestions.js,103,M02 M05 M06,questionReview,0,,No nested positive range detected
+question-workspace.js,66,M02 M03 M05 M06,questionWorkspace > openQuestions,2,6785-6897 6867-6871,Nested positive range
+question-workspace.js,67,M02 M03 M05 M06,questionWorkspace > openQuestions,0,,No nested positive range detected
+question-workspace.js,69,M02 M03 M05 M06,questionWorkspace > openQuestions,0,,No nested positive range detected
+questions.js,105,M02 M03 M05 M06,questionAnswered,0,,No nested positive range detected
+questions.js,112,M02 M03 M05 M06,questionRevised,0,,No nested positive range detected
+questions.js,113,M02 M03 M05 M06,questionRevised,0,,No nested positive range detected
+questions.js,114,M02 M03 M05 M06,questionRevised,1,7425-7442,Nested positive range
+replacements.js,21,M06 M07 M09,validateReplacementScope,0,,No nested positive range detected
+replacements.js,23,M06 M07 M09,validateReplacementScope,0,,No nested positive range detected
+replacements.js,29,M06 M07 M09,validateReplacementScope,1,2732-2826,Nested positive range
+replacements.js,62,M06 M07 M09,dispatchIssue,1,5223-5302,Nested positive range
+replacements.js,63,M06 M07 M09,dispatchIssue,0,,No nested positive range detected
+replacements.js,64,M06 M07 M09,dispatchIssue,1,5378-5442,Nested positive range
+replacements.js,65,M06 M07 M09,dispatchIssue,1,5460-5552,Nested positive range
+replacements.js,67,M06 M07 M09,dispatchIssue,1,5615-5691,Nested positive range
+replacements.js,68,M06 M07 M09,dispatchIssue,0,,No nested positive range detected
+replacements.js,69,M06 M07 M09,dispatchIssue,1,5789-5828,Nested positive range
+replacements.js,89,M06 M07 M09,remedyIssue,1,7464-7485,Nested positive range
+replacements.js,90,M06 M07 M09,remedyIssue,0,,No nested positive range detected
+replacements.js,96,M06 M07 M09,remedyIssue,1,8008-8196,Nested positive range
+replacements.js,107,M06 M07 M09,resolutionIssue,1,8980-8999,Nested positive range
+replacements.js,108,M06 M07 M09,resolutionIssue,1,9063-9080,Nested positive range
+replacements.js,109,M06 M07 M09,resolutionIssue,1,9148-9168,Nested positive range
+replacements.js,110,M06 M07 M09,resolutionIssue,1,9235-9255,Nested positive range
+replacements.js,111,M06 M07 M09,resolutionIssue,3,9277-9317 9295-9317 9319-9416,Nested positive range
+replacements.js,112,M06 M07 M09,resolutionIssue,1,9477-9496,Nested positive range
+replacements.js,114,M06 M07 M09,resolutionIssue,5,9571-9633 9591-9614 9591-9633 9614-9633 9635-9700,Nested positive range
+replacements.js,117,M06 M07 M09,resolutionIssue,2,10068-10079 10081-10153,Nested positive range
+replacements.js,118,M06 M07 M09,resolutionIssue,6,10173-10281 10217-10240 10217-10281 10240-10281 10261-10280 10283-10358,Nested positive range
+replacements.js,119,M06 M07 M09,resolutionIssue,2,10379-10433 10435-10544,Nested positive range
+reviews-v7.js,102,M06 M10,dispatchIssue,1,8571-8590,Nested positive range
+reviews-v7.js,104,M06 M10,dispatchIssue,1,8655-8676,Nested positive range
+reviews-v7.js,162,M06 M10,basics,1,13491-13614,Nested positive range
+reviews-v7.js,167,M06 M10,basics,1,14046-14068,Nested positive range
+reviews-v7.js,207,M06 M10,queueReview,1,19445-19534,Nested positive range
+reviews-v7.js,209,M06 M10,queueReview,1,19674-19739,Nested positive range
+rma-waivers.js,136,M07 M08 M09,recordReturnReceipt,1,13741-13860,Nested positive range
+rma-waivers.js,149,M07 M08 M09,returnWaiverIssue,4,15098-15194 15122-15193 15146-15193 15196-15288,Nested positive range
+rma-waivers.js,150,M07 M08 M09,returnWaiverIssue,2,15307-15333 15335-15427,Nested positive range
+shopify-v7.js,40,M02 M04 M05 M06 M09 M10 M15,verifiedShopifyContext,1,3131-3272,Nested positive range
+shopify-v7.js,97,M02 M04 M05 M06 M09 M10 M15,searchShopify,0,,No nested positive range detected
+shopify-v7.js,154,M02 M04 M05 M06 M09 M10 M15,linkShopifyOrder,0,,No nested positive range detected
+shopify-v7.js,171,M02 M04 M05 M06 M09 M10 M15,refreshShopify,0,,No nested positive range detected
+shopify-v7.js,180,M02 M04 M05 M06 M09 M10 M15,refreshShopify,0,,No nested positive range detected
+v7-ui.js,83,M02 M04 M05 M06 M10 M15 M18,createV7UI > topicForm,0,,No nested positive range detected
+v7-ui.js,99,M02 M04 M05 M06 M10 M15 M18,createV7UI > outcomeForm,0,,No nested positive range detected
+v7-ui.js,100,M02 M04 M05 M06 M10 M15 M18,createV7UI > outcomeForm,0,,No nested positive range detected
+v7-ui.js,101,M02 M04 M05 M06 M10 M15 M18,createV7UI > outcomeForm,0,,No nested positive range detected
+v7-ui.js,102,M02 M04 M05 M06 M10 M15 M18,createV7UI > outcomeForm,0,,No nested positive range detected
+v7-ui.js,128,M02 M04 M05 M06 M10 M15 M18,createV7UI > conversation,2,24191-24259 24216-24244,Nested positive range
+v7-ui.js,134,M02 M04 M05 M06 M10 M15 M18,createV7UI > conversation,0,,No nested positive range detected
+v7-ui.js,135,M02 M04 M05 M06 M10 M15 M18,createV7UI > conversation,1,24524-24661,Nested positive range
+v7-ui.js,136,M02 M04 M05 M06 M10 M15 M18,createV7UI > conversation,0,,No nested positive range detected
+v7-ui.js,137,M02 M04 M05 M06 M10 M15 M18,createV7UI > conversation,0,,No nested positive range detected
+v7-ui.js,138,M02 M04 M05 M06 M10 M15 M18,createV7UI > conversation,0,,No nested positive range detected
+v7-ui.js,143,M02 M04 M05 M06 M10 M15 M18,createV7UI > conversation,0,,No nested positive range detected
+v7-ui.js,144,M02 M04 M05 M06 M10 M15 M18,createV7UI > conversation,5,25382-25461 25461-25471 25706-25726 25726-25729 25793-25850,Nested positive range
+v7-ui.js,187,M02 M04 M05 M06 M10 M15 M18,createV7UI > classify,0,,No nested positive range detected
+v7-ui.js,199,M02 M04 M05 M06 M10 M15 M18,createV7UI > orderDetail,0,,No nested positive range detected
+v7-ui.js,255,M02 M04 M05 M06 M10 M15 M18,createV7UI > reviewSummary,1,46912-46973,Nested positive range
+v7-ui.js,266,M02 M04 M05 M06 M10 M15 M18,createV7UI > setup,0,,No nested positive range detected
+v7-ui.js,267,M02 M04 M05 M06 M10 M15 M18,createV7UI > setup,0,,No nested positive range detected
+v7-ui.js,279,M02 M04 M05 M06 M10 M15 M18,createV7UI > action > case v7-flag-concern | createV7UI > action > case v7-review-concern | createV7UI > action > case v7-outside-answer | createV7UI > action > case v7-courtesy,4,63611-63634 63634-63659 63659-63684 63684-63731,Nested positive range
+v7-ui.js,296,M02 M04 M05 M06 M10 M15 M18,createV7UI > action > case v7-reply-result,0,,No nested positive range detected
+v7-ui.js,305,M02 M04 M05 M06 M10 M15 M18,createV7UI > action > case v7-shop-limited | createV7UI > action > case v7-shop-all,4,66074-66097 66097-66224 66169-66187 66187-66201,Nested positive range
+v7-ui.js,307,M02 M04 M05 M06 M10 M15 M18,createV7UI > action > case v7-review-cancel,0,,No nested positive range detected
+v7-ui.js,308,M02 M04 M05 M06 M10 M15 M18,createV7UI > action > case v7-setup,0,,No nested positive range detected
+workflow-access.js,46,M06 M07 M08 M09 M22 M24,taskOwnerEligible,1,2640-2663,Nested positive range
+workflow-access.js,47,M06 M07 M08 M09 M22 M24,taskOwnerEligible,2,2706-2805 2772-2795,Nested positive range
+workflow-access.js,48,M06 M07 M08 M09 M22 M24,taskOwnerEligible,0,,No nested positive range detected
+workflow-access.js,49,M06 M07 M08 M09 M22 M24,taskOwnerEligible,0,,No nested positive range detected
+workflow-access.js,50,M06 M07 M08 M09 M22 M24,taskOwnerEligible,1,2886-2909,Nested positive range
+workflow-access.js,51,M06 M07 M08 M09 M22 M24,taskOwnerEligible,1,3050-3105,Nested positive range
+workflow-access.js,52,M06 M07 M08 M09 M22 M24,taskOwnerEligible,0,,No nested positive range detected
+workflow-access.js,54,M06 M07 M08 M09 M22 M24,taskOwnerEligible,0,,No nested positive range detected
+workflow-access.js,59,M06 M07 M08 M09 M22 M24,taskOwnerEligible,1,3943-3981,Nested positive range
+workflow-access.js,84,M06 M07 M08 M09 M22 M24,validateTicketStatus,1,6100-6172,Nested positive range
+workflow-access.js,92,M06 M07 M08 M09 M22 M24,reopenTicket,0,,No nested positive range detected
+workflow-access.js,93,M06 M07 M08 M09 M22 M24,reopenTicket,0,,No nested positive range detected
+workflow-access.js,94,M06 M07 M08 M09 M22 M24,reopenTicket,0,,No nested positive range detected

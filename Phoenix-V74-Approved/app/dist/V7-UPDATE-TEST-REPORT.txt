@@ -1,0 +1,30 @@
+SUPPORT DESK V7 - CORRECTION RELEASE
+Phoenix Gravity Water Filters | 12 December 2026 (IST)
+DEMO ONLY - existing interface and manager approvals retained.
+
+CORRECTED SCOPE
+- Stable verified Shopify source-order identity and currency for financial work.
+- Current country/warehouse/role checks at consequential submissions.
+- Archived master choices, stable category/channel history and controlled intake.
+- Current customer concerns in AI safety handoff; accurate reply attribution.
+- Review preferences, French review copy and verified-purchase freshness.
+- Single mapped caller, cancellation, atomic call outcomes and explicit follow-up handover.
+- Complete linked evidence in CSV/allowlisted JSON; test-ticket exclusion.
+- Saved-file parity corrections retain remedy confirmations, notice occurrence
+  times, service item lines, provisional identity and provider deadline history.
+
+VERIFICATION
+460 automated regressions pass (zero failures or skipped cases).
+Independent module, role and scenario retests accompany this release.
+Actual browser download files and final per-case results are supplied in the
+12 December 2026 final report/evidence package. Use that report for sign-off.
+Earlier dated test documents are superseded for this correction release.
+
+BOUNDARIES
+Synthetic records reset on refresh; no real email, calls, AI or reviews.
+No live provider credentials, payments or infrastructure are connected.
+Role switching and same-tab version checks demonstrate intended behavior;
+production authentication, persistence and concurrent-user enforcement remain
+server-side development requirements. This is not a production backup.
+Same-thread topic splitting, scheduled review sending, and operational
+campaign/store management beyond their reference lists remain out of scope.

@@ -1,0 +1,25 @@
+PASS S01 return first, release only after inspection, remedy and closure
+PASS S02 dispatch first, customer confirms before return, closure still blocked pending receipt
+PASS S03 no return needs exception assent and shipment, information round trip and closure
+PASS S04 partial receipt, waiver, manager assent, customer notice, dispatch and closure
+PASS S05 approved cancellation before dispatch, contradictory outcome blocked, notice and closure
+PASS S06 cancellation too late, separate return, verify cancellation fallback and close
+PASS S07 protected correction must trigger fresh order-specific verification of a pending service request
+PASS S08 return revision reduces expected quantity to received balance, closure must not leave release task
+PASS S09 customer claims shipment, carrier delivery alone cannot settle receipt
+PASS S10 rejected request still needs notice, then closure
+PASS S11 actor hand-off should not permit another CS agent to request a new service silently
+PASS S12 double check damaged dispatch after return waiver and late warehouse receipt
+PASS S13 RMA receipt should not be dated before ticket and order issue existed
+PASS S14 a blank reason should not submit a service approval request
+PASS S15 whitespace order cannot substitute for a verified order on a no-return shipment
+PASS S16 rejected revision should preserve prior approved return duties and tracking
+PASS S17 verified parcel match keeps quantities separate and return pending until physical scan
+PASS S18 no-return approvals denied to non-manager CS, logistics, and finance
+PASS S19 completed cancellation outcome should not disappear with a rejected revision
+PASS S20 prevented dispatch after role change and accurate waiver history on no-return
+PASS S21 informational delivery outcome distinction, failure can coexist with a sent attempt
+PASS S22 unreceived items and late waiver keep each other independent, denied waiver information preserved
+PASS S23 explicit pending waiver approval cannot be reused after changed physical receipt
+PASS S24 overlapping rejected returns expose unambiguous request-specific customer follow-ups
+PASS S25 one of two waivers must be identified to send the correct customer notice

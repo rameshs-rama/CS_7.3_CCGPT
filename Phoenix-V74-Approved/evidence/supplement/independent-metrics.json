@@ -1,0 +1,460 @@
+{
+  "info": {
+    "fixture": {
+      "tickets": 1440,
+      "questions": 2838,
+      "nonTestTickets": 1409,
+      "nonTestQuestions": 2770
+    },
+    "groups": 89,
+    "comparisons": 9870,
+    "exceptions": 0
+  },
+  "out": [
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"country\":\"United Kingdom\"}",
+      "checks": 52,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"country\":\"United Kingdom\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"country\":\"France\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"country\":\"France\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"country\":\"United States\"}",
+      "checks": 52,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"country\":\"United States\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"channel\":\"Call\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"channel\":\"Call\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"channel\":\"Email\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"channel\":\"Email\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"productId\":\"P1\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"productId\":\"P1\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"productId\":\"P2\",\"country\":\"France\"}",
+      "checks": 51,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"productId\":\"P2\",\"country\":\"France\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"queryTypeId\":\"C\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"queryTypeId\":\"C\"}",
+      "checks": 119,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"queryTypeId\":\"E\",\"channel\":\"Email\"}",
+      "checks": 24,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"queryTypeId\":\"E\",\"channel\":\"Email\"}",
+      "checks": 119,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"country\":\"Canada\"}",
+      "checks": 24,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-23\",\"to\":\"2026-12-23\",\"country\":\"Canada\"}",
+      "checks": 29,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"country\":\"United Kingdom\"}",
+      "checks": 52,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"country\":\"United Kingdom\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"country\":\"France\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"country\":\"France\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"country\":\"United States\"}",
+      "checks": 52,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"country\":\"United States\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"channel\":\"Call\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"channel\":\"Call\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"channel\":\"Email\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"channel\":\"Email\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"productId\":\"P1\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"productId\":\"P1\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"productId\":\"P2\",\"country\":\"France\"}",
+      "checks": 51,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"productId\":\"P2\",\"country\":\"France\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"queryTypeId\":\"C\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"queryTypeId\":\"C\"}",
+      "checks": 119,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"queryTypeId\":\"E\",\"channel\":\"Email\"}",
+      "checks": 24,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"queryTypeId\":\"E\",\"channel\":\"Email\"}",
+      "checks": 119,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"country\":\"Canada\"}",
+      "checks": 24,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-12-17\",\"to\":\"2026-12-23\",\"country\":\"Canada\"}",
+      "checks": 29,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"country\":\"United Kingdom\"}",
+      "checks": 52,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"country\":\"United Kingdom\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"country\":\"France\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"country\":\"France\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"country\":\"United States\"}",
+      "checks": 52,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"country\":\"United States\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"channel\":\"Call\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"channel\":\"Call\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"channel\":\"Email\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"channel\":\"Email\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"productId\":\"P1\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"productId\":\"P1\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"productId\":\"P2\",\"country\":\"France\"}",
+      "checks": 51,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"productId\":\"P2\",\"country\":\"France\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"queryTypeId\":\"C\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"queryTypeId\":\"C\"}",
+      "checks": 119,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"queryTypeId\":\"E\",\"channel\":\"Email\"}",
+      "checks": 24,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"queryTypeId\":\"E\",\"channel\":\"Email\"}",
+      "checks": 119,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"country\":\"Canada\"}",
+      "checks": 24,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-11-24\",\"to\":\"2026-12-23\",\"country\":\"Canada\"}",
+      "checks": 29,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"country\":\"United Kingdom\"}",
+      "checks": 52,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"country\":\"United Kingdom\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"country\":\"France\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"country\":\"France\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"country\":\"United States\"}",
+      "checks": 52,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"country\":\"United States\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"channel\":\"Call\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"channel\":\"Call\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"channel\":\"Email\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"channel\":\"Email\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"productId\":\"P1\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"productId\":\"P1\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"productId\":\"P2\",\"country\":\"France\"}",
+      "checks": 51,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"productId\":\"P2\",\"country\":\"France\"}",
+      "checks": 209,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"queryTypeId\":\"C\"}",
+      "checks": 54,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"queryTypeId\":\"C\"}",
+      "checks": 119,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"queryTypeId\":\"E\",\"channel\":\"Email\"}",
+      "checks": 24,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"queryTypeId\":\"E\",\"channel\":\"Email\"}",
+      "checks": 119,
+      "result": "pass"
+    },
+    {
+      "name": "Tickets {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"country\":\"Canada\"}",
+      "checks": 24,
+      "result": "pass"
+    },
+    {
+      "name": "Questions {\"from\":\"2026-10-25\",\"to\":\"2026-12-23\",\"country\":\"Canada\"}",
+      "checks": 29,
+      "result": "pass"
+    },
+    {
+      "name": "IST leap-day and month transitions",
+      "checks": 6,
+      "result": "pass"
+    }
+  ]
+}

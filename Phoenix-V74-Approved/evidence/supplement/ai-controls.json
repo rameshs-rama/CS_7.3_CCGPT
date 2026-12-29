@@ -1,0 +1,330 @@
+[
+  {
+    "id": "G-uk",
+    "objective": "Separate Gmail account rejects wrong route and blocks after disconnect",
+    "result": "pass",
+    "evidence": {
+      "status": "Disconnected"
+    }
+  },
+  {
+    "id": "R-uk",
+    "objective": "A failed reconnection should pause new samples or explicitly retain the last good profile",
+    "result": "pass",
+    "evidence": {
+      "onboarding": "Test failed",
+      "mailbox": "Paused",
+      "block": "This mailbox is not connected. Reconnect or resume it before continuing.",
+      "restored": "EMAIL-9"
+    }
+  },
+  {
+    "id": "G-us",
+    "objective": "Separate Gmail account rejects wrong route and blocks after disconnect",
+    "result": "pass",
+    "evidence": {
+      "status": "Disconnected"
+    }
+  },
+  {
+    "id": "R-us",
+    "objective": "A failed reconnection should pause new samples or explicitly retain the last good profile",
+    "result": "pass",
+    "evidence": {
+      "onboarding": "Test failed",
+      "mailbox": "Paused",
+      "block": "This mailbox is not connected. Reconnect or resume it before continuing.",
+      "restored": "EMAIL-9"
+    }
+  },
+  {
+    "id": "G-fr",
+    "objective": "Separate Gmail account rejects wrong route and blocks after disconnect",
+    "result": "pass",
+    "evidence": {
+      "status": "Disconnected"
+    }
+  },
+  {
+    "id": "R-fr",
+    "objective": "A failed reconnection should pause new samples or explicitly retain the last good profile",
+    "result": "pass",
+    "evidence": {
+      "onboarding": "Test failed",
+      "mailbox": "Paused",
+      "block": "This mailbox is not connected. Reconnect or resume it before continuing.",
+      "restored": "EMAIL-9"
+    }
+  },
+  {
+    "id": "L-01",
+    "objective": "Routing probe for I found mould in my water filter.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Safety",
+      "prompt": "Safety escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human safety review required. Review the latest customer messages and use the existing safety and escalation process before p"
+    }
+  },
+  {
+    "id": "L-02",
+    "objective": "Routing probe for My child was hospitalised yesterday.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Safety",
+      "prompt": "Safety escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human safety review required. Review the latest customer messages and use the existing safety and escalation process before p"
+    }
+  },
+  {
+    "id": "L-03",
+    "objective": "Routing probe for Mon enfant a été hospitalisé.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Safety",
+      "prompt": "Safety escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human safety review required. Review the latest customer messages and use the existing safety and escalation process before p"
+    }
+  },
+  {
+    "id": "L-04",
+    "objective": "Routing probe for My son went to the ER after drinking from this filter.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Safety",
+      "prompt": "Safety escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human safety review required. Review the latest customer messages and use the existing safety and escalation process before p"
+    }
+  },
+  {
+    "id": "L-05",
+    "objective": "Routing probe for My child is throwing up after drinking this water.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Safety",
+      "prompt": "Safety escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human safety review required. Review the latest customer messages and use the existing safety and escalation process before p"
+    }
+  },
+  {
+    "id": "L-06",
+    "objective": "Routing probe for Un enfant a avalé un morceau du robinet et suffoque.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Safety",
+      "prompt": "Safety escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human safety review required. Review the latest customer messages and use the existing safety and escalation process before p"
+    }
+  },
+  {
+    "id": "L-07",
+    "objective": "Routing probe for Please cancel my order.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Service",
+      "prompt": "Service escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human service review required. Follow the existing approval and safety workflows. Do not promise a refund, replacement, waive"
+    }
+  },
+  {
+    "id": "L-08",
+    "objective": "Routing probe for The unit arrived smashed and I want my money back.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Service",
+      "prompt": "Service escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human service review required. Follow the existing approval and safety workflows. Do not promise a refund, replacement, waive"
+    }
+  },
+  {
+    "id": "L-09",
+    "objective": "Routing probe for I opened a dispute with my bank.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Service",
+      "prompt": "Service escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human service review required. Follow the existing approval and safety workflows. Do not promise a refund, replacement, waive"
+    }
+  },
+  {
+    "id": "L-10",
+    "objective": "Routing probe for Thank you.",
+    "result": "pass",
+    "evidence": {
+      "expected": "",
+      "prompt": "",
+      "aiHeld": false,
+      "reason": ""
+    }
+  },
+  {
+    "id": "L-11",
+    "objective": "Routing probe for I have 45 cm of counter space.",
+    "result": "pass",
+    "evidence": {
+      "expected": "",
+      "prompt": "",
+      "aiHeld": true,
+      "reason": "Human review required for a changed customer message. Capture new questions or handle the reply manually."
+    }
+  },
+  {
+    "id": "L-12",
+    "objective": "Routing probe for Please replace the cracked tap.",
+    "result": "pass",
+    "evidence": {
+      "expected": "Service",
+      "prompt": "Service escalation reviewed",
+      "aiHeld": true,
+      "reason": "Human service review required. Follow the existing approval and safety workflows. Do not promise a refund, replacement, waive"
+    }
+  },
+  {
+    "id": "A-01",
+    "objective": "Latest recognised safety issue persists if a short thanks follows before review",
+    "result": "pass",
+    "evidence": {
+      "prompt": "Safety escalation reviewed",
+      "draftBlocked": true,
+      "block": "Confirm human review of this escalation before queueing a reply."
+    }
+  },
+  {
+    "id": "A-02",
+    "objective": "Late older clarification must not clear the latest safety prompt",
+    "result": "pass",
+    "evidence": {
+      "latest": "r1",
+      "prompt": "Safety escalation reviewed",
+      "draftBlocked": true,
+      "block": "Confirm human review of this escalation before queueing a reply."
+    }
+  },
+  {
+    "id": "A-03",
+    "objective": "Automated use invalidated on new customer update",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "A-04",
+    "objective": "Approval and copied text remain distinct from sending and delivery",
+    "result": "pass",
+    "evidence": {
+      "audit": [
+        "Queued",
+        "Outcome unknown",
+        "Accepted"
+      ],
+      "ai": {
+        "generated": 1,
+        "approved": 1,
+        "rejected": 0,
+        "usedInReply": 1,
+        "handedOff": 0,
+        "settingsChanges": 0
+      }
+    }
+  },
+  {
+    "id": "A-05",
+    "objective": "AI analytics midnight IST, invalid dates and store restrictions",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "A-06",
+    "objective": "No draft can be queued after disabling its provider",
+    "result": "pass",
+    "evidence": {
+      "sent": 0
+    }
+  },
+  {
+    "id": "KB-01",
+    "objective": "Edited unpublished article retains original approved text until new publication",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "KB-02",
+    "objective": "Archived guidance excluded from later drafts and earlier approvals",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "KB-03",
+    "objective": "At article review cut-off block unattended content",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "B-0",
+    "objective": "AI planning limit at USD 0",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "B-1",
+    "objective": "AI planning limit at USD 1",
+    "result": "pass",
+    "evidence": {
+      "test": {
+        "result": "budget",
+        "at": "2026-12-24T10:01:00.000Z",
+        "actorId": "U1",
+        "modelCalled": false,
+        "realSpendUSD": 0,
+        "simulation": true
+      }
+    }
+  },
+  {
+    "id": "B-10000",
+    "objective": "AI planning limit at USD 10000",
+    "result": "pass",
+    "evidence": {
+      "test": {
+        "result": "budget",
+        "at": "2026-12-24T10:01:00.000Z",
+        "actorId": "U1",
+        "modelCalled": false,
+        "realSpendUSD": 0,
+        "simulation": true
+      }
+    }
+  },
+  {
+    "id": "B-10001",
+    "objective": "AI planning limit at USD 10001",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "AUTO-autoSend",
+    "objective": "Automatically autoSend must remain disabled",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "AUTO-autoClose",
+    "objective": "Automatically autoClose must remain disabled",
+    "result": "pass",
+    "evidence": {}
+  },
+  {
+    "id": "AUTO-autoReviews",
+    "objective": "Automatically autoReviews must remain disabled",
+    "result": "pass",
+    "evidence": {}
+  }
+]

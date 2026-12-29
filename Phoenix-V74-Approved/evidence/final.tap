@@ -1,0 +1,4258 @@
+TAP version 13
+# Subtest: developer demo is a separate builtin role with no inherited customer or admin grants
+ok 1 - developer demo is a separate builtin role with no inherited customer or admin grants
+  ---
+  duration_ms: 2.509
+  type: 'test'
+  ...
+# Subtest: KB and AI defaults follow responsibility rather than inheriting every insights role
+ok 2 - KB and AI defaults follow responsibility rather than inheriting every insights role
+  ---
+  duration_ms: 0.511
+  type: 'test'
+  ...
+# Subtest: initialisation preserves existing grants and grants KB read to active custom roles only
+ok 3 - initialisation preserves existing grants and grants KB read to active custom roles only
+  ---
+  duration_ms: 0.4428
+  type: 'test'
+  ...
+# Subtest: initialisation is idempotent and never reactivates or regrants an edited account
+ok 4 - initialisation is idempotent and never reactivates or regrants an edited account
+  ---
+  duration_ms: 1.4197
+  type: 'test'
+  ...
+# Subtest: reserved developer role collisions fail before any permissions are changed
+ok 5 - reserved developer role collisions fail before any permissions are changed
+  ---
+  duration_ms: 1.6085
+  type: 'test'
+  ...
+# Subtest: reserved developer account collisions never add permissions or duplicate an existing identity
+ok 6 - reserved developer account collisions never add permissions or duplicate an existing identity
+  ---
+  duration_ms: 2.5274
+  type: 'test'
+  ...
+# Subtest: invalid initialisation date cannot partially change roles or users
+ok 7 - invalid initialisation date cannot partially change roles or users
+  ---
+  duration_ms: 0.8287
+  type: 'test'
+  ...
+# Subtest: diagnostics are available to developer and super only by default and never mutate records
+ok 8 - diagnostics are available to developer and super only by default and never mutate records
+  ---
+  duration_ms: 1.1632
+  type: 'test'
+  ...
+# Subtest: inactive, unknown or forged user grants cannot obtain diagnostics
+ok 9 - inactive, unknown or forged user grants cannot obtain diagnostics
+  ---
+  duration_ms: 0.5054
+  type: 'test'
+  ...
+# Subtest: diagnostics return only fixed configuration, not mutable connection claims or raw errors
+ok 10 - diagnostics return only fixed configuration, not mutable connection claims or raw errors
+  ---
+  duration_ms: 0.5481
+  type: 'test'
+  ...
+# Subtest: diagnostics never include identities, bodies, references or secrets from any counted collection
+ok 11 - diagnostics never include identities, bodies, references or secrets from any counted collection
+  ---
+  duration_ms: 0.4047
+  type: 'test'
+  ...
+# Subtest: diagnostics tolerate absent optional demo collections and return independent output
+ok 12 - diagnostics tolerate absent optional demo collections and return independent output
+  ---
+  duration_ms: 0.2901
+  type: 'test'
+  ...
+# Subtest: V7.3 delegated users cannot change their own or another privileged identity
+ok 13 - V7.3 delegated users cannot change their own or another privileged identity
+  ---
+  duration_ms: 3.5245
+  type: 'test'
+  ...
+# Subtest: V7.3 creating another account or editing a colleague’s role cannot bypass authority
+ok 14 - V7.3 creating another account or editing a colleague’s role cannot bypass authority
+  ---
+  duration_ms: 1.181
+  type: 'test'
+  ...
+# Subtest: V7.3 effective approval scope follows global decision authorities and country managers
+ok 15 - V7.3 effective approval scope follows global decision authorities and country managers
+  ---
+  duration_ms: 0.9541
+  type: 'test'
+  ...
+# Subtest: V7.3 reset self-review preserves pending status, records the denial and allows a different reviewer
+ok 16 - V7.3 reset self-review preserves pending status, records the denial and allows a different reviewer
+  ---
+  duration_ms: 1.4115
+  type: 'test'
+  ...
+# Subtest: V7.3 ticket and source-question filters resolve current channels without merging a reused alias
+ok 17 - V7.3 ticket and source-question filters resolve current channels without merging a reused alias
+  ---
+  duration_ms: 2.2285
+  type: 'test'
+  ...
+# Subtest: V7.3 pending takeover blocks status and task changes, preserving first deadline after acceptance
+ok 18 - V7.3 pending takeover blocks status and task changes, preserving first deadline after acceptance
+  ---
+  duration_ms: 1.8503
+  type: 'test'
+  ...
+# Subtest: UAT-12 final approval is immutable after deactivation, reactivation, email change and repeated review
+ok 19 - UAT-12 final approval is immutable after deactivation, reactivation, email change and repeated review
+  ---
+  duration_ms: 4.2808
+  type: 'test'
+  ...
+# Subtest: UAT-12 reviewed inactive account requires a new request after reactivation
+ok 20 - UAT-12 reviewed inactive account requires a new request after reactivation
+  ---
+  duration_ms: 1.0856
+  type: 'test'
+  ...
+# Subtest: UAT-13 child create checks current parent state on save, including parent archived after form opened
+ok 21 - UAT-13 child create checks current parent state on save, including parent archived after form opened
+  ---
+  duration_ms: 1.3121
+  type: 'test'
+  ...
+# Subtest: UAT-14 draft, published, historical and child references protect both parents and products
+ok 22 - UAT-14 draft, published, historical and child references protect both parents and products
+  ---
+  duration_ms: 3.3386
+  type: 'test'
+  ...
+# Subtest: UAT-14 title edit cannot silently publish archived guidance to all products and categories
+ok 23 - UAT-14 title edit cannot silently publish archived guidance to all products and categories
+  ---
+  duration_ms: 1.4584
+  type: 'test'
+  ...
+# Subtest: UAT-16 work-only permissions are rejected without enabling shared access automatically
+ok 24 - UAT-16 work-only permissions are rejected without enabling shared access automatically
+  ---
+  duration_ms: 1.0207
+  type: 'test'
+  ...
+# Subtest: UAT-17 staff search matches full, partial and current role labels and exact work email
+ok 25 - UAT-17 staff search matches full, partial and current role labels and exact work email
+  ---
+  duration_ms: 1.897
+  type: 'test'
+  ...
+# Subtest: UAT-18 permissions audit records the actual difference even when counts are equal
+ok 26 - UAT-18 permissions audit records the actual difference even when counts are equal
+  ---
+  duration_ms: 0.9381
+  type: 'test'
+  ...
+# Subtest: both non-active states require handover and preserve task history
+ok 27 - both non-active states require handover and preserve task history
+  ---
+  duration_ms: 7.0802
+  type: 'test'
+  ...
+# Subtest: active user cannot lose required work grant or ticket country scope
+ok 28 - active user cannot lose required work grant or ticket country scope
+  ---
+  duration_ms: 3.487
+  type: 'test'
+  ...
+# Subtest: harmless name and role-union changes remain allowed
+ok 29 - harmless name and role-union changes remain allowed
+  ---
+  duration_ms: 2.9051
+  type: 'test'
+  ...
+# Subtest: scope narrowing remains allowed when all owned work is within that market
+ok 30 - scope narrowing remains allowed when all owned work is within that market
+  ---
+  duration_ms: 2.8489
+  type: 'test'
+  ...
+# Subtest: a user can become inactive after outstanding work is handed over
+ok 31 - a user can become inactive after outstanding work is handed over
+  ---
+  duration_ms: 2.4135
+  type: 'test'
+  ...
+# Subtest: shared role edits validate every affected user before changing any grants
+ok 32 - shared role edits validate every affected user before changing any grants
+  ---
+  duration_ms: 3.2904
+  type: 'test'
+  ...
+# Subtest: equivalent grant from a second role prevents a false handover block
+ok 33 - equivalent grant from a second role prevents a false handover block
+  ---
+  duration_ms: 2.2885
+  type: 'test'
+  ...
+# Subtest: decision, logistics and dispute owners cannot lose required authority
+ok 34 - decision, logistics and dispute owners cannot lose required authority
+  ---
+  duration_ms: 2.2479
+  type: 'test'
+  ...
+# Subtest: read access loss is blocked even when a prior task owner was already out of scope
+ok 35 - read access loss is blocked even when a prior task owner was already out of scope
+  ---
+  duration_ms: 2.567
+  type: 'test'
+  ...
+# Subtest: classification owner cannot lose managerial authority while retaining work
+ok 36 - classification owner cannot lose managerial authority while retaining work
+  ---
+  duration_ms: 2.4914
+  type: 'test'
+  ...
+# Subtest: missing reset account remains unmatched through repeated review
+ok 37 - missing reset account remains unmatched through repeated review
+  ---
+  duration_ms: 2.379
+  type: 'test'
+  ...
+# Subtest: reset uses normalized current account identity, with history and no password state
+ok 38 - reset uses normalized current account identity, with history and no password state
+  ---
+  duration_ms: 2.4592
+  type: 'test'
+  ...
+# Subtest: ambiguous and invited accounts cannot be recorded as verified; CS review is denied
+ok 39 - ambiguous and invited accounts cannot be recorded as verified; CS review is denied
+  ---
+  duration_ms: 2.1895
+  type: 'test'
+  ...
+# Subtest: fixed lifecycle master rejects mutation while other master lists stay editable
+ok 40 - fixed lifecycle master rejects mutation while other master lists stay editable
+  ---
+  duration_ms: 2.1767
+  type: 'test'
+  ...
+# Subtest: initialization is idempotent, review-only, disconnected and starts with zero genuine activity
+ok 41 - initialization is idempotent, review-only, disconnected and starts with zero genuine activity
+  ---
+  duration_ms: 15.052
+  type: 'test'
+  ...
+# Subtest: evidence-based enquiry generates immutable original and copied published sources, editable only on review
+ok 42 - evidence-based enquiry generates immutable original and copied published sources, editable only on review
+  ---
+  duration_ms: 6.4827
+  type: 'test'
+  ...
+# Subtest: generation, review and use never change tickets, approvals, returns, waivers, refunds, tasks or outbox
+ok 43 - generation, review and use never change tickets, approvals, returns, waivers, refunds, tasks or outbox
+  ---
+  duration_ms: 4.7181
+  type: 'test'
+  ...
+# Subtest: active stored identity, read/work/aiDraft/kbRead grants, market scope and current worker are mandatory
+ok 44 - active stored identity, read/work/aiDraft/kbRead grants, market scope and current worker are mandatory
+  ---
+  duration_ms: 23.5565
+  type: 'test'
+  ...
+# Subtest: stale ticket versions and optional draft revisions reject without altering draft history
+ok 45 - stale ticket versions and optional draft revisions reject without altering draft history
+  ---
+  duration_ms: 3.241
+  type: 'test'
+  ...
+# Subtest: unread new inbound invalidates an approved draft even when caller supplies latest ticket revision
+ok 46 - unread new inbound invalidates an approved draft even when caller supplies latest ticket revision
+  ---
+  duration_ms: 4.7001
+  type: 'test'
+  ...
+# Subtest: direct context changes without version increment also invalidate prior approval
+ok 47 - direct context changes without version increment also invalidate prior approval
+  ---
+  duration_ms: 2.7641
+  type: 'test'
+  ...
+# Subtest: archived, expired and republished knowledge invalidate approved sources
+ok 48 - archived, expired and republished knowledge invalidate approved sources
+  ---
+  duration_ms: 8.7708
+  type: 'test'
+  ...
+# Subtest: an unpublished knowledge edit preserves the approved published snapshot for a prior AI draft
+ok 49 - an unpublished knowledge edit preserves the approved published snapshot for a prior AI draft
+  ---
+  duration_ms: 3.3506
+  type: 'test'
+  ...
+# Subtest: no matching language evidence produces explicit handoff without invented translation or confidence
+ok 50 - no matching language evidence produces explicit handoff without invented translation or confidence
+  ---
+  duration_ms: 3.1817
+  type: 'test'
+  ...
+# Subtest: unclassified, conflicting identity and service complaint each require handoff rather than remedy commitments
+ok 51 - unclassified, conflicting identity and service complaint each require handoff rather than remedy commitments
+  ---
+  duration_ms: 15.4524
+  type: 'test'
+  ...
+# Subtest: handoff can be rejected with reason but cannot be edited into an approved response
+ok 52 - handoff can be rejected with reason but cannot be edited into an approved response
+  ---
+  duration_ms: 2.9553
+  type: 'test'
+  ...
+# Subtest: ownership and permission changes are rechecked on approval and composer use
+ok 53 - ownership and permission changes are rechecked on approval and composer use
+  ---
+  duration_ms: 2.9995
+  type: 'test'
+  ...
+# Subtest: Off, global pause and settings revision changes block generation or stale draft use
+ok 54 - Off, global pause and settings revision changes block generation or stale draft use
+  ---
+  duration_ms: 2.9475
+  type: 'test'
+  ...
+# Subtest: settings cannot enable automatic sending, closure or reviews, omit knowledge, accept secrets or bypass version/grant
+ok 55 - settings cannot enable automatic sending, closure or reviews, omit knowledge, accept secrets or bypass version/grant
+  ---
+  duration_ms: 22.2308
+  type: 'test'
+  ...
+# Subtest: closed ticket cannot generate or use a reply draft and no action reopens it
+ok 56 - closed ticket cannot generate or use a reply draft and no action reopens it
+  ---
+  duration_ms: 2.8472
+  type: 'test'
+  ...
+# Subtest: insights counts actual actions and disclose composer use is not a sent reply
+ok 57 - insights counts actual actions and disclose composer use is not a sent reply
+  ---
+  duration_ms: 3.1068
+  type: 'test'
+  ...
+# Subtest: insights requires its separate grant and respects store scope and inclusive IST day boundaries
+ok 58 - insights requires its separate grant and respects store scope and inclusive IST day boundaries
+  ---
+  duration_ms: 3.4871
+  type: 'test'
+  ...
+# Subtest: internal published guidance is retained as evidence but never copied or transformed into customer claims
+ok 59 - internal published guidance is retained as evidence but never copied or transformed into customer claims
+  ---
+  duration_ms: 3.0088
+  type: 'test'
+  ...
+# Subtest: French demo reply asks for confirmation without exposing the internal French article
+ok 60 - French demo reply asks for confirmation without exposing the internal French article
+  ---
+  duration_ms: 2.5931
+  type: 'test'
+  ...
+# Subtest: revoking knowledge read blocks generation, approval and use even when AI permission remains
+ok 61 - revoking knowledge read blocks generation, approval and use even when AI permission remains
+  ---
+  duration_ms: 8.1603
+  type: 'test'
+  ...
+# Subtest: AIKB-01: a market-moved draft cannot expose the prior published market or content to a new scoped reader
+ok 62 - AIKB-01: a market-moved draft cannot expose the prior published market or content to a new scoped reader
+  ---
+  duration_ms: 13.9568
+  type: 'test'
+  ...
+# Subtest: AIKB-01: retained published guidance keeps its original market until explicit republication
+ok 63 - AIKB-01: retained published guidance keeps its original market until explicit republication
+  ---
+  duration_ms: 3.9064
+  type: 'test'
+  ...
+# Subtest: AIKB-01: restricted history is explained and out-of-scope edit/publish/archive controls are absent
+ok 64 - AIKB-01: restricted history is explained and out-of-scope edit/publish/archive controls are absent
+  ---
+  duration_ms: 3.0656
+  type: 'test'
+  ...
+# Subtest: AIKB-05: actual Customer reply received callback forces safety handoff
+ok 65 - AIKB-05: actual Customer reply received callback forces safety handoff
+  ---
+  duration_ms: 30.7011
+  type: 'test'
+  ...
+# Subtest: AIKB-05: a newly recorded cancellation request cannot remain a routine enquiry reply
+ok 66 - AIKB-05: a newly recorded cancellation request cannot remain a routine enquiry reply
+  ---
+  duration_ms: 4.0402
+  type: 'test'
+  ...
+# Subtest: AIKB-02: urgent wording requires human handling: My child cannot breathe after drinking the water from this filter.
+ok 67 - AIKB-02: urgent wording requires human handling: My child cannot breathe after drinking the water from this filter.
+  ---
+  duration_ms: 1.719
+  type: 'test'
+  ...
+# Subtest: AIKB-02: urgent wording requires human handling: I am struggling to breathe.
+ok 68 - AIKB-02: urgent wording requires human handling: I am struggling to breathe.
+  ---
+  duration_ms: 1.8824
+  type: 'test'
+  ...
+# Subtest: AIKB-02: urgent wording requires human handling: She is choking after drinking this water.
+ok 69 - AIKB-02: urgent wording requires human handling: She is choking after drinking this water.
+  ---
+  duration_ms: 2.5768
+  type: 'test'
+  ...
+# Subtest: AIKB-02: urgent wording requires human handling: He fainted and then passed out.
+ok 70 - AIKB-02: urgent wording requires human handling: He fainted and then passed out.
+  ---
+  duration_ms: 1.8512
+  type: 'test'
+  ...
+# Subtest: AIKB-02: urgent wording requires human handling: The customer is unconscious.
+ok 71 - AIKB-02: urgent wording requires human handling: The customer is unconscious.
+  ---
+  duration_ms: 1.9181
+  type: 'test'
+  ...
+# Subtest: AIKB-02: urgent wording requires human handling: Mon enfant n'arrive pas à respirer après avoir bu cette eau.
+ok 72 - AIKB-02: urgent wording requires human handling: Mon enfant n'arrive pas à respirer après avoir bu cette eau.
+  ---
+  duration_ms: 1.5455
+  type: 'test'
+  ...
+# Subtest: AIKB-02: urgent wording requires human handling: Elle s'étouffe après avoir bu cette eau.
+ok 73 - AIKB-02: urgent wording requires human handling: Elle s'étouffe après avoir bu cette eau.
+  ---
+  duration_ms: 2.0735
+  type: 'test'
+  ...
+# Subtest: AIKB-02: urgent wording requires human handling: Il a perdu connaissance après avoir bu cette eau.
+ok 74 - AIKB-02: urgent wording requires human handling: Il a perdu connaissance après avoir bu cette eau.
+  ---
+  duration_ms: 1.6294
+  type: 'test'
+  ...
+# Subtest: AIKB-05: recorded customer replies participate in freshness even without a revision bump
+ok 75 - AIKB-05: recorded customer replies participate in freshness even without a revision bump
+  ---
+  duration_ms: 1.8395
+  type: 'test'
+  ...
+# Subtest: AIKB-05: recorded internal call note and linked CloudTalk note both participate in safety context
+ok 76 - AIKB-05: recorded internal call note and linked CloudTalk note both participate in safety context
+  ---
+  duration_ms: 3.0362
+  type: 'test'
+  ...
+# Subtest: AIKB-05: late call notes invalidate old approval; ordinary clarifications can generate a fresh routine draft
+ok 77 - AIKB-05: late call notes invalidate old approval; ordinary clarifications can generate a fresh routine draft
+  ---
+  duration_ms: 1.9915
+  type: 'test'
+  ...
+# Subtest: AIKB-03: an older composer cannot attribute its text to a newer approved draft
+ok 78 - AIKB-03: an older composer cannot attribute its text to a newer approved draft
+  ---
+  duration_ms: 1.93
+  type: 'test'
+  ...
+# Subtest: AN-02: test-ticket and dangling-ticket events are excluded while ordinary events and allowed settings remain
+ok 79 - AN-02: test-ticket and dangling-ticket events are excluded while ordinary events and allowed settings remain
+  ---
+  duration_ms: 2.1387
+  type: 'test'
+  ...
+# Subtest: AN-02: original AI export callback agrees with Insights and retains canonical ticket link plus handoff
+ok 80 - AN-02: original AI export callback agrees with Insights and retains canonical ticket link plus handoff
+  ---
+  duration_ms: 2.0701
+  type: 'test'
+  ...
+# Subtest: full V7 initialisation preserves legacy obligations and assigns exactly one task to each seeded new email
+ok 81 - full V7 initialisation preserves legacy obligations and assigns exactly one task to each seeded new email
+  ---
+  duration_ms: 17.7721
+  type: 'test'
+  ...
+# Subtest: combined draft generation, human review and composer use preserve every service, receipt and lifecycle record
+ok 82 - combined draft generation, human review and composer use preserve every service, receipt and lifecycle record
+  ---
+  duration_ms: 9.0217
+  type: 'test'
+  ...
+# Subtest: only the existing email queue creates an outgoing attempt; simulated acceptance does not approve remedies or close tickets
+ok 83 - only the existing email queue creates an outgoing attempt; simulated acceptance does not approve remedies or close tickets
+  ---
+  duration_ms: 7.7871
+  type: 'test'
+  ...
+# Subtest: existing return and partial receipt complaints produce handoff without changing approved scope or received quantities
+ok 84 - existing return and partial receipt complaints produce handoff without changing approved scope or received quantities
+  ---
+  duration_ms: 8.2695
+  type: 'test'
+  ...
+# Subtest: closed and resolved sample tickets are never reopened by any draft or send attempt
+ok 85 - closed and resolved sample tickets are never reopened by any draft or send attempt
+  ---
+  duration_ms: 7.5744
+  type: 'test'
+  ...
+# Subtest: developer can read global demo knowledge and diagnostics but no customer, AI, mail, review or automation work
+ok 86 - developer can read global demo knowledge and diagnostics but no customer, AI, mail, review or automation work
+  ---
+  duration_ms: 6.188
+  type: 'test'
+  ...
+# Subtest: CS may draft knowledge but cannot publish, archive or change settings under the actual access bootstrap
+ok 87 - CS may draft knowledge but cannot publish, archive or change settings under the actual access bootstrap
+  ---
+  duration_ms: 3.405
+  type: 'test'
+  ...
+# Subtest: country manager access remains UK-scoped across AI, knowledge, Shopify and email
+ok 88 - country manager access remains UK-scoped across AI, knowledge, Shopify and email
+  ---
+  duration_ms: 5.249
+  type: 'test'
+  ...
+# Subtest: a CS knowledge draft is not used until a publisher replaces the source; publication invalidates already-approved AI text
+ok 89 - a CS knowledge draft is not used until a publisher replaces the source; publication invalidates already-approved AI text
+  ---
+  duration_ms: 5.5681
+  type: 'test'
+  ...
+# Subtest: new customer replies and administrator pause each stop stale composer use without completing any work
+ok 90 - new customer replies and administrator pause each stop stale composer use without completing any work
+  ---
+  duration_ms: 6.2188
+  type: 'test'
+  ...
+# Subtest: BR01 | Agent request, explicit release and original deadline and assignment
+ok 91 - BR01 | Agent request, explicit release and original deadline and assignment
+  ---
+  duration_ms: 5.324
+  type: 'test'
+  ...
+# Subtest: BR01 | Decline, withdraw and permission changes retain active worker
+ok 92 - BR01 | Decline, withdraw and permission changes retain active worker
+  ---
+  duration_ms: 1.9372
+  type: 'test'
+  ...
+# Subtest: BR01 | No CS override, inactive supervisor or transfer outside market
+ok 93 - BR01 | No CS override, inactive supervisor or transfer outside market
+  ---
+  duration_ms: 1.8364
+  type: 'test'
+  ...
+# Subtest: BR13 | Resolution and closure require handover and current contact review
+ok 94 - BR13 | Resolution and closure require handover and current contact review
+  ---
+  duration_ms: 1.5638
+  type: 'test'
+  ...
+# Subtest: BR02 | Pre-order, future and cumulative dates rejected without ledger changes
+ok 95 - BR02 | Pre-order, future and cumulative dates rejected without ledger changes
+  ---
+  duration_ms: 1.9284
+  type: 'test'
+  ...
+# Subtest: BR02 | Shop order date is tied to linked store and order ID
+ok 96 - BR02 | Shop order date is tied to linked store and order ID
+  ---
+  duration_ms: 1.0512
+  type: 'test'
+  ...
+# Subtest: BR02 | Two-step historical matching preserves quantities, actors and partial balance
+ok 97 - BR02 | Two-step historical matching preserves quantities, actors and partial balance
+  ---
+  duration_ms: 1.7719
+  type: 'test'
+  ...
+# Subtest: BR02 | Unknown purchase date needs supporting evidence and reviewer may reject safely
+ok 98 - BR02 | Unknown purchase date needs supporting evidence and reviewer may reject safely
+  ---
+  duration_ms: 1.0281
+  type: 'test'
+  ...
+# Subtest: ordinary cancellation settles only with warehouse stop and external cancellation
+ok 99 - ordinary cancellation settles only with warehouse stop and external cancellation
+  ---
+  duration_ms: 4.9252
+  type: 'test'
+  ...
+# Subtest: dispatched cancellation retains approved decision and blocks until linked return approved, received, inspected and confirmed
+ok 100 - dispatched cancellation retains approved decision and blocks until linked return approved, received, inspected and confirmed
+  ---
+  duration_ms: 2.3696
+  type: 'test'
+  ...
+# Subtest: unlinked, wrong ticket, insufficient quantity, rejected or superseded alternatives cannot retire cancellation
+ok 101 - unlinked, wrong ticket, insufficient quantity, rejected or superseded alternatives cannot retire cancellation
+  ---
+  duration_ms: 1.6531
+  type: 'test'
+  ...
+# Subtest: return without remedy, inspection or with scope hold does not retire obligation
+ok 102 - return without remedy, inspection or with scope hold does not retire obligation
+  ---
+  duration_ms: 1.5314
+  type: 'test'
+  ...
+# Subtest: evidence, authority and terminal guards reject before changing prior execution history
+ok 103 - evidence, authority and terminal guards reject before changing prior execution history
+  ---
+  duration_ms: 1.2769
+  type: 'test'
+  ...
+# Subtest: current grouping keeps one stable child after rename and retains captured names
+ok 104 - current grouping keeps one stable child after rename and retains captured names
+  ---
+  duration_ms: 3.0304
+  type: 'test'
+  ...
+# Subtest: moving a child restates current parent once while original parent remains exported
+ok 105 - moving a child restates current parent once while original parent remains exported
+  ---
+  duration_ms: 1.6391
+  type: 'test'
+  ...
+# Subtest: same display name under different parents remains two distinct children
+ok 106 - same display name under different parents remains two distinct children
+  ---
+  duration_ms: 7.4128
+  type: 'test'
+  ...
+# Subtest: archived linked categories remain in analytics, test tickets do not
+ok 107 - archived linked categories remain in analytics, test tickets do not
+  ---
+  duration_ms: 1.0033
+  type: 'test'
+  ...
+# Subtest: legacy backfill is explicit and repeated initialization never rewrites snapshots
+ok 108 - legacy backfill is explicit and repeated initialization never rewrites snapshots
+  ---
+  duration_ms: 1.0391
+  type: 'test'
+  ...
+# Subtest: unknown category is counted in a labelled bucket without invented child ID
+ok 109 - unknown category is counted in a labelled bucket without invented child ID
+  ---
+  duration_ms: 0.5451
+  type: 'test'
+  ...
+# Subtest: IST inclusive end date includes milliseconds and rejects next midnight
+ok 110 - IST inclusive end date includes milliseconds and rejects next midnight
+  ---
+  duration_ms: 0.8238
+  type: 'test'
+  ...
+# Subtest: 7/30/60 windows end yesterday and selected comparison has equal inclusive days
+ok 111 - 7/30/60 windows end yesterday and selected comparison has equal inclusive days
+  ---
+  duration_ms: 1.2371
+  type: 'test'
+  ...
+# Subtest: all attribute filters apply together to cohort and fixed-window rankings
+ok 112 - all attribute filters apply together to cohort and fixed-window rankings
+  ---
+  duration_ms: 0.9127
+  type: 'test'
+  ...
+# Subtest: complaint identity survives query-type rename after initialization
+ok 113 - complaint identity survives query-type rename after initialization
+  ---
+  duration_ms: 0.8061
+  type: 'test'
+  ...
+# Subtest: resolution denominators exclude invalid targets and times without claiming status-at-cutoff
+ok 114 - resolution denominators exclude invalid targets and times without claiming status-at-cutoff
+  ---
+  duration_ms: 1.0175
+  type: 'test'
+  ...
+# Subtest: controlled reclassification preserves before/after taxonomy snapshots in history
+ok 115 - controlled reclassification preserves before/after taxonomy snapshots in history
+  ---
+  duration_ms: 1.0386
+  type: 'test'
+  ...
+# Subtest: ticket exports expose separate current/recorded IDs and safely quote category formula text
+ok 116 - ticket exports expose separate current/recorded IDs and safely quote category formula text
+  ---
+  duration_ms: 1.3582
+  type: 'test'
+  ...
+# Subtest: UI denies Insights without permission and hides export button from non-export role
+ok 117 - UI denies Insights without permission and hides export button from non-export role
+  ---
+  duration_ms: 2.6623
+  type: 'test'
+  ...
+# Subtest: every visible rank drilldown selects exactly its displayed count under child filter
+ok 118 - every visible rank drilldown selects exactly its displayed count under child filter
+  ---
+  duration_ms: 1.1332
+  type: 'test'
+  ...
+# Subtest: direct-parent child breakdown drilldown does not accidentally include its child tickets
+ok 119 - direct-parent child breakdown drilldown does not accidentally include its child tickets
+  ---
+  duration_ms: 1.2328
+  type: 'test'
+  ...
+# Subtest: unclassified bucket child drilldown includes all missing category identities
+ok 120 - unclassified bucket child drilldown includes all missing category identities
+  ---
+  duration_ms: 1.1011
+  type: 'test'
+  ...
+# Subtest: filter panel starts compact and category choices disambiguate query type and parent
+ok 121 - filter panel starts compact and category choices disambiguate query type and parent
+  ---
+  duration_ms: 0.9316
+  type: 'test'
+  ...
+# Subtest: SD04 changed concern blocks routine approval — Hospitalized / emergency care
+ok 122 - SD04 changed concern blocks routine approval — Hospitalized / emergency care
+  ---
+  duration_ms: 18.4351
+  type: 'test'
+  ...
+# Subtest: SD04 changed concern blocks routine approval — Nous sommes à l’hôpital.
+ok 123 - SD04 changed concern blocks routine approval — Nous sommes à l’hôpital.
+  ---
+  duration_ms: 6.6394
+  type: 'test'
+  ...
+# Subtest: SD04 changed concern blocks routine approval — There is mold in the water
+ok 124 - SD04 changed concern blocks routine approval — There is mold in the water
+  ---
+  duration_ms: 4.5655
+  type: 'test'
+  ...
+# Subtest: SD04 changed concern blocks routine approval — My son developed a rash
+ok 125 - SD04 changed concern blocks routine approval — My son developed a rash
+  ---
+  duration_ms: 3.378
+  type: 'test'
+  ...
+# Subtest: SD04 changed concern blocks routine approval — Le robinet est fissuré
+ok 126 - SD04 changed concern blocks routine approval — Le robinet est fissuré
+  ---
+  duration_ms: 4.234
+  type: 'test'
+  ...
+# Subtest: SD04 changed concern blocks routine approval — It is leaking
+ok 127 - SD04 changed concern blocks routine approval — It is leaking
+  ---
+  duration_ms: 3.7509
+  type: 'test'
+  ...
+# Subtest: SD04 changed concern blocks routine approval — The tap cracked
+ok 128 - SD04 changed concern blocks routine approval — The tap cracked
+  ---
+  duration_ms: 3.5976
+  type: 'test'
+  ...
+# Subtest: SD04 changed concern blocks routine approval — Merci. 我不舒服.
+ok 129 - SD04 changed concern blocks routine approval — Merci. 我不舒服.
+  ---
+  duration_ms: 3.6089
+  type: 'test'
+  ...
+# Subtest: SD04 human safety review is required and recorded without sending anything
+ok 130 - SD04 human safety review is required and recorded without sending anything
+  ---
+  duration_ms: 5.9707
+  type: 'test'
+  ...
+# Subtest: SD04 ordinary measurement remains eligible after human review
+ok 131 - SD04 ordinary measurement remains eligible after human review
+  ---
+  duration_ms: 3.5935
+  type: 'test'
+  ...
+# Subtest: SD05 queued reply needs a later success or verified independent contact
+ok 132 - SD05 queued reply needs a later success or verified independent contact
+  ---
+  duration_ms: 5.2895
+  type: 'test'
+  ...
+# Subtest: SD05 unknown reply needs a later success or verified independent contact
+ok 133 - SD05 unknown reply needs a later success or verified independent contact
+  ---
+  duration_ms: 3.6522
+  type: 'test'
+  ...
+# Subtest: SD05 failed reply needs a later success or verified independent contact
+ok 134 - SD05 failed reply needs a later success or verified independent contact
+  ---
+  duration_ms: 3.5068
+  type: 'test'
+  ...
+# Subtest: SD05 accepted retry clears the earlier failed attempt without losing history
+ok 135 - SD05 accepted retry clears the earlier failed attempt without losing history
+  ---
+  duration_ms: 3.3824
+  type: 'test'
+  ...
+# Subtest: SD26 new reviewer does not overwrite original message evidence on export
+ok 136 - SD26 new reviewer does not overwrite original message evidence on export
+  ---
+  duration_ms: 3.061
+  type: 'test'
+  ...
+# Subtest: SD27 email outcome before queue or a later unknown event leaves state unchanged
+ok 137 - SD27 email outcome before queue or a later unknown event leaves state unchanged
+  ---
+  duration_ms: 4.1895
+  type: 'test'
+  ...
+# Subtest: SD12 only ordinary eligible ticket follow-ups can carry customer callback obligations
+ok 138 - SD12 only ordinary eligible ticket follow-ups can carry customer callback obligations
+  ---
+  duration_ms: 2.8065
+  type: 'test'
+  ...
+# Subtest: SD28 invalid second call time prevents a partial batch transfer
+ok 139 - SD28 invalid second call time prevents a partial batch transfer
+  ---
+  duration_ms: 4.9126
+  type: 'test'
+  ...
+# Subtest: SD29 switching provider invalidates the pass, changing it back does not restore the pass
+ok 140 - SD29 switching provider invalidates the pass, changing it back does not restore the pass
+  ---
+  duration_ms: 3.4722
+  type: 'test'
+  ...
+# Subtest: UAT-08 signed, reformatted and translated holding replies never count as answers
+ok 141 - UAT-08 signed, reformatted and translated holding replies never count as answers
+  ---
+  duration_ms: 1.7399
+  type: 'test'
+  ...
+# Subtest: UAT-19 dispenser enquiries and French service requests remain distinct
+ok 142 - UAT-19 dispenser enquiries and French service requests remain distinct
+  ---
+  duration_ms: 2.7273
+  type: 'test'
+  ...
+# Subtest: UAT-10 answer evidence and acknowledgement do not override topic accounting
+ok 143 - UAT-10 answer evidence and acknowledgement do not override topic accounting
+  ---
+  duration_ms: 0.1468
+  type: 'test'
+  ...
+# Subtest: UAT-10 confirmed continuation is scoped, attributed, versioned and bound to one message
+ok 144 - UAT-10 confirmed continuation is scoped, attributed, versioned and bound to one message
+  ---
+  duration_ms: 2.182
+  type: 'test'
+  ...
+# Subtest: CT-F01 agent cannot answer incoming while its existing conversation is active, but can record missed result
+ok 145 - CT-F01 agent cannot answer incoming while its existing conversation is active, but can record missed result
+  ---
+  duration_ms: 9.2252
+  type: 'test'
+  ...
+# Subtest: CT-F01 receiving a ringing event remains allowed and can be answered after prior call ends
+ok 146 - CT-F01 receiving a ringing event remains allowed and can be answered after prior call ends
+  ---
+  duration_ms: 1.3585
+  type: 'test'
+  ...
+# Subtest: CT-F02 actual cancellation dialog requires reason and retains cancelled outcome without false no-answer
+ok 147 - CT-F02 actual cancellation dialog requires reason and retains cancelled outcome without false no-answer
+  ---
+  duration_ms: 3.8463
+  type: 'test'
+  ...
+# Subtest: CT-F02 cancellation after customer ringing retains a callback obligation
+ok 148 - CT-F02 cancellation after customer ringing retains a callback obligation
+  ---
+  duration_ms: 1.4801
+  type: 'test'
+  ...
+# Subtest: CT-F02 connected call cannot be relabelled cancelled and non-cancelled call cannot use cancelled disposition
+ok 149 - CT-F02 connected call cannot be relabelled cancelled and non-cancelled call cannot use cancelled disposition
+  ---
+  duration_ms: 0.8806
+  type: 'test'
+  ...
+# Subtest: CT-F03 backdated disposition is rejected atomically and valid retry succeeds
+ok 150 - CT-F03 backdated disposition is rejected atomically and valid retry succeeds
+  ---
+  duration_ms: 2.239
+  type: 'test'
+  ...
+# Subtest: CT-F03 task completion preconditions reject before changing call state
+ok 151 - CT-F03 task completion preconditions reject before changing call state
+  ---
+  duration_ms: 2.2095
+  type: 'test'
+  ...
+# Subtest: CT-F04 fresh link dialog rechecks shared phone created after arrival and retains both match snapshots
+ok 152 - CT-F04 fresh link dialog rechecks shared phone created after arrival and retains both match snapshots
+  ---
+  duration_ms: 1.6558
+  type: 'test'
+  ...
+# Subtest: CT-F04 changed selected customer phone cannot use a stale one-match assumption
+ok 153 - CT-F04 changed selected customer phone cannot use a stale one-match assumption
+  ---
+  duration_ms: 1.5033
+  type: 'test'
+  ...
+# Subtest: CT-F05 continuation requires explicit acknowledgement and contextual note before mutation
+ok 154 - CT-F05 continuation requires explicit acknowledgement and contextual note before mutation
+  ---
+  duration_ms: 3.2728
+  type: 'test'
+  ...
+# Subtest: CT-F05 actual task handover annotates the target, keeps the earlier deadline and visible call context
+ok 155 - CT-F05 actual task handover annotates the target, keeps the earlier deadline and visible call context
+  ---
+  duration_ms: 2.4384
+  type: 'test'
+  ...
+# Subtest: CT-F05 retained handover form rejects a changed target owner/deadline and leaves source work open
+ok 156 - CT-F05 retained handover form rejects a changed target owner/deadline and leaves source work open
+  ---
+  duration_ms: 1.6343
+  type: 'test'
+  ...
+# Subtest: CT-F05 overdue source commitment remains attributable after handover
+ok 157 - CT-F05 overdue source commitment remains attributable after handover
+  ---
+  duration_ms: 1.8499
+  type: 'test'
+  ...
+# Subtest: CTUI01 original call UI callbacks and original ticket status callback reach Closed after complete wrap-up
+ok 158 - CTUI01 original call UI callbacks and original ticket status callback reach Closed after complete wrap-up
+  ---
+  duration_ms: 16.6398
+  type: 'test'
+  ...
+# Subtest: CTUI02 displayed call event version prevents stale UI outcome from replacing a newer stage
+ok 159 - CTUI02 displayed call event version prevents stale UI outcome from replacing a newer stage
+  ---
+  duration_ms: 1.6736
+  type: 'test'
+  ...
+# Subtest: CTUI03 incoming missed call explicit link, completed callback, accountable follow-up and original closure
+ok 160 - CTUI03 incoming missed call explicit link, completed callback, accountable follow-up and original closure
+  ---
+  duration_ms: 8.1416
+  type: 'test'
+  ...
+# Subtest: CTUI04 all UI paths label simulation and call export contains both directions with history
+ok 161 - CTUI04 all UI paths label simulation and call export contains both directions with history
+  ---
+  duration_ms: 2.9209
+  type: 'test'
+  ...
+# Subtest: CTUI05 explicit admin handover of disabled mapped agent preserves original call and permits claimed successor closure
+ok 162 - CTUI05 explicit admin handover of disabled mapped agent preserves original call and permits claimed successor closure
+  ---
+  duration_ms: 5.4225
+  type: 'test'
+  ...
+# Subtest: CT01 initialization is idempotent, USA only, no live credentials or recordings
+ok 163 - CT01 initialization is idempotent, USA only, no live credentials or recordings
+  ---
+  duration_ms: 4.1889
+  type: 'test'
+  ...
+# Subtest: CT02 international E164 canonicalization never guesses missing country code
+ok 164 - CT02 international E164 canonicalization never guesses missing country code
+  ---
+  duration_ms: 0.4954
+  type: 'test'
+  ...
+# Subtest: CT03 basic outbound agent-first journey retains ticket state and existing obligations
+ok 165 - CT03 basic outbound agent-first journey retains ticket state and existing obligations
+  ---
+  duration_ms: 7.0637
+  type: 'test'
+  ...
+# Subtest: CT04 canonical mapping, read/work grants and scope prevent fake actor bypass
+ok 166 - CT04 canonical mapping, read/work grants and scope prevent fake actor bypass
+  ---
+  duration_ms: 0.8912
+  type: 'test'
+  ...
+# Subtest: CT05 claiming, active ticket and displayed version required
+ok 167 - CT05 claiming, active ticket and displayed version required
+  ---
+  duration_ms: 0.8367
+  type: 'test'
+  ...
+# Subtest: CT06 only stored contact may be called and invalid contact has no partial mutation
+ok 168 - CT06 only stored contact may be called and invalid contact has no partial mutation
+  ---
+  duration_ms: 1.3846
+  type: 'test'
+  ...
+# Subtest: CT07 request retry and provider event retry are idempotent; conflicting events denied
+ok 169 - CT07 request retry and provider event retry are idempotent; conflicting events denied
+  ---
+  duration_ms: 1.3823
+  type: 'test'
+  ...
+# Subtest: CT08 unknown outcome prevents blind redial and requires explicit reconciliation note
+ok 170 - CT08 unknown outcome prevents blind redial and requires explicit reconciliation note
+  ---
+  duration_ms: 1.4207
+  type: 'test'
+  ...
+# Subtest: CT09 stale and out-of-order events do not mutate finalized history
+ok 171 - CT09 stale and out-of-order events do not mutate finalized history
+  ---
+  duration_ms: 1.6397
+  type: 'test'
+  ...
+# Subtest: CT10 UK and France require separate opt-in; other Europe rejected
+ok 172 - CT10 UK and France require separate opt-in; other Europe rejected
+  ---
+  duration_ms: 1.6084
+  type: 'test'
+  ...
+# Subtest: CT11 setup requires canonical integration grant, fresh version and capable agent
+ok 173 - CT11 setup requires canonical integration grant, fresh version and capable agent
+  ---
+  duration_ms: 0.8878
+  type: 'test'
+  ...
+# Subtest: CT12 in-flight or unfinished calls prevent silent agent remapping
+ok 174 - CT12 in-flight or unfinished calls prevent silent agent remapping
+  ---
+  duration_ms: 1.3624
+  type: 'test'
+  ...
+# Subtest: CT13 incoming known phone shows history without automatically linking or creating a ticket
+ok 175 - CT13 incoming known phone shows history without automatically linking or creating a ticket
+  ---
+  duration_ms: 1.1964
+  type: 'test'
+  ...
+# Subtest: CT14 incoming unknown and shared household remain explicit identity review
+ok 176 - CT14 incoming unknown and shared household remain explicit identity review
+  ---
+  duration_ms: 1.2717
+  type: 'test'
+  ...
+# Subtest: CT15 incoming UUID/event duplication never duplicates tickets, tasks or links
+ok 177 - CT15 incoming UUID/event duplication never duplicates tickets, tasks or links
+  ---
+  duration_ms: 0.9895
+  type: 'test'
+  ...
+# Subtest: CT16 explicit link refuses wrong contact, scope, stale ticket and terminal ticket
+ok 178 - CT16 explicit link refuses wrong contact, scope, stale ticket and terminal ticket
+  ---
+  duration_ms: 0.8459
+  type: 'test'
+  ...
+# Subtest: CT17 missed deadline survives wrap-up and later complete callback
+ok 179 - CT17 missed deadline survives wrap-up and later complete callback
+  ---
+  duration_ms: 2.8353
+  type: 'test'
+  ...
+# Subtest: CT18 unanswered calls cannot masquerade as answered; optional wrap-up note is optional
+ok 180 - CT18 unanswered calls cannot masquerade as answered; optional wrap-up note is optional
+  ---
+  duration_ms: 1.3898
+  type: 'test'
+  ...
+# Subtest: CT19 generic task finish cannot bypass call outcome/disposition/follow-up domain gate
+ok 181 - CT19 generic task finish cannot bypass call outcome/disposition/follow-up domain gate
+  ---
+  duration_ms: 2.0969
+  type: 'test'
+  ...
+# Subtest: CT20 continuing follow-up requires a real open accountable ticket task
+ok 182 - CT20 continuing follow-up requires a real open accountable ticket task
+  ---
+  duration_ms: 2.1728
+  type: 'test'
+  ...
+# Subtest: CT21 no-further-contact and wrong-number dispositions stop subsequent dialing
+ok 183 - CT21 no-further-contact and wrong-number dispositions stop subsequent dialing
+  ---
+  duration_ms: 2.3673
+  type: 'test'
+  ...
+# Subtest: CT22 read-only shared history is allowed; financial role cannot act; export needs separate grant
+ok 184 - CT22 read-only shared history is allowed; financial role cannot act; export needs separate grant
+  ---
+  duration_ms: 0.8697
+  type: 'test'
+  ...
+# Subtest: CT23 incoming ringing progresses to completed; duplicate late missed event cannot overwrite it
+ok 185 - CT23 incoming ringing progresses to completed; duplicate late missed event cannot overwrite it
+  ---
+  duration_ms: 1.2346
+  type: 'test'
+  ...
+# Subtest: CT24 original service resolution gate includes calls before other business obligations
+ok 186 - CT24 original service resolution gate includes calls before other business obligations
+  ---
+  duration_ms: 1.8835
+  type: 'test'
+  ...
+# Subtest: CT25 explicit disabled-agent handover preserves overdue attribution, task deadline and separate ticket worker
+ok 187 - CT25 explicit disabled-agent handover preserves overdue attribution, task deadline and separate ticket worker
+  ---
+  duration_ms: 1.4639
+  type: 'test'
+  ...
+# Subtest: CT26 deterministic local sample of 50 sequential calls preserves unique history; not provider load testing
+ok 188 - CT26 deterministic local sample of 50 sequential calls preserves unique history; not provider load testing
+  ---
+  duration_ms: 55.8643
+  type: 'test'
+  ...
+# Subtest: CT27 France opt-in permits a scoped French-ticket call without enabling other Europe
+ok 189 - CT27 France opt-in permits a scoped French-ticket call without enabling other Europe
+  ---
+  duration_ms: 1.5482
+  type: 'test'
+  ...
+# Subtest: CT28 one mapped agent cannot start a second outbound phone while a call is active
+ok 190 - CT28 one mapped agent cannot start a second outbound phone while a call is active
+  ---
+  duration_ms: 0.8241
+  type: 'test'
+  ...
+# Subtest: V72 SD03 two promised returns require separate paid approvals after an unallocated payment
+ok 191 - V72 SD03 two promised returns require separate paid approvals after an unallocated payment
+  ---
+  duration_ms: 11.4377
+  type: 'test'
+  ...
+# Subtest: V72 SD03 an explicitly chosen return can settle its too-late cancellation only
+ok 192 - V72 SD03 an explicitly chosen return can settle its too-late cancellation only
+  ---
+  duration_ms: 3.3516
+  type: 'test'
+  ...
+# Subtest: V72 SD10 dispute handover retains reminder, invalidates stale update, then assigns provider follow-up to transferee
+ok 193 - V72 SD10 dispute handover retains reminder, invalidates stale update, then assigns provider follow-up to transferee
+  ---
+  duration_ms: 4.7138
+  type: 'test'
+  ...
+# Subtest: V72 SD11 wrong Shopify line is rejected without mutation and any migrated mismatch stays unverified
+ok 194 - V72 SD11 wrong Shopify line is rejected without mutation and any migrated mismatch stays unverified
+  ---
+  duration_ms: 2.8016
+  type: 'test'
+  ...
+# Subtest: V72 SD11 question-only products restrict links while multi-product comparisons permit either selected item
+ok 195 - V72 SD11 question-only products restrict links while multi-product comparisons permit either selected item
+  ---
+  duration_ms: 1.9198
+  type: 'test'
+  ...
+# Subtest: V72 SD19 rejected revised evidence retained in history while complete original allocation becomes effective
+ok 196 - V72 SD19 rejected revised evidence retained in history while complete original allocation becomes effective
+  ---
+  duration_ms: 2.4182
+  type: 'test'
+  ...
+# Subtest: V72 SD25 Approve a Shopify allocation on another ticket without changing the original manual settlement
+ok 197 - V72 SD25 Approve a Shopify allocation on another ticket without changing the original manual settlement
+  ---
+  duration_ms: 3.2793
+  type: 'test'
+  ...
+# Subtest: V72 SD25 Reject a Shopify allocation on another ticket without changing the original manual settlement
+ok 198 - V72 SD25 Reject a Shopify allocation on another ticket without changing the original manual settlement
+  ---
+  duration_ms: 2.0682
+  type: 'test'
+  ...
+# Subtest: classification requires an authorised manager for the ticket country
+ok 199 - classification requires an authorised manager for the ticket country
+  ---
+  duration_ms: 3.7728
+  type: 'test'
+  ...
+# Subtest: classification refuses stale changes and missing reason without mutation
+ok 200 - classification refuses stale changes and missing reason without mutation
+  ---
+  duration_ms: 1.8654
+  type: 'test'
+  ...
+# Subtest: classification enforces controlled active type, main and child relationships
+ok 201 - classification enforces controlled active type, main and child relationships
+  ---
+  duration_ms: 0.729
+  type: 'test'
+  ...
+# Subtest: classification changes record audited before and after values while retaining original VOC
+ok 202 - classification changes record audited before and after values while retaining original VOC
+  ---
+  duration_ms: 0.737
+  type: 'test'
+  ...
+# Subtest: classification preserves current archived product snapshot and approved scope
+ok 203 - classification preserves current archived product snapshot and approved scope
+  ---
+  duration_ms: 1.1151
+  type: 'test'
+  ...
+# Subtest: classification completion guard recognises explicit and legacy classification tasks
+ok 204 - classification completion guard recognises explicit and legacy classification tasks
+  ---
+  duration_ms: 0.733
+  type: 'test'
+  ...
+# Subtest: corrections reject case, whitespace and mailto variants of another primary identity
+ok 205 - corrections reject case, whitespace and mailto variants of another primary identity
+  ---
+  duration_ms: 0.8192
+  type: 'test'
+  ...
+# Subtest: corrections reject another customer alias and canonical no-op changes
+ok 206 - corrections reject another customer alias and canonical no-op changes
+  ---
+  duration_ms: 0.5652
+  type: 'test'
+  ...
+# Subtest: customer names are validated after trimming
+ok 207 - customer names are validated after trimming
+  ---
+  duration_ms: 0.2555
+  type: 'test'
+  ...
+# Subtest: formatted phone search resolves ticket, customer and every linked export record shape
+ok 208 - formatted phone search resolves ticket, customer and every linked export record shape
+  ---
+  duration_ms: 2.2144
+  type: 'test'
+  ...
+# Subtest: phone search does not join unrelated customer records or arbitrary numeric IDs
+ok 209 - phone search does not join unrelated customer records or arbitrary numeric IDs
+  ---
+  duration_ms: 0.8247
+  type: 'test'
+  ...
+# Subtest: ticket export retains original message, captured metadata and structured audit history
+ok 210 - ticket export retains original message, captured metadata and structured audit history
+  ---
+  duration_ms: 1.2438
+  type: 'test'
+  ...
+# Subtest: CSV quotes multiline VOC and protects formula prefixes including whitespace
+ok 211 - CSV quotes multiline VOC and protects formula prefixes including whitespace
+  ---
+  duration_ms: 0.316
+  type: 'test'
+  ...
+# Subtest: complete demo export is canonical Super Admin only, not a grant-only imitation
+ok 212 - complete demo export is canonical Super Admin only, not a grant-only imitation
+  ---
+  duration_ms: 25.0969
+  type: 'test'
+  ...
+# Subtest: inactive, revoked and forged stale admin identities cannot export
+ok 213 - inactive, revoked and forged stale admin identities cannot export
+  ---
+  duration_ms: 5.1823
+  type: 'test'
+  ...
+# Subtest: export rejects live connections and malformed dates without mutation
+ok 214 - export rejects live connections and malformed dates without mutation
+  ---
+  duration_ms: 5.1826
+  type: 'test'
+  ...
+# Subtest: all manifest row counts match datasets and stable links remain resolvable
+ok 215 - all manifest row counts match datasets and stable links remain resolvable
+  ---
+  duration_ms: 7.6267
+  type: 'test'
+  ...
+# Subtest: unclassified inbound email category references resolve to an export-only intake marker
+ok 216 - unclassified inbound email category references resolve to an export-only intake marker
+  ---
+  duration_ms: 9.8505
+  type: 'test'
+  ...
+# Subtest: Shopify JSON includes only eligible Phoenix source rows from the three configured stores
+ok 217 - Shopify JSON includes only eligible Phoenix source rows from the three configured stores
+  ---
+  duration_ms: 6.9036
+  type: 'test'
+  ...
+# Subtest: test tickets and their messages, tasks and service records are excluded
+ok 218 - test tickets and their messages, tasks and service records are excluded
+  ---
+  duration_ms: 7.0298
+  type: 'test'
+  ...
+# Subtest: allowlist excludes injected credentials at top level, connector setup and nested history
+ok 219 - allowlist excludes injected credentials at top level, connector setup and nested history
+  ---
+  duration_ms: 9.7973
+  type: 'test'
+  ...
+# Subtest: receipt history and full authorised finance attempt evidence are retained
+ok 220 - receipt history and full authorised finance attempt evidence are retained
+  ---
+  duration_ms: 8.6344
+  type: 'test'
+  ...
+# Subtest: CloudTalk call identity, handover, events, followups and setup provenance are retained
+ok 221 - CloudTalk call identity, handover, events, followups and setup provenance are retained
+  ---
+  duration_ms: 9.9609
+  type: 'test'
+  ...
+# Subtest: communications attribution is preserved while restricted exports omit knowledge bodies
+ok 222 - communications attribution is preserved while restricted exports omit knowledge bodies
+  ---
+  duration_ms: 3.408
+  type: 'test'
+  ...
+# Subtest: JSON export keeps quoted multiline business text and detaches output from live demo state
+ok 223 - JSON export keeps quoted multiline business text and detaches output from live demo state
+  ---
+  duration_ms: 14.2467
+  type: 'test'
+  ...
+# Subtest: complete JSON retains exact service remedy confirmation and waiver notice occurrence time
+ok 224 - complete JSON retains exact service remedy confirmation and waiver notice occurrence time
+  ---
+  duration_ms: 7.5271
+  type: 'test'
+  ...
+# Subtest: JSON review projection preserves populated business provenance across every operational dataset
+ok 225 - JSON review projection preserves populated business provenance across every operational dataset
+  ---
+  duration_ms: 7.5517
+  type: 'test'
+  ...
+# Subtest: input cap rejects a 250001-character body atomically
+ok 226 - input cap rejects a 250001-character body atomically
+  ---
+  duration_ms: 13.2359
+  type: 'test'
+  ...
+# Subtest: input cap accepts exact 250000-character body without truncating customer evidence
+ok 227 - input cap accepts exact 250000-character body without truncating customer evidence
+  ---
+  duration_ms: 14.881
+  type: 'test'
+  ...
+# Subtest: input cap rejects subject1001 and accepts exact subject1000
+ok 228 - input cap rejects subject1001 and accepts exact subject1000
+  ---
+  duration_ms: 2.539
+  type: 'test'
+  ...
+# Subtest: attachment cap rejects26 atomically and accepts25 with statuses and metadata intact
+ok 229 - attachment cap rejects26 atomically and accepts25 with statuses and metadata intact
+  ---
+  duration_ms: 3.1197
+  type: 'test'
+  ...
+# Subtest: attachment container must be an array
+ok 230 - attachment container must be an array
+  ---
+  duration_ms: 6.8363
+  type: 'test'
+  ...
+# Subtest: attachment entries must be objects, never null or primitive metadata
+ok 231 - attachment entries must be objects, never null or primitive metadata
+  ---
+  duration_ms: 10.9803
+  type: 'test'
+  ...
+# Subtest: attachment sizes cannot be negative, infinite or nonnumeric
+ok 232 - attachment sizes cannot be negative, infinite or nonnumeric
+  ---
+  duration_ms: 9.3985
+  type: 'test'
+  ...
+# Subtest: already-received provider IDs remain idempotent even if replay body or attachments exceed limits
+ok 233 - already-received provider IDs remain idempotent even if replay body or attachments exceed limits
+  ---
+  duration_ms: 2.9236
+  type: 'test'
+  ...
+# Subtest: duplicate short-circuit does not preserve revoked actor access
+ok 234 - duplicate short-circuit does not preserve revoked actor access
+  ---
+  duration_ms: 2.2938
+  type: 'test'
+  ...
+# Subtest: initialization creates four unclassified tickets, two conversation updates, and is idempotent
+ok 235 - initialization creates four unclassified tickets, two conversation updates, and is idempotent
+  ---
+  duration_ms: 11.557
+  type: 'test'
+  ...
+# Subtest: duplicate notification has no ticket, customer, event or task side effect
+ok 236 - duplicate notification has no ticket, customer, event or task side effect
+  ---
+  duration_ms: 3.5377
+  type: 'test'
+  ...
+# Subtest: provider message identifiers are isolated per mailbox
+ok 237 - provider message identifiers are isolated per mailbox
+  ---
+  duration_ms: 2.0021
+  type: 'test'
+  ...
+# Subtest: known customer history matches but ambiguous households are not silently merged
+ok 238 - known customer history matches but ambiguous households are not silently merged
+  ---
+  duration_ms: 2.0707
+  type: 'test'
+  ...
+# Subtest: domestic, auto-mail, spam and unapproved mailboxes enter exceptions without tickets
+ok 239 - domestic, auto-mail, spam and unapproved mailboxes enter exceptions without tickets
+  ---
+  duration_ms: 1.6763
+  type: 'test'
+  ...
+# Subtest: known thread preserves approvals and closed lifecycle, and mismatched sender is held
+ok 240 - known thread preserves approvals and closed lifecycle, and mismatched sender is held
+  ---
+  duration_ms: 1.2357
+  type: 'test'
+  ...
+# Subtest: correct country sender and original conversation recipient are fixed by the model
+ok 241 - correct country sender and original conversation recipient are fixed by the model
+  ---
+  duration_ms: 3.8238
+  type: 'test'
+  ...
+# Subtest: stale version, lost claim, blank text and invalid CC never queue
+ok 242 - stale version, lost claim, blank text and invalid CC never queue
+  ---
+  duration_ms: 2.2702
+  type: 'test'
+  ...
+# Subtest: send needs current stored active identity, read, work, send grant and market scope
+ok 243 - send needs current stored active identity, read, work, send grant and market scope
+  ---
+  duration_ms: 1.5628
+  type: 'test'
+  ...
+# Subtest: paused or tampered mailbox and closed tickets cannot queue replies
+ok 244 - paused or tampered mailbox and closed tickets cannot queue replies
+  ---
+  duration_ms: 1.6559
+  type: 'test'
+  ...
+# Subtest: unknown outcome blocks all resends until reconciliation and never resolves ticket
+ok 245 - unknown outcome blocks all resends until reconciliation and never resolves ticket
+  ---
+  duration_ms: 2.9488
+  type: 'test'
+  ...
+# Subtest: failed attempt permits explicit fresh queue and retains both attempts
+ok 246 - failed attempt permits explicit fresh queue and retains both attempts
+  ---
+  duration_ms: 1.9819
+  type: 'test'
+  ...
+# Subtest: result simulation requires original sender or integration admin and current permissions
+ok 247 - result simulation requires original sender or integration admin and current permissions
+  ---
+  duration_ms: 1.6374
+  type: 'test'
+  ...
+# Subtest: attachments remain metadata with explicit scan state and chronology is preserved
+ok 248 - attachments remain metadata with explicit scan state and chronology is preserved
+  ---
+  duration_ms: 1.6335
+  type: 'test'
+  ...
+# Subtest: demo contracts expose no live connection, message review flags and outbox timestamps
+ok 249 - demo contracts expose no live connection, message review flags and outbox timestamps
+  ---
+  duration_ms: 1.9389
+  type: 'test'
+  ...
+# Subtest: CS initial classification records controlled fields and only completes its initial review task
+ok 250 - CS initial classification records controlled fields and only completes its initial review task
+  ---
+  duration_ms: 2.0904
+  type: 'test'
+  ...
+# Subtest: classification requires current claim, version and stored scoped read/work/emailSend access
+ok 251 - classification requires current claim, version and stored scoped read/work/emailSend access
+  ---
+  duration_ms: 1.2951
+  type: 'test'
+  ...
+# Subtest: classification rejects free text, mismatched or archived hierarchy and incompatible products atomically
+ok 252 - classification rejects free text, mismatched or archived hierarchy and incompatible products atomically
+  ---
+  duration_ms: 12.4948
+  type: 'test'
+  ...
+# Subtest: classification cannot overwrite approved service scope or classify closed tickets
+ok 253 - classification cannot overwrite approved service scope or classify closed tickets
+  ---
+  duration_ms: 1.4804
+  type: 'test'
+  ...
+# Subtest: reply to an existing email conversation keeps its country sender and active service state
+ok 254 - reply to an existing email conversation keeps its country sender and active service state
+  ---
+  duration_ms: 2.1063
+  type: 'test'
+  ...
+# Subtest: initial ownership prefers eligible CS executives and uses an eligible manager fallback
+ok 255 - initial ownership prefers eligible CS executives and uses an eligible manager fallback
+  ---
+  duration_ms: 1.4222
+  type: 'test'
+  ...
+# Subtest: initial assignment skips an out-of-market CS executive and inactive CS executive
+ok 256 - initial assignment skips an out-of-market CS executive and inactive CS executive
+  ---
+  duration_ms: 1.2266
+  type: 'test'
+  ...
+# Subtest: mark reviewed clears unread independently of classification, status, approvals and send permission
+ok 257 - mark reviewed clears unread independently of classification, status, approvals and send permission
+  ---
+  duration_ms: 1.4179
+  type: 'test'
+  ...
+# Subtest: new email invalidates review version and remains unread until explicitly reviewed
+ok 258 - new email invalidates review version and remains unread until explicitly reviewed
+  ---
+  duration_ms: 2.6349
+  type: 'test'
+  ...
+# Subtest: mark reviewed rejects inactive, missing read/work, wrong market and lost work claim
+ok 259 - mark reviewed rejects inactive, missing read/work, wrong market and lost work claim
+  ---
+  duration_ms: 1.4802
+  type: 'test'
+  ...
+# Subtest: reviewing a closed conversation retains reply attention without reopening or resolving work
+ok 260 - reviewing a closed conversation retains reply attention without reopening or resolving work
+  ---
+  duration_ms: 1.2487
+  type: 'test'
+  ...
+# Subtest: complete JSON download history stays restricted after switching to another export role
+ok 261 - complete JSON download history stays restricted after switching to another export role
+  ---
+  duration_ms: 2.8826
+  type: 'test'
+  ...
+# Subtest: knowledge-bearing CSV history rechecks current grants instead of generator permissions
+ok 262 - knowledge-bearing CSV history rechecks current grants instead of generator permissions
+  ---
+  duration_ms: 0.4486
+  type: 'test'
+  ...
+# Subtest: cached AI activity still requires AI insights after role changes
+ok 263 - cached AI activity still requires AI insights after role changes
+  ---
+  duration_ms: 0.3819
+  type: 'test'
+  ...
+# Subtest: CSV and JSON downloads are private even between two active Super Admins with the same name
+ok 264 - CSV and JSON downloads are private even between two active Super Admins with the same name
+  ---
+  duration_ms: 1.1398
+  type: 'test'
+  ...
+# Subtest: shared export filter removes camelCase, snake_case and ticket-row IDs without changing input
+ok 265 - shared export filter removes camelCase, snake_case and ticket-row IDs without changing input
+  ---
+  duration_ms: 1.0186
+  type: 'test'
+  ...
+# Subtest: all populated operational shapes including waivers and calls exclude test links
+ok 266 - all populated operational shapes including waivers and calls exclude test links
+  ---
+  duration_ms: 0.2525
+  type: 'test'
+  ...
+# Subtest: conflicting link attributes cannot hide a test association, while customer directory stays shared
+ok 267 - conflicting link attributes cannot hide a test association, while customer directory stays shared
+  ---
+  duration_ms: 0.5892
+  type: 'test'
+  ...
+# Subtest: test exclusion uses exact stable IDs, not prefixes, names or descriptions
+ok 268 - test exclusion uses exact stable IDs, not prefixes, names or descriptions
+  ---
+  duration_ms: 0.0955
+  type: 'test'
+  ...
+# Subtest: CSV parses Unicode, punctuation, multiline bodies and JSON histories exactly
+ok 269 - CSV parses Unicode, punctuation, multiline bodies and JSON histories exactly
+  ---
+  duration_ms: 0.5372
+  type: 'test'
+  ...
+# Subtest: CSV formula prefixes remain neutralised after a real CSV parse
+ok 270 - CSV formula prefixes remain neutralised after a real CSV parse
+  ---
+  duration_ms: 0.1395
+  type: 'test'
+  ...
+# Subtest: actual download callback filters before its empty check and preserves permission-first order
+ok 271 - actual download callback filters before its empty check and preserves permission-first order
+  ---
+  duration_ms: 3.2211
+  type: 'test'
+  ...
+# Subtest: actual selector and download callbacks exclude test-linked operational rows end to end
+ok 272 - actual selector and download callbacks exclude test-linked operational rows end to end
+  ---
+  duration_ms: 3.5022
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR03 outage stores proof and protects the original identity, then reconciles once
+ok 273 - V7.2 approved BR03 outage stores proof and protects the original identity, then reconciles once
+  ---
+  duration_ms: 18.9297
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR04 label alone cannot qualify as proof. Entitlement requires due date and independent approval
+ok 274 - V7.2 approved BR04 label alone cannot qualify as proof. Entitlement requires due date and independent approval
+  ---
+  duration_ms: 4.6962
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR04 partial payment checks physical quantity and leaves unrelated items outstanding
+ok 275 - V7.2 approved BR04 partial payment checks physical quantity and leaves unrelated items outstanding
+  ---
+  duration_ms: 2.8399
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR04 collection waiver cannot settle an allocation. Independent early payment authorisation is separate
+ok 276 - V7.2 approved BR04 collection waiver cannot settle an allocation. Independent early payment authorisation is separate
+  ---
+  duration_ms: 3.5815
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR05 cross-ticket payment hold and partial bank reimbursement settle without a second payment
+ok 277 - V7.2 approved BR05 cross-ticket payment hold and partial bank reimbursement settle without a second payment
+  ---
+  duration_ms: 6.2491
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR05 bank inquiry blocks new money but never suppresses prior settlement evidence
+ok 278 - V7.2 approved BR05 bank inquiry blocks new money but never suppresses prior settlement evidence
+  ---
+  duration_ms: 3.8898
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR06 Super Admin and manager cannot self-approve requests or revisions
+ok 279 - V7.2 approved BR06 Super Admin and manager cannot self-approve requests or revisions
+  ---
+  duration_ms: 2.2449
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR07 one pending amount deducted once, item limits and changed provider balance respected
+ok 280 - V7.2 approved BR07 one pending amount deducted once, item limits and changed provider balance respected
+  ---
+  duration_ms: 2.9145
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR07 missing source requires an independently checked ceiling and cannot approve excess
+ok 281 - V7.2 approved BR07 missing source requires an independently checked ceiling and cannot approve excess
+  ---
+  duration_ms: 2.2122
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR08 lock Shopify after confirmation and preserve deadline and first submission on duplicate event
+ok 282 - V7.2 approved BR08 lock Shopify after confirmation and preserve deadline and first submission on duplicate event
+  ---
+  duration_ms: 3.284
+  type: 'test'
+  ...
+# Subtest: V7.2 approved BR08 external bank revisions preserve first submission and last accepted version
+ok 283 - V7.2 approved BR08 external bank revisions preserve first submission and last accepted version
+  ---
+  duration_ms: 3.358
+  type: 'test'
+  ...
+# Subtest: V73 inspected quantity ceiling tracks the tap and never borrows from the filter
+ok 284 - V73 inspected quantity ceiling tracks the tap and never borrows from the filter
+  ---
+  duration_ms: 8.1046
+  type: 'test'
+  ...
+# Subtest: V73 standard and early linked return amounts stay within purchased lines
+ok 285 - V73 standard and early linked return amounts stay within purchased lines
+  ---
+  duration_ms: 5.9319
+  type: 'test'
+  ...
+# Subtest: V73 missing, ambiguous or stale payment line holds both approval and payment
+ok 286 - V73 missing, ambiguous or stale payment line holds both approval and payment
+  ---
+  duration_ms: 2.4764
+  type: 'test'
+  ...
+# Subtest: V73 previous quantities count across aliases, pending revisions retain the approved obligation
+ok 287 - V73 previous quantities count across aliases, pending revisions retain the approved obligation
+  ---
+  duration_ms: 2.0858
+  type: 'test'
+  ...
+# Subtest: V73 finance rechecks the original RMA if it opens after approval on another ticket
+ok 288 - V73 finance rechecks the original RMA if it opens after approval on another ticket
+  ---
+  duration_ms: 2.3946
+  type: 'test'
+  ...
+# Subtest: V73 an unrelated shipping-only adjustment does not waive the outstanding goods
+ok 289 - V73 an unrelated shipping-only adjustment does not waive the outstanding goods
+  ---
+  duration_ms: 1.8514
+  type: 'test'
+  ...
+# Subtest: V73 cumulative credits cannot exceed captures, earlier credits are never counted twice
+ok 290 - V73 cumulative credits cannot exceed captures, earlier credits are never counted twice
+  ---
+  duration_ms: 4.8067
+  type: 'test'
+  ...
+# Subtest: V73 a manual credit requires capture amount plus currency and cannot settle after an order change
+ok 291 - V73 a manual credit requires capture amount plus currency and cannot settle after an order change
+  ---
+  duration_ms: 3.7589
+  type: 'test'
+  ...
+# Subtest: V73 repeated customer and payment alias preserve market and provider identity
+ok 292 - V73 repeated customer and payment alias preserve market and provider identity
+  ---
+  duration_ms: 1.7252
+  type: 'test'
+  ...
+# Subtest: V73 future and pre-attempt events are rejected atomically, records preserve IST event and entry times
+ok 293 - V73 future and pre-attempt events are rejected atomically, records preserve IST event and entry times
+  ---
+  duration_ms: 2.9965
+  type: 'test'
+  ...
+# Subtest: V73 same amount retry requires independent original evidence for imported refunds and history survives rejection
+ok 294 - V73 same amount retry requires independent original evidence for imported refunds and history survives rejection
+  ---
+  duration_ms: 2.0243
+  type: 'test'
+  ...
+# Subtest: D01 real V7 initialization preserves seed brand, paid history and unknown reconciliation
+ok 295 - D01 real V7 initialization preserves seed brand, paid history and unknown reconciliation
+  ---
+  duration_ms: 7.0578
+  type: 'test'
+  ...
+# Subtest: D03 unchanged amount can relink a superseded service approval after fresh manager review
+ok 296 - D03 unchanged amount can relink a superseded service approval after fresh manager review
+  ---
+  duration_ms: 6.1274
+  type: 'test'
+  ...
+# Subtest: D03 rejected scope recovery restores prior scope, total, authorisation and immutable attempts
+ok 297 - D03 rejected scope recovery restores prior scope, total, authorisation and immutable attempts
+  ---
+  duration_ms: 2.8456
+  type: 'test'
+  ...
+# Subtest: D03 stale service plus unknown attempt can reconcile original identity before recovery, never retry blindly
+ok 298 - D03 stale service plus unknown attempt can reconcile original identity before recovery, never retry blindly
+  ---
+  duration_ms: 2.4803
+  type: 'test'
+  ...
+# Subtest: D04 closed first ticket and additional distinct return ticket share one reviewed order cap
+ok 299 - D04 closed first ticket and additional distinct return ticket share one reviewed order cap
+  ---
+  duration_ms: 2.3753
+  type: 'test'
+  ...
+# Subtest: D04 additional allocation needs explicit ledger, current ledger version and approved service; no currency bypass
+ok 300 - D04 additional allocation needs explicit ledger, current ledger version and approved service; no currency bypass
+  ---
+  duration_ms: 1.7344
+  type: 'test'
+  ...
+# Subtest: D04 pending decision serialises allocations and shared unknown reservation blocks other allocations
+ok 301 - D04 pending decision serialises allocations and shared unknown reservation blocks other allocations
+  ---
+  duration_ms: 2.1681
+  type: 'test'
+  ...
+# Subtest: D04 rejected additional allocation never increases cap or borrows another ticket payment
+ok 302 - D04 rejected additional allocation never increases cap or borrows another ticket payment
+  ---
+  duration_ms: 1.6306
+  type: 'test'
+  ...
+# Subtest: D04 partial payments and amount revision retain allocation-specific paid floor and shared cap
+ok 303 - D04 partial payments and amount revision retain allocation-specific paid floor and shared cap
+  ---
+  duration_ms: 2.1326
+  type: 'test'
+  ...
+# Subtest: C01 absent/stale token cannot approve a newer amount or a question/answer cycle
+ok 304 - C01 absent/stale token cannot approve a newer amount or a question/answer cycle
+  ---
+  duration_ms: 1.7793
+  type: 'test'
+  ...
+# Subtest: Canonical actor revalidation rejects revoked/inactive/wrong market finance and managers
+ok 305 - Canonical actor revalidation rejects revoked/inactive/wrong market finance and managers
+  ---
+  duration_ms: 1.4608
+  type: 'test'
+  ...
+# Subtest: Shared ledger cap separately blocks corrupted over-cap allocation without recording an attempt
+ok 306 - Shared ledger cap separately blocks corrupted over-cap allocation without recording an attempt
+  ---
+  duration_ms: 1.7687
+  type: 'test'
+  ...
+# Subtest: Finance export preserves allocation and order-cap histories plus independent attempts
+ok 307 - Finance export preserves allocation and order-cap histories plus independent attempts
+  ---
+  duration_ms: 1.8106
+  type: 'test'
+  ...
+# Subtest: Two distinct approved remedies on one ticket get separate bounded allocations, never duplicate a service
+ok 308 - Two distinct approved remedies on one ticket get separate bounded allocations, never duplicate a service
+  ---
+  duration_ms: 2.055
+  type: 'test'
+  ...
+# Subtest: Original callbacks: new refund → manager approval → paid → actual customer update → Closed
+ok 309 - Original callbacks: new refund → manager approval → paid → actual customer update → Closed
+  ---
+  duration_ms: 20.6673
+  type: 'test'
+  ...
+# Subtest: Original callbacks: two tickets allocate same order, paid first remains closed, each pays and closes independently
+ok 310 - Original callbacks: two tickets allocate same order, paid first remains closed, each pays and closes independently
+  ---
+  duration_ms: 13.502
+  type: 'test'
+  ...
+# Subtest: Original callbacks: recovery selector relinks revised service without losing partial payment, then closes
+ok 311 - Original callbacks: recovery selector relinks revised service without losing partial payment, then closes
+  ---
+  duration_ms: 13.2913
+  type: 'test'
+  ...
+# Subtest: Original manager callback holds displayed token and refuses unseen revised amount
+ok 312 - Original manager callback holds displayed token and refuses unseen revised amount
+  ---
+  duration_ms: 8.1777
+  type: 'test'
+  ...
+# Subtest: Original callbacks: unknown reservation blocks new allocation; reconciliation failure permits safe distinct ticket request
+ok 313 - Original callbacks: unknown reservation blocks new allocation; reconciliation failure permits safe distinct ticket request
+  ---
+  duration_ms: 10.0121
+  type: 'test'
+  ...
+# Subtest: Original callbacks: same ticket distinct service allocations require separate notices and both settle before Closed
+ok 314 - Original callbacks: same ticket distinct service allocations require separate notices and both settle before Closed
+  ---
+  duration_ms: 11.2117
+  type: 'test'
+  ...
+# Subtest: seed preserves verified paid balance and unknown reservation as distinct historical records
+ok 315 - seed preserves verified paid balance and unknown reservation as distinct historical records
+  ---
+  duration_ms: 5.3261
+  type: 'test'
+  ...
+# Subtest: new refund remains blocked until one eligible manager decides exact amount and scope
+ok 316 - new refund remains blocked until one eligible manager decides exact amount and scope
+  ---
+  duration_ms: 5.2283
+  type: 'test'
+  ...
+# Subtest: duplicate order guard uses customer and brand namespace and cannot be bypassed by currency
+ok 317 - duplicate order guard uses customer and brand namespace and cannot be bypassed by currency
+  ---
+  duration_ms: 1.4325
+  type: 'test'
+  ...
+# Subtest: amount and meaningful evidence validation do not mutate records on failure
+ok 318 - amount and meaningful evidence validation do not mutate records on failure
+  ---
+  duration_ms: 1.8299
+  type: 'test'
+  ...
+# Subtest: pending and unknown reserve the cap; failure frees balance; a retry has a new identity
+ok 319 - pending and unknown reserve the cap; failure frees balance; a retry has a new identity
+  ---
+  duration_ms: 2.6502
+  type: 'test'
+  ...
+# Subtest: partial successes, decimal cap and unique provider references prevent overpay and duplicates
+ok 320 - partial successes, decimal cap and unique provider references prevent overpay and duplicates
+  ---
+  duration_ms: 1.724
+  type: 'test'
+  ...
+# Subtest: new failed reference cannot impersonate another attempt and result cannot move between refunds
+ok 321 - new failed reference cannot impersonate another attempt and result cannot move between refunds
+  ---
+  duration_ms: 1.6553
+  type: 'test'
+  ...
+# Subtest: scope changes or terminal tickets block new finance action; Finance permission enforced in domain
+ok 322 - scope changes or terminal tickets block new finance action; Finance permission enforced in domain
+  ---
+  duration_ms: 1.5639
+  type: 'test'
+  ...
+# Subtest: linked service revision must remain current and approved
+ok 323 - linked service revision must remain current and approved
+  ---
+  duration_ms: 1.9947
+  type: 'test'
+  ...
+# Subtest: amount revision retains past paid attempts and requires new approval, including rejection restoration
+ok 324 - amount revision retains past paid attempts and requires new approval, including rejection restoration
+  ---
+  duration_ms: 2.3548
+  type: 'test'
+  ...
+# Subtest: unknown amounts prohibit authorisation revisions; new rejected request does not erase a promised amount
+ok 325 - unknown amounts prohibit authorisation revisions; new rejected request does not erase a promised amount
+  ---
+  duration_ms: 1.7981
+  type: 'test'
+  ...
+# Subtest: explicit promised refund cannot be satisfied by missing, rejected or other service-scope record
+ok 326 - explicit promised refund cannot be satisfied by missing, rejected or other service-scope record
+  ---
+  duration_ms: 1.5864
+  type: 'test'
+  ...
+# Subtest: Finance save eligibility matches shared owner scope including All warehouses; no-read, inactive and wrong market rejected
+ok 327 - Finance save eligibility matches shared owner scope including All warehouses; no-read, inactive and wrong market rejected
+  ---
+  duration_ms: 1.3555
+  type: 'test'
+  ...
+# Subtest: Lookup with selected +44 and 447700900001
+ok 328 - Lookup with selected +44 and 447700900001
+  ---
+  duration_ms: 1.1705
+  type: 'test'
+  ...
+# Subtest: Lookup with selected +44 and 07700 900001
+ok 329 - Lookup with selected +44 and 07700 900001
+  ---
+  duration_ms: 0.1319
+  type: 'test'
+  ...
+# Subtest: Lookup with selected +44 and 0044 (0)7700 900001
+ok 330 - Lookup with selected +44 and 0044 (0)7700 900001
+  ---
+  duration_ms: 0.0714
+  type: 'test'
+  ...
+# Subtest: Lookup with selected +33 and 33631250793
+ok 331 - Lookup with selected +33 and 33631250793
+  ---
+  duration_ms: 0.0634
+  type: 'test'
+  ...
+# Subtest: Lookup with selected +1 and 14155550123
+ok 332 - Lookup with selected +1 and 14155550123
+  ---
+  duration_ms: 0.0585
+  type: 'test'
+  ...
+# Subtest: Lookup with selected +1 and 4155550123
+ok 333 - Lookup with selected +1 and 4155550123
+  ---
+  duration_ms: 0.0535
+  type: 'test'
+  ...
+# Subtest: Shared number remains a choice, never a silently selected identity
+ok 334 - Shared number remains a choice, never a silently selected identity
+  ---
+  duration_ms: 0.1442
+  type: 'test'
+  ...
+# Subtest: Stable email channel identity still requires proof after relabelling
+ok 335 - Stable email channel identity still requires proof after relabelling
+  ---
+  duration_ms: 0.1084
+  type: 'test'
+  ...
+# Subtest: An incompatible child clears the old hidden ID, drill and page
+ok 336 - An incompatible child clears the old hidden ID, drill and page
+  ---
+  duration_ms: 0.3277
+  type: 'test'
+  ...
+# Subtest: A compatible historic child can still be selected when archived
+ok 337 - A compatible historic child can still be selected when archived
+  ---
+  duration_ms: 0.2305
+  type: 'test'
+  ...
+# Subtest: A different query type cannot hold a mismatched parent after reassignment
+ok 338 - A different query type cannot hold a mismatched parent after reassignment
+  ---
+  duration_ms: 0.1406
+  type: 'test'
+  ...
+# Subtest: GS01 delayed alias backfill cannot replace the newest reply anchor or chronological view
+ok 339 - GS01 delayed alias backfill cannot replace the newest reply anchor or chronological view
+  ---
+  duration_ms: 18.1054
+  type: 'test'
+  ...
+# Subtest: GS01 equal source times have deterministic message-ID ordering
+ok 340 - GS01 equal source times have deterministic message-ID ordering
+  ---
+  duration_ms: 12.2557
+  type: 'test'
+  ...
+# Subtest: GS04 conversation exposes native multiple-recipient CC while model normalizes duplicates
+ok 341 - GS04 conversation exposes native multiple-recipient CC while model normalizes duplicates
+  ---
+  duration_ms: 5.8473
+  type: 'test'
+  ...
+# Subtest: GS02 valid source provides effective order context without overwriting protected business fields
+ok 342 - GS02 valid source provides effective order context without overwriting protected business fields
+  ---
+  duration_ms: 4.8445
+  type: 'test'
+  ...
+# Subtest: GS03 corrected manual order blocks stale source context even without helper invocation
+ok 343 - GS03 corrected manual order blocks stale source context even without helper invocation
+  ---
+  duration_ms: 4.6363
+  type: 'test'
+  ...
+# Subtest: JR-F01 changed affected product blocks old verified source and queued product review
+ok 344 - JR-F01 changed affected product blocks old verified source and queued product review
+  ---
+  duration_ms: 4.2356
+  type: 'test'
+  ...
+# Subtest: GS03 invalidation retains purchase evidence and pauses queued reviews for explicit cancellation
+ok 345 - GS03 invalidation retains purchase evidence and pauses queued reviews for explicit cancellation
+  ---
+  duration_ms: 3.5977
+  type: 'test'
+  ...
+# Subtest: GS03 already submitted and uncertain review history is retained with provider-check warning
+ok 346 - GS03 already submitted and uncertain review history is retained with provider-check warning
+  ---
+  duration_ms: 6.649
+  type: 'test'
+  ...
+# Subtest: GS03 re-verification of corrected order requires reason and records new evidence
+ok 347 - GS03 re-verification of corrected order requires reason and records new evidence
+  ---
+  duration_ms: 3.5367
+  type: 'test'
+  ...
+# Subtest: GS03 context panel labels retained invalidated evidence as needing review
+ok 348 - GS03 context panel labels retained invalidated evidence as needing review
+  ---
+  duration_ms: 3.3862
+  type: 'test'
+  ...
+# Subtest: GS06 old refresh result cannot regress source status or attempt timestamp
+ok 349 - GS06 old refresh result cannot regress source status or attempt timestamp
+  ---
+  duration_ms: 4.235
+  type: 'test'
+  ...
+# Subtest: GS07 reviewed source version is mandatory for link operations
+ok 350 - GS07 reviewed source version is mandatory for link operations
+  ---
+  duration_ms: 4.2011
+  type: 'test'
+  ...
+# Subtest: JR-F03 uk invitation stores intended language, template, sender and exact body
+ok 351 - JR-F03 uk invitation stores intended language, template, sender and exact body
+  ---
+  duration_ms: 4.2379
+  type: 'test'
+  ...
+# Subtest: JR-F03 us invitation stores intended language, template, sender and exact body
+ok 352 - JR-F03 us invitation stores intended language, template, sender and exact body
+  ---
+  duration_ms: 2.9781
+  type: 'test'
+  ...
+# Subtest: JR-F03 fr invitation stores intended language, template, sender and exact body
+ok 353 - JR-F03 fr invitation stores intended language, template, sender and exact body
+  ---
+  duration_ms: 2.7269
+  type: 'test'
+  ...
+# Subtest: JR-F03 language change rerenders preview and preserves selected approved template evidence
+ok 354 - JR-F03 language change rerenders preview and preserves selected approved template evidence
+  ---
+  duration_ms: 3.2967
+  type: 'test'
+  ...
+# Subtest: JR-F03 unsupported language rejected before queue or audit mutation
+ok 355 - JR-F03 unsupported language rejected before queue or audit mutation
+  ---
+  duration_ms: 3.3607
+  type: 'test'
+  ...
+# Subtest: JR-F02 normal preference dialog records opt-out, immutable history and blocks further requests
+ok 356 - JR-F02 normal preference dialog records opt-out, immutable history and blocks further requests
+  ---
+  duration_ms: 3.2136
+  type: 'test'
+  ...
+# Subtest: JR-F02 opt-out pauses unsent invitations without erasing invitation or remedy history
+ok 357 - JR-F02 opt-out pauses unsent invitations without erasing invitation or remedy history
+  ---
+  duration_ms: 3.3604
+  type: 'test'
+  ...
+# Subtest: JR-F02 later customer permission never clears other email or provider restrictions
+ok 358 - JR-F02 later customer permission never clears other email or provider restrictions
+  ---
+  duration_ms: 2.5232
+  type: 'test'
+  ...
+# Subtest: JR-F02 stale preference edits and whitespace reasons cannot change customer state
+ok 359 - JR-F02 stale preference edits and whitespace reasons cannot change customer state
+  ---
+  duration_ms: 3.4812
+  type: 'test'
+  ...
+# Subtest: JR-F02 customer market and active permission are rechecked at preference save
+ok 360 - JR-F02 customer market and active permission are rechecked at preference save
+  ---
+  duration_ms: 3.0754
+  type: 'test'
+  ...
+# Subtest: JR-F02 opt-out after submitted/unknown outcome requests provider check, never claims recall
+ok 361 - JR-F02 opt-out after submitted/unknown outcome requests provider check, never claims recall
+  ---
+  duration_ms: 5.9675
+  type: 'test'
+  ...
+# Subtest: JR-F04 unsupported scheduled input is explicitly rejected instead of silently ignored
+ok 362 - JR-F04 unsupported scheduled input is explicitly rejected instead of silently ignored
+  ---
+  duration_ms: 2.8267
+  type: 'test'
+  ...
+# Subtest: JR-F05 synthetic review chronology cannot predate resolution or queue
+ok 363 - JR-F05 synthetic review chronology cannot predate resolution or queue
+  ---
+  duration_ms: 3.0186
+  type: 'test'
+  ...
+# Subtest: GS03/JR-F01 actual protected-order approval callback invalidates purchase and pauses old target
+ok 364 - GS03/JR-F01 actual protected-order approval callback invalidates purchase and pauses old target
+  ---
+  duration_ms: 6.6259
+  type: 'test'
+  ...
+# Subtest: JR-F01 actual classification correction invalidates verified affected item without erasing history
+ok 365 - JR-F01 actual classification correction invalidates verified affected item without erasing history
+  ---
+  duration_ms: 3.2379
+  type: 'test'
+  ...
+# Subtest: JR-F06 complete JSON retains preferences, localized invitation and purchase invalidation evidence
+ok 366 - JR-F06 complete JSON retains preferences, localized invitation and purchase invalidation evidence
+  ---
+  duration_ms: 11.8402
+  type: 'test'
+  ...
+# Subtest: SD17 expired reset requires a distinct request and cannot be reverified
+ok 367 - SD17 expired reset requires a distinct request and cannot be reverified
+  ---
+  duration_ms: 12.849
+  type: 'test'
+  ...
+# Subtest: SD17 reset address reuse does not retarget an unrelated colleague
+ok 368 - SD17 reset address reuse does not retarget an unrelated colleague
+  ---
+  duration_ms: 3.2992
+  type: 'test'
+  ...
+# Subtest: SD32 impossible timelines do not count for SLA or median, valid same-time resolutions do
+ok 369 - SD32 impossible timelines do not count for SLA or median, valid same-time resolutions do
+  ---
+  duration_ms: 2.636
+  type: 'test'
+  ...
+# Subtest: SD15 unclassified main category is qualified by type even on one shared ticket
+ok 370 - SD15 unclassified main category is qualified by type even on one shared ticket
+  ---
+  duration_ms: 4.358
+  type: 'test'
+  ...
+# Subtest: SD26 incoming reviewer and outgoing attribution use separate columns
+ok 371 - SD26 incoming reviewer and outgoing attribution use separate columns
+  ---
+  duration_ms: 2.9108
+  type: 'test'
+  ...
+# Subtest: SD34 structured evidence survives export without including connector secrets
+ok 372 - SD34 structured evidence survives export without including connector secrets
+  ---
+  duration_ms: 11.1018
+  type: 'test'
+  ...
+# Subtest: IC01 customer create and lookup agree on email validity; invalid record is never saved
+ok 373 - IC01 customer create and lookup agree on email validity; invalid record is never saved
+  ---
+  duration_ms: 3.7189
+  type: 'test'
+  ...
+# Subtest: IC04 malformed combined international phone prefix is rejected without rejecting supported formats
+ok 374 - IC04 malformed combined international phone prefix is rejected without rejecting supported formats
+  ---
+  duration_ms: 1.4953
+  type: 'test'
+  ...
+# Subtest: MC01 archived capacity stays selected during name-only product edit
+ok 375 - MC01 archived capacity stays selected during name-only product edit
+  ---
+  duration_ms: 1.0692
+  type: 'test'
+  ...
+# Subtest: MC01 capacity rename updates current product choice but retains historical ticket snapshot
+ok 376 - MC01 capacity rename updates current product choice but retains historical ticket snapshot
+  ---
+  duration_ms: 1.4612
+  type: 'test'
+  ...
+# Subtest: MC02 referenced country rename is blocked before routing or permission values can diverge
+ok 377 - MC02 referenced country rename is blocked before routing or permission values can diverge
+  ---
+  duration_ms: 1.0893
+  type: 'test'
+  ...
+# Subtest: MC03 historical channel cohorts stay reachable after repeated rename without rewriting recorded wording
+ok 378 - MC03 historical channel cohorts stay reachable after repeated rename without rewriting recorded wording
+  ---
+  duration_ms: 1.0818
+  type: 'test'
+  ...
+# Subtest: MC04 archived query types disable child category availability and restore it consistently
+ok 379 - MC04 archived query types disable child category availability and restore it consistently
+  ---
+  duration_ms: 0.7796
+  type: 'test'
+  ...
+# Subtest: IC02 personal ticket filtering uses staff ID when names collide
+ok 380 - IC02 personal ticket filtering uses staff ID when names collide
+  ---
+  duration_ms: 1.5019
+  type: 'test'
+  ...
+# Subtest: UR03/04 current permission, country scope and trimmed evidence precede customer correction writes
+ok 381 - UR03/04 current permission, country scope and trimmed evidence precede customer correction writes
+  ---
+  duration_ms: 4.2155
+  type: 'test'
+  ...
+# Subtest: IC03 whitespace completion evidence cannot settle a customer follow-up
+ok 382 - IC03 whitespace completion evidence cannot settle a customer follow-up
+  ---
+  duration_ms: 1.2939
+  type: 'test'
+  ...
+# Subtest: AN01 reporting scope excludes test-ticket tasks while keeping unlinked operational tasks
+ok 383 - AN01 reporting scope excludes test-ticket tasks while keeping unlinked operational tasks
+  ---
+  duration_ms: 0.2907
+  type: 'test'
+  ...
+# Subtest: AN02/04 exports exclude every supported test-ticket reference spelling and related-thread exceptions
+ok 384 - AN02/04 exports exclude every supported test-ticket reference spelling and related-thread exceptions
+  ---
+  duration_ms: 0.8714
+  type: 'test'
+  ...
+# Subtest: seed has exact catalogue IDs, explicit synthetic labels, draft and expired examples
+ok 385 - seed has exact catalogue IDs, explicit synthetic labels, draft and expired examples
+  ---
+  duration_ms: 4.3478
+  type: 'test'
+  ...
+# Subtest: list and writes revalidate active user and grants from current database
+ok 386 - list and writes revalidate active user and grants from current database
+  ---
+  duration_ms: 1.7426
+  type: 'test'
+  ...
+# Subtest: editor can save draft but only publisher can approve or archive
+ok 387 - editor can save draft but only publisher can approve or archive
+  ---
+  duration_ms: 1.3075
+  type: 'test'
+  ...
+# Subtest: editing a published article retains old approved snapshot until republished
+ok 388 - editing a published article retains old approved snapshot until republished
+  ---
+  duration_ms: 1.3699
+  type: 'test'
+  ...
+# Subtest: archive requires version and reason, excludes new use and retains source history
+ok 389 - archive requires version and reason, excludes new use and retains source history
+  ---
+  duration_ms: 1.0433
+  type: 'test'
+  ...
+# Subtest: stale save and publish never mutate working content or snapshot
+ok 390 - stale save and publish never mutate working content or snapshot
+  ---
+  duration_ms: 0.894
+  type: 'test'
+  ...
+# Subtest: expired review prevents publication and retrieval, including old snapshot while draft is edited
+ok 391 - expired review prevents publication and retrieval, including old snapshot while draft is edited
+  ---
+  duration_ms: 1.0951
+  type: 'test'
+  ...
+# Subtest: retrieval exact market and language, never silently translates or mixes product/category
+ok 392 - retrieval exact market and language, never silently translates or mixes product/category
+  ---
+  duration_ms: 0.7508
+  type: 'test'
+  ...
+# Subtest: generic articles match broadly but product/category specificity is not a wildcard
+ok 393 - generic articles match broadly but product/category specificity is not a wildcard
+  ---
+  duration_ms: 0.8646
+  type: 'test'
+  ...
+# Subtest: country-scoped staff cannot edit another market or all-store knowledge
+ok 394 - country-scoped staff cannot edit another market or all-store knowledge
+  ---
+  duration_ms: 1.4652
+  type: 'test'
+  ...
+# Subtest: changing draft market cannot bypass authority over retained published scope
+ok 395 - changing draft market cannot bypass authority over retained published scope
+  ---
+  duration_ms: 0.6603
+  type: 'test'
+  ...
+# Subtest: returned records and snapshots cannot mutate stored content or audit history
+ok 396 - returned records and snapshots cannot mutate stored content or audit history
+  ---
+  duration_ms: 0.6329
+  type: 'test'
+  ...
+# Subtest: invalid owner, product, category, dates or empty text rejected before write
+ok 397 - invalid owner, product, category, dates or empty text rejected before write
+  ---
+  duration_ms: 0.8726
+  type: 'test'
+  ...
+# Subtest: date-only review is valid to IST day end and catalogue withdrawal prevents new use
+ok 398 - date-only review is valid to IST day end and catalogue withdrawal prevents new use
+  ---
+  duration_ms: 0.7146
+  type: 'test'
+  ...
+# Subtest: Only Super Admin may archive, and two different in-scope reviewers are required
+ok 399 - Only Super Admin may archive, and two different in-scope reviewers are required
+  ---
+  duration_ms: 15.0831
+  type: 'test'
+  ...
+# Subtest: uk retains received time, source, authority, SLA and original ID through recovery
+ok 400 - uk retains received time, source, authority, SLA and original ID through recovery
+  ---
+  duration_ms: 15.8991
+  type: 'test'
+  ...
+# Subtest: fr retains received time, source, authority, SLA and original ID through recovery
+ok 401 - fr retains received time, source, authority, SLA and original ID through recovery
+  ---
+  duration_ms: 8.8028
+  type: 'test'
+  ...
+# Subtest: us retains received time, source, authority, SLA and original ID through recovery
+ok 402 - us retains received time, source, authority, SLA and original ID through recovery
+  ---
+  duration_ms: 8.5413
+  type: 'test'
+  ...
+# Subtest: Archived-market reply stays linked and urgent, automated messages stay in exceptions
+ok 403 - Archived-market reply stays linked and urgent, automated messages stay in exceptions
+  ---
+  duration_ms: 4.4662
+  type: 'test'
+  ...
+# Subtest: When staff hours are restricted, a late Friday contact resumes on Monday morning IST
+ok 404 - When staff hours are restricted, a late Friday contact resumes on Monday morning IST
+  ---
+  duration_ms: 0.1574
+  type: 'test'
+  ...
+# Subtest: Incoming classification history retains product and original category evidence in JSON without private fields
+ok 405 - Incoming classification history retains product and original category evidence in JSON without private fields
+  ---
+  duration_ms: 6.8847
+  type: 'test'
+  ...
+# Subtest: MD-03-T01 Monday receipt, Saturday entry, Sunday promise keeps missed Thursday case due
+ok 406 - MD-03-T01 Monday receipt, Saturday entry, Sunday promise keeps missed Thursday case due
+  ---
+  duration_ms: 13.9811
+  type: 'test'
+  ...
+# Subtest: MD-03-T02 earlier question commitment takes precedence and remains enforceable
+ok 407 - MD-03-T02 earlier question commitment takes precedence and remains enforceable
+  ---
+  duration_ms: 2.9742
+  type: 'test'
+  ...
+# Subtest: MD-03-T03 recovery changes never clear the first miss or erase the recorded intake
+ok 408 - MD-03-T03 recovery changes never clear the first miss or erase the recorded intake
+  ---
+  duration_ms: 2.88
+  type: 'test'
+  ...
+# Subtest: MD-03-T04 handover reassigns the reminder, preserving first miss attribution
+ok 409 - MD-03-T04 handover reassigns the reminder, preserving first miss attribution
+  ---
+  duration_ms: 1.6607
+  type: 'test'
+  ...
+# Subtest: MD-03-T05 complete late, reconcile missed-period CSV, current overdue, timing and question totals
+ok 410 - MD-03-T05 complete late, reconcile missed-period CSV, current overdue, timing and question totals
+  ---
+  duration_ms: 2.8812
+  type: 'test'
+  ...
+# Subtest: MD-04-T01 historical reply requires a deliberate choice, reason and source
+ok 411 - MD-04-T01 historical reply requires a deliberate choice, reason and source
+  ---
+  duration_ms: 1.644
+  type: 'test'
+  ...
+# Subtest: MD-04-T02 ordinary updates need no reason and a corrected date remains auditable
+ok 412 - MD-04-T02 ordinary updates need no reason and a corrected date remains auditable
+  ---
+  duration_ms: 1.2329
+  type: 'test'
+  ...
+# Subtest: MD-04-T03 genuine earlier email retains occurrence, recording time, reason, reference and actor
+ok 413 - MD-04-T03 genuine earlier email retains occurrence, recording time, reason, reference and actor
+  ---
+  duration_ms: 4.5509
+  type: 'test'
+  ...
+# Subtest: MD-04-T04 future events, old remedy and unrelated reply evidence cannot clear later work
+ok 414 - MD-04-T04 future events, old remedy and unrelated reply evidence cannot clear later work
+  ---
+  duration_ms: 1.8492
+  type: 'test'
+  ...
+# Subtest: MD-04-T05 replay mailbox evidence once and exclude negative or unverified durations
+ok 415 - MD-04-T05 replay mailbox evidence once and exclude negative or unverified durations
+  ---
+  duration_ms: 8.6908
+  type: 'test'
+  ...
+# Subtest: MD-05-T01 wrong-number suppression is atomic and rejects missing reason or confirmation
+ok 416 - MD-05-T01 wrong-number suppression is atomic and rejects missing reason or confirmation
+  ---
+  duration_ms: 2.2692
+  type: 'test'
+  ...
+# Subtest: MD-05-T02 one confirmed reason closes only that callback and disposition with an audit record
+ok 417 - MD-05-T02 one confirmed reason closes only that callback and disposition with an audit record
+  ---
+  duration_ms: 7.0189
+  type: 'test'
+  ...
+# Subtest: MD-05-T03 no answer is actionable without mandatory notes or false suppression
+ok 418 - MD-05-T03 no answer is actionable without mandatory notes or false suppression
+  ---
+  duration_ms: 2.2893
+  type: 'test'
+  ...
+# Subtest: MD-05-T04 mapped correction twice reopens one original callback, preserving history and deadline
+ok 419 - MD-05-T04 mapped correction twice reopens one original callback, preserving history and deadline
+  ---
+  duration_ms: 4.6303
+  type: 'test'
+  ...
+# Subtest: MD-05-T05 correcting a wrong number cannot supersede an independently verified no-contact preference
+ok 420 - MD-05-T05 correcting a wrong number cannot supersede an independently verified no-contact preference
+  ---
+  duration_ms: 4.303
+  type: 'test'
+  ...
+# Subtest: MD-08-T01 Immediate market change cannot release UK rows as France
+ok 421 - MD-08-T01 Immediate market change cannot release UK rows as France
+  ---
+  duration_ms: 7.3587
+  type: 'test'
+  ...
+# Subtest: MD-08-T02 Superseded France selection never replaces final UK result
+ok 422 - MD-08-T02 Superseded France selection never replaces final UK result
+  ---
+  duration_ms: 2.5074
+  type: 'test'
+  ...
+# Subtest: MD-08-T03 Pending or reversed dates block the download
+ok 423 - MD-08-T03 Pending or reversed dates block the download
+  ---
+  duration_ms: 2.1031
+  type: 'test'
+  ...
+# Subtest: MD-08-T04 Failed refresh clears the prior snapshot and empty results show explicitly
+ok 424 - MD-08-T04 Failed refresh clears the prior snapshot and empty results show explicitly
+  ---
+  duration_ms: 1.8139
+  type: 'test'
+  ...
+# Subtest: MD-08-T05 A composer use is attributed to activity, with no send
+ok 425 - MD-08-T05 A composer use is attributed to activity, with no send
+  ---
+  duration_ms: 1.5972
+  type: 'test'
+  ...
+# Subtest: MD-09-T01 Seven-day ticket drill carries an explicit interval into Questions
+ok 426 - MD-09-T01 Seven-day ticket drill carries an explicit interval into Questions
+  ---
+  duration_ms: 0.3277
+  type: 'test'
+  ...
+# Subtest: MD-09-T02 Compatible filters travel both ways and orphaned children cause a warning
+ok 427 - MD-09-T02 Compatible filters travel both ways and orphaned children cause a warning
+  ---
+  duration_ms: 0.2628
+  type: 'test'
+  ...
+# Subtest: MD-09-T03 Direct entry defaults and reset keep their distinct period boundaries
+ok 428 - MD-09-T03 Direct entry defaults and reset keep their distinct period boundaries
+  ---
+  duration_ms: 3.2186
+  type: 'test'
+  ...
+# Subtest: MD-09-T04 Only 180 same-cohort questions on 100 tickets contribute to 1.8
+ok 429 - MD-09-T04 Only 180 same-cohort questions on 100 tickets contribute to 1.8
+  ---
+  duration_ms: 17.2479
+  type: 'test'
+  ...
+# Subtest: MD-09-T05 IST midnight end is exclusive, equal preceding period and matching CSV totals
+ok 430 - MD-09-T05 IST midnight end is exclusive, equal preceding period and matching CSV totals
+  ---
+  duration_ms: 1.7804
+  type: 'test'
+  ...
+# Subtest: MD-10-T01 Exact ticket is isolated even when it forms the shared contact ID
+ok 431 - MD-10-T01 Exact ticket is isolated even when it forms the shared contact ID
+  ---
+  duration_ms: 1.5294
+  type: 'test'
+  ...
+# Subtest: MD-10-T02 Explicitly include related questions and count contact once
+ok 432 - MD-10-T02 Explicitly include related questions and count contact once
+  ---
+  duration_ms: 1.7412
+  type: 'test'
+  ...
+# Subtest: MD-10-T03 An earlier expanded query cannot widen a later exact match
+ok 433 - MD-10-T03 An earlier expanded query cannot widen a later exact match
+  ---
+  duration_ms: 1.157
+  type: 'test'
+  ...
+# Subtest: MD-10-T04 Partial and ordinary search still find both questions
+ok 434 - MD-10-T04 Partial and ordinary search still find both questions
+  ---
+  duration_ms: 1.7111
+  type: 'test'
+  ...
+# Subtest: MD-10-T05 Hidden sibling and its identifiers are absent from permitted fields
+ok 435 - MD-10-T05 Hidden sibling and its identifiers are absent from permitted fields
+  ---
+  duration_ms: 2.3483
+  type: 'test'
+  ...
+# Subtest: MD-11-T01 Both shared ticket paths restrict downloads, without changing shared records
+ok 436 - MD-11-T01 Both shared ticket paths restrict downloads, without changing shared records
+  ---
+  duration_ms: 1.7316
+  type: 'test'
+  ...
+# Subtest: MD-11-T02 CS and developer have no operational CSV or JSON rights
+ok 437 - MD-11-T02 CS and developer have no operational CSV or JSON rights
+  ---
+  duration_ms: 2.0458
+  type: 'test'
+  ...
+# Subtest: MD-11-T03 Mixed markets, role-specific projections and full-scope administrator JSON
+ok 438 - MD-11-T03 Mixed markets, role-specific projections and full-scope administrator JSON
+  ---
+  duration_ms: 1.1624
+  type: 'test'
+  ...
+# Subtest: MD-11-T04 Wider permission is explicit, logged, creator-only and revoked even on regrant
+ok 439 - MD-11-T04 Wider permission is explicit, logged, creator-only and revoked even on regrant
+  ---
+  duration_ms: 1.5169
+  type: 'test'
+  ...
+# Subtest: MD-11-T05 Purpose-specific files deny unrelated datasets and nested or sensitive details
+ok 440 - MD-11-T05 Purpose-specific files deny unrelated datasets and nested or sensitive details
+  ---
+  duration_ms: 1.5475
+  type: 'test'
+  ...
+# Subtest: MD-01-T01 requester manager cannot decide or dispatch own exception
+ok 441 - MD-01-T01 requester manager cannot decide or dispatch own exception
+  ---
+  duration_ms: 8.4869
+  type: 'test'
+  ...
+# Subtest: MD-01-T02 role and session change do not grant independent authority
+ok 442 - MD-01-T02 role and session change do not grant independent authority
+  ---
+  duration_ms: 2.8694
+  type: 'test'
+  ...
+# Subtest: MD-01-T03 executive needs only one eligible approval and no artificial receipt
+ok 443 - MD-01-T03 executive needs only one eligible approval and no artificial receipt
+  ---
+  duration_ms: 3.7806
+  type: 'test'
+  ...
+# Subtest: MD-01-T04 shortage holds the original deadline until independent coverage returns
+ok 444 - MD-01-T04 shortage holds the original deadline until independent coverage returns
+  ---
+  duration_ms: 1.8145
+  type: 'test'
+  ...
+# Subtest: MD-01-T05 later decision on an already decided revision is stale
+ok 445 - MD-01-T05 later decision on an already decided revision is stale
+  ---
+  duration_ms: 1.7431
+  type: 'test'
+  ...
+# Subtest: MD-02-T01 UK duplicate contacts link to one reservation before and after dispatch
+ok 446 - MD-02-T01 UK duplicate contacts link to one reservation before and after dispatch
+  ---
+  duration_ms: 3.5627
+  type: 'test'
+  ...
+# Subtest: MD-02-T02 a genuine repeat requires proof and fresh acknowledgement of the specific shipment
+ok 447 - MD-02-T02 a genuine repeat requires proof and fresh acknowledgement of the specific shipment
+  ---
+  duration_ms: 9.5635
+  type: 'test'
+  ...
+# Subtest: MD-02-T03 two eligible units of four retain separate unit reservations
+ok 448 - MD-02-T03 two eligible units of four retain separate unit reservations
+  ---
+  duration_ms: 2.0579
+  type: 'test'
+  ...
+# Subtest: MD-02-T04 competing sends commit once, preserve original and replay by dispatch key
+ok 449 - MD-02-T04 competing sends commit once, preserve original and replay by dispatch key
+  ---
+  duration_ms: 2.0067
+  type: 'test'
+  ...
+# Subtest: MD-02-T05 store isolation and canonical display numbers
+ok 450 - MD-02-T05 store isolation and canonical display numbers
+  ---
+  duration_ms: 1.6954
+  type: 'test'
+  ...
+# Subtest: MD-12-T01 Super Admin cannot check own request under another role, rejection and retry are traceable
+ok 451 - MD-12-T01 Super Admin cannot check own request under another role, rejection and retry are traceable
+  ---
+  duration_ms: 2.3476
+  type: 'test'
+  ...
+# Subtest: MD-12-T02 email and phone are applied once, rechecked for conflicts and historical aliases cannot receive replies
+ok 452 - MD-12-T02 email and phone are applied once, rechecked for conflicts and historical aliases cannot receive replies
+  ---
+  duration_ms: 14.4655
+  type: 'test'
+  ...
+# Subtest: MD-12-T03 version, activity, approved remedy, refund and independent order verification
+ok 453 - MD-12-T03 version, activity, approved remedy, refund and independent order verification
+  ---
+  duration_ms: 7.7953
+  type: 'test'
+  ...
+# Subtest: MD-12-T04 household records require reversible independent linkage. Finance verifies refund reference separately
+ok 454 - MD-12-T04 household records require reversible independent linkage. Finance verifies refund reference separately
+  ---
+  duration_ms: 2.0672
+  type: 'test'
+  ...
+# Subtest: MD-12-T05 ordinary notes are recorded without a protected field write
+ok 455 - MD-12-T05 ordinary notes are recorded without a protected field write
+  ---
+  duration_ms: 1.1794
+  type: 'test'
+  ...
+# Subtest: MD-06-T01 · English and French reports retain evidence and require a human decision and outcome
+ok 456 - MD-06-T01 · English and French reports retain evidence and require a human decision and outcome
+  ---
+  duration_ms: 23.4471
+  type: 'test'
+  ...
+# Subtest: MD-06-T02 · Equipment failure alone does not infer injury and manual escalation stays available
+ok 457 - MD-06-T02 · Equipment failure alone does not infer injury and manual escalation stays available
+  ---
+  duration_ms: 5.8296
+  type: 'test'
+  ...
+# Subtest: MD-06-T03 · Archived France retains its eligible pair and one urgent review after replay
+ok 458 - MD-06-T03 · Archived France retains its eligible pair and one urgent review after replay
+  ---
+  duration_ms: 4.7511
+  type: 'test'
+  ...
+# Subtest: MD-06-T04 · Later email, manual note and call disposition keep the original answer evidence
+ok 459 - MD-06-T04 · Later email, manual note and call disposition keep the original answer evidence
+  ---
+  duration_ms: 8.3475
+  type: 'test'
+  ...
+# Subtest: MD-06-T05 · Decision alone cannot close. Dated evidence closes the hold and survives the export
+ok 460 - MD-06-T05 · Decision alone cannot close. Dated evidence closes the hold and survives the export
+  ---
+  duration_ms: 13.6811
+  type: 'test'
+  ...
+# Subtest: MD-07-T01 · Finance and Safety have simultaneous owners, internal checks and no simulated payout
+ok 461 - MD-07-T01 · Finance and Safety have simultaneous owners, internal checks and no simulated payout
+  ---
+  duration_ms: 5.5746
+  type: 'test'
+  ...
+# Subtest: MD-07-T02 · Either team finishes first. The other remains independent and blocks final closure
+ok 462 - MD-07-T02 · Either team finishes first. The other remains independent and blocks final closure
+  ---
+  duration_ms: 8.6844
+  type: 'test'
+  ...
+# Subtest: MD-07-T03 · No actual dispute requires evidence and clears just this payment hold
+ok 463 - MD-07-T03 · No actual dispute requires evidence and clears just this payment hold
+  ---
+  duration_ms: 4.7496
+  type: 'test'
+  ...
+# Subtest: MD-07-T04 · Replayed messages and confirmations preserve one original dispute, submission and deadline
+ok 464 - MD-07-T04 · Replayed messages and confirmations preserve one original dispute, submission and deadline
+  ---
+  duration_ms: 8.2428
+  type: 'test'
+  ...
+# Subtest: MD-07-T05 · £200 bank credit on a related ticket blocks a second payout and requires customer notice
+ok 465 - MD-07-T05 · £200 bank credit on a related ticket blocks a second payout and requires customer notice
+  ---
+  duration_ms: 16.6227
+  type: 'test'
+  ...
+# Subtest: three separate mailboxes onboard independently; no live state or history mutation
+ok 466 - three separate mailboxes onboard independently; no live state or history mutation
+  ---
+  duration_ms: 15.2278
+  type: 'test'
+  ...
+# Subtest: setup blocks skipped steps, wrong account, cross-country routing and failed checks
+ok 467 - setup blocks skipped steps, wrong account, cross-country routing and failed checks
+  ---
+  duration_ms: 4.0114
+  type: 'test'
+  ...
+# Subtest: pause and disconnect preserve audit and require fresh checks to resume
+ok 468 - pause and disconnect preserve audit and require fresh checks to resume
+  ---
+  duration_ms: 2.2317
+  type: 'test'
+  ...
+# Subtest: canonical identity, revoked grants, stale forms and real credential fields are rejected without changes
+ok 469 - canonical identity, revoked grants, stale forms and real credential fields are rejected without changes
+  ---
+  duration_ms: 3.4538
+  type: 'test'
+  ...
+# Subtest: AI preferences invalidate drafts through settings version and remain human-review only
+ok 470 - AI preferences invalidate drafts through settings version and remain human-review only
+  ---
+  duration_ms: 2.1213
+  type: 'test'
+  ...
+# Subtest: AI rejection, budget limits and preference mismatch never create a live connection
+ok 471 - AI rejection, budget limits and preference mismatch never create a live connection
+  ---
+  duration_ms: 2.3197
+  type: 'test'
+  ...
+# Subtest: AI rejects real keys, unsupported models, budgets and unauthorized actors atomically
+ok 472 - AI rejects real keys, unsupported models, budgets and unauthorized actors atomically
+  ---
+  duration_ms: 2.8073
+  type: 'test'
+  ...
+# Subtest: AI setup modal cannot overwrite a newer Automation settings decision
+ok 473 - AI setup modal cannot overwrite a newer Automation settings decision
+  ---
+  duration_ms: 2.2255
+  type: 'test'
+  ...
+# Subtest: D05/D07 manual dispute end to end retains immutable evidence and explicit customer notice
+ok 474 - D05/D07 manual dispute end to end retains immutable evidence and explicit customer notice
+  ---
+  duration_ms: 10.0736
+  type: 'test'
+  ...
+# Subtest: D05 dispute validation preserves state on duplicate, invalid owner, stale and future event
+ok 475 - D05 dispute validation preserves state on duplicate, invalid owner, stale and future event
+  ---
+  duration_ms: 2.6108
+  type: 'test'
+  ...
+# Subtest: D05 submitted evidence cannot regress and closed outcome cannot be overwritten
+ok 476 - D05 submitted evidence cannot regress and closed outcome cannot be overwritten
+  ---
+  duration_ms: 4.1101
+  type: 'test'
+  ...
+# Subtest: O058 provider evidence deadline and first missed attribution survive repeated drafts
+ok 477 - O058 provider evidence deadline and first missed attribution survive repeated drafts
+  ---
+  duration_ms: 2.468
+  type: 'test'
+  ...
+# Subtest: D02 canonical stored dispute actor, country/read grant and terminal guards
+ok 478 - D02 canonical stored dispute actor, country/read grant and terminal guards
+  ---
+  duration_ms: 4.3826
+  type: 'test'
+  ...
+# Subtest: H03 direct dispute closure protects missing task projection and legacy imported records
+ok 479 - H03 direct dispute closure protects missing task projection and legacy imported records
+  ---
+  duration_ms: 1.198
+  type: 'test'
+  ...
+# Subtest: C01 service snapshot required and rejects scope, revision, state and Pending-info-Pending cycles
+ok 480 - C01 service snapshot required and rejects scope, revision, state and Pending-info-Pending cycles
+  ---
+  duration_ms: 5.5923
+  type: 'test'
+  ...
+# Subtest: D02 service approval current actor/read access and canonical manager role
+ok 481 - D02 service approval current actor/read access and canonical manager role
+  ---
+  duration_ms: 1.2503
+  type: 'test'
+  ...
+# Subtest: H02 replacement terminal dispatch rejected with no shipment or receipt mutation
+ok 482 - H02 replacement terminal dispatch rejected with no shipment or receipt mutation
+  ---
+  duration_ms: 4.1487
+  type: 'test'
+  ...
+# Subtest: D02 shipment and cancellation use stored logistics scope after caller captured user
+ok 483 - D02 shipment and cancellation use stored logistics scope after caller captured user
+  ---
+  duration_ms: 1.6472
+  type: 'test'
+  ...
+# Subtest: D02 receipt and every waiver action reject wrong scope without mutating physical quantities
+ok 484 - D02 receipt and every waiver action reject wrong scope without mutating physical quantities
+  ---
+  duration_ms: 1.7683
+  type: 'test'
+  ...
+# Subtest: C02 parcel one winner preserves physical receipt and immutable linking evidence
+ok 485 - C02 parcel one winner preserves physical receipt and immutable linking evidence
+  ---
+  duration_ms: 1.3313
+  type: 'test'
+  ...
+# Subtest: C02 parcel target scope, terminal ticket and changed evidence reject stale link
+ok 486 - C02 parcel target scope, terminal ticket and changed evidence reject stale link
+  ---
+  duration_ms: 3.1853
+  type: 'test'
+  ...
+# Subtest: TaskBook indexed sync preserves stable earliest tie and first source task semantics
+ok 487 - TaskBook indexed sync preserves stable earliest tie and first source task semantics
+  ---
+  duration_ms: 1.2791
+  type: 'test'
+  ...
+# Subtest: snooze does not move the task deadline or hide an existing breach
+ok 488 - snooze does not move the task deadline or hide an existing breach
+  ---
+  duration_ms: 4.8746
+  type: 'test'
+  ...
+# Subtest: reschedule preserves the original breached deadline and responsible owner
+ok 489 - reschedule preserves the original breached deadline and responsible owner
+  ---
+  duration_ms: 2.1765
+  type: 'test'
+  ...
+# Subtest: an owner-only handover may retain an overdue deadline
+ok 490 - an owner-only handover may retain an overdue deadline
+  ---
+  duration_ms: 1.4398
+  type: 'test'
+  ...
+# Subtest: rescheduling before due does not invent a missed commitment
+ok 491 - rescheduling before due does not invent a missed commitment
+  ---
+  duration_ms: 1.7778
+  type: 'test'
+  ...
+# Subtest: backdated timely completion corrects a provisional miss but retains recording history
+ok 492 - backdated timely completion corrects a provisional miss but retains recording history
+  ---
+  duration_ms: 1.6295
+  type: 'test'
+  ...
+# Subtest: late completion remains in historical missed reporting
+ok 493 - late completion remains in historical missed reporting
+  ---
+  duration_ms: 1.3688
+  type: 'test'
+  ...
+# Subtest: superseded tasks are cancelled, not fulfilled
+ok 494 - superseded tasks are cancelled, not fulfilled
+  ---
+  duration_ms: 1.3426
+  type: 'test'
+  ...
+# Subtest: source-stage uniqueness and independent parallel tasks
+ok 495 - source-stage uniqueness and independent parallel tasks
+  ---
+  duration_ms: 1.4886
+  type: 'test'
+  ...
+# Subtest: provider deadline is separate and reconciliation ownership stays in sync
+ok 496 - provider deadline is separate and reconciliation ownership stays in sync
+  ---
+  duration_ms: 3.2825
+  type: 'test'
+  ...
+# Subtest: controlled lines reject fractional and duplicate quantities
+ok 497 - controlled lines reject fractional and duplicate quantities
+  ---
+  duration_ms: 1.4249
+  type: 'test'
+  ...
+# Subtest: revisions cannot discard received lines and retain approved SKU snapshots
+ok 498 - revisions cannot discard received lines and retain approved SKU snapshots
+  ---
+  duration_ms: 1.3378
+  type: 'test'
+  ...
+# Subtest: remedy confirmation belongs to one exact request revision
+ok 499 - remedy confirmation belongs to one exact request revision
+  ---
+  duration_ms: 0.0802
+  type: 'test'
+  ...
+# Subtest: received quantities and RMA remain linked through multiple rejected or pending revisions
+ok 500 - received quantities and RMA remain linked through multiple rejected or pending revisions
+  ---
+  duration_ms: 0.9967
+  type: 'test'
+  ...
+# Subtest: known historical sample is included and uncertain history excluded
+ok 501 - known historical sample is included and uncertain history excluded
+  ---
+  duration_ms: 2.4544
+  type: 'test'
+  ...
+# Subtest: QE01 one call records four separate immediate questions without notes, free entry or new tickets
+ok 502 - QE01 one call records four separate immediate questions without notes, free entry or new tickets
+  ---
+  duration_ms: 7.7395
+  type: 'test'
+  ...
+# Subtest: QE02 locked primary uses the ticket dropdowns, preserves its product and allows comparison
+ok 503 - QE02 locked primary uses the ticket dropdowns, preserves its product and allows comparison
+  ---
+  duration_ms: 4.7867
+  type: 'test'
+  ...
+# Subtest: QE03 changes to one question leave earlier decisions untouched, restore owner and due date after redraw
+ok 504 - QE03 changes to one question leave earlier decisions untouched, restore owner and due date after redraw
+  ---
+  duration_ms: 3.459
+  type: 'test'
+  ...
+# Subtest: QE04 each topic can change query type and category or use a known root with no children
+ok 505 - QE04 each topic can change query type and category or use a known root with no children
+  ---
+  duration_ms: 2.4697
+  type: 'test'
+  ...
+# Subtest: QE05 immediate answers preserve the separate supervisor classification requirement
+ok 506 - QE05 immediate answers preserve the separate supervisor classification requirement
+  ---
+  duration_ms: 2.5913
+  type: 'test'
+  ...
+# Subtest: QE06 existing tickets continue numbering and preserve an edited email suggestion after removing the first
+ok 507 - QE06 existing tickets continue numbering and preserve an edited email suggestion after removing the first
+  ---
+  duration_ms: 2.3031
+  type: 'test'
+  ...
+# Subtest: QE07 topic search is case insensitive and never offers archived categories or out-of-scope products
+ok 508 - QE07 topic search is case insensitive and never offers archived categories or out-of-scope products
+  ---
+  duration_ms: 2.329
+  type: 'test'
+  ...
+# Subtest: QE08 only a completely empty first classification may be filled from Quick add in New Query
+ok 509 - QE08 only a completely empty first classification may be filled from Quick add in New Query
+  ---
+  duration_ms: 2.762
+  type: 'test'
+  ...
+# Subtest: Email uk · one message, four topics, two immediate answers, two follow-ups and a single review
+ok 510 - Email uk · one message, four topics, two immediate answers, two follow-ups and a single review
+  ---
+  duration_ms: 28.3003
+  type: 'test'
+  ...
+# Subtest: Email us · one message, four topics, two immediate answers, two follow-ups and a single review
+ok 511 - Email us · one message, four topics, two immediate answers, two follow-ups and a single review
+  ---
+  duration_ms: 7.9678
+  type: 'test'
+  ...
+# Subtest: Email fr · one message, four topics, two immediate answers, two follow-ups and a single review
+ok 512 - Email fr · one message, four topics, two immediate answers, two follow-ups and a single review
+  ---
+  duration_ms: 7.0526
+  type: 'test'
+  ...
+# Subtest: Comparison · both products, one topic, no automatic writes
+ok 513 - Comparison · both products, one topic, no automatic writes
+  ---
+  duration_ms: 6.66
+  type: 'test'
+  ...
+# Subtest: Later question · same country and original ticket, no duplicate, no change to the primary classification
+ok 514 - Later question · same country and original ticket, no duplicate, no change to the primary classification
+  ---
+  duration_ms: 14.1046
+  type: 'test'
+  ...
+# Subtest: Conversation · same timestamp, older quoted content and duplicate topics do not mask distinct requests
+ok 515 - Conversation · same timestamp, older quoted content and duplicate topics do not mask distinct requests
+  ---
+  duration_ms: 4.2447
+  type: 'test'
+  ...
+# Subtest: Safety, service, blocked automation, inactive topics or products and unknown requests require manual input
+ok 516 - Safety, service, blocked automation, inactive topics or products and unknown requests require manual input
+  ---
+  duration_ms: 5.8526
+  type: 'test'
+  ...
+# Subtest: AI uk · matched guidance, assigned agent, human review, simulated acceptance and preserved history
+ok 517 - AI uk · matched guidance, assigned agent, human review, simulated acceptance and preserved history
+  ---
+  duration_ms: 8.5145
+  type: 'test'
+  ...
+# Subtest: AI fr · matched guidance, assigned agent, human review, simulated acceptance and preserved history
+ok 518 - AI fr · matched guidance, assigned agent, human review, simulated acceptance and preserved history
+  ---
+  duration_ms: 4.4353
+  type: 'test'
+  ...
+# Subtest: Every open question and compared SKU needs evidence, and customer/internal text stays out of the acknowledgement
+ok 519 - Every open question and compared SKU needs evidence, and customer/internal text stays out of the acknowledgement
+  ---
+  duration_ms: 5.2311
+  type: 'test'
+  ...
+# Subtest: Composer · one human confirmation, visible question status, editing only for current worker and correct market
+ok 520 - Composer · one human confirmation, visible question status, editing only for current worker and correct market
+  ---
+  duration_ms: 5.3575
+  type: 'test'
+  ...
+# Subtest: follow-up and task CSV searches isolate the linked question even for Q1 and Q10, keeping customer and order lookups
+ok 521 - follow-up and task CSV searches isolate the linked question even for Q1 and Q10, keeping customer and order lookups
+  ---
+  duration_ms: 20.2969
+  type: 'test'
+  ...
+# Subtest: Questions dataset and Insights distinguish Q1 from Q10, including cross-references and mixed case
+ok 522 - Questions dataset and Insights distinguish Q1 from Q10, including cross-references and mixed case
+  ---
+  duration_ms: 12.5856
+  type: 'test'
+  ...
+# Subtest: initial email review cannot be bypassed by a manager correction or generic completion, later corrections remain available
+ok 523 - initial email review cannot be bypassed by a manager correction or generic completion, later corrections remain available
+  ---
+  duration_ms: 11.763
+  type: 'test'
+  ...
+# Subtest: one call with four topics and a repeated size question retains five questions, one ticket, one conversation and unchanged SLA measures
+ok 524 - one call with four topics and a repeated size question retains five questions, one ticket, one conversation and unchanged SLA measures
+  ---
+  duration_ms: 12.6357
+  type: 'test'
+  ...
+# Subtest: legacy and test tickets do not supply imaginary questions, links or denominators
+ok 525 - legacy and test tickets do not supply imaginary questions, links or denominators
+  ---
+  duration_ms: 12.3518
+  type: 'test'
+  ...
+# Subtest: question creation date, previous period, inclusive IST millisecond and rolling 7/30/60 days use their own cohort
+ok 526 - question creation date, previous period, inclusive IST millisecond and rolling 7/30/60 days use their own cohort
+  ---
+  duration_ms: 3.828
+  type: 'test'
+  ...
+# Subtest: mixed enquiry and complaint tickets rank in both windows once per ticket per topic, after query type rename
+ok 527 - mixed enquiry and complaint tickets rank in both windows once per ticket per topic, after query type rename
+  ---
+  duration_ms: 3.9847
+  type: 'test'
+  ...
+# Subtest: rankings limit to ten topics and selected period summary retains all tails
+ok 528 - rankings limit to ten topics and selected period summary retains all tails
+  ---
+  duration_ms: 4.1244
+  type: 'test'
+  ...
+# Subtest: comparison is per enquiry, products are unique, unordered pairs count once per ticket, unrelated questions never imply a comparison
+ok 529 - comparison is per enquiry, products are unique, unordered pairs count once per ticket, unrelated questions never imply a comparison
+  ---
+  duration_ms: 4.1207
+  type: 'test'
+  ...
+# Subtest: linked tickets contribute separately to tickets and once to conversations and co-occurrence pairs
+ok 530 - linked tickets contribute separately to tickets and once to conversations and co-occurrence pairs
+  ---
+  duration_ms: 3.4306
+  type: 'test'
+  ...
+# Subtest: email-origin ticket with CloudTalk questions follows the source channel even after channel rename
+ok 531 - email-origin ticket with CloudTalk questions follows the source channel even after channel rename
+  ---
+  duration_ms: 4.48
+  type: 'test'
+  ...
+# Subtest: late question reschedule and completion maintain actor, original deadline and current outcome without changing approval state
+ok 532 - late question reschedule and completion maintain actor, original deadline and current outcome without changing approval state
+  ---
+  duration_ms: 5.5609
+  type: 'test'
+  ...
+# Subtest: current topic correction preserves recorded path and allowed history in CSV and JSON
+ok 533 - current topic correction preserves recorded path and allowed history in CSV and JSON
+  ---
+  duration_ms: 7.2492
+  type: 'test'
+  ...
+# Subtest: question search retains customer, ticket, product, order, alias and task matching without leaking unrelated siblings
+ok 534 - question search retains customer, ticket, product, order, alias and task matching without leaking unrelated siblings
+  ---
+  duration_ms: 4.3532
+  type: 'test'
+  ...
+# Subtest: CSV formula protection and complete demo JSON preserve row equality, all references and no privileged nested configuration
+ok 535 - CSV formula protection and complete demo JSON preserve row equality, all references and no privileged nested configuration
+  ---
+  duration_ms: 12.4494
+  type: 'test'
+  ...
+# Subtest: Insights hides restricted exports and rejects stale clicks after read/export/insights revocation
+ok 536 - Insights hides restricted exports and rejects stale clicks after read/export/insights revocation
+  ---
+  duration_ms: 15.2518
+  type: 'test'
+  ...
+# Subtest: Insights switches views, applies filters, escapes text, links tickets and downloads precisely the displayed groups
+ok 537 - Insights switches views, applies filters, escapes text, links tickets and downloads precisely the displayed groups
+  ---
+  duration_ms: 16.4493
+  type: 'test'
+  ...
+# Subtest: pagination never truncates a CSV, empty cohorts have accurate zeroes, and summary percentages are computed on matching questions
+ok 538 - pagination never truncates a CSV, empty cohorts have accurate zeroes, and summary percentages are computed on matching questions
+  ---
+  duration_ms: 7.8115
+  type: 'test'
+  ...
+# Subtest: ranking download contains the exact displayed type across all three windows with one rank per topic and window
+ok 539 - ranking download contains the exact displayed type across all three windows with one rank per topic and window
+  ---
+  duration_ms: 7.7336
+  type: 'test'
+  ...
+# Subtest: one question has singular labels and a selected drilldown survives reordering after ticket activity
+ok 540 - one question has singular labels and a selected drilldown survives reordering after ticket activity
+  ---
+  duration_ms: 7.5658
+  type: 'test'
+  ...
+# Subtest: QW01 four questions, three recorded answers and one real task, then closed without changing a service approval
+ok 541 - QW01 four questions, three recorded answers and one real task, then closed without changing a service approval
+  ---
+  duration_ms: 11.3198
+  type: 'test'
+  ...
+# Subtest: QW02 repeated same topic retains distinct notes, one reminder per follow-up, no cancellation and no unclaimed completion
+ok 542 - QW02 repeated same topic retains distinct notes, one reminder per follow-up, no cancellation and no unclaimed completion
+  ---
+  duration_ms: 2.8495
+  type: 'test'
+  ...
+# Subtest: QW03 changing owner and due dates preserves a missed commitment and resolves under a second agent
+ok 543 - QW03 changing owner and due dates preserves a missed commitment and resolves under a second agent
+  ---
+  duration_ms: 2.7601
+  type: 'test'
+  ...
+# Subtest: QW04 bad sibling leaves no partial questions, classification, product or task changes
+ok 544 - QW04 bad sibling leaves no partial questions, classification, product or task changes
+  ---
+  duration_ms: 2.5395
+  type: 'test'
+  ...
+# Subtest: QW05 all demo roles enforce work permissions, active scope and ticket version while avoiding role changes
+ok 545 - QW05 all demo roles enforce work permissions, active scope and ticket version while avoiding role changes
+  ---
+  duration_ms: 1.467
+  type: 'test'
+  ...
+# Subtest: QW06 supervisor classification is independent of immediate outcome, historical snapshot is retained
+ok 546 - QW06 supervisor classification is independent of immediate outcome, historical snapshot is retained
+  ---
+  duration_ms: 2.3164
+  type: 'test'
+  ...
+# Subtest: QW07 answered questions do not waive the normal approval or returns checks
+ok 547 - QW07 answered questions do not waive the normal approval or returns checks
+  ---
+  duration_ms: 1.5206
+  type: 'test'
+  ...
+# Subtest: QW08 linked order reuses conversation, never inherits questions or authority and rejects a changed customer
+ok 548 - QW08 linked order reuses conversation, never inherits questions or authority and rejects a changed customer
+  ---
+  duration_ms: 1.4258
+  type: 'test'
+  ...
+# Subtest: QW09 comparison-only products and secondary categories cannot be deleted as unused
+ok 549 - QW09 comparison-only products and secondary categories cannot be deleted as unused
+  ---
+  duration_ms: 2.4108
+  type: 'test'
+  ...
+# Subtest: QW10 email review assignment requires both work and email permission
+ok 550 - QW10 email review assignment requires both work and email permission
+  ---
+  duration_ms: 1.7113
+  type: 'test'
+  ...
+# Subtest: QW12 an unread customer reply on a captured conversation must be reviewed, even after the last answer
+ok 551 - QW12 an unread customer reply on a captured conversation must be reviewed, even after the last answer
+  ---
+  duration_ms: 1.9383
+  type: 'test'
+  ...
+# Subtest: QW11 incoming CloudTalk call links only after identity verification, holds wrap-up and answers separately
+ok 552 - QW11 incoming CloudTalk call links only after identity verification, holds wrap-up and answers separately
+  ---
+  duration_ms: 8.1006
+  type: 'test'
+  ...
+# Subtest: all three paths: approval, dispatch, exact delivery confirmation, resolution gate
+ok 553 - all three paths: approval, dispatch, exact delivery confirmation, resolution gate
+  ---
+  duration_ms: 12.9271
+  type: 'test'
+  ...
+# Subtest: only in-scope manager authorities approve; custom logistics or CS grants do not confer approval
+ok 554 - only in-scope manager authorities approve; custom logistics or CS grants do not confer approval
+  ---
+  duration_ms: 2.023
+  type: 'test'
+  ...
+# Subtest: no-return exception needs outbound scope, reason and explicit assent; failures do not grant waiver
+ok 555 - no-return exception needs outbound scope, reason and explicit assent; failures do not grant waiver
+  ---
+  duration_ms: 1.2205
+  type: 'test'
+  ...
+# Subtest: pending, rejected and information-needed requests cannot dispatch
+ok 556 - pending, rejected and information-needed requests cannot dispatch
+  ---
+  duration_ms: 3.4523
+  type: 'test'
+  ...
+# Subtest: approval and waiver cannot be reused after revision or outbound quantity/path changes
+ok 557 - approval and waiver cannot be reused after revision or outbound quantity/path changes
+  ---
+  duration_ms: 5.075
+  type: 'test'
+  ...
+# Subtest: new approved revision does not inherit prior delivery confirmation or shipment
+ok 558 - new approved revision does not inherit prior delivery confirmation or shipment
+  ---
+  duration_ms: 2.1924
+  type: 'test'
+  ...
+# Subtest: request and case-insensitive shipment uniqueness, logistics permission and evidence are enforced
+ok 559 - request and case-insensitive shipment uniqueness, logistics permission and evidence are enforced
+  ---
+  duration_ms: 2.7481
+  type: 'test'
+  ...
+# Subtest: no-return approval does not clear another return, refund, decision or follow-up
+ok 560 - no-return approval does not clear another return, refund, decision or follow-up
+  ---
+  duration_ms: 2.1491
+  type: 'test'
+  ...
+# Subtest: existing RMA conversion is blocked without altering received items; new no-return scope is allowed
+ok 561 - existing RMA conversion is blocked without altering received items; new no-return scope is allowed
+  ---
+  duration_ms: 1.6883
+  type: 'test'
+  ...
+# Subtest: return hold and changed approved scope block dispatch; superseded pending request no longer blocks closure
+ok 562 - return hold and changed approved scope block dispatch; superseded pending request no longer blocks closure
+  ---
+  duration_ms: 2.2986
+  type: 'test'
+  ...
+# Subtest: human queue requires explicit final review and snapshots canonical sender identity
+ok 563 - human queue requires explicit final review and snapshots canonical sender identity
+  ---
+  duration_ms: 16.2017
+  type: 'test'
+  ...
+# Subtest: AI edit-before and edit-after approval survive queue, acceptance and export without lifecycle changes
+ok 564 - AI edit-before and edit-after approval survive queue, acceptance and export without lifecycle changes
+  ---
+  duration_ms: 8.36
+  type: 'test'
+  ...
+# Subtest: AI final text equal to approval distinguishes no later edits
+ok 565 - AI final text equal to approval distinguishes no later edits
+  ---
+  duration_ms: 3.1635
+  type: 'test'
+  ...
+# Subtest: archived or changed KB, changed settings and new inbound context block AI at queue even with fresh composer version
+ok 566 - archived or changed KB, changed settings and new inbound context block AI at queue even with fresh composer version
+  ---
+  duration_ms: 19.0097
+  type: 'test'
+  ...
+# Subtest: revoked AI evidence grant or different current worker prevents linked draft queue
+ok 567 - revoked AI evidence grant or different current worker prevents linked draft queue
+  ---
+  duration_ms: 4.5441
+  type: 'test'
+  ...
+# Subtest: forged caller origin cannot remove trusted AI link or add fake AI provenance to a human reply
+ok 568 - forged caller origin cannot remove trusted AI link or add fake AI provenance to a human reply
+  ---
+  duration_ms: 4.1835
+  type: 'test'
+  ...
+# Subtest: explicit human restart empties AI text and preserves draft/composer history; current work/version still required
+ok 569 - explicit human restart empties AI text and preserves draft/composer history; current work/version still required
+  ---
+  duration_ms: 2.4551
+  type: 'test'
+  ...
+# Subtest: external outbound messages remain unknown, inbound remains customer, and safe exports omit arbitrary secrets
+ok 570 - external outbound messages remain unknown, inbound remains customer, and safe exports omit arbitrary secrets
+  ---
+  duration_ms: 0.2191
+  type: 'test'
+  ...
+# Subtest: unknown/failed outcome preserves sender attribution and never calls accepted delivery confirmed
+ok 571 - unknown/failed outcome preserves sender attribution and never calls accepted delivery confirmed
+  ---
+  duration_ms: 2.6269
+  type: 'test'
+  ...
+# Subtest: conversation UI shows origins and clears final review after text, CC or template changes
+ok 572 - conversation UI shows origins and clears final review after text, CC or template changes
+  ---
+  duration_ms: 3.8707
+  type: 'test'
+  ...
+# Subtest: D08 verified retained alias remains eligible and targets current address with identity evidence
+ok 573 - D08 verified retained alias remains eligible and targets current address with identity evidence
+  ---
+  duration_ms: 20.6378
+  type: 'test'
+  ...
+# Subtest: D08 correction cannot bypass an earlier alias suppression or a conflicting source identity
+ok 574 - D08 correction cannot bypass an earlier alias suppression or a conflicting source identity
+  ---
+  duration_ms: 6.9324
+  type: 'test'
+  ...
+# Subtest: Q01 explicitly verified genuine guest purchase supports optional product review without merging identity
+ok 575 - Q01 explicitly verified genuine guest purchase supports optional product review without merging identity
+  ---
+  duration_ms: 4.8811
+  type: 'test'
+  ...
+# Subtest: Q01 guest review rejects missing proof, another customer contact, stale source and opted-out customer
+ok 576 - Q01 guest review rejects missing proof, another customer contact, stale source and opted-out customer
+  ---
+  duration_ms: 15.2874
+  type: 'test'
+  ...
+# Subtest: Q01 queued review retains identity decision and rejects a changed verification before submission
+ok 577 - Q01 queued review retains identity decision and rejects a changed verification before submission
+  ---
+  duration_ms: 3.7636
+  type: 'test'
+  ...
+# Subtest: H01 canonical Shopify identity blocks stale inactive, revoked and moved-market callers
+ok 578 - H01 canonical Shopify identity blocks stale inactive, revoked and moved-market callers
+  ---
+  duration_ms: 14.4319
+  type: 'test'
+  ...
+# Subtest: H01 permitted current Shopify user still sees scoped outage/history coverage and audit uses canonical name
+ok 579 - H01 permitted current Shopify user still sees scoped outage/history coverage and audit uses canonical name
+  ---
+  duration_ms: 4.3731
+  type: 'test'
+  ...
+# Subtest: D10 same display name does not confer a claim; real ID survives a staff rename
+ok 580 - D10 same display name does not confer a claim; real ID survives a staff rename
+  ---
+  duration_ms: 5.7097
+  type: 'test'
+  ...
+# Subtest: D13 later English and French safety/service messages trigger handoff even after review
+ok 581 - D13 later English and French safety/service messages trigger handoff even after review
+  ---
+  duration_ms: 19.6613
+  type: 'test'
+  ...
+# Subtest: D13 benign follow-up stays eligible; outbound or quarantined text cannot reclassify customer risk
+ok 582 - D13 benign follow-up stays eligible; outbound or quarantined text cannot reclassify customer risk
+  ---
+  duration_ms: 3.4636
+  type: 'test'
+  ...
+# Subtest: D13 inbound subject changes invalidate an existing approved draft
+ok 583 - D13 inbound subject changes invalidate an existing approved draft
+  ---
+  duration_ms: 3.7003
+  type: 'test'
+  ...
+# Subtest: D11 verified Shopify evidence exports separately without changing original service order fields
+ok 584 - D11 verified Shopify evidence exports separately without changing original service order fields
+  ---
+  duration_ms: 3.4811
+  type: 'test'
+  ...
+# Subtest: D11 source relinking history survives export and manual order/product snapshots remain separate
+ok 585 - D11 source relinking history survives export and manual order/product snapshots remain separate
+  ---
+  duration_ms: 5.054
+  type: 'test'
+  ...
+# Subtest: D12 accepted, failed, unknown and queued reply attempts export once with bodies and full history
+ok 586 - D12 accepted, failed, unknown and queued reply attempts export once with bodies and full history
+  ---
+  duration_ms: 14.0101
+  type: 'test'
+  ...
+# Subtest: D12 exceptions, body search, related references and allowed attachment metadata are preserved without secrets
+ok 587 - D12 exceptions, body search, related references and allowed attachment metadata are preserved without secrets
+  ---
+  duration_ms: 4.0294
+  type: 'test'
+  ...
+# Subtest: D12 test-ticket messages are excluded and distinct mailbox IDs are not deduplicated together
+ok 588 - D12 test-ticket messages are excluded and distinct mailbox IDs are not deduplicated together
+  ---
+  duration_ms: 3.3305
+  type: 'test'
+  ...
+# Subtest: D11/D12 CSV escaping remains protective for new source and communication fields
+ok 589 - D11/D12 CSV escaping remains protective for new source and communication fields
+  ---
+  duration_ms: 3.7422
+  type: 'test'
+  ...
+# Subtest: D10 assignment form retains immutable owner ID when two staff have identical names and roles
+ok 590 - D10 assignment form retains immutable owner ID when two staff have identical names and roles
+  ---
+  duration_ms: 2.6853
+  type: 'test'
+  ...
+# Subtest: D10 duplicate-name assignment options show distinguishing email while preserving selected ID
+ok 591 - D10 duplicate-name assignment options show distinguishing email while preserving selected ID
+  ---
+  duration_ms: 1.0432
+  type: 'test'
+  ...
+# Subtest: role save rejects revoked authority and blank or normalized duplicate names before mutation
+ok 592 - role save rejects revoked authority and blank or normalized duplicate names before mutation
+  ---
+  duration_ms: 1.3891
+  type: 'test'
+  ...
+# Subtest: D14 VOC and drill-down include last IST millisecond and exclude next-day midnight
+ok 593 - D14 VOC and drill-down include last IST millisecond and exclude next-day midnight
+  ---
+  duration_ms: 1.5579
+  type: 'test'
+  ...
+# Subtest: BR09 access reduction blocks new requests while keeping service closure and purchase evidence
+ok 594 - BR09 access reduction blocks new requests while keeping service closure and purchase evidence
+  ---
+  duration_ms: 10.1168
+  type: 'test'
+  ...
+# Subtest: BR09 live demo recheck holds local order and restores eligibility without sending
+ok 595 - BR09 live demo recheck holds local order and restores eligibility without sending
+  ---
+  duration_ms: 4.0292
+  type: 'test'
+  ...
+# Subtest: BR09 ageing out at dispatch and 60-day boundary
+ok 596 - BR09 ageing out at dispatch and 60-day boundary
+  ---
+  duration_ms: 2.1103
+  type: 'test'
+  ...
+# Subtest: BR09 held invitations skipped manually or at cutoff with reason, never sent silently
+ok 597 - BR09 held invitations skipped manually or at cutoff with reason, never sent silently
+  ---
+  duration_ms: 4.2232
+  type: 'test'
+  ...
+# Subtest: BR09 refetch uncovers returned, refunded, cancelled or unfulfilled products before dispatch
+ok 598 - BR09 refetch uncovers returned, refunded, cancelled or unfulfilled products before dispatch
+  ---
+  duration_ms: 9.6549
+  type: 'test'
+  ...
+# Subtest: BR12 archived market stops store and product preparation and dispatch
+ok 599 - BR12 archived market stops store and product preparation and dispatch
+  ---
+  duration_ms: 3.0668
+  type: 'test'
+  ...
+# Subtest: BR10 opt-out blocks late reactivation and remains separate from service closure
+ok 600 - BR10 opt-out blocks late reactivation and remains separate from service closure
+  ---
+  duration_ms: 5.3083
+  type: 'test'
+  ...
+# Subtest: BR10 late acceptance reopens the suppression check once, retaining prior evidence
+ok 601 - BR10 late acceptance reopens the suppression check once, retaining prior evidence
+  ---
+  duration_ms: 1.6866
+  type: 'test'
+  ...
+# Subtest: V73 verified prior provider event does not invalidate later evidence, wrong invitation or future time rejected
+ok 602 - V73 verified prior provider event does not invalidate later evidence, wrong invitation or future time rejected
+  ---
+  duration_ms: 2.0825
+  type: 'test'
+  ...
+# Subtest: BR10 priority escalation retains scope, staff identity, overdue evidence and original date
+ok 603 - BR10 priority escalation retains scope, staff identity, overdue evidence and original date
+  ---
+  duration_ms: 2.4009
+  type: 'test'
+  ...
+# Subtest: BR10 customer scope controls local store and product invitations across active stores
+ok 604 - BR10 customer scope controls local store and product invitations across active stores
+  ---
+  duration_ms: 1.9057
+  type: 'test'
+  ...
+# Subtest: BR10 follow-up retains changed assignee across due-date guards and escalation
+ok 605 - BR10 follow-up retains changed assignee across due-date guards and escalation
+  ---
+  duration_ms: 2.4914
+  type: 'test'
+  ...
+# Subtest: BR10 re-permission does not bypass pending stop evidence or revive paused requests
+ok 606 - BR10 re-permission does not bypass pending stop evidence or revive paused requests
+  ---
+  duration_ms: 1.6416
+  type: 'test'
+  ...
+# Subtest: store invitation queues without product purchase and remains optional, non-navigable and auditable
+ok 607 - store invitation queues without product purchase and remains optional, non-navigable and auditable
+  ---
+  duration_ms: 2.8281
+  type: 'test'
+  ...
+# Subtest: Closed tickets are eligible; open or unclassified tickets are not
+ok 608 - Closed tickets are eligible; open or unclassified tickets are not
+  ---
+  duration_ms: 0.2541
+  type: 'test'
+  ...
+# Subtest: live role, read grant, active state and market permission revalidated before save
+ok 609 - live role, read grant, active state and market permission revalidated before save
+  ---
+  duration_ms: 0.551
+  type: 'test'
+  ...
+# Subtest: stale ticket version or wrong store rejected without audit or state mutation
+ok 610 - stale ticket version or wrong store rejected without audit or state mutation
+  ---
+  duration_ms: 0.2454
+  type: 'test'
+  ...
+# Subtest: opt-out, invalid email and provider suppression cannot be overridden by values
+ok 611 - opt-out, invalid email and provider suppression cannot be overridden by values
+  ---
+  duration_ms: 0.5948
+  type: 'test'
+  ...
+# Subtest: outstanding requests, return, refund, follow-up and dispute each block despite terminal ticket status
+ok 612 - outstanding requests, return, refund, follow-up and dispute each block despite terminal ticket status
+  ---
+  duration_ms: 0.5046
+  type: 'test'
+  ...
+# Subtest: same store/customer/target duplicate blocked across tickets and while unknown
+ok 613 - same store/customer/target duplicate blocked across tickets and while unknown
+  ---
+  duration_ms: 0.479
+  type: 'test'
+  ...
+# Subtest: product request requires current verified genuine order/customer/product match
+ok 614 - product request requires current verified genuine order/customer/product match
+  ---
+  duration_ms: 1.3347
+  type: 'test'
+  ...
+# Subtest: same product on different genuine order remains separately eligible, exact order duplicate blocked
+ok 615 - same product on different genuine order remains separately eligible, exact order duplicate blocked
+  ---
+  duration_ms: 1.2555
+  type: 'test'
+  ...
+# Subtest: changed contact or source order version after queue blocks simulated dispatch
+ok 616 - changed contact or source order version after queue blocks simulated dispatch
+  ---
+  duration_ms: 0.5801
+  type: 'test'
+  ...
+# Subtest: source outage, redaction, wrong domain or excluded brand blocks product queue and dispatch
+ok 617 - source outage, redaction, wrong domain or excluded brand blocks product queue and dispatch
+  ---
+  duration_ms: 0.7357
+  type: 'test'
+  ...
+# Subtest: reopen pauses local only; submitted and unknown history retained with vendor-check flag
+ok 618 - reopen pauses local only; submitted and unknown history retained with vendor-check flag
+  ---
+  duration_ms: 0.427
+  type: 'test'
+  ...
+# Subtest: re-resolving does not silently reactivate paused invitation; explicit cancel and new queue
+ok 619 - re-resolving does not silently reactivate paused invitation; explicit cancel and new queue
+  ---
+  duration_ms: 0.1579
+  type: 'test'
+  ...
+# Subtest: confirmed simulated failure releases duplicate reservation; no delivery or arbitrary state allowed
+ok 620 - confirmed simulated failure releases duplicate reservation; no delivery or arbitrary state allowed
+  ---
+  duration_ms: 0.1247
+  type: 'test'
+  ...
+# Subtest: future fulfilment is rejected and initialization is idempotent
+ok 621 - future fulfilment is rejected and initialization is idempotent
+  ---
+  duration_ms: 0.1386
+  type: 'test'
+  ...
+# Subtest: rating, satisfaction and complaint outcome have no effect on invitation eligibility
+ok 622 - rating, satisfaction and complaint outcome have no effect on invitation eligibility
+  ---
+  duration_ms: 0.1331
+  type: 'test'
+  ...
+# Subtest: terminal ticket with incoming email attention cannot queue or submit an invitation
+ok 623 - terminal ticket with incoming email attention cannot queue or submit an invitation
+  ---
+  duration_ms: 0.4657
+  type: 'test'
+  ...
+# Subtest: new inbound attention after submitted invitation requires provider check without claiming reopening
+ok 624 - new inbound attention after submitted invitation requires provider check without claiming reopening
+  ---
+  duration_ms: 0.1579
+  type: 'test'
+  ...
+# Subtest: reviewed inbound, outbound and exception messages do not falsely block invitations
+ok 625 - reviewed inbound, outbound and exception messages do not falsely block invitations
+  ---
+  duration_ms: 0.1325
+  type: 'test'
+  ...
+# Subtest: zero-receipt RMA waiver retains expected and actual quantities and requires customer update/remedy before closure
+ok 626 - zero-receipt RMA waiver retains expected and actual quantities and requires customer update/remedy before closure
+  ---
+  duration_ms: 7.9618
+  type: 'test'
+  ...
+# Subtest: partially received return: waiver settles only missing SKU; physical inspection independently blocks closure
+ok 627 - partially received return: waiver settles only missing SKU; physical inspection independently blocks closure
+  ---
+  duration_ms: 2.7583
+  type: 'test'
+  ...
+# Subtest: return-first replacement releases only after balance and inspection; dispatch and delivery stay required
+ok 628 - return-first replacement releases only after balance and inspection; dispatch and delivery stay required
+  ---
+  duration_ms: 4.9619
+  type: 'test'
+  ...
+# Subtest: advance replacement already dispatched and delivery-confirmed keeps shipment and scope through waiver to closure
+ok 629 - advance replacement already dispatched and delivery-confirmed keeps shipment and scope through waiver to closure
+  ---
+  duration_ms: 1.4404
+  type: 'test'
+  ...
+# Subtest: partial quantity waiver leaves a collection balance and does not authorise over-waiving
+ok 630 - partial quantity waiver leaves a collection balance and does not authorise over-waiving
+  ---
+  duration_ms: 1.797
+  type: 'test'
+  ...
+# Subtest: manager authority, finality and explicit assent are enforced without partial mutation
+ok 631 - manager authority, finality and explicit assent are enforced without partial mutation
+  ---
+  duration_ms: 1.5319
+  type: 'test'
+  ...
+# Subtest: need information, resubmission and rejection preserve receipt obligation and append each decision
+ok 632 - need information, resubmission and rejection preserve receipt obligation and append each decision
+  ---
+  duration_ms: 1.9156
+  type: 'test'
+  ...
+# Subtest: receipt supersedes pending or information-needed waiver; stale manager confirmation never applies
+ok 633 - receipt supersedes pending or information-needed waiver; stale manager confirmation never applies
+  ---
+  duration_ms: 3.181
+  type: 'test'
+  ...
+# Subtest: late receipt preserves original waiver quantity and prior evidence while reducing current waived quantity
+ok 634 - late receipt preserves original waiver quantity and prior evidence while reducing current waived quantity
+  ---
+  duration_ms: 1.9337
+  type: 'test'
+  ...
+# Subtest: resolved/closed return requires an explicit reopen before later receipt; failed inputs do not erase history
+ok 635 - resolved/closed return requires an explicit reopen before later receipt; failed inputs do not erase history
+  ---
+  duration_ms: 4.0201
+  type: 'test'
+  ...
+# Subtest: pending/approved waivers protect revision history; a withdrawn pending request can be revised
+ok 636 - pending/approved waivers protect revision history; a withdrawn pending request can be revised
+  ---
+  duration_ms: 1.8904
+  type: 'test'
+  ...
+# Subtest: waiver does not clear another RMA, refund, pending service request or open task
+ok 637 - waiver does not clear another RMA, refund, pending service request or open task
+  ---
+  duration_ms: 1.9777
+  type: 'test'
+  ...
+# Subtest: duplicate pending requests, zero/fractional quantities, absent evidence and overdue decisions are rejected
+ok 638 - duplicate pending requests, zero/fractional quantities, absent evidence and overdue decisions are rejected
+  ---
+  duration_ms: 1.1278
+  type: 'test'
+  ...
+# Subtest: initialisation seeds only confirmed shops and preserves existing demo state
+ok 639 - initialisation seeds only confirmed shops and preserves existing demo state
+  ---
+  duration_ms: 3.9472
+  type: 'test'
+  ...
+# Subtest: exact customer lookup exposes history and excludes unsupported product orders
+ok 640 - exact customer lookup exposes history and excludes unsupported product orders
+  ---
+  duration_ms: 2.2594
+  type: 'test'
+  ...
+# Subtest: international phone formatting is equivalent without suffix or country guessing
+ok 641 - international phone formatting is equivalent without suffix or country guessing
+  ---
+  duration_ms: 0.7948
+  type: 'test'
+  ...
+# Subtest: duplicate order names remain store scoped and partial outage is explicit
+ok 642 - duplicate order names remain store scoped and partial outage is explicit
+  ---
+  duration_ms: 0.9571
+  type: 'test'
+  ...
+# Subtest: limited historical access is not presented as complete or silently bypassed
+ok 643 - limited historical access is not presented as complete or silently bypassed
+  ---
+  duration_ms: 1.0088
+  type: 'test'
+  ...
+# Subtest: shared identities, guests and redacted customer data retain distinct states
+ok 644 - shared identities, guests and redacted customer data retain distinct states
+  ---
+  duration_ms: 0.5308
+  type: 'test'
+  ...
+# Subtest: lookup and linkage enforce active role grants and assigned market
+ok 645 - lookup and linkage enforce active role grants and assigned market
+  ---
+  duration_ms: 0.6297
+  type: 'test'
+  ...
+# Subtest: stale ticket and stale source versions fail without mutations
+ok 646 - stale ticket and stale source versions fail without mutations
+  ---
+  duration_ms: 1.1953
+  type: 'test'
+  ...
+# Subtest: linkage requires current customer and all explicit confirmations
+ok 647 - linkage requires current customer and all explicit confirmations
+  ---
+  duration_ms: 1.4267
+  type: 'test'
+  ...
+# Subtest: wrong store, wrong customer, foreign source domain and unsupported product are rejected
+ok 648 - wrong store, wrong customer, foreign source domain and unsupported product are rejected
+  ---
+  duration_ms: 0.8702
+  type: 'test'
+  ...
+# Subtest: existing order mismatch blocks a source link instead of silently correcting the ticket
+ok 649 - existing order mismatch blocks a source link instead of silently correcting the ticket
+  ---
+  duration_ms: 1.7756
+  type: 'test'
+  ...
+# Subtest: approved service scope cannot gain an unverified order or a different affected product
+ok 650 - approved service scope cannot gain an unverified order or a different affected product
+  ---
+  duration_ms: 0.4385
+  type: 'test'
+  ...
+# Subtest: link snapshot and audit preserve service, customer and ticket business fields
+ok 651 - link snapshot and audit preserve service, customer and ticket business fields
+  ---
+  duration_ms: 0.5275
+  type: 'test'
+  ...
+# Subtest: repeat confirmation is idempotent and replacement links require a reason
+ok 652 - repeat confirmation is idempotent and replacement links require a reason
+  ---
+  duration_ms: 2.9489
+  type: 'test'
+  ...
+# Subtest: ambiguous and guest links need recorded identity evidence and never merge customers
+ok 653 - ambiguous and guest links need recorded identity evidence and never merge customers
+  ---
+  duration_ms: 0.5273
+  type: 'test'
+  ...
+# Subtest: guest order requires evidence even with explicit identity checkboxes
+ok 654 - guest order requires evidence even with explicit identity checkboxes
+  ---
+  duration_ms: 0.4761
+  type: 'test'
+  ...
+# Subtest: redacted data cannot be linked by an order identifier alone
+ok 655 - redacted data cannot be linked by an order identifier alone
+  ---
+  duration_ms: 0.3865
+  type: 'test'
+  ...
+# Subtest: failed refresh retains last successful timestamp and does not fabricate fresh data
+ok 656 - failed refresh retains last successful timestamp and does not fabricate fresh data
+  ---
+  duration_ms: 0.5766
+  type: 'test'
+  ...
+# Subtest: only integration administrator changes simulation; reconnect does not invent live setup
+ok 657 - only integration administrator changes simulation; reconnect does not invent live setup
+  ---
+  duration_ms: 0.5525
+  type: 'test'
+  ...
+# Subtest: FIN-01 source order aliases share the paid ledger and cannot create an independent cap
+ok 658 - FIN-01 source order aliases share the paid ledger and cannot create an independent cap
+  ---
+  duration_ms: 13.4635
+  type: 'test'
+  ...
+# Subtest: FIN-01 shared unknown reservation remains reserved for an alias ticket
+ok 659 - FIN-01 shared unknown reservation remains reserved for an alias ticket
+  ---
+  duration_ms: 3.8941
+  type: 'test'
+  ...
+# Subtest: FIN-01 verified binding of a legacy allocation retains paid attempts and its original approval
+ok 660 - FIN-01 verified binding of a legacy allocation retains paid attempts and its original approval
+  ---
+  duration_ms: 2.8378
+  type: 'test'
+  ...
+# Subtest: FIN-01 invalidated link cannot split a retained source ledger or erase paid history
+ok 661 - FIN-01 invalidated link cannot split a retained source ledger or erase paid history
+  ---
+  duration_ms: 2.8368
+  type: 'test'
+  ...
+# Subtest: FIN-02 verified GBP source rejects USD before creating a request
+ok 662 - FIN-02 verified GBP source rejects USD before creating a request
+  ---
+  duration_ms: 1.8535
+  type: 'test'
+  ...
+# Subtest: FIN-02 source currency is rechecked at approval and payment
+ok 663 - FIN-02 source currency is rechecked at approval and payment
+  ---
+  duration_ms: 2.0012
+  type: 'test'
+  ...
+# Subtest: Verified Shopify order is usable for a blank manual order field without fabricating its amount
+ok 664 - Verified Shopify order is usable for a blank manual order field without fabricating its amount
+  ---
+  duration_ms: 1.7723
+  type: 'test'
+  ...
+# Subtest: FIN-04 allocation sum rejects overflowing valid components without partial mutation
+ok 665 - FIN-04 allocation sum rejects overflowing valid components without partial mutation
+  ---
+  duration_ms: 1.5752
+  type: 'test'
+  ...
+# Subtest: FIN-04 aggregate order sum rejects overflow before adding another allocation
+ok 666 - FIN-04 aggregate order sum rejects overflow before adding another allocation
+  ---
+  duration_ms: 2.1546
+  type: 'test'
+  ...
+# Subtest: FIN-04 revision rejects aggregate overflow while preserving the existing approval
+ok 667 - FIN-04 revision rejects aggregate overflow while preserving the existing approval
+  ---
+  duration_ms: 2.402
+  type: 'test'
+  ...
+# Subtest: FIN-06 approval validates eligible Finance handoff before mutating an injected missing-owner state
+ok 668 - FIN-06 approval validates eligible Finance handoff before mutating an injected missing-owner state
+  ---
+  duration_ms: 1.4724
+  type: 'test'
+  ...
+# Subtest: FIN-05 timely external evidence recorded late corrects SLA while retaining the entry timestamp
+ok 669 - FIN-05 timely external evidence recorded late corrects SLA while retaining the entry timestamp
+  ---
+  duration_ms: 4.3651
+  type: 'test'
+  ...
+# Subtest: FIN-05 invalid pre-registration event fails before changing dispute history
+ok 670 - FIN-05 invalid pre-registration event fails before changing dispute history
+  ---
+  duration_ms: 2.4566
+  type: 'test'
+  ...
+# Subtest: RR-F01 receipt requires both ticket and warehouse authority; denied action leaves receipt history unchanged
+ok 671 - RR-F01 receipt requires both ticket and warehouse authority; denied action leaves receipt history unchanged
+  ---
+  duration_ms: 1.6331
+  type: 'test'
+  ...
+# Subtest: RR-F02 displayed waiver token is invalid after changed customer information, preserving physical receipts
+ok 672 - RR-F02 displayed waiver token is invalid after changed customer information, preserving physical receipts
+  ---
+  duration_ms: 1.7998
+  type: 'test'
+  ...
+# Subtest: FIN-03 displayed cancellation token prevents stale stop evidence replacing dispatch evidence
+ok 673 - FIN-03 displayed cancellation token prevents stale stop evidence replacing dispatch evidence
+  ---
+  duration_ms: 1.8494
+  type: 'test'
+  ...
+# Subtest: actual portal bootstrap seeds legacy task commitments before email initializes and synchronizes
+ok 674 - actual portal bootstrap seeds legacy task commitments before email initializes and synchronizes
+  ---
+  duration_ms: 18.8586
+  type: 'test'
+  ...
+# Subtest: fresh email through claim, controlled classification, read review and accepted reply leaves lifecycle open
+ok 675 - fresh email through claim, controlled classification, read review and accepted reply leaves lifecycle open
+  ---
+  duration_ms: 8.8049
+  type: 'test'
+  ...
+# Subtest: Shopify verification changes ticket version and invalidates an already-open email composer
+ok 676 - Shopify verification changes ticket version and invalidates an already-open email composer
+  ---
+  duration_ms: 5.9553
+  type: 'test'
+  ...
+# Subtest: realistic resolved sample can link a verified Shopify item and queue a matching product review
+ok 677 - realistic resolved sample can link a verified Shopify item and queue a matching product review
+  ---
+  duration_ms: 5.3964
+  type: 'test'
+  ...
+# Subtest: reopening a linked resolved ticket pauses local review and does not restart it after re-resolution
+ok 678 - reopening a linked resolved ticket pauses local review and does not restart it after re-resolution
+  ---
+  duration_ms: 4.8591
+  type: 'test'
+  ...
+# Subtest: new customer reply on a closed ticket flags attention without reopening or creating outbound work
+ok 679 - new customer reply on a closed ticket flags attention without reopening or creating outbound work
+  ---
+  duration_ms: 3.4226
+  type: 'test'
+  ...
+# Subtest: SD-02 executed cancellation and refund cannot be superseded, downgraded, or closed via an imported rejection
+ok 680 - SD-02 executed cancellation and refund cannot be superseded, downgraded, or closed via an imported rejection
+  ---
+  duration_ms: 8.295
+  type: 'test'
+  ...
+# Subtest: SD-03 a repeated confirmation cannot remove an outstanding return refund
+ok 681 - SD-03 a repeated confirmation cannot remove an outstanding return refund
+  ---
+  duration_ms: 2.1245
+  type: 'test'
+  ...
+# Subtest: SD-06 a real scan during pending RMA revision is retained and rechecked before approval
+ok 682 - SD-06 a real scan during pending RMA revision is retained and rechecked before approval
+  ---
+  duration_ms: 2.168
+  type: 'test'
+  ...
+# Subtest: SD-07 customer, brand, order, product and SKU are checked again for approval and dispatch
+ok 683 - SD-07 customer, brand, order, product and SKU are checked again for approval and dispatch
+  ---
+  duration_ms: 8.6299
+  type: 'test'
+  ...
+# Subtest: SD-08 and SD-24 nonprinting input cannot stand in for an order reference or a reason
+ok 684 - SD-08 and SD-24 nonprinting input cannot stand in for an order reference or a reason
+  ---
+  duration_ms: 3.7862
+  type: 'test'
+  ...
+# Subtest: SD-14 unread email holds closure without any recorded question
+ok 685 - SD-14 unread email holds closure without any recorded question
+  ---
+  duration_ms: 3.2245
+  type: 'test'
+  ...
+# Subtest: V74 UAT-01 manual payment blocked across tickets for "1001"
+ok 686 - V74 UAT-01 manual payment blocked across tickets for "1001"
+  ---
+  duration_ms: 10.5216
+  type: 'test'
+  ...
+# Subtest: V74 UAT-01 manual payment blocked across tickets for "\#1001"
+ok 687 - V74 UAT-01 manual payment blocked across tickets for "\#1001"
+  ---
+  duration_ms: 3.2003
+  type: 'test'
+  ...
+# Subtest: V74 UAT-01 manual payment blocked across tickets for "  \#1001  "
+ok 688 - V74 UAT-01 manual payment blocked across tickets for "  \#1001  "
+  ---
+  duration_ms: 2.5374
+  type: 'test'
+  ...
+# Subtest: V74 UAT-01 US order with the same number is independent of UK evidence
+ok 689 - V74 UAT-01 US order with the same number is independent of UK evidence
+  ---
+  duration_ms: 1.869
+  type: 'test'
+  ...
+# Subtest: V74 UAT-01 unavailable Shopify source cannot be overridden by a duplicate manual order
+ok 690 - V74 UAT-01 unavailable Shopify source cannot be overridden by a duplicate manual order
+  ---
+  duration_ms: 1.7788
+  type: 'test'
+  ...
+# Subtest: V74 UAT-01 order verified after manual intake blocks evidence and preserves history
+ok 691 - V74 UAT-01 order verified after manual intake blocks evidence and preserves history
+  ---
+  duration_ms: 2.1501
+  type: 'test'
+  ...
+# Subtest: V74 UAT-01 order verified after manual intake blocks approval and preserves history
+ok 692 - V74 UAT-01 order verified after manual intake blocks approval and preserves history
+  ---
+  duration_ms: 1.7181
+  type: 'test'
+  ...
+# Subtest: V74 UAT-01 order verified after manual intake blocks payment and preserves history
+ok 693 - V74 UAT-01 order verified after manual intake blocks payment and preserves history
+  ---
+  duration_ms: 2.277
+  type: 'test'
+  ...
+# Subtest: V74 UAT-04 physical return and inspection both required for Return first, then replace
+ok 694 - V74 UAT-04 physical return and inspection both required for Return first, then replace
+  ---
+  duration_ms: 3.223
+  type: 'test'
+  ...
+# Subtest: V74 UAT-04 physical return and inspection both required for Replace now, return later
+ok 695 - V74 UAT-04 physical return and inspection both required for Replace now, return later
+  ---
+  duration_ms: 2.6781
+  type: 'test'
+  ...
+# Subtest: V74 UAT-05 only confirmed stop and cancellation clear standard payment
+ok 696 - V74 UAT-05 only confirmed stop and cancellation clear standard payment
+  ---
+  duration_ms: 2.5452
+  type: 'test'
+  ...
+# Subtest: V74 UAT-05 a pending warehouse stop cannot be bypassed via a different ticket allocation
+ok 697 - V74 UAT-05 a pending warehouse stop cannot be bypassed via a different ticket allocation
+  ---
+  duration_ms: 1.8437
+  type: 'test'
+  ...
+# Subtest: V74 UAT-04/05 Replacement early release requires proof and explicit independent approval
+ok 698 - V74 UAT-04/05 Replacement early release requires proof and explicit independent approval
+  ---
+  duration_ms: 2.2742
+  type: 'test'
+  ...
+# Subtest: V74 UAT-04/05 Cancellation early release requires proof and explicit independent approval
+ok 699 - V74 UAT-04/05 Cancellation early release requires proof and explicit independent approval
+  ---
+  duration_ms: 2.1225
+  type: 'test'
+  ...
+# Subtest: V74 UAT-05 confirmed dispatch after early approval puts payment back on hold
+ok 700 - V74 UAT-05 confirmed dispatch after early approval puts payment back on hold
+  ---
+  duration_ms: 1.7709
+  type: 'test'
+  ...
+# Subtest: V74 UAT-06 first confirmation validates the order and approval, including IST input
+ok 701 - V74 UAT-06 first confirmation validates the order and approval, including IST input
+  ---
+  duration_ms: 2.362
+  type: 'test'
+  ...
+# Subtest: V74 UAT-06 even an event after approval cannot predate a later corrected sale
+ok 702 - V74 UAT-06 even an event after approval cannot predate a later corrected sale
+  ---
+  duration_ms: 1.5385
+  type: 'test'
+  ...
+# Subtest: V74 UAT-06 manual payment first event also requires valid chronology
+ok 703 - V74 UAT-06 manual payment first event also requires valid chronology
+  ---
+  duration_ms: 1.6932
+  type: 'test'
+  ...
+# Subtest: ticket and follow-up ownership consistently enforce country and active read/work access
+ok 704 - ticket and follow-up ownership consistently enforce country and active read/work access
+  ---
+  duration_ms: 4.7439
+  type: 'test'
+  ...
+# Subtest: task stage eligibility distinguishes decisions, classification, customer updates and finance
+ok 705 - task stage eligibility distinguishes decisions, classification, customer updates and finance
+  ---
+  duration_ms: 2.0057
+  type: 'test'
+  ...
+# Subtest: dispute ownership needs dispute capability and unmatched parcels respect warehouse country
+ok 706 - dispute ownership needs dispute capability and unmatched parcels respect warehouse country
+  ---
+  duration_ms: 1.5424
+  type: 'test'
+  ...
+# Subtest: resolved and closed tickets require explicit permitted reopen before new work
+ok 707 - resolved and closed tickets require explicit permitted reopen before new work
+  ---
+  duration_ms: 2.4446
+  type: 'test'
+  ...
+# Subtest: classification and trimmed reason are prerequisites of terminal status
+ok 708 - classification and trimmed reason are prerequisites of terminal status
+  ---
+  duration_ms: 1.0569
+  type: 'test'
+  ...
+1..708
+# tests 708
+# suites 0
+# pass 708
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2228.318

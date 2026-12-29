@@ -1,0 +1,6 @@
+Rendered control observations 4591
+{
+  'Seeded profile': { Open: 121, Denied: 5, Hidden: 66 },
+  'Isolated role': { Open: 119, Denied: 7, Hidden: 66 }
+}
+PASS. Eight isolated roles, eight named profiles, 27 grants, 24 menu positions. Approval decisions: 210 70 140

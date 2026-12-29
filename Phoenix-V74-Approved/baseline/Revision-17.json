@@ -1,0 +1,19 @@
+{
+  "revision": 17,
+  "release": "Phoenix Support Desk V7.4",
+  "date": "2026-12-28",
+  "sha": "f4a8b45b2ef89daf016ee1eaaf1658df3ddae3a8",
+  "version": "appgprj_6b1aaba8c84c8191be9491ec85a1507d~appgver_37f961dd0bfc81918bdfc8786bb47c35",
+  "deployment": "appgdep_6b3207a1f5848191a4f72bfc066ae3ab",
+  "url": "https://support-desk-v7-international.ramesh-s325387.chatgpt.site",
+  "status": "succeeded",
+  "mode": "Synthetic demo",
+  "publicAccessChanged": false,
+  "applicationFileCount": 53,
+  "previousRevision": 16,
+  "change": "Phoenix Gravity logo and company ownership, desktop and mobile. No business logic change.",
+  "sources": [
+    "https://phoenixwaterfilters.com/cdn/shop/files/Logo_with_Register_Mark.png?v=1778655201&width=352",
+    "https://phoenixwaterfilters.co.uk/cdn/shop/files/Logo_with_Register_Mark_white.png?v=1778675462&width=600"
+  ]
+}

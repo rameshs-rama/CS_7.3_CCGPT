@@ -1,0 +1,137 @@
+[
+  {
+    "id": "CH01",
+    "expect": "Safety after first answer. Agent block, manager decision, second accepted reply, closure and history",
+    "result": "PASS",
+    "observed": {
+      "id": "EMAIL-9",
+      "reviewer": "U4",
+      "task": "TASK-34",
+      "contacts": [
+        "OUT-EMAIL-10",
+        "OUT-EMAIL-11"
+      ],
+      "status": "Closed"
+    }
+  },
+  {
+    "id": "CH02",
+    "expect": "A second product question receives a separate answer and both questions close",
+    "result": "PASS",
+    "observed": {
+      "id": "EMAIL-9",
+      "questions": 2,
+      "status": "Closed"
+    }
+  },
+  {
+    "id": "CH03",
+    "expect": "A missing email, then a verified outside email with reference and time",
+    "result": "PASS",
+    "observed": {
+      "kind": "Outside reply",
+      "channel": "Email",
+      "reference": "Customer mail SENT-552",
+      "at": "2026-12-29T06:11:39.047Z",
+      "recordedAt": "2026-12-29T06:11:39.127Z",
+      "actorId": "U2"
+    }
+  },
+  {
+    "id": "CH04",
+    "expect": "Accepted acknowledgement does not count as an answer",
+    "result": "PASS",
+    "observed": {
+      "id": "EMAIL-9",
+      "replyCount": 2
+    }
+  },
+  {
+    "id": "CH05",
+    "expect": "Missed US call without proof stays open. An evidence reference allows a no-contact request.",
+    "result": "PASS",
+    "observed": {
+      "reference": "Account opt-out REF-300",
+      "tasks": [
+        "disposition",
+        "callback"
+      ]
+    }
+  },
+  {
+    "id": "CH06",
+    "expect": "Customer says thanks after resolution work. Explicit courtesy check allows closure.",
+    "result": "PASS",
+    "observed": {
+      "kind": "Courtesy only",
+      "actorId": "U2",
+      "channel": "Email",
+      "at": "2026-12-29T06:11:40.495Z",
+      "recordedAt": "2026-12-29T06:11:40.495Z",
+      "reference": "Customer thanked us without raising a new point"
+    }
+  },
+  {
+    "id": "CH07",
+    "expect": "Manually flag a concern missed by keyword matching. No AI approval until manager decision.",
+    "result": "PASS",
+    "observed": {
+      "kind": "Safety",
+      "ownerId": "U4",
+      "taskId": "TASK-34",
+      "at": "2026-12-29T06:11:41.003Z",
+      "actorId": "U2",
+      "backupId": "U5",
+      "language": "English",
+      "signal": "Safety concern",
+      "evidenceId": "[\"uk\",\"demo-new-1798524700931\"]",
+      "triageStatus": "Manager review"
+    }
+  },
+  {
+    "id": "CH08",
+    "expect": "Manual updates stay separate, require a manager decision and traceable outcome",
+    "result": "PASS",
+    "observed": {
+      "id": "DEMO-1001",
+      "reviewer": "U5",
+      "reference": "PHONE-911",
+      "pending": 0
+    }
+  },
+  {
+    "id": "CH09",
+    "expect": "Late acceptance cannot answer a newer risk. Ordinary completion, snooze and reassignment rejected.",
+    "result": "PASS",
+    "observed": {
+      "task": "TASK-33",
+      "owner": "U4",
+      "stillOpen": true
+    }
+  },
+  {
+    "id": "CH10",
+    "expect": "France requires an in-scope manager. A later thank-you cannot clear a safety report.",
+    "result": "PASS",
+    "observed": {
+      "country": "France",
+      "reviewer": "U5",
+      "unanswered": [
+        "same-notice"
+      ]
+    }
+  },
+  {
+    "id": "CH11",
+    "expect": "Reject invalid, future, pre-receipt and missing external references",
+    "result": "PASS",
+    "observed": {
+      "kind": "Outside reply",
+      "channel": "Email",
+      "reference": "EM-225",
+      "at": "2026-12-24T10:01:00.000Z",
+      "recordedAt": "2026-12-24T10:07:00.000Z",
+      "actorId": "U2"
+    }
+  }
+]

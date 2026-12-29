@@ -1,0 +1,7 @@
+{
+  "name": "phoenix-demo-qa",
+  "private": true,
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

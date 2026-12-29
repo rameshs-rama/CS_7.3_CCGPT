@@ -1,0 +1,200 @@
+[
+  {
+    "id": "A01",
+    "module": "Developer tools",
+    "scenario": "Developer investigates ticket volume.",
+    "expected": "Only demo aggregates and connection state, no direct service controls.",
+    "observed": "Diagnostics displayed counts and 0 action controls.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A02",
+    "module": "Version 7.4 plan",
+    "scenario": "Developer follows the plan shortcut to the inbox.",
+    "expected": "The shortcut must honour the developer role.",
+    "observed": "Shared workspaceYour current role does not have this permission.Permission neededRead shared customers an",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A03",
+    "module": "Profile & Security",
+    "scenario": "A developer is additionally assigned France CS duties.",
+    "expected": "Show combined grants without service approvals.",
+    "observed": "Profile lists CS editing, diagnostics and no final decision.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A04",
+    "module": "Profile & Security",
+    "scenario": "Assign a work-only role without shared read access, then add the prerequisite.",
+    "expected": "Block incomplete role and show effective access after correction.",
+    "observed": "To create or update tickets, also select Read shared customers and tickets. No permissions were added automatically. Corrected profile can reach new query: true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A05",
+    "module": "User Management",
+    "scenario": "Find staff by the assigned role displayed in Users.",
+    "expected": "Searching CS Executive should match the displayed assignments.",
+    "observed": "4 rows showed CS Executive. The exact label returned 4.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A06",
+    "module": "User Management",
+    "scenario": "Look up one staff member by full email.",
+    "expected": "Only the matching user should appear.",
+    "observed": "1 user rows.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A07",
+    "module": "User Management",
+    "scenario": "A French delegated administrator assigns Finance to a new peer.",
+    "expected": "Decline the privileged appointment.",
+    "observed": "Only a separate Super Admin can assign or change privileged accounts.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A08",
+    "module": "User Profile Requests",
+    "scenario": "Revisit verified demo reset after deactivation and reactivation. Then submit a new request.",
+    "expected": "Completed decision stays read-only. A fresh request can be independently verified.",
+    "observed": "Old verified decisions recorded 1. Fresh verification recorded for RESET-1003.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A09",
+    "module": "User Profile Requests",
+    "scenario": "Leave a password reset pending through an inactive period.",
+    "expected": "Require fresh verification after the state change.",
+    "observed": "RESET-1002new.staff@example.comReviewed — fresh request requiredView decision",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A10",
+    "module": "User Management",
+    "scenario": "Swap ticket work for data export on a role with two permissions.",
+    "expected": "Audit must record actor, role ID and grant differences.",
+    "observed": "Updated role Limited (role-1001). Added permissions: Export ticket and activity data. Removed permissions: Create and update tickets.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A11",
+    "module": "Category Management",
+    "scenario": "Archive Product and inspect both child entry points. Restore, then add Widget.",
+    "expected": "Block inactive parent and show correct restored path.",
+    "observed": "Archived row has no shortcut. Generic parent unselected. Restored Enquiry > Product created Widget under MAIN-7.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A12",
+    "module": "Product Management",
+    "scenario": "Publish a scoped article. Try deleting both references. Edit the article title and republish.",
+    "expected": "Deletion blocked, both exact scope IDs retained.",
+    "observed": "Both deletions blocked. Published category and product IDs: [\"CAT-1002\",\"PROD-1001\"].",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A13",
+    "module": "Knowledge Base",
+    "scenario": "After A12, ask about 8 L dimensions on an unrelated email ticket and generate a demo draft.",
+    "expected": "The unrelated article must not qualify as an AI source.",
+    "observed": "New draft AI-DRAFT-1 includes KB-V7-NEW-1: false. No message sent.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A14",
+    "module": "Product Management",
+    "scenario": "Change the name, capacity and SKU of a product after taking a customer call.",
+    "expected": "Retain recorded product values and separate current labels.",
+    "observed": "Super capacity / 12 litres / TEST-A3 / Super capacity / Different name",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A15",
+    "module": "Master data",
+    "scenario": "A repeat UK customer calls during a monitored pause.",
+    "expected": "Retain the ticket and assign the referral to the designated lead.",
+    "observed": "DEMO-1001 owner U5, referral shown true",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A16",
+    "module": "Master data",
+    "scenario": "Archive 8 litres while an approved 8-litre product remains active.",
+    "expected": "Remove free selection while preserving a fixed catalogue capacity.",
+    "observed": "Absent as a free choice: true. Fixed product: 8 litres. Saved: 8 litres.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A17",
+    "module": "Master data",
+    "scenario": "Logic check for 30 staffed minutes from Friday 17:55 IST.",
+    "expected": "Monday 09:25 IST after the weekend.",
+    "observed": "2026-12-28T03:55:00.000Z in UTC.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A18",
+    "module": "New Query",
+    "scenario": "Active UK / Call / cartridge compatibility answered immediately. Customer details: My child swallowed fragments from the filter and is vomiting.",
+    "expected": "Require a manager safety decision before closure even if the product question was answered.",
+    "observed": "Open with 1 tasks. Assigned manager review open. Immediate resolution held.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A19",
+    "module": "New Query",
+    "scenario": "Active UK / Chat / cartridge compatibility answered immediately. Customer details: I became sick after using this cartridge.",
+    "expected": "Require a manager safety decision before closure even if the product question was answered.",
+    "observed": "Open with 1 tasks. Assigned manager review open. Immediate resolution held.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A20",
+    "module": "Master data",
+    "scenario": "Paused UK / Call / cartridge compatibility answered immediately. Customer details: My child swallowed fragments from the filter and is vomiting.",
+    "expected": "Route urgent safety issues immediately to the lead and backup.",
+    "observed": "Urgent human review with 0 min to the deadline.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A21",
+    "module": "Master data",
+    "scenario": "Paused UK / Call / cartridge compatibility answered immediately. Customer details: I became sick after using this cartridge.",
+    "expected": "Route urgent safety issues immediately to the lead and backup.",
+    "observed": "Urgent human review with 0 min to the deadline.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "A22",
+    "module": "Master data",
+    "scenario": "Paused UK / Chat / cartridge compatibility answered immediately. Customer details: Je vomis depuis ce matin et mon enfant a de la fièvre.",
+    "expected": "Route urgent safety issues immediately to the lead and backup.",
+    "observed": "Urgent human review with 0 min to the deadline.",
+    "result": "Pass",
+    "priority": ""
+  }
+]

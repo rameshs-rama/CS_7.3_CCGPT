@@ -1,0 +1,4371 @@
+[
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "dashboard",
+    "name": "◫My work",
+    "heading": "My work today",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go",
+      "new",
+      "open-team",
+      "task-view",
+      "work-tab",
+      "dashboard-all",
+      "ticket"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "inbox",
+    "name": "✉Email inbox",
+    "heading": "Email inbox",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-inbox-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search email, phone, ticket, order or message...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-view",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 6,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-sample",
+      "v7-go",
+      "ticket",
+      "v7-conversation"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "calls",
+    "name": "☎Calls",
+    "heading": "Calls",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "ct-export",
+      "ct-setup"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "customers",
+    "name": "◎Customers",
+    "heading": "Customers",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "customer-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search name, email, phone, order or ticket...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "import",
+      "customer-add",
+      "customer"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "new",
+    "name": "＋New Query",
+    "heading": "New Query",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "intake-contact",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Paste email or mobile number...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "intake-phone-code",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-shopify"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "tickets",
+    "name": "▤All Tickets",
+    "heading": "All Tickets",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ticket-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search any ticket attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ticket-status",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "new",
+      "clear-filters",
+      "export-filter",
+      "ticket",
+      "prev-page",
+      "next-page"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "requests",
+    "name": "✓Ticket Requests",
+    "heading": "Ticket Requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "approval"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "tasks",
+    "name": "◷Follow-ups",
+    "heading": "Follow-ups",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "task-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, email, phone, task, action or reference...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tasks-export",
+      "task-view",
+      "ticket",
+      "task-open",
+      "task-prev",
+      "task-next"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "logistics",
+    "name": "↗Logistics",
+    "heading": "Logistics",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "unmatched-list",
+      "unmatched",
+      "ticket",
+      "return"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "reviews",
+    "name": "☆Review requests",
+    "heading": "Review requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-review-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, customer email or issue...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ticket",
+      "v7-review"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "knowledge",
+    "name": "▧Knowledge Base",
+    "heading": "Knowledge Base",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "kb-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search articles, topics or guidance...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-state",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-kb-edit",
+      "ai-guide",
+      "ai-kb-view"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "insights",
+    "name": "▥Insights",
+    "heading": "Voice of the Customer",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "category-insight-parentId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 11,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-childId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 18,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-queryTypeId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-productId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-channel",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-country",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "date-range",
+      "insight-export",
+      "Tickets",
+      "Questions",
+      "Reset",
+      "Clear category and attribute filters",
+      "Product",
+      "View # tickets",
+      "Order",
+      "View # ticket",
+      "Return",
+      "Finance",
+      "Delivery",
+      "Replacement",
+      "Damaged product",
+      "Address mismatch",
+      "Refund delay",
+      "Return label issue",
+      "Tap leakage",
+      "Delivery delay",
+      "Filter fitting issue",
+      "Missing item",
+      "Replacement delay",
+      "Wrong item",
+      "task-view",
+      "report-export",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "ai-insights",
+    "name": "◇AI insights",
+    "heading": "AI insights",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ai-from",
+        "type": "date",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ai-to",
+        "type": "date",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ai-store",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-report-export",
+      "Apply dates",
+      "ai-report-reset"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "exports",
+    "name": "↓Exports",
+    "heading": "Exports",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "dataset",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 12,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "q",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "includeLinked",
+        "type": "checkbox",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "export-demo-package",
+      "Download all matching rows"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "connections",
+    "name": "⌘Connections",
+    "heading": "Connections",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go",
+      "v7-setup",
+      "v7-shop-outage",
+      "v7-shop-restore",
+      "v7-shop-limited",
+      "v7-shop-all",
+      "setup-gmail",
+      "setup-ai",
+      "ct-setup",
+      "ct-go"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "automation",
+    "name": "⚙Automation settings",
+    "heading": "Automation settings",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "provider",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 2,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "mode",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 2,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "globalPaused",
+        "type": "checkbox",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "Save demo settings",
+      "setup-ai"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "developer-tools",
+    "name": "⌨Developer tools",
+    "heading": "Developer tools",
+    "restricted": false,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "v7-plan",
+    "name": "▧Version 7.4 plan",
+    "heading": "Version 7.4 · evaluation and delivery plan",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "masters",
+    "name": "≡Master data",
+    "heading": "Category Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "category-add-main",
+      "category-add-child",
+      "category-edit",
+      "category-toggle",
+      "category-delete"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "category-shortcut",
+    "name": "▸Category Management",
+    "heading": "Category Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "category-add-main",
+      "category-add-child",
+      "category-edit",
+      "category-toggle",
+      "category-delete"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "product-shortcut",
+    "name": "▦Product Management",
+    "heading": "Product Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "product-add",
+      "product-edit",
+      "product-toggle",
+      "product-delete"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "users",
+    "name": "♙User Management",
+    "heading": "User Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "admin-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search users, roles or changes...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "user-add",
+      "role-add",
+      "tab",
+      "user-edit",
+      "download-markets"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "resets",
+    "name": "⌑User Profile Requests",
+    "heading": "User Profile Requests",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "reset-account"
+    ]
+  },
+  {
+    "u": "U1",
+    "role": "Ramesh · Super Admin · All markets",
+    "key": "profile",
+    "name": "◇Profile & Security",
+    "heading": "Profile & Security",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "my-reset",
+      "my-permissions"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "dashboard",
+    "name": "◫My work",
+    "heading": "My work today",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go",
+      "new",
+      "open-team",
+      "task-view",
+      "work-tab",
+      "dashboard-all",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "inbox",
+    "name": "✉Email inbox",
+    "heading": "Email inbox",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-inbox-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search email, phone, ticket, order or message...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-view",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 6,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-sample",
+      "v7-go",
+      "ticket",
+      "v7-conversation"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "calls",
+    "name": "☎Calls",
+    "heading": "Calls",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "ct-incoming"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "customers",
+    "name": "◎Customers",
+    "heading": "Customers",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "customer-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search name, email, phone, order or ticket...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "customer-add",
+      "customer"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "new",
+    "name": "＋New Query",
+    "heading": "New Query",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "intake-contact",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Paste email or mobile number...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "intake-phone-code",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-shopify"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "tickets",
+    "name": "▤All Tickets",
+    "heading": "All Tickets",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ticket-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search any ticket attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ticket-status",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "new",
+      "clear-filters",
+      "export-filter",
+      "ticket",
+      "prev-page",
+      "next-page"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "requests",
+    "name": "✓Ticket Requests",
+    "heading": "Ticket Requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "approval"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "tasks",
+    "name": "◷Follow-ups",
+    "heading": "Follow-ups",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "task-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, email, phone, task, action or reference...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "task-view",
+      "ticket",
+      "task-open",
+      "task-prev",
+      "task-next"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "logistics",
+    "name": "↗Logistics",
+    "heading": "Logistics",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "return"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "reviews",
+    "name": "☆Review requests",
+    "heading": "Review requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-review-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, customer email or issue...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ticket",
+      "v7-review"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "knowledge",
+    "name": "▧Knowledge Base",
+    "heading": "Knowledge Base",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "kb-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search articles, topics or guidance...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-state",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-kb-edit",
+      "ai-guide",
+      "ai-kb-view"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "insights",
+    "name": "▥Insights",
+    "heading": "Voice of the Customer",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "category-insight-parentId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 11,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-childId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 18,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-queryTypeId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-productId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-channel",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-country",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "date-range",
+      "Tickets",
+      "Questions",
+      "Reset",
+      "Clear category and attribute filters",
+      "Product",
+      "View # tickets",
+      "Order",
+      "View # ticket",
+      "Return",
+      "Finance",
+      "Delivery",
+      "Replacement",
+      "Damaged product",
+      "Address mismatch",
+      "Refund delay",
+      "Return label issue",
+      "Tap leakage",
+      "Delivery delay",
+      "Filter fitting issue",
+      "Missing item",
+      "Replacement delay",
+      "Wrong item",
+      "task-view",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "exports",
+    "name": "↓Exports",
+    "heading": "Exports",
+    "restricted": true,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "v7-plan",
+    "name": "▧Version 7.4 plan",
+    "heading": "Version 7.4 · evaluation and delivery plan",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go"
+    ]
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "masters",
+    "name": "≡Master data",
+    "heading": "Category Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": []
+  },
+  {
+    "u": "U2",
+    "role": "Rithika · CS Executive · All markets",
+    "key": "profile",
+    "name": "◇Profile & Security",
+    "heading": "Profile & Security",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "my-reset",
+      "my-permissions"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "dashboard",
+    "name": "◫My work",
+    "heading": "My work today",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go",
+      "new",
+      "open-team",
+      "task-view",
+      "work-tab",
+      "dashboard-all",
+      "ticket"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "inbox",
+    "name": "✉Email inbox",
+    "heading": "Email inbox",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-inbox-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search email, phone, ticket, order or message...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-view",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 6,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-sample",
+      "v7-go",
+      "ticket",
+      "v7-conversation"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "calls",
+    "name": "☎Calls",
+    "heading": "Calls",
+    "restricted": false,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "customers",
+    "name": "◎Customers",
+    "heading": "Customers",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "customer-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search name, email, phone, order or ticket...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "customer-add",
+      "customer"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "new",
+    "name": "＋New Query",
+    "heading": "New Query",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "intake-contact",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Paste email or mobile number...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "intake-phone-code",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-shopify"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "tickets",
+    "name": "▤All Tickets",
+    "heading": "All Tickets",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ticket-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search any ticket attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ticket-status",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "new",
+      "clear-filters",
+      "export-filter",
+      "ticket",
+      "prev-page",
+      "next-page"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "requests",
+    "name": "✓Ticket Requests",
+    "heading": "Ticket Requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "approval"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "tasks",
+    "name": "◷Follow-ups",
+    "heading": "Follow-ups",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "task-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, email, phone, task, action or reference...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "task-view",
+      "ticket",
+      "task-open",
+      "task-prev",
+      "task-next"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "logistics",
+    "name": "↗Logistics",
+    "heading": "Logistics",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "return"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "reviews",
+    "name": "☆Review requests",
+    "heading": "Review requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-review-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, customer email or issue...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ticket",
+      "v7-review"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "knowledge",
+    "name": "▧Knowledge Base",
+    "heading": "Knowledge Base",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "kb-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search articles, topics or guidance...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-state",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-kb-edit",
+      "ai-guide",
+      "ai-kb-view"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "insights",
+    "name": "▥Insights",
+    "heading": "Voice of the Customer",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "category-insight-parentId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 11,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-childId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 18,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-queryTypeId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-productId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-channel",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-country",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "date-range",
+      "Tickets",
+      "Questions",
+      "Reset",
+      "Clear category and attribute filters",
+      "Product",
+      "View # tickets",
+      "Order",
+      "View # ticket",
+      "Return",
+      "Finance",
+      "Delivery",
+      "Replacement",
+      "Damaged product",
+      "Address mismatch",
+      "Refund delay",
+      "Return label issue",
+      "Tap leakage",
+      "Delivery delay",
+      "Filter fitting issue",
+      "Missing item",
+      "Replacement delay",
+      "Wrong item",
+      "task-view",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "exports",
+    "name": "↓Exports",
+    "heading": "Exports",
+    "restricted": true,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "v7-plan",
+    "name": "▧Version 7.4 plan",
+    "heading": "Version 7.4 · evaluation and delivery plan",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go"
+    ]
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "masters",
+    "name": "≡Master data",
+    "heading": "Category Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": []
+  },
+  {
+    "u": "U3",
+    "role": "Brinda · CS Executive · All markets",
+    "key": "profile",
+    "name": "◇Profile & Security",
+    "heading": "Profile & Security",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "my-reset",
+      "my-permissions"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "dashboard",
+    "name": "◫My work",
+    "heading": "My work today",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go",
+      "new",
+      "open-team",
+      "task-view",
+      "work-tab",
+      "dashboard-all",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "inbox",
+    "name": "✉Email inbox",
+    "heading": "Email inbox",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-inbox-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search email, phone, ticket, order or message...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-view",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 6,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-sample",
+      "v7-go",
+      "ticket",
+      "v7-conversation"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "calls",
+    "name": "☎Calls",
+    "heading": "Calls",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "ct-export"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "customers",
+    "name": "◎Customers",
+    "heading": "Customers",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "customer-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search name, email, phone, order or ticket...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "customer-add",
+      "customer"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "new",
+    "name": "＋New Query",
+    "heading": "New Query",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "intake-contact",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Paste email or mobile number...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "intake-phone-code",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-shopify"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "tickets",
+    "name": "▤All Tickets",
+    "heading": "All Tickets",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ticket-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search any ticket attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ticket-status",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "new",
+      "clear-filters",
+      "export-filter",
+      "ticket",
+      "prev-page",
+      "next-page"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "requests",
+    "name": "✓Ticket Requests",
+    "heading": "Ticket Requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "approval"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "tasks",
+    "name": "◷Follow-ups",
+    "heading": "Follow-ups",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "task-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, email, phone, task, action or reference...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tasks-export",
+      "task-view",
+      "ticket",
+      "task-open",
+      "task-prev",
+      "task-next"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "logistics",
+    "name": "↗Logistics",
+    "heading": "Logistics",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "return"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "reviews",
+    "name": "☆Review requests",
+    "heading": "Review requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-review-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, customer email or issue...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ticket",
+      "v7-review"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "knowledge",
+    "name": "▧Knowledge Base",
+    "heading": "Knowledge Base",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "kb-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search articles, topics or guidance...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-state",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 2,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-kb-edit",
+      "ai-guide",
+      "ai-kb-view"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "insights",
+    "name": "▥Insights",
+    "heading": "Voice of the Customer",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "category-insight-parentId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 11,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-childId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 18,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-queryTypeId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-productId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-channel",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-country",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "date-range",
+      "insight-export",
+      "Tickets",
+      "Questions",
+      "Reset",
+      "Clear category and attribute filters",
+      "Product",
+      "View # tickets",
+      "Order",
+      "View # ticket",
+      "Return",
+      "Finance",
+      "Delivery",
+      "Replacement",
+      "Damaged product",
+      "Address mismatch",
+      "Refund delay",
+      "Return label issue",
+      "Tap leakage",
+      "Delivery delay",
+      "Filter fitting issue",
+      "Missing item",
+      "Replacement delay",
+      "Wrong item",
+      "task-view",
+      "report-export",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "ai-insights",
+    "name": "◇AI insights",
+    "heading": "AI insights",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ai-from",
+        "type": "date",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ai-to",
+        "type": "date",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ai-store",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 1,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-report-export",
+      "Apply dates",
+      "ai-report-reset"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "exports",
+    "name": "↓Exports",
+    "heading": "Exports",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "dataset",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 12,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "q",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "includeLinked",
+        "type": "checkbox",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "Download all matching rows"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "v7-plan",
+    "name": "▧Version 7.4 plan",
+    "heading": "Version 7.4 · evaluation and delivery plan",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go"
+    ]
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "masters",
+    "name": "≡Master data",
+    "heading": "Category Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": []
+  },
+  {
+    "u": "U4",
+    "role": "Naveen · Country Manager + CS Executive · United Kingdom",
+    "key": "profile",
+    "name": "◇Profile & Security",
+    "heading": "Profile & Security",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "my-reset",
+      "my-permissions"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "dashboard",
+    "name": "◫My work",
+    "heading": "My work today",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go",
+      "new",
+      "open-team",
+      "task-view",
+      "work-tab",
+      "dashboard-all",
+      "ticket"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "inbox",
+    "name": "✉Email inbox",
+    "heading": "Email inbox",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-inbox-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search email, phone, ticket, order or message...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-view",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 6,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-sample",
+      "v7-go",
+      "ticket",
+      "v7-conversation"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "calls",
+    "name": "☎Calls",
+    "heading": "Calls",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "ct-export"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "customers",
+    "name": "◎Customers",
+    "heading": "Customers",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "customer-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search name, email, phone, order or ticket...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "customer-add",
+      "customer"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "new",
+    "name": "＋New Query",
+    "heading": "New Query",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "intake-contact",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Paste email or mobile number...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "intake-phone-code",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-shopify"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "tickets",
+    "name": "▤All Tickets",
+    "heading": "All Tickets",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ticket-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search any ticket attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ticket-status",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "new",
+      "clear-filters",
+      "export-filter",
+      "ticket",
+      "prev-page",
+      "next-page"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "requests",
+    "name": "✓Ticket Requests",
+    "heading": "Ticket Requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "approval"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "tasks",
+    "name": "◷Follow-ups",
+    "heading": "Follow-ups",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "task-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, email, phone, task, action or reference...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tasks-export",
+      "task-view",
+      "ticket",
+      "task-open",
+      "task-prev",
+      "task-next"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "logistics",
+    "name": "↗Logistics",
+    "heading": "Logistics",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "return"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "reviews",
+    "name": "☆Review requests",
+    "heading": "Review requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-review-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, customer email or issue...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ticket",
+      "v7-review"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "knowledge",
+    "name": "▧Knowledge Base",
+    "heading": "Knowledge Base",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "kb-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search articles, topics or guidance...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-state",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-kb-edit",
+      "ai-guide",
+      "ai-kb-view"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "insights",
+    "name": "▥Insights",
+    "heading": "Voice of the Customer",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "category-insight-parentId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 11,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-childId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 18,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-queryTypeId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-productId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-channel",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-country",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "date-range",
+      "insight-export",
+      "Tickets",
+      "Questions",
+      "Reset",
+      "Clear category and attribute filters",
+      "Product",
+      "View # tickets",
+      "Order",
+      "View # ticket",
+      "Return",
+      "Finance",
+      "Delivery",
+      "Replacement",
+      "Damaged product",
+      "Address mismatch",
+      "Refund delay",
+      "Return label issue",
+      "Tap leakage",
+      "Delivery delay",
+      "Filter fitting issue",
+      "Missing item",
+      "Replacement delay",
+      "Wrong item",
+      "task-view",
+      "report-export",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "ai-insights",
+    "name": "◇AI insights",
+    "heading": "AI insights",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ai-from",
+        "type": "date",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ai-to",
+        "type": "date",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ai-store",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-report-export",
+      "Apply dates",
+      "ai-report-reset"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "exports",
+    "name": "↓Exports",
+    "heading": "Exports",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "dataset",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 12,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "q",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "includeLinked",
+        "type": "checkbox",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "Download all matching rows"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "v7-plan",
+    "name": "▧Version 7.4 plan",
+    "heading": "Version 7.4 · evaluation and delivery plan",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go"
+    ]
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "masters",
+    "name": "≡Master data",
+    "heading": "Category Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": []
+  },
+  {
+    "u": "U5",
+    "role": "Divya · Head of CS + CS Executive · All markets",
+    "key": "profile",
+    "name": "◇Profile & Security",
+    "heading": "Profile & Security",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "my-reset",
+      "my-permissions"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "dashboard",
+    "name": "◫My work",
+    "heading": "My work today",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go",
+      "new",
+      "open-team",
+      "task-view",
+      "work-tab",
+      "dashboard-all",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "inbox",
+    "name": "✉Email inbox",
+    "heading": "Email inbox",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-inbox-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search email, phone, ticket, order or message...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-view",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 6,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-sample",
+      "v7-go",
+      "ticket",
+      "v7-conversation"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "calls",
+    "name": "☎Calls",
+    "heading": "Calls",
+    "restricted": false,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "customers",
+    "name": "◎Customers",
+    "heading": "Customers",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "customer-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search name, email, phone, order or ticket...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "customer"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "new",
+    "name": "＋New Query",
+    "heading": "Create a new query",
+    "restricted": true,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "tickets",
+    "name": "▤All Tickets",
+    "heading": "All Tickets",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ticket-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search any ticket attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ticket-status",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "new",
+      "clear-filters",
+      "export-filter",
+      "ticket",
+      "prev-page",
+      "next-page"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "requests",
+    "name": "✓Ticket Requests",
+    "heading": "Ticket Requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "approval"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "tasks",
+    "name": "◷Follow-ups",
+    "heading": "Follow-ups",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "task-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, email, phone, task, action or reference...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "task-view",
+      "ticket",
+      "task-open",
+      "task-prev",
+      "task-next"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "logistics",
+    "name": "↗Logistics",
+    "heading": "Logistics",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "unmatched-list",
+      "unmatched",
+      "ticket",
+      "return"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "reviews",
+    "name": "☆Review requests",
+    "heading": "Review requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-review-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, customer email or issue...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ticket",
+      "v7-review"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "knowledge",
+    "name": "▧Knowledge Base",
+    "heading": "Knowledge Base",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "kb-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search articles, topics or guidance...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-state",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-kb-view"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "insights",
+    "name": "▥Insights",
+    "heading": "Voice of the Customer",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "category-insight-parentId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 11,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-childId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 18,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-queryTypeId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-productId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-channel",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-country",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "date-range",
+      "Tickets",
+      "Questions",
+      "Reset",
+      "Clear category and attribute filters",
+      "Product",
+      "View # tickets",
+      "Order",
+      "View # ticket",
+      "Return",
+      "Finance",
+      "Delivery",
+      "Replacement",
+      "Damaged product",
+      "Address mismatch",
+      "Refund delay",
+      "Return label issue",
+      "Tap leakage",
+      "Delivery delay",
+      "Filter fitting issue",
+      "Missing item",
+      "Replacement delay",
+      "Wrong item",
+      "task-view",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "exports",
+    "name": "↓Exports",
+    "heading": "Exports",
+    "restricted": true,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "v7-plan",
+    "name": "▧Version 7.4 plan",
+    "heading": "Version 7.4 · evaluation and delivery plan",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go"
+    ]
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "masters",
+    "name": "≡Master data",
+    "heading": "Category Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": []
+  },
+  {
+    "u": "U6",
+    "role": "Demo logistics · Logistics · All warehouses",
+    "key": "profile",
+    "name": "◇Profile & Security",
+    "heading": "Profile & Security",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "my-reset",
+      "my-permissions"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "dashboard",
+    "name": "◫My work",
+    "heading": "My work today",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go",
+      "new",
+      "open-team",
+      "task-view",
+      "work-tab",
+      "dashboard-all",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "inbox",
+    "name": "✉Email inbox",
+    "heading": "Email inbox",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-inbox-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search email, phone, ticket, order or message...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "v7-inbox-view",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 6,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "v7-sample",
+      "v7-go",
+      "ticket",
+      "v7-conversation"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "calls",
+    "name": "☎Calls",
+    "heading": "Calls",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "ct-export"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "customers",
+    "name": "◎Customers",
+    "heading": "Customers",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "customer-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search name, email, phone, order or ticket...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "customer"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "new",
+    "name": "＋New Query",
+    "heading": "Create a new query",
+    "restricted": true,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "tickets",
+    "name": "▤All Tickets",
+    "heading": "All Tickets",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "ticket-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search any ticket attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "ticket-status",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "new",
+      "clear-filters",
+      "export-filter",
+      "ticket",
+      "prev-page",
+      "next-page"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "requests",
+    "name": "✓Ticket Requests",
+    "heading": "Ticket Requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "approval"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "tasks",
+    "name": "◷Follow-ups",
+    "heading": "Follow-ups",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "task-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, email, phone, task, action or reference...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "task-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tasks-export",
+      "task-view",
+      "ticket",
+      "task-open",
+      "task-prev",
+      "task-next"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "logistics",
+    "name": "↗Logistics",
+    "heading": "Logistics",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "queue-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search customer email, phone, ticket or any record attribute...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "tab",
+      "ticket",
+      "return"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "reviews",
+    "name": "☆Review requests",
+    "heading": "Review requests",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "v7-review-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search ticket, customer email or issue...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ticket",
+      "v7-review"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "knowledge",
+    "name": "▧Knowledge Base",
+    "heading": "Knowledge Base",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "kb-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search articles, topics or guidance...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-state",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-kb-view"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "insights",
+    "name": "▥Insights",
+    "heading": "Voice of the Customer",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "category-insight-parentId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 11,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-childId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 18,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-queryTypeId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-productId",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-channel",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 5,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "category-insight-country",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-owner",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "report-source",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 10,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "date-range",
+      "insight-export",
+      "Tickets",
+      "Questions",
+      "Reset",
+      "Clear category and attribute filters",
+      "Product",
+      "View # tickets",
+      "Order",
+      "View # ticket",
+      "Return",
+      "Finance",
+      "Delivery",
+      "Replacement",
+      "Damaged product",
+      "Address mismatch",
+      "Refund delay",
+      "Return label issue",
+      "Tap leakage",
+      "Delivery delay",
+      "Filter fitting issue",
+      "Missing item",
+      "Replacement delay",
+      "Wrong item",
+      "task-view",
+      "report-export",
+      "ticket",
+      "task-open"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "exports",
+    "name": "↓Exports",
+    "heading": "Exports",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "dataset",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 3,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "q",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "includeLinked",
+        "type": "checkbox",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "Download all matching rows"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "v7-plan",
+    "name": "▧Version 7.4 plan",
+    "heading": "Version 7.4 · evaluation and delivery plan",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go"
+    ]
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "masters",
+    "name": "≡Master data",
+    "heading": "Category Management",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "master-select",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 9,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "master-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search names, parent paths or IDs...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": []
+  },
+  {
+    "u": "U7",
+    "role": "Vijaykumar · Finance · All markets",
+    "key": "profile",
+    "name": "◇Profile & Security",
+    "heading": "Profile & Security",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "my-reset",
+      "my-permissions"
+    ]
+  },
+  {
+    "u": "U-DEVELOPER",
+    "role": "Demo developer · Developer · Test environment",
+    "key": "knowledge",
+    "name": "▧Knowledge Base",
+    "heading": "Knowledge Base",
+    "restricted": false,
+    "fields": [
+      {
+        "name": "kb-search",
+        "type": "text",
+        "required": false,
+        "disabled": false,
+        "choices": 0,
+        "placeholder": "Search articles, topics or guidance...",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-state",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 4,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      },
+      {
+        "name": "kb-market",
+        "type": "select-one",
+        "required": false,
+        "disabled": false,
+        "choices": 1,
+        "placeholder": "",
+        "min": "",
+        "max": "",
+        "hasLabel": true
+      }
+    ],
+    "controls": [
+      "ai-kb-view"
+    ]
+  },
+  {
+    "u": "U-DEVELOPER",
+    "role": "Demo developer · Developer · Test environment",
+    "key": "developer-tools",
+    "name": "⌨Developer tools",
+    "heading": "Developer tools",
+    "restricted": false,
+    "fields": [],
+    "controls": []
+  },
+  {
+    "u": "U-DEVELOPER",
+    "role": "Demo developer · Developer · Test environment",
+    "key": "v7-plan",
+    "name": "▧Version 7.4 plan",
+    "heading": "Version 7.4 · evaluation and delivery plan",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "v7-go"
+    ]
+  },
+  {
+    "u": "U-DEVELOPER",
+    "role": "Demo developer · Developer · Test environment",
+    "key": "profile",
+    "name": "◇Profile & Security",
+    "heading": "Profile & Security",
+    "restricted": false,
+    "fields": [],
+    "controls": [
+      "my-reset",
+      "my-permissions"
+    ]
+  }
+]

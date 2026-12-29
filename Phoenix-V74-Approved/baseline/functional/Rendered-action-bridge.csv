@@ -1,0 +1,63 @@
+﻿Action,Observed module IDs,Source and rendering scope,Dispatch target,Emitting sites
+ai-guide,M11,M02 M11 M13 M16 M17,ai-ui-v7.js:77:85,ai-ui-v7.js:34:241
+ai-kb-edit,M11,M11,ai-ui-v7.js:77:197,ai-ui-v7.js:34:167 | ai-ui-v7.js:34:1946 | ai-ui-v7.js:37:1158
+ai-kb-view,M11,M11,ai-ui-v7.js:77:161,ai-ui-v7.js:34:1002 | ai-ui-v7.js:34:1888
+ai-report-export,M13,M13,ai-ui-v7.js:77:484,ai-ui-v7.js:73:165
+ai-report-reset,M13,M13,ai-ui-v7.js:77:402,ai-ui-v7.js:72:582 | ai-ui-v7.js:73:561
+approval,M07,M07 M09,portal.js:777:138,portal.js:291:1262 | portal.js:341:201 | portal.js:342:195 | portal.js:354:815 | portal.js:404:701
+category-add-child,M19 M20,M19 M20 M21,portal.js:791:65,portal.js:673:513 | portal.js:676:1337
+category-add-main,M19 M20,M19 M20 M21,portal.js:791:2,portal.js:673:456
+category-delete,M19 M20,M19 M20,portal.js:791:183,portal.js:676:1506
+category-edit,M19 M20,M19 M20,portal.js:791:135,portal.js:676:1388
+category-toggle,M19 M20,M19 M20,portal.js:792:2,portal.js:676:1453
+clear-filters,M06,M06,portal.js:767:77,portal.js:176:635 | portal.js:176:917
+ct-export,M03,M03 M05 M06 M15,cloudtalk-ui-v7.js:45:946,cloudtalk-ui-v7.js:17:273
+ct-go,M15,M03 M05 M06 M15,cloudtalk-ui-v7.js:45:288,cloudtalk-ui-v7.js:16:514
+ct-incoming,M03,M03 M05 M06 M15,cloudtalk-ui-v7.js:45:545,cloudtalk-ui-v7.js:17:183
+ct-setup,M03 M15,M03 M05 M06 M15,cloudtalk-ui-v7.js:45:511,cloudtalk-ui-v7.js:16:470 | cloudtalk-ui-v7.js:17:355
+customer,M04,M02 M03 M04 M05 M06 M15 Shared,portal.js:765:2,cloudtalk-ui-v7.js:37:818 | portal.js:163:518 | portal.js:177:597 | portal.js:177:846 | portal.js:273:268 | portal.js:698:529 | portal.js:739:1088 | v7-ui.js:120:180
+customer-add,M04,M04 M05,portal.js:766:160,portal.js:177:214
+dashboard-all,M01,M01,portal.js:880:2,portal.js:173:1053
+date-range,M12,M12,portal.js:796:2,category-analytics-ui.js:11:155 | category-analytics-ui.js:22:150
+export-demo-package,M14,M14,portal.js:760:2,portal.js:671:295
+export-filter,M06,M06 M14,portal.js:798:2,portal.js:176:679
+import,M04,M04 M05,portal.js:805:2,portal.js:177:166
+insight-export,M12,M12,portal.js:798:112,category-analytics-ui.js:22:204
+my-permissions,M24,M24,portal.js:814:2,portal.js:694:703
+my-reset,M24,M24,portal.js:813:2,portal.js:694:663
+new,M01 M06,M01 M04 M05 M06,portal.js:766:2,portal.js:173:214 | portal.js:176:231 | portal.js:178:260
+next-page,M06,M06,portal.js:767:179,portal.js:176:1396
+open-team,M01,M01,portal.js:879:2,portal.js:173:311
+prev-page,M06,M06,portal.js:767:135,portal.js:176:1320
+product-add,M19 M21,M19 M20 M21,portal.js:794:2,portal.js:673:578
+product-delete,M19 M21,M19 M21,portal.js:794:90,portal.js:684:756
+product-edit,M19 M21,M19 M21,portal.js:794:44,portal.js:684:644
+product-toggle,M19 M21,M19 M21,portal.js:795:2,portal.js:684:706
+report-export,M12,M12,portal.js:884:265,portal.js:876:1672
+reset-account,M23,M23,portal.js:806:2,portal.js:693:403
+return,M09,M07 M09,portal.js:778:130,portal.js:402:1481 | portal.js:436:394
+role-add,M22,M22,portal.js:802:74,portal.js:689:374
+setup-ai,M15 M16,M15 M16,onboarding-ui-v7.js:21:125,onboarding-ui-v7.js:18:650
+setup-gmail,M15,M15 M16,onboarding-ui-v7.js:21:85,onboarding-ui-v7.js:8:590
+tab,M07 M09 M22,M07 M09 M22 Shared,portal.js:767:42,portal.js:291:392 | portal.js:402:256 | portal.js:689:514
+task-next,M08,M08,portal.js:882:49,portal.js:841:1465
+task-open,M01 M08 M12,M01 M02 M03 M05 M06 M08 M12,portal.js:883:51,portal.js:838:233 | portal.js:839:924 | portal.js:868:814 | question-workspace.js:40:624 | v7-ui.js:65:274
+task-prev,M08,M08,portal.js:882:2,portal.js:841:1385
+task-view,M01 M08 M12,M01 M08 M12,portal.js:881:2,portal.js:173:399 | portal.js:173:489 | portal.js:173:589 | portal.js:173:696 | portal.js:173:895 | portal.js:841:399 | portal.js:876:1593
+tasks-export,M08,M08,portal.js:884:2,portal.js:841:281
+ticket,M01 M02 M06 M07 M08 M09 M10 M12,M01 M02 M03 M04 M05 M06 M07 M08 M09 M10 M11 M12 M13 M15,portal.js:765:18,ai-ui-v7.js:60:2282 | ai-ui-v7.js:73:1550 | cloudtalk-ui-v7.js:17:824 | cloudtalk-ui-v7.js:37:455 | cloudtalk-ui-v7.js:37:901 | portal.js:129:112 | portal.js:163:715 | portal.js:168:152 | portal.js:291:752 | portal.js:346:251 | portal.js:402:948 | portal.js:403:238 | portal.js:404:275 | portal.js:409:276 | portal.js:436:427 | portal.js:522:445 | portal.js:606:1771 | portal.js:606:3504 | portal.js:637:318 | portal.js:839:186 | portal.js:844:1443 | portal.js:893:765 | question-workspace.js:42:61 | v7-ui.js:26:28 | v7-ui.js:52:379 | v7-ui.js:56:157 | v7-ui.js:126:32 | v7-ui.js:259:701 | v7-ui.js:261:312 | v7-ui.js:261:688
+unmatched,M09,M09,portal.js:781:2,portal.js:402:414
+unmatched-list,M09,M09,portal.js:779:2,portal.js:402:366
+user-add,M22,M22,portal.js:802:2,portal.js:689:310
+user-edit,M22,M22,portal.js:802:36,portal.js:689:1033
+v7-conversation,M02,M02 M06,v7-ui.js:280:3,v7-ui.js:28:60 | v7-ui.js:52:2009
+v7-go,M01 M02 M15 M18,M01 M02 M04 M05 M06 M10 M15 M18,v7-ui.js:277:3,portal.js:173:169 | v7-ui.js:49:188 | v7-ui.js:264:147 | v7-ui.js:268:158
+v7-review,M10,M02 M06 M10,v7-ui.js:300:3,v7-ui.js:28:144 | v7-ui.js:261:1899
+v7-sample,M02,M02 M06 M11 M13 M16 M17,v7-ui.js:283:3,ai-ui-v7.js:32:1073 | v7-ui.js:49:144
+v7-setup,M15,M15,v7-ui.js:308:3,v7-ui.js:264:1139
+v7-shop-all,M15,M15,v7-ui.js:305:26,v7-ui.js:264:1413
+v7-shop-limited,M15,M15,v7-ui.js:305:3,v7-ui.js:264:1395
+v7-shop-outage,M15,M15,v7-ui.js:309:3,v7-ui.js:264:1190
+v7-shop-restore,M15,M15,v7-ui.js:310:3,v7-ui.js:264:1248
+v7-shopify,M05,M02 M04 M05 M06 M10 M15 M18,v7-ui.js:298:3,portal.js:206:121 | v7-ui.js:28:104 | v7-ui.js:120:234
+work-tab,M01,M01,portal.js:767:2,portal.js:173:860

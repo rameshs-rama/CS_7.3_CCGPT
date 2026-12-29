@@ -1,0 +1,323 @@
+[
+  {
+    "id": "MF01",
+    "customer": "The provider declined the remaining USD 72. Please retry the same amount.",
+    "expected": "A failed pending payment can be retried after independent verification without altering the promised total.",
+    "result": "PASS",
+    "detail": {
+      "total": 132,
+      "attempts": [
+        [
+          60,
+          "Succeeded"
+        ],
+        [
+          72,
+          "Failed"
+        ],
+        [
+          72,
+          "Succeeded"
+        ]
+      ],
+      "manager": "U5"
+    }
+  },
+  {
+    "id": "MF02",
+    "customer": "I have a pending refund, can you record a confirmation dated next month?",
+    "expected": "Future provider event rejected. Current date and event date remain separate.",
+    "result": "PASS",
+    "detail": {
+      "msg": "Record the actual confirmation time between the original attempt and now. Leave blank for now.",
+      "paid": 0,
+      "entry": {
+        "at": "2026-12-29T06:11:49.339Z",
+        "actorId": "U7",
+        "actor": "Vijaykumar",
+        "amount": 25,
+        "result": "Pending",
+        "reference": "WAIT",
+        "proof": "Bank statement",
+        "occurredAt": "2026-12-29T06:11:49.339Z",
+        "recordedAt": "2026-12-29T06:11:49.339Z"
+      }
+    }
+  },
+  {
+    "id": "MF03",
+    "customer": "The original order was £162. Finance entered a bank credit of £99,999 in error.",
+    "expected": "Credit greater than captured funds must stop for investigation before becoming usable credit.",
+    "result": "PASS",
+    "detail": {
+      "msg": "The bank credit and prior payments exceed or conflict with the verified captured amount. Keep this case open for Finance reconciliation.",
+      "held": true,
+      "status": "Evidence needed"
+    }
+  },
+  {
+    "id": "MF04",
+    "customer": "The bank gave me £25, but the approved refund is 25 USD.",
+    "expected": "Credit settlement must be tied to original payment currency or held for conversion evidence.",
+    "result": "PASS",
+    "detail": {
+      "msg": "Currency differs from the original payment. Keep the hold until Finance reconciles the evidence.",
+      "held": "Evidence needed"
+    }
+  },
+  {
+    "id": "MF05",
+    "customer": "The bank dispute is open for my order, held on a different ticket.",
+    "expected": "A dispute for the same payment blocks another refund, including a number without #.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "t2": "DEMO-1003",
+      "order": "1001",
+      "message": "Refund allocation · RF-1002✕ApprovedRequested by Rithika · Standard · United Kingdom\n Phoenix gravity water filter · 8 litres · 1 of 1 · GBP 125.00 item ceiling\n \n \n Shopify demo · GBP 162 after prior credits and reservations · 0 committed to ot"
+    }
+  },
+  {
+    "id": "MF06",
+    "customer": "My order has one 8 litre filter. I have only that one to return.",
+    "expected": "Flag the mismatch before approval or RMA creation if the agent asks for two of a one-unit verified line.",
+    "result": "PASS",
+    "detail": {
+      "msg": "Return quantity exceeds the verified purchase for Phoenix gravity water filter · 8 litres. Purchased 1, already authorised 0. Check existing RMAs.",
+      "t": "DEMO-1001",
+      "req": "AR-1005",
+      "quantity": 1,
+      "rma": "RMA-AR-1005"
+    }
+  },
+  {
+    "id": "MF07",
+    "customer": "I have not returned the filter. I only sent back the replacement tap.",
+    "expected": "An inspected-item refund is capped to the selected received line, not the main ticket product.",
+    "result": "PASS",
+    "detail": {
+      "results": [
+        [
+          80,
+          "The selected item exceeds its verified discounted payment limit."
+        ],
+        [
+          25.01,
+          "The selected item exceeds its verified discounted payment limit."
+        ],
+        [
+          25,
+          ""
+        ]
+      ],
+      "paid": 25,
+      "scope": {
+        "type": "Inspected items only",
+        "market": "United Kingdom",
+        "lines": [
+          {
+            "lineId": "line-uk-1001-2",
+            "productId": "SKU-4",
+            "quantity": 1
+          }
+        ],
+        "lineId": "LINE-1004",
+        "item": "Replacement tap",
+        "quantity": 1,
+        "receiptId": "RET-1006",
+        "productId": "SKU-4"
+      },
+      "status": "Closed"
+    }
+  },
+  {
+    "id": "MF08",
+    "customer": "My no-return replacement is urgently needed. Do I have to wait for a parcel?",
+    "expected": "No-return replacement ships after explicit approval, with no RMA. Customer update permits normal closure.",
+    "result": "PASS",
+    "detail": {
+      "ticket": "DEMO-1001",
+      "request": "AR-1005",
+      "closed": "Closed"
+    }
+  },
+  {
+    "id": "MF09",
+    "customer": "I cannot return the broken item. Please waive the remaining quantity.",
+    "expected": "Manager waiver preserves existing receipts, enables replacement and requires notice before closure.",
+    "result": "PASS",
+    "detail": {
+      "received": 0,
+      "waived": 2,
+      "closureHold": "Review the approved return waiver and record the customer update before resolving.",
+      "status": "Closed"
+    }
+  },
+  {
+    "id": "MF10",
+    "customer": "I cannot return the broken item. Please waive the remaining quantity.",
+    "expected": "Manager waiver preserves existing receipts, enables replacement and requires notice before closure.",
+    "result": "PASS",
+    "detail": {
+      "received": 1,
+      "waived": 1,
+      "closureHold": "Review the approved return waiver and record the customer update before resolving.",
+      "status": "Closed"
+    }
+  },
+  {
+    "id": "MF11",
+    "customer": "I selected a replacement before collection. I will return the original tomorrow.",
+    "expected": "Shipping first does not clear the return obligation. After receipt the case can close.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "ret": "RET-1007",
+      "msg": "The return has outstanding quantities or a scope hold. Record the actual outcome first.",
+      "closed": true
+    }
+  },
+  {
+    "id": "MF12",
+    "customer": "I returned a filter and Finance is waiting on the parcel. I now need a refund instead of another product.",
+    "expected": "An identical request for a second payment on the same ticket is refused.",
+    "result": "PASS",
+    "detail": {
+      "lookup": "Refund allocation · RF-1002"
+    }
+  },
+  {
+    "id": "MF13",
+    "customer": "My old bank claim was for UK-111. The tap on UK-222 still needs a separate refund.",
+    "expected": "A prior credit cannot settle a different payment after order correction.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "d": "DIS-M-1",
+      "r": "RF-1004",
+      "original": "UK-111",
+      "credit": 25,
+      "corrected": "UK-222",
+      "paid": 0,
+      "noCredit": true
+    }
+  },
+  {
+    "id": "MF14",
+    "customer": "The seller confirms my payment failed. I supplied the wrong order number earlier.",
+    "expected": "Hold a correction during pending payment or keep reconciliation available.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "r": "RF-1002",
+      "warning": "Keep this ticket linked to its original refund. Review a different purchase separately.",
+      "order": "UK-A",
+      "result": "Failed",
+      "stillReserved": 0
+    }
+  },
+  {
+    "id": "MF15",
+    "customer": "A second parcel was waived. Is my total refund now clear?",
+    "expected": "A remaining-item waiver alone must not release unreceived quantities.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "q": "AR-1005",
+      "ret": "RET-1006",
+      "r": "RF-1008",
+      "hold": "Physical quantities still missing."
+    }
+  },
+  {
+    "id": "MF16",
+    "customer": "I called again. My first return parcel is still outstanding. Can you refund the same filter?",
+    "expected": "An outstanding return for the same product and payment must not be bypassed by opening a second ticket.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "t2": "DEMO-1006",
+      "q": "AR-1004",
+      "r": "RF-1007",
+      "ret": "RET-1005",
+      "msg": "Refund on hold. Check the outstanding return AR-1004 on DEMO-1001. Use its linked refund or seek an independent early release on that request.",
+      "paid": 0,
+      "status": "Pending decision",
+      "received": 0
+    }
+  },
+  {
+    "id": "MF17",
+    "customer": "My first parcel arrived before RMA creation. I have the tracking number and proof of purchase.",
+    "expected": "Hold the early receipt for independent approval. Retain the original scan and actor.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "q": "AR-1005",
+      "ret": "RET-1006",
+      "before": 0,
+      "after": 1,
+      "record": {
+        "status": "Matched",
+        "actor": "Demo logistics",
+        "actorId": "U6",
+        "at": "2026-12-29T06:12:02.033Z",
+        "receivedAt": "2026-12-27T11:42+05:30",
+        "warehouseTimeZone": "Europe/London",
+        "reference": "PARCEL-1",
+        "proof": "Warehouse scan",
+        "quantities": [
+          1
+        ],
+        "condition": "Inspected — acceptable",
+        "ownerId": "U4",
+        "due": "2026-12-30T11:42+05:30",
+        "scope": "{\"scope\":\"{\\\"id\\\":\\\"RET-1006\\\",\\\"requestId\\\":\\\"AR-1005\\\",\\\"items\\\":[{\\\"lineId\\\":\\\"LINE-1004\\\",\\\"productId\\\":\\\"SKU-1\\\",\\\"expected\\\":2}]}\",\"received\":[0],\"receiptVersion\":0,\"condition\":\"\",\"hold\":\"\",\"approved\":[]}",
+        "orderDate": "2026-12-24T11:42+05:30",
+        "decidedAt": "2026-12-29T06:12:02.273Z",
+        "decidedById": "U4",
+        "decidedBy": "Naveen",
+        "note": "Verified against parcel photo"
+      }
+    }
+  },
+  {
+    "id": "MF18",
+    "customer": "My card was charged £125 for the filter, not £125.01.",
+    "expected": "The verified filter limit rejects a penny over its limit.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "r": "RF-1002",
+      "msg": "The selected item exceeds its verified discounted payment limit."
+    }
+  },
+  {
+    "id": "MF19",
+    "customer": "The first refund was sent. Please check whether the original order can be corrected now.",
+    "expected": "Keep a paid record resolvable after correction, or require reconciliation first.",
+    "result": "PASS",
+    "detail": {
+      "t": "DEMO-1001",
+      "r": "RF-1002",
+      "warning": "Keep this ticket linked to its original refund. Review a different purchase separately.",
+      "order": "UK-C",
+      "paid": 30
+    }
+  },
+  {
+    "id": "MF20",
+    "customer": "The verification says stopped. Did a later acceptance mean the email was sent?",
+    "expected": "If acceptance arrives after a stop decision, reopen verification or request evidence that the stop covers the later result.",
+    "result": "PASS",
+    "detail": {
+      "status": "Invitation recorded (demo)",
+      "stop": "Open",
+      "resultAt": "2026-12-29T06:12:03.511Z",
+      "vendorCheckRequired": true,
+      "firstFollowUp": "completed",
+      "activeFollowUp": "TASK-33",
+      "optOut": true
+    }
+  }
+]

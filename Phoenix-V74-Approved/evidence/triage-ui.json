@@ -1,0 +1,209 @@
+[
+  {
+    "scenario": "Email · Safety first",
+    "result": "PASS",
+    "outcome": {
+      "id": "EMAIL-9",
+      "blockedBy": [
+        "Answer every outstanding question before resolving or closing this ticket.",
+        "Answer every outstanding question before resolving or closing this ticket.",
+        "Finance must verify the reported payment dispute before resolving."
+      ],
+      "final": "Closed",
+      "manager": "U5",
+      "customerOutcome": {
+        "actorId": "U2",
+        "at": "2026-12-29T06:12:54.934Z",
+        "recordedAt": "2026-12-29T06:12:54.998Z",
+        "channel": "Phone",
+        "reference": "SAF-87 follow-up"
+      },
+      "finance": "No dispute found",
+      "steps": [
+        "email-initial-classification",
+        "email-escalation",
+        "verify-payment",
+        "followup"
+      ]
+    }
+  },
+  {
+    "scenario": "Email · Finance first",
+    "result": "PASS",
+    "outcome": {
+      "id": "EMAIL-9",
+      "blockedBy": [
+        "Answer every outstanding question before resolving or closing this ticket.",
+        "Answer every outstanding question before resolving or closing this ticket.",
+        "Answer every outstanding question before resolving or closing this ticket."
+      ],
+      "final": "Closed",
+      "manager": "U5",
+      "customerOutcome": {
+        "actorId": "U2",
+        "at": "2026-12-29T06:12:55.581Z",
+        "recordedAt": "2026-12-29T06:12:55.649Z",
+        "channel": "Phone",
+        "reference": "SAF-87 follow-up"
+      },
+      "finance": "No dispute found",
+      "steps": [
+        "email-initial-classification",
+        "email-escalation",
+        "verify-payment",
+        "followup"
+      ]
+    }
+  },
+  {
+    "scenario": "Email · French first",
+    "result": "PASS",
+    "outcome": {
+      "id": "EMAIL-9",
+      "blockedBy": [
+        "Answer every outstanding question before resolving or closing this ticket.",
+        "Answer every outstanding question before resolving or closing this ticket."
+      ],
+      "final": "Closed",
+      "manager": "U5",
+      "customerOutcome": {
+        "actorId": "U2",
+        "at": "2026-12-29T06:12:56.094Z",
+        "recordedAt": "2026-12-29T06:12:56.151Z",
+        "channel": "Phone",
+        "reference": "SAF-87 follow-up"
+      },
+      "steps": [
+        "email-initial-classification",
+        "email-escalation",
+        "followup"
+      ]
+    }
+  },
+  {
+    "scenario": "Call · injury outcome",
+    "result": "PASS",
+    "outcome": {
+      "id": "DEMO-1001",
+      "blockedBy": [
+        "Review the latest customer update before resolving or closing.",
+        "Review the latest customer update before resolving or closing."
+      ],
+      "final": "Closed",
+      "manager": "U5",
+      "customerOutcome": {
+        "actorId": "U2",
+        "at": "2026-12-29T06:12:56.577Z",
+        "recordedAt": "2026-12-29T06:12:56.625Z",
+        "channel": "Phone",
+        "reference": "PHONE-152"
+      },
+      "steps": [
+        "disposition",
+        "email-escalation"
+      ]
+    }
+  },
+  {
+    "scenario": "Chat · injury outcome",
+    "result": "PASS",
+    "outcome": {
+      "id": "DEMO-1001",
+      "blockedBy": [
+        "Review the latest customer update before resolving or closing.",
+        "Review the latest customer update before resolving or closing."
+      ],
+      "final": "Closed",
+      "manager": "U5",
+      "customerOutcome": {
+        "actorId": "U2",
+        "at": "2026-12-29T06:12:56.944Z",
+        "recordedAt": "2026-12-29T06:12:56.992Z",
+        "channel": "Phone",
+        "reference": "PHONE-152"
+      },
+      "steps": [
+        "email-escalation"
+      ]
+    }
+  },
+  {
+    "scenario": "Internal note · injury outcome",
+    "result": "PASS",
+    "outcome": {
+      "id": "DEMO-1001",
+      "blockedBy": [
+        "Review the latest customer update before resolving or closing.",
+        "Review the latest customer update before resolving or closing."
+      ],
+      "final": "Closed",
+      "manager": "U5",
+      "customerOutcome": {
+        "actorId": "U2",
+        "at": "2026-12-29T06:12:57.312Z",
+        "recordedAt": "2026-12-29T06:12:57.359Z",
+        "channel": "Phone",
+        "reference": "PHONE-152"
+      },
+      "steps": [
+        "email-escalation"
+      ]
+    }
+  },
+  {
+    "scenario": "Flag · injury outcome",
+    "result": "PASS",
+    "outcome": {
+      "id": "DEMO-1001",
+      "blockedBy": [
+        "Review the latest customer update before resolving or closing.",
+        "Review the latest customer update before resolving or closing."
+      ],
+      "final": "Closed",
+      "manager": "U5",
+      "customerOutcome": {
+        "actorId": "U2",
+        "at": "2026-12-29T06:12:57.689Z",
+        "recordedAt": "2026-12-29T06:12:57.739Z",
+        "channel": "Phone",
+        "reference": "PHONE-152"
+      },
+      "steps": [
+        "email-escalation"
+      ]
+    }
+  },
+  {
+    "scenario": "Order-linked UK claim · reported injury and confirmed £200 bank credit from Logistics",
+    "result": "PASS",
+    "outcome": {
+      "id": "DEMO-1001",
+      "blockedBy": [
+        "Review the latest customer update before resolving or closing.",
+        "Record the customer update for every closed dispute before resolving."
+      ],
+      "final": "Closed",
+      "manager": "U5",
+      "customerOutcome": {
+        "actorId": "U2",
+        "at": "2026-12-29T06:12:58.208Z",
+        "recordedAt": "2026-12-29T06:12:58.252Z",
+        "channel": "Phone",
+        "reference": "PHONE-152"
+      },
+      "finance": "Register confirmed dispute",
+      "steps": [
+        "email-escalation",
+        "verify-payment",
+        "evidence",
+        "provider-result",
+        "customer-update"
+      ],
+      "disputeId": "DIS-M-1",
+      "settlement": "Customer credited",
+      "credit": 200,
+      "notice": "Customer confirms receipt of bank credit",
+      "summary": "Safety and quality visible"
+    }
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T1",
+    "title": "Review interception on Open, Missed, History and CSV",
+    "status": "pass",
+    "details": {
+      "id": "TASK-32",
+      "dueAt": "2026-12-24T12:04:00.000Z",
+      "missed": "2026-12-24T12:04:00.000Z",
+      "completed": "2026-12-25T08:04:00.000Z"
+    }
+  },
+  {
+    "id": "T2",
+    "title": "Same contact across valid international spellings and search by linked reference",
+    "status": "pass",
+    "details": {
+      "uk": [
+        "+44 (0) 7700-900001",
+        "447700900001",
+        "00447700900001",
+        "+44 7700 900001"
+      ],
+      "id": "CUS-104",
+      "checkedFrance": true
+    }
+  },
+  {
+    "id": "T3",
+    "title": "Customer wait, imported records and separate ticket-entry metrics",
+    "status": "pass",
+    "details": {
+      "receiptWaitHours": 122,
+      "receiptCount": 2,
+      "entryLagMinutes": 7230,
+      "lagCount": 2,
+      "tickets": 4,
+      "complaints": 0,
+      "enquiries": 0,
+      "late": 1,
+      "onTimeRate": 75,
+      "resolvedDenominator": 4,
+      "medianHours": 2,
+      "medianDenominator": 4,
+      "openOverdue": 0,
+      "unclassified": 4,
+      "timestampCoverage": 100
+    }
+  },
+  {
+    "id": "T4",
+    "title": "Custom dates and country carry to Questions and back",
+    "status": "pass",
+    "details": {
+      "from": "2026-12-16",
+      "to": "2026-12-23",
+      "channel": "Chat",
+      "finalMarket": "France"
+    }
+  },
+  {
+    "id": "T5",
+    "title": "French knowledge version retained for authorised reviewer only",
+    "status": "pass",
+    "details": {
+      "id": "EMAIL-9",
+      "globalBytes": 6507,
+      "limitedBytes": 0
+    }
+  },
+  {
+    "id": "T6",
+    "title": "Import and parcel history and retained Gmail and AI test records",
+    "status": "pass",
+    "details": {
+      "imported": "LEGACY-901",
+      "parcel": "UNMATCHED-1001",
+      "gmail": {
+        "result": "rejected",
+        "at": "2026-12-25T08:04:00.000Z",
+        "actorId": "U1",
+        "checks": [
+          "Simulated Google access rejection"
+        ],
+        "simulation": true
+      },
+      "ai": {
+        "result": "budget",
+        "at": "2026-12-25T08:04:00.000Z",
+        "actorId": "U1",
+        "modelCalled": false,
+        "realSpendUSD": 0,
+        "simulation": true
+      }
+    }
+  },
+  {
+    "id": "T7",
+    "title": "Same display name, separate staff IDs across AI events and CSV",
+    "status": "pass",
+    "details": [
+      [
+        "Rithika",
+        "U2"
+      ],
+      [
+        "Rithika",
+        "U3"
+      ]
+    ]
+  }
+]

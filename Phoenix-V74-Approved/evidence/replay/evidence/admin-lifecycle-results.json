@@ -1,0 +1,84 @@
+[
+  {
+    "scenario": "ADM01 working CS executive cannot be deactivated without handover",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM02 cannot change market while UK manager has open approvals",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM03 cannot change CS work grant while CS have active casework",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM04 normal duplicate display names distinguishable in assignment",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM05 same names distinguishable in new question owner list",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM06 profile reset follows the same staff ID after address reassignment",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM07 unknown request stays unverified",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM08 existing warehouse country cannot be renamed",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM09 stock call path holds unresolved disposition and preserves channel",
+    "status": "pass",
+    "details": {
+      "channel": "Call",
+      "pending": true,
+      "stopped": true,
+      "ticket_status": "Open",
+      "call_status": "Incoming ringing",
+      "question_channel": "Call"
+    }
+  },
+  {
+    "scenario": "ADM10 rename Call to Phone call retains call linkage and blocks closure",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM11 renamed Enquiry keeps the original four quick choices by stable ID",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM12 renamed Enquiry keeps editable four-question suggestions",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM13 baseline email suggestions",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM14 approved master rename for capacity propagates to products avoiding new free text",
+    "status": "pass"
+  },
+  {
+    "scenario": "ADM15 Expired reset requires a fresh request",
+    "status": "pass",
+    "details": {
+      "start": "Review RESET-101✕brinda.demo@example.com · ExpiredThis request has expired or its original account changed. Ask the staff member to submit a fresh request.Mark reviewed",
+      "after": ".RequestAccountStateActionRESET-101brinda.demo@example.comReviewed — fresh request requiredView decisionRESET-102unknown.demo@exam"
+    }
+  },
+  {
+    "scenario": "ADM16 archive UK with a monitored lead and backup, route contacts and restore once",
+    "status": "pass",
+    "details": {
+      "manual": "DEMO-1001",
+      "contacts": 3,
+      "preserved": 69,
+      "duplicate": false
+    }
+  }
+]

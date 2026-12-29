@@ -1,0 +1,214 @@
+﻿Module,Name,Profile,Rendered ID or name,Reference,Source,Type,Required,Disabled,Choices,Hint,Min,Max,Label
+M02,Email inbox,U1,v7-inbox-search,C0508,v7-ui.js:51:28,text,False,False,0,"Search email, phone, ticket, order or message...",,,True
+M02,Email inbox,U1,v7-inbox-market,C0509,v7-ui.js:51:176,select-one,False,False,4,,,,True
+M02,Email inbox,U1,v7-inbox-view,C0510,v7-ui.js:51:269,select-one,False,False,6,,,,True
+M04,Customers,U1,customer-search,C0314,portal.js:177:271,text,False,False,0,"Search name, email, phone, order or ticket...",,,True
+M05,New Query,U1,intake-contact,C0316,portal.js:206:399,text,False,False,0,Paste email or mobile number...,,,True
+M05,New Query,U1,intake-phone-code,C0317,portal.js:206:716,select-one,False,False,4,,,,True
+M06,All Tickets,U1,ticket-search,C0310,portal.js:176:274,text,False,False,0,Search any ticket attribute...,,,True
+M06,All Tickets,U1,ticket-status,C0311,portal.js:176:426,select-one,False,False,9,,,,True
+M07,Ticket Requests,U1,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M08,Follow-ups,U1,task-search,C0404,portal.js:841:439,text,False,False,0,"Search ticket, email, phone, task, action or reference...",,,True
+M08,Follow-ups,U1,task-owner,C0405,portal.js:841:593,select-one,False,False,9,,,,True
+M08,Follow-ups,U1,task-source,C0406,portal.js:841:749,select-one,False,False,10,,,,True
+M09,Logistics,U1,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M10,Review requests,U1,v7-review-search,C0542,v7-ui.js:261:388,text,False,False,0,"Search ticket, customer email or issue...",,,True
+M11,Knowledge Base,U1,kb-search,C0015,ai-ui-v7.js:34:468,text,False,False,0,"Search articles, topics or guidance...",,,True
+M11,Knowledge Base,U1,kb-state,C0016,ai-ui-v7.js:34:593,select-one,False,False,4,,,,True
+M11,Knowledge Base,U1,kb-market,C0017,ai-ui-v7.js:34:766,select-one,False,False,4,,,,True
+M12,Insights,U1,category-insight-parentId,C0037,category-analytics-ui.js:19:16,select-one,False,False,11,,,,True
+M12,Insights,U1,category-insight-childId,C0038,category-analytics-ui.js:19:134,select-one,False,False,18,,,,True
+M12,Insights,U1,category-insight-queryTypeId,C0039,category-analytics-ui.js:19:201,select-one,False,False,4,,,,True
+M12,Insights,U1,category-insight-productId,C0040,category-analytics-ui.js:19:280,select-one,False,False,5,,,,True
+M12,Insights,U1,category-insight-channel,C0041,category-analytics-ui.js:19:345,select-one,False,False,5,,,,True
+M12,Insights,U1,category-insight-country,C0042,category-analytics-ui.js:19:444,select-one,False,False,4,,,,True
+M12,Insights,U1,report-owner,C0412,portal.js:876:742,select-one,False,False,9,,,,True
+M12,Insights,U1,report-source,C0413,portal.js:876:933,select-one,False,False,10,,,,True
+M13,AI insights,U1,ai-from,C0013,ai-ui-v7.js:73:262,date,False,False,0,,,,True
+M13,AI insights,U1,ai-to,C0014,ai-ui-v7.js:73:317,date,False,False,0,,,,True
+M13,AI insights,U1,ai-store,C0035,ai-ui-v7.js:73:404,select-one,False,False,4,,,,True
+M14,Exports,U1,dataset,C0231,portal.js:671:395,select-one,False,False,12,,,,True
+M14,Exports,U1,q,C0232,portal.js:671:590,text,False,False,0,,,,True
+M16,Automation settings,U1,provider,C0011,ai-ui-v7.js:69:208,select-one,False,False,2,,,,True
+M16,Automation settings,U1,mode,C0012,ai-ui-v7.js:69:284,select-one,False,False,2,,,,True
+M16,Automation settings,U1,globalPaused,C0032,ai-ui-v7.js:69:375,checkbox,False,False,0,,,,True
+M19,Master data,U1,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M19,Master data,U1,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M20,Category Management,U1,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M20,Category Management,U1,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M21,Product Management,U1,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M21,Product Management,U1,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M22,User Management,U1,admin-search,C0397,portal.js:689:521,text,False,False,0,"Search users, roles or changes...",,,True
+M02,Email inbox,U2,v7-inbox-search,C0508,v7-ui.js:51:28,text,False,False,0,"Search email, phone, ticket, order or message...",,,True
+M02,Email inbox,U2,v7-inbox-market,C0509,v7-ui.js:51:176,select-one,False,False,4,,,,True
+M02,Email inbox,U2,v7-inbox-view,C0510,v7-ui.js:51:269,select-one,False,False,6,,,,True
+M04,Customers,U2,customer-search,C0314,portal.js:177:271,text,False,False,0,"Search name, email, phone, order or ticket...",,,True
+M05,New Query,U2,intake-contact,C0316,portal.js:206:399,text,False,False,0,Paste email or mobile number...,,,True
+M05,New Query,U2,intake-phone-code,C0317,portal.js:206:716,select-one,False,False,4,,,,True
+M06,All Tickets,U2,ticket-search,C0310,portal.js:176:274,text,False,False,0,Search any ticket attribute...,,,True
+M06,All Tickets,U2,ticket-status,C0311,portal.js:176:426,select-one,False,False,9,,,,True
+M07,Ticket Requests,U2,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M08,Follow-ups,U2,task-search,C0404,portal.js:841:439,text,False,False,0,"Search ticket, email, phone, task, action or reference...",,,True
+M08,Follow-ups,U2,task-owner,C0405,portal.js:841:593,select-one,False,False,9,,,,True
+M08,Follow-ups,U2,task-source,C0406,portal.js:841:749,select-one,False,False,10,,,,True
+M09,Logistics,U2,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M10,Review requests,U2,v7-review-search,C0542,v7-ui.js:261:388,text,False,False,0,"Search ticket, customer email or issue...",,,True
+M11,Knowledge Base,U2,kb-search,C0015,ai-ui-v7.js:34:468,text,False,False,0,"Search articles, topics or guidance...",,,True
+M11,Knowledge Base,U2,kb-state,C0016,ai-ui-v7.js:34:593,select-one,False,False,4,,,,True
+M11,Knowledge Base,U2,kb-market,C0017,ai-ui-v7.js:34:766,select-one,False,False,4,,,,True
+M12,Insights,U2,category-insight-parentId,C0037,category-analytics-ui.js:19:16,select-one,False,False,11,,,,True
+M12,Insights,U2,category-insight-childId,C0038,category-analytics-ui.js:19:134,select-one,False,False,18,,,,True
+M12,Insights,U2,category-insight-queryTypeId,C0039,category-analytics-ui.js:19:201,select-one,False,False,4,,,,True
+M12,Insights,U2,category-insight-productId,C0040,category-analytics-ui.js:19:280,select-one,False,False,5,,,,True
+M12,Insights,U2,category-insight-channel,C0041,category-analytics-ui.js:19:345,select-one,False,False,5,,,,True
+M12,Insights,U2,category-insight-country,C0042,category-analytics-ui.js:19:444,select-one,False,False,4,,,,True
+M12,Insights,U2,report-owner,C0412,portal.js:876:742,select-one,False,False,9,,,,True
+M12,Insights,U2,report-source,C0413,portal.js:876:933,select-one,False,False,10,,,,True
+M19,Master data,U2,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M19,Master data,U2,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M02,Email inbox,U3,v7-inbox-search,C0508,v7-ui.js:51:28,text,False,False,0,"Search email, phone, ticket, order or message...",,,True
+M02,Email inbox,U3,v7-inbox-market,C0509,v7-ui.js:51:176,select-one,False,False,4,,,,True
+M02,Email inbox,U3,v7-inbox-view,C0510,v7-ui.js:51:269,select-one,False,False,6,,,,True
+M04,Customers,U3,customer-search,C0314,portal.js:177:271,text,False,False,0,"Search name, email, phone, order or ticket...",,,True
+M05,New Query,U3,intake-contact,C0316,portal.js:206:399,text,False,False,0,Paste email or mobile number...,,,True
+M05,New Query,U3,intake-phone-code,C0317,portal.js:206:716,select-one,False,False,4,,,,True
+M06,All Tickets,U3,ticket-search,C0310,portal.js:176:274,text,False,False,0,Search any ticket attribute...,,,True
+M06,All Tickets,U3,ticket-status,C0311,portal.js:176:426,select-one,False,False,9,,,,True
+M07,Ticket Requests,U3,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M08,Follow-ups,U3,task-search,C0404,portal.js:841:439,text,False,False,0,"Search ticket, email, phone, task, action or reference...",,,True
+M08,Follow-ups,U3,task-owner,C0405,portal.js:841:593,select-one,False,False,9,,,,True
+M08,Follow-ups,U3,task-source,C0406,portal.js:841:749,select-one,False,False,10,,,,True
+M09,Logistics,U3,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M10,Review requests,U3,v7-review-search,C0542,v7-ui.js:261:388,text,False,False,0,"Search ticket, customer email or issue...",,,True
+M11,Knowledge Base,U3,kb-search,C0015,ai-ui-v7.js:34:468,text,False,False,0,"Search articles, topics or guidance...",,,True
+M11,Knowledge Base,U3,kb-state,C0016,ai-ui-v7.js:34:593,select-one,False,False,4,,,,True
+M11,Knowledge Base,U3,kb-market,C0017,ai-ui-v7.js:34:766,select-one,False,False,4,,,,True
+M12,Insights,U3,category-insight-parentId,C0037,category-analytics-ui.js:19:16,select-one,False,False,11,,,,True
+M12,Insights,U3,category-insight-childId,C0038,category-analytics-ui.js:19:134,select-one,False,False,18,,,,True
+M12,Insights,U3,category-insight-queryTypeId,C0039,category-analytics-ui.js:19:201,select-one,False,False,4,,,,True
+M12,Insights,U3,category-insight-productId,C0040,category-analytics-ui.js:19:280,select-one,False,False,5,,,,True
+M12,Insights,U3,category-insight-channel,C0041,category-analytics-ui.js:19:345,select-one,False,False,5,,,,True
+M12,Insights,U3,category-insight-country,C0042,category-analytics-ui.js:19:444,select-one,False,False,4,,,,True
+M12,Insights,U3,report-owner,C0412,portal.js:876:742,select-one,False,False,9,,,,True
+M12,Insights,U3,report-source,C0413,portal.js:876:933,select-one,False,False,10,,,,True
+M19,Master data,U3,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M19,Master data,U3,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M02,Email inbox,U4,v7-inbox-search,C0508,v7-ui.js:51:28,text,False,False,0,"Search email, phone, ticket, order or message...",,,True
+M02,Email inbox,U4,v7-inbox-market,C0509,v7-ui.js:51:176,select-one,False,False,4,,,,True
+M02,Email inbox,U4,v7-inbox-view,C0510,v7-ui.js:51:269,select-one,False,False,6,,,,True
+M04,Customers,U4,customer-search,C0314,portal.js:177:271,text,False,False,0,"Search name, email, phone, order or ticket...",,,True
+M05,New Query,U4,intake-contact,C0316,portal.js:206:399,text,False,False,0,Paste email or mobile number...,,,True
+M05,New Query,U4,intake-phone-code,C0317,portal.js:206:716,select-one,False,False,4,,,,True
+M06,All Tickets,U4,ticket-search,C0310,portal.js:176:274,text,False,False,0,Search any ticket attribute...,,,True
+M06,All Tickets,U4,ticket-status,C0311,portal.js:176:426,select-one,False,False,9,,,,True
+M07,Ticket Requests,U4,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M08,Follow-ups,U4,task-search,C0404,portal.js:841:439,text,False,False,0,"Search ticket, email, phone, task, action or reference...",,,True
+M08,Follow-ups,U4,task-owner,C0405,portal.js:841:593,select-one,False,False,9,,,,True
+M08,Follow-ups,U4,task-source,C0406,portal.js:841:749,select-one,False,False,10,,,,True
+M09,Logistics,U4,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M10,Review requests,U4,v7-review-search,C0542,v7-ui.js:261:388,text,False,False,0,"Search ticket, customer email or issue...",,,True
+M11,Knowledge Base,U4,kb-search,C0015,ai-ui-v7.js:34:468,text,False,False,0,"Search articles, topics or guidance...",,,True
+M11,Knowledge Base,U4,kb-state,C0016,ai-ui-v7.js:34:593,select-one,False,False,4,,,,True
+M11,Knowledge Base,U4,kb-market,C0017,ai-ui-v7.js:34:766,select-one,False,False,2,,,,True
+M12,Insights,U4,category-insight-parentId,C0037,category-analytics-ui.js:19:16,select-one,False,False,11,,,,True
+M12,Insights,U4,category-insight-childId,C0038,category-analytics-ui.js:19:134,select-one,False,False,18,,,,True
+M12,Insights,U4,category-insight-queryTypeId,C0039,category-analytics-ui.js:19:201,select-one,False,False,4,,,,True
+M12,Insights,U4,category-insight-productId,C0040,category-analytics-ui.js:19:280,select-one,False,False,5,,,,True
+M12,Insights,U4,category-insight-channel,C0041,category-analytics-ui.js:19:345,select-one,False,False,5,,,,True
+M12,Insights,U4,category-insight-country,C0042,category-analytics-ui.js:19:444,select-one,False,False,4,,,,True
+M12,Insights,U4,report-owner,C0412,portal.js:876:742,select-one,False,False,9,,,,True
+M12,Insights,U4,report-source,C0413,portal.js:876:933,select-one,False,False,10,,,,True
+M13,AI insights,U4,ai-from,C0013,ai-ui-v7.js:73:262,date,False,False,0,,,,True
+M13,AI insights,U4,ai-to,C0014,ai-ui-v7.js:73:317,date,False,False,0,,,,True
+M13,AI insights,U4,ai-store,C0035,ai-ui-v7.js:73:404,select-one,False,False,1,,,,True
+M14,Exports,U4,dataset,C0231,portal.js:671:395,select-one,False,False,12,,,,True
+M14,Exports,U4,q,C0232,portal.js:671:590,text,False,False,0,,,,True
+M19,Master data,U4,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M19,Master data,U4,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M02,Email inbox,U5,v7-inbox-search,C0508,v7-ui.js:51:28,text,False,False,0,"Search email, phone, ticket, order or message...",,,True
+M02,Email inbox,U5,v7-inbox-market,C0509,v7-ui.js:51:176,select-one,False,False,4,,,,True
+M02,Email inbox,U5,v7-inbox-view,C0510,v7-ui.js:51:269,select-one,False,False,6,,,,True
+M04,Customers,U5,customer-search,C0314,portal.js:177:271,text,False,False,0,"Search name, email, phone, order or ticket...",,,True
+M05,New Query,U5,intake-contact,C0316,portal.js:206:399,text,False,False,0,Paste email or mobile number...,,,True
+M05,New Query,U5,intake-phone-code,C0317,portal.js:206:716,select-one,False,False,4,,,,True
+M06,All Tickets,U5,ticket-search,C0310,portal.js:176:274,text,False,False,0,Search any ticket attribute...,,,True
+M06,All Tickets,U5,ticket-status,C0311,portal.js:176:426,select-one,False,False,9,,,,True
+M07,Ticket Requests,U5,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M08,Follow-ups,U5,task-search,C0404,portal.js:841:439,text,False,False,0,"Search ticket, email, phone, task, action or reference...",,,True
+M08,Follow-ups,U5,task-owner,C0405,portal.js:841:593,select-one,False,False,9,,,,True
+M08,Follow-ups,U5,task-source,C0406,portal.js:841:749,select-one,False,False,10,,,,True
+M09,Logistics,U5,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M10,Review requests,U5,v7-review-search,C0542,v7-ui.js:261:388,text,False,False,0,"Search ticket, customer email or issue...",,,True
+M11,Knowledge Base,U5,kb-search,C0015,ai-ui-v7.js:34:468,text,False,False,0,"Search articles, topics or guidance...",,,True
+M11,Knowledge Base,U5,kb-state,C0016,ai-ui-v7.js:34:593,select-one,False,False,4,,,,True
+M11,Knowledge Base,U5,kb-market,C0017,ai-ui-v7.js:34:766,select-one,False,False,4,,,,True
+M12,Insights,U5,category-insight-parentId,C0037,category-analytics-ui.js:19:16,select-one,False,False,11,,,,True
+M12,Insights,U5,category-insight-childId,C0038,category-analytics-ui.js:19:134,select-one,False,False,18,,,,True
+M12,Insights,U5,category-insight-queryTypeId,C0039,category-analytics-ui.js:19:201,select-one,False,False,4,,,,True
+M12,Insights,U5,category-insight-productId,C0040,category-analytics-ui.js:19:280,select-one,False,False,5,,,,True
+M12,Insights,U5,category-insight-channel,C0041,category-analytics-ui.js:19:345,select-one,False,False,5,,,,True
+M12,Insights,U5,category-insight-country,C0042,category-analytics-ui.js:19:444,select-one,False,False,4,,,,True
+M12,Insights,U5,report-owner,C0412,portal.js:876:742,select-one,False,False,9,,,,True
+M12,Insights,U5,report-source,C0413,portal.js:876:933,select-one,False,False,10,,,,True
+M13,AI insights,U5,ai-from,C0013,ai-ui-v7.js:73:262,date,False,False,0,,,,True
+M13,AI insights,U5,ai-to,C0014,ai-ui-v7.js:73:317,date,False,False,0,,,,True
+M13,AI insights,U5,ai-store,C0035,ai-ui-v7.js:73:404,select-one,False,False,4,,,,True
+M14,Exports,U5,dataset,C0231,portal.js:671:395,select-one,False,False,12,,,,True
+M14,Exports,U5,q,C0232,portal.js:671:590,text,False,False,0,,,,True
+M19,Master data,U5,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M19,Master data,U5,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M02,Email inbox,U6,v7-inbox-search,C0508,v7-ui.js:51:28,text,False,False,0,"Search email, phone, ticket, order or message...",,,True
+M02,Email inbox,U6,v7-inbox-market,C0509,v7-ui.js:51:176,select-one,False,False,4,,,,True
+M02,Email inbox,U6,v7-inbox-view,C0510,v7-ui.js:51:269,select-one,False,False,6,,,,True
+M04,Customers,U6,customer-search,C0314,portal.js:177:271,text,False,False,0,"Search name, email, phone, order or ticket...",,,True
+M06,All Tickets,U6,ticket-search,C0310,portal.js:176:274,text,False,False,0,Search any ticket attribute...,,,True
+M06,All Tickets,U6,ticket-status,C0311,portal.js:176:426,select-one,False,False,9,,,,True
+M07,Ticket Requests,U6,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M08,Follow-ups,U6,task-search,C0404,portal.js:841:439,text,False,False,0,"Search ticket, email, phone, task, action or reference...",,,True
+M08,Follow-ups,U6,task-owner,C0405,portal.js:841:593,select-one,False,False,9,,,,True
+M08,Follow-ups,U6,task-source,C0406,portal.js:841:749,select-one,False,False,10,,,,True
+M09,Logistics,U6,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M10,Review requests,U6,v7-review-search,C0542,v7-ui.js:261:388,text,False,False,0,"Search ticket, customer email or issue...",,,True
+M11,Knowledge Base,U6,kb-search,C0015,ai-ui-v7.js:34:468,text,False,False,0,"Search articles, topics or guidance...",,,True
+M11,Knowledge Base,U6,kb-state,C0016,ai-ui-v7.js:34:593,select-one,False,False,4,,,,True
+M11,Knowledge Base,U6,kb-market,C0017,ai-ui-v7.js:34:766,select-one,False,False,4,,,,True
+M12,Insights,U6,category-insight-parentId,C0037,category-analytics-ui.js:19:16,select-one,False,False,11,,,,True
+M12,Insights,U6,category-insight-childId,C0038,category-analytics-ui.js:19:134,select-one,False,False,18,,,,True
+M12,Insights,U6,category-insight-queryTypeId,C0039,category-analytics-ui.js:19:201,select-one,False,False,4,,,,True
+M12,Insights,U6,category-insight-productId,C0040,category-analytics-ui.js:19:280,select-one,False,False,5,,,,True
+M12,Insights,U6,category-insight-channel,C0041,category-analytics-ui.js:19:345,select-one,False,False,5,,,,True
+M12,Insights,U6,category-insight-country,C0042,category-analytics-ui.js:19:444,select-one,False,False,4,,,,True
+M12,Insights,U6,report-owner,C0412,portal.js:876:742,select-one,False,False,9,,,,True
+M12,Insights,U6,report-source,C0413,portal.js:876:933,select-one,False,False,10,,,,True
+M19,Master data,U6,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M19,Master data,U6,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M02,Email inbox,U7,v7-inbox-search,C0508,v7-ui.js:51:28,text,False,False,0,"Search email, phone, ticket, order or message...",,,True
+M02,Email inbox,U7,v7-inbox-market,C0509,v7-ui.js:51:176,select-one,False,False,4,,,,True
+M02,Email inbox,U7,v7-inbox-view,C0510,v7-ui.js:51:269,select-one,False,False,6,,,,True
+M04,Customers,U7,customer-search,C0314,portal.js:177:271,text,False,False,0,"Search name, email, phone, order or ticket...",,,True
+M06,All Tickets,U7,ticket-search,C0310,portal.js:176:274,text,False,False,0,Search any ticket attribute...,,,True
+M06,All Tickets,U7,ticket-status,C0311,portal.js:176:426,select-one,False,False,9,,,,True
+M07,Ticket Requests,U7,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M08,Follow-ups,U7,task-search,C0404,portal.js:841:439,text,False,False,0,"Search ticket, email, phone, task, action or reference...",,,True
+M08,Follow-ups,U7,task-owner,C0405,portal.js:841:593,select-one,False,False,9,,,,True
+M08,Follow-ups,U7,task-source,C0406,portal.js:841:749,select-one,False,False,10,,,,True
+M09,Logistics,U7,queue-search,C0338,portal.js:289:67,text,False,False,0,"Search customer email, phone, ticket or any record attribute...",,,True
+M10,Review requests,U7,v7-review-search,C0542,v7-ui.js:261:388,text,False,False,0,"Search ticket, customer email or issue...",,,True
+M11,Knowledge Base,U7,kb-search,C0015,ai-ui-v7.js:34:468,text,False,False,0,"Search articles, topics or guidance...",,,True
+M11,Knowledge Base,U7,kb-state,C0016,ai-ui-v7.js:34:593,select-one,False,False,4,,,,True
+M11,Knowledge Base,U7,kb-market,C0017,ai-ui-v7.js:34:766,select-one,False,False,4,,,,True
+M12,Insights,U7,category-insight-parentId,C0037,category-analytics-ui.js:19:16,select-one,False,False,11,,,,True
+M12,Insights,U7,category-insight-childId,C0038,category-analytics-ui.js:19:134,select-one,False,False,18,,,,True
+M12,Insights,U7,category-insight-queryTypeId,C0039,category-analytics-ui.js:19:201,select-one,False,False,4,,,,True
+M12,Insights,U7,category-insight-productId,C0040,category-analytics-ui.js:19:280,select-one,False,False,5,,,,True
+M12,Insights,U7,category-insight-channel,C0041,category-analytics-ui.js:19:345,select-one,False,False,5,,,,True
+M12,Insights,U7,category-insight-country,C0042,category-analytics-ui.js:19:444,select-one,False,False,4,,,,True
+M12,Insights,U7,report-owner,C0412,portal.js:876:742,select-one,False,False,9,,,,True
+M12,Insights,U7,report-source,C0413,portal.js:876:933,select-one,False,False,10,,,,True
+M14,Exports,U7,dataset,C0231,portal.js:671:395,select-one,False,False,12,,,,True
+M14,Exports,U7,q,C0232,portal.js:671:590,text,False,False,0,,,,True
+M19,Master data,U7,master-select,C0393,portal.js:673:55,select-one,False,False,9,,,,True
+M19,Master data,U7,master-search,C0394,portal.js:673:182,text,False,False,0,"Search names, parent paths or IDs...",,,True
+M11,Knowledge Base,U-DEVELOPER,kb-search,C0015,ai-ui-v7.js:34:468,text,False,False,0,"Search articles, topics or guidance...",,,True
+M11,Knowledge Base,U-DEVELOPER,kb-state,C0016,ai-ui-v7.js:34:593,select-one,False,False,4,,,,True
+M11,Knowledge Base,U-DEVELOPER,kb-market,C0017,ai-ui-v7.js:34:766,select-one,False,False,1,,,,True

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "OB-uk",
+    "expect": "AI source, generator, reviewer and final editor tracked in accepted reply, uk",
+    "result": "PASS",
+    "observed": {
+      "store": "uk",
+      "origin": "ai-assisted-demo",
+      "actor": "U2",
+      "creator": "U2",
+      "reviewer": "U2",
+      "pre": true,
+      "post": true,
+      "body": "Final reviewed email",
+      "sources": [
+        "KB-V7-DIMENSIONS"
+      ]
+    }
+  },
+  {
+    "id": "OB-fr",
+    "expect": "AI source, generator, reviewer and final editor tracked in accepted reply, fr",
+    "result": "PASS",
+    "observed": {
+      "store": "fr",
+      "origin": "ai-assisted-demo",
+      "actor": "U2",
+      "creator": "U2",
+      "reviewer": "U2",
+      "pre": true,
+      "post": true,
+      "body": "Final reviewed email",
+      "sources": [
+        "KB-V7-FR"
+      ]
+    }
+  },
+  {
+    "id": "OB-us",
+    "expect": "AI source, generator, reviewer and final editor tracked in accepted reply, us",
+    "result": "PASS",
+    "observed": {
+      "store": "us",
+      "origin": "ai-assisted-demo",
+      "actor": "U2",
+      "creator": "U2",
+      "reviewer": "U2",
+      "pre": true,
+      "post": true,
+      "body": "Final reviewed email",
+      "sources": [
+        "KB-V7-DIMENSIONS"
+      ]
+    }
+  },
+  {
+    "id": "OB-04",
+    "expect": "Country Manager outside France sees no French guidance text in communications",
+    "result": "ERROR",
+    "observed": "Missing dialog[open] a[download] on Exports No matching rows in your download scope · United Kingdom. undefined"
+  },
+  {
+    "id": "OB-05",
+    "expect": "UK manager AI activity report excludes France and includes UK",
+    "result": "PASS",
+    "observed": {
+      "FR": false,
+      "UK": true
+    }
+  },
+  {
+    "id": "OB-06",
+    "expect": "Unsaved AI review changes are private to the active worker",
+    "result": "PASS",
+    "observed": {
+      "seen": "",
+      "note": "Original private review note",
+      "body": "Hello, thank you for your message.\n\nWe will check the following before we reply in detail.\n• Filter dimensions",
+      "sentAs": "U2",
+      "reviewedBy": "U2"
+    }
+  },
+  {
+    "id": "OB-07",
+    "expect": "After pausing AI, linked AI text cannot be queued",
+    "result": "PASS",
+    "observed": "AI drafts are paused or switched off."
+  },
+  {
+    "id": "OB-08",
+    "expect": "Human response remains possible after AI is paused",
+    "result": "PASS",
+    "observed": {
+      "origin": "human-composed",
+      "draft": ""
+    }
+  },
+  {
+    "id": "OB-09",
+    "expect": "Disconnecting Gmail preserves existing thread but pauses queueing",
+    "result": "PASS",
+    "observed": "This mailbox is not connected. Reconnect or resume it before continuing."
+  },
+  {
+    "id": "OB-10",
+    "expect": "The UK knowledge list excludes the French article",
+    "result": "PASS",
+    "observed": {
+      "matching": 0
+    }
+  },
+  {
+    "id": "OB-11",
+    "expect": "An unpublished edit preserves the approved reference for AI",
+    "result": "PASS",
+    "observed": "Cited knowledge · Demo: checking filter dimensions✕AI-DRAFT-1 · Approved version 1 · All three store"
+  },
+  {
+    "id": "OB-12",
+    "expect": "French composer continues to show the selected English reply language after English AI draft",
+    "result": "PASS",
+    "observed": {
+      "field": "English",
+      "content": "Hello, thank you for your message.\n\nWe wil"
+    }
+  },
+  {
+    "id": "OB-13",
+    "expect": "Restricted manager should not see a globally worded AI report scope without a UK scope indicator",
+    "result": "PASS",
+    "observed": {
+      "selected": "Phoenix UK",
+      "options": [
+        "Phoenix UK"
+      ]
+    }
+  },
+  {
+    "id": "OB-14",
+    "expect": "CC change clears final confirmation",
+    "result": "PASS",
+    "observed": {
+      "checked": false
+    }
+  },
+  {
+    "id": "OB-15",
+    "expect": "Switching AI provider through the connection screen invalidates an earlier reply",
+    "result": "PASS",
+    "observed": {
+      "msg": "Automation settings changed. Generate a fresh draft.",
+      "exportedProfiles": 1
+    }
+  },
+  {
+    "id": "OB-16",
+    "expect": "Scope mismatch repeats if the UK manager opens export history after a Super Admin download",
+    "result": "PASS",
+    "observed": {
+      "visible": 0,
+      "containsFrenchGuide": false
+    }
+  },
+  {
+    "id": "OB-17",
+    "expect": "A French ticket and French guidance remain unavailable to the UK draft reviewer",
+    "result": "PASS",
+    "observed": {
+      "draftButtonCount": 0
+    }
+  },
+  {
+    "id": "OB-18",
+    "expect": "AI activity export preserves a stable staff identifier independently of display name",
+    "result": "PASS",
+    "observed": {
+      "header": "﻿\"time\",\"actor\",\"actor_id\",\"generated_by_id\",\"reviewed_by_id\",\"sent_by_id\",\"ticket\",\"ticketId\",\"draft\",\"store\",\"action\",\"status\",\"edited\",\"handoff\",\"detail\",\"simulation\",\"report_scope\""
+    }
+  },
+  {
+    "id": "OB-19-Pass",
+    "expect": "Gmail setup evidence remains exportable after Pass all checks",
+    "result": "PASS",
+    "observed": {
+      "state": "Test passed",
+      "profiles": [
+        "uk",
+        "us",
+        "fr"
+      ],
+      "manifestRows": 3
+    }
+  },
+  {
+    "id": "OB-19-Goog",
+    "expect": "Gmail setup evidence remains exportable after Google access rejected",
+    "result": "PASS",
+    "observed": {
+      "state": "Test failed",
+      "profiles": [
+        "uk",
+        "us",
+        "fr"
+      ],
+      "manifestRows": 3
+    }
+  },
+  {
+    "id": "OB-20-Demo",
+    "expect": "AI setup evidence remains exportable after Demo checks pass",
+    "result": "PASS",
+    "observed": {
+      "state": "Demo checks passed",
+      "profiles": [
+        "ai-provider"
+      ],
+      "manifestRows": 1
+    }
+  },
+  {
+    "id": "OB-20-Cred",
+    "expect": "AI setup evidence remains exportable after Credential rejected",
+    "result": "PASS",
+    "observed": {
+      "state": "Demo checks failed",
+      "profiles": [
+        "ai-provider"
+      ],
+      "manifestRows": 1
+    }
+  },
+  {
+    "id": "OB-20-Budg",
+    "expect": "AI setup evidence remains exportable after Budget limit reached",
+    "result": "PASS",
+    "observed": {
+      "state": "Demo checks failed",
+      "profiles": [
+        "ai-provider"
+      ],
+      "manifestRows": 1
+    }
+  }
+]

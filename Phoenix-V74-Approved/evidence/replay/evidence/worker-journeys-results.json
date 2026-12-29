@@ -1,0 +1,121 @@
+[
+  {
+    "scenario": "W01 Ticket queue pagination no missing or repeated IDs at 10-row boundary",
+    "status": "pass",
+    "details": 67
+  },
+  {
+    "scenario": "W02 Status-only filters correspond to each status in JSON",
+    "status": "pass",
+    "details": {
+      "Open": 21,
+      "In progress": 1,
+      "Waiting for customer": 1,
+      "Waiting for return": 2,
+      "Waiting for finance": 1,
+      "Pending review": 2,
+      "Resolved": 19,
+      "Closed": 20
+    }
+  },
+  {
+    "scenario": "W03 Open team tickets to Resolved must show records or disclose conflicting hidden filter",
+    "status": "pass"
+  },
+  {
+    "scenario": "W04 Switching user and clicking All Tickets must release previous invisible owner filter",
+    "status": "pass"
+  },
+  {
+    "scenario": "W05 Follow-ups source filters and task state reconcile to open records",
+    "status": "pass",
+    "details": {
+      "ticket": 23,
+      "request": 3,
+      "return": 2,
+      "waiver": 0,
+      "refund": 1,
+      "dispute": 1,
+      "parcel": 0,
+      "call": 0,
+      "review": 0
+    }
+  },
+  {
+    "scenario": "W06 Snoozing an overdue item keeps overdue escalation for the head of CS",
+    "status": "pass",
+    "details": "TASK-27"
+  },
+  {
+    "scenario": "W07 Invalid custom reminder does not change task or accept a past date",
+    "status": "pass"
+  },
+  {
+    "scenario": "W08 An order correction based on an earlier ticket version cannot overwrite updated data",
+    "status": "fail",
+    "message": "The input did not match the regular expression /ticket changed/. Input:\n\n'The record or evidence changed. Reject and submit a fresh correction.'\n",
+    "source": [
+      "    at W08 An order correction based on an earlier ticket version cannot overwrite updated data (file:///C:/Users/Admin/Documents/Codex/SupportDeskV7/V74Approved/replay/evidence/worker-journeys.mjs:34:303)",
+      "    at run (file:///C:/Users/Admin/Documents/Codex/SupportDeskV7/V74Approved/replay/evidence/desk-fixture.mjs:41:152)"
+    ]
+  },
+  {
+    "scenario": "W09 A held answer and a complaint on one call retain separate types and tasks",
+    "status": "pass"
+  },
+  {
+    "scenario": "W10 Mixed questioned ticket can select agent and reject a deadline earlier than capture without saving a partial ticket",
+    "status": "pass"
+  },
+  {
+    "scenario": "W11 Reopen a closed ticket, finish review and close again preserves original and current resolution",
+    "status": "pass"
+  },
+  {
+    "scenario": "W12 Non-UK CS action accepted only for eligible market",
+    "status": "pass"
+  },
+  {
+    "scenario": "W13 Explicit update takeover choice keeps original worker when cancelled",
+    "status": "pass"
+  },
+  {
+    "scenario": "W14 Active handover and review required for another agent to resolve and close",
+    "status": "pass",
+    "details": {
+      "status": "Closed",
+      "worker": "",
+      "lastChange": "Rithika",
+      "changes": [
+        "Rithika Created",
+        "Rithika Questions recorded",
+        "Rithika Working now",
+        "Brinda Work handover",
+        "Rithika Work handover",
+        "Brinda Working now",
+        "Brinda Status",
+        "Rithika Closure handover",
+        "Rithika Status"
+      ]
+    }
+  },
+  {
+    "scenario": "W15 An unsaved internal note remains private to the original agent",
+    "status": "pass",
+    "details": {
+      "id": "DEMO-1001",
+      "privateDraft": true
+    }
+  },
+  {
+    "scenario": "W16 Ordinary follow-ups with identical titles are indistinguishable at sent-update selection",
+    "status": "pass"
+  },
+  {
+    "scenario": "W17 Exact task match ranks before prefix matches",
+    "status": "pass",
+    "details": {
+      "matches": 11
+    }
+  }
+]

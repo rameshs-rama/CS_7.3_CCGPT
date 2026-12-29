@@ -1,0 +1,34 @@
+﻿Name,Primary module,Grain and lookup hints,Captured records,Dictionary entries,Source basis,Projection
+tickets,M06,Ticket • ticket_id,69,92,Observed row keys from projector. Inspect source for alternatives.,cs-records.js
+questions,M05,Question • question_id,3,58,Observed row keys from projector. Inspect source for alternatives.,cs-records.js
+customers,M04,Customer • id,9,18,"Approved projection keys, optional by context",cs-records.js
+users,M22,Staff account • id,8,6,"Approved projection keys, optional by context",cs-records.js
+roles,M22,Role definition • id,8,4,"Approved projection keys, optional by context",cs-records.js
+categories,M20,Category node • id,27,8,"Approved projection keys, optional by context",cs-records.js
+masterData,M19,"Master section • name, rows[]",9,13,"Approved projection keys, optional by context",cs-records.js
+activities,M06,Ticket event • ticketId and event history,26,22,"Approved projection keys, optional by context",cs-records.js
+communications,M02,Communication or attempt • source and reference,8,71,Observed row keys from projector. Inspect source for alternatives.,cs-records.js
+serviceRequests,M07,Request revision • id and revision,5,64,"Approved projection keys, optional by context",cs-records.js
+returns,M09,RMA • id,2,37,"Approved projection keys, optional by context",cs-records.js
+returnWaivers,M09,Waiver request • id,0,36,"Approved projection keys, optional by context",cs-records.js
+refunds,M09,Refund allocation • id,1,39,"Approved projection keys, optional by context",cs-records.js
+disputes,M09,Dispute • id,1,40,"Approved projection keys, optional by context",cs-records.js
+followups,M08,Task • id,32,23,"Approved projection keys, optional by context",cs-records.js
+corrections,M07,Protected change • id,0,22,"Approved projection keys, optional by context",cs-records.js
+unmatchedParcels,M09,Unmatched parcel • id or source reference,0,20,"Approved projection keys, optional by context",cs-records.js
+knowledge,M11,Article • id and version,6,20,"Approved projection keys, optional by context",cs-records.js
+aiDrafts,M16,Draft • id and version,0,35,"Approved projection keys, optional by context",cs-records.js
+aiEvents,M13,AI activity • actor and event,0,22,"Approved projection keys, optional by context",cs-records.js
+aiSettings,M16,AI policy • version,1,12,"Approved projection keys, optional by context",cs-records.js
+reviews,M10,Review request • id,0,57,"Approved projection keys, optional by context",cs-records.js
+reviewSuppressions,M10,Suppression • id,0,12,"Approved projection keys, optional by context",cs-records.js
+shopifyOrders,M15,Order • storeId and id,9,19,"Approved projection keys, optional by context",cs-records.js
+shopifyConnections,M15,Shop context • id,3,19,"Approved projection keys, optional by context",cs-records.js
+mailboxes,M15,Mailbox • id,3,10,"Approved projection keys, optional by context",cs-records.js
+gmailSetup,M15,Mailbox setup • id,3,18,"Approved projection keys, optional by context",cs-records.js
+aiSetup,M15,AI setup • version,1,13,"Approved projection keys, optional by context",cs-records.js
+calls,M03,Call • external call identity,0,34,"Approved projection keys, optional by context",cs-records.js
+callSettings,M03,Call configuration • version,1,7,"Approved projection keys, optional by context",cs-records.js
+callEvents,M03,Call event • event ID and call,0,11,"Approved projection keys, optional by context",cs-records.js
+audit,M22,"Audit event • actor, context and time",7,22,"Approved projection keys, optional by context",cs-records.js
+importBatches,M04,Import batch • id,0,10,"Approved projection keys, optional by context",cs-records.js

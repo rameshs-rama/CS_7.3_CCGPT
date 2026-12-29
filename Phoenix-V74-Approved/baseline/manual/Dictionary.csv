@@ -1,0 +1,895 @@
+﻿Dataset,Primary module,Key,Basis,Present in sample,Sample size,Observed value types,Implementation note
+tickets,M06,brand,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,capacity,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,carrier_tracking,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,category,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,category_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,category_mapping_policy,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,category_snapshot,example,69,69,object,Read projector and nested allowlist before changes
+tickets,M06,category_snapshot_basis,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,category_snapshot_captured_at,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,channel,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,channel_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,child_category_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,child_category_name,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,classification_history,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,closed_by_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,contact_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,country,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,created_at,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,created_by,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,current_category_path,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,customer,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,customer_aliases,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,customer_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,customer_message,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,customer_resolution_minutes,example,69,69,null,Read projector and nested allowlist before changes
+tickets,M06,email,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,entry_lag_minutes,example,69,69,integer,Read projector and nested allowlist before changes
+tickets,M06,evidence,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,handover,example,69,69,null,Read projector and nested allowlist before changes
+tickets,M06,handover_history,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,immediate_answer_count,example,69,69,"integer, null",Read projector and nested allowlist before changes
+tickets,M06,incoming_update,example,69,69,"null, object",Read projector and nested allowlist before changes
+tickets,M06,last_editor,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,market_referrals,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,next_action,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,open_question_count,example,69,69,"integer, null",Read projector and nested allowlist before changes
+tickets,M06,order_number,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,owner,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,owner_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,parent_category_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,parent_category_name,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,pending_updates,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,phone,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,previous_resolutions,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,priority,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,product,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,product_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,query_type_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,question_count,example,69,69,"integer, null",Read projector and nested allowlist before changes
+tickets,M06,question_coverage,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,question_ids,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,received_at,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,recorded_at,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,recorded_category_path,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,recorded_child_category_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,recorded_child_category_name,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,recorded_parent_category_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,recorded_parent_category_name,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,related_ticket_ids,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,resolution_due,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,resolved_at,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,resolved_by_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,rma_numbers,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_currency,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_identity_evidence,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_line_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_link_history,example,69,69,array,Read projector and nested allowlist before changes
+tickets,M06,shopify_link_snapshot,example,69,69,null,Read projector and nested allowlist before changes
+tickets,M06,shopify_order_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_order_name,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_portal_customer_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_portal_product_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_product_handle,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_product_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_source_customer_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_source_domain,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_source_version,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_store_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_verified_at,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,shopify_verified_by,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,sku,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,sla_basis,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,source,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,status,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,subject,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,task_due,example,69,69,"null, string",Read projector and nested allowlist before changes
+tickets,M06,task_owner,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,ticket_id,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,ticket_revision,example,69,69,integer,Read projector and nested allowlist before changes
+tickets,M06,type,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,working_now,example,69,69,string,Read projector and nested allowlist before changes
+tickets,M06,working_now_id,example,69,69,string,Read projector and nested allowlist before changes
+questions,M05,answered_at,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,answered_by,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,answered_by_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,brand,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,category_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,category_mapping_policy,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,category_snapshot,example,3,3,object,Read projector and nested allowlist before changes
+questions,M05,category_snapshot_basis,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,category_snapshot_captured_at,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,channel,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,channel_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,child_category_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,child_category_name,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,contact_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,country,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,created_at,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,created_by,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,created_by_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,current_category_path,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,customer,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,customer_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,due_at,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,email,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,history,example,3,3,array,Read projector and nested allowlist before changes
+questions,M05,immediate,example,3,3,boolean,Read projector and nested allowlist before changes
+questions,M05,order_number,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,origin,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,owner,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,owner_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,parent_category_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,parent_category_name,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,phone,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,primary,example,3,3,boolean,Read projector and nested allowlist before changes
+questions,M05,product_ids,example,3,3,array,Read projector and nested allowlist before changes
+questions,M05,product_names,example,3,3,array,Read projector and nested allowlist before changes
+questions,M05,query_type_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,question_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,question_text,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,recorded_category_path,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,recorded_child_category_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,recorded_child_category_name,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,recorded_parent_category_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,recorded_parent_category_name,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,recorded_product_names,example,3,3,array,Read projector and nested allowlist before changes
+questions,M05,recorded_type,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,related_ticket_ids,example,3,3,array,Read projector and nested allowlist before changes
+questions,M05,source_call_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,source_message_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,status,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,task_completed_at,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,task_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,task_original_due_at,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,task_status,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,ticket_channel,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,ticket_created_at,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,ticket_id,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,ticket_status,example,3,3,string,Read projector and nested allowlist before changes
+questions,M05,type,example,3,3,string,Read projector and nested allowlist before changes
+customers,M04,aliases,projection,9,9,array,Read projector and nested allowlist before changes
+customers,M04,country,projection,9,9,string,Read projector and nested allowlist before changes
+customers,M04,createdAt,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,email,projection,9,9,string,Read projector and nested allowlist before changes
+customers,M04,emailOptOut,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,history,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,id,projection,9,9,string,Read projector and nested allowlist before changes
+customers,M04,name,projection,9,9,string,Read projector and nested allowlist before changes
+customers,M04,phone,projection,9,9,string,Read projector and nested allowlist before changes
+customers,M04,provisional,projection,3,9,boolean,Read projector and nested allowlist before changes
+customers,M04,reviewBlocked,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,reviewOptOut,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,reviewOptOutStores,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,reviewPreferenceHistory,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,reviewPreferenceVersion,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,unsubscribed,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,updatedAt,projection,0,9,No value in capture,Read projector and nested allowlist before changes
+customers,M04,version,projection,9,9,integer,Read projector and nested allowlist before changes
+users,M22,email,projection,8,8,string,Read projector and nested allowlist before changes
+users,M22,id,projection,8,8,string,Read projector and nested allowlist before changes
+users,M22,name,projection,8,8,string,Read projector and nested allowlist before changes
+users,M22,roles,projection,8,8,array,Read projector and nested allowlist before changes
+users,M22,scope,projection,8,8,string,Read projector and nested allowlist before changes
+users,M22,status,projection,8,8,string,Read projector and nested allowlist before changes
+roles,M22,builtin,projection,8,8,boolean,Read projector and nested allowlist before changes
+roles,M22,grants,projection,8,8,array,Read projector and nested allowlist before changes
+roles,M22,id,projection,8,8,string,Read projector and nested allowlist before changes
+roles,M22,name,projection,8,8,string,Read projector and nested allowlist before changes
+categories,M20,active,projection,27,27,boolean,Read projector and nested allowlist before changes
+categories,M20,classificationMarker,projection,1,27,boolean,Read projector and nested allowlist before changes
+categories,M20,deleted,projection,27,27,boolean,Read projector and nested allowlist before changes
+categories,M20,id,projection,27,27,string,Read projector and nested allowlist before changes
+categories,M20,name,projection,27,27,string,Read projector and nested allowlist before changes
+categories,M20,parentId,projection,27,27,"null, string",Read projector and nested allowlist before changes
+categories,M20,queryTypeId,projection,27,27,"null, string",Read projector and nested allowlist before changes
+categories,M20,selectable,projection,1,27,boolean,Read projector and nested allowlist before changes
+masterData,M19,name,example,9,9,string,Section envelope
+masterData,M19,rows,example,9,9,array,Section envelope
+masterData,M19,rows[].active,projection,58,58,boolean,Read projector and nested allowlist before changes
+masterData,M19,rows[].aliases,projection,0,58,No value in capture,Read projector and nested allowlist before changes
+masterData,M19,rows[].brand,projection,4,58,string,Read projector and nested allowlist before changes
+masterData,M19,rows[].capacity,projection,4,58,string,Read projector and nested allowlist before changes
+masterData,M19,rows[].capacityId,projection,0,58,No value in capture,Read projector and nested allowlist before changes
+masterData,M19,rows[].deleted,projection,4,58,boolean,Read projector and nested allowlist before changes
+masterData,M19,rows[].id,projection,58,58,string,Read projector and nested allowlist before changes
+masterData,M19,rows[].name,projection,58,58,string,Read projector and nested allowlist before changes
+masterData,M19,rows[].routeHistory,projection,0,58,No value in capture,Read projector and nested allowlist before changes
+masterData,M19,rows[].routing,projection,0,58,No value in capture,Read projector and nested allowlist before changes
+masterData,M19,rows[].sku,projection,4,58,string,Read projector and nested allowlist before changes
+activities,M06,action,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,actor,projection,26,26,string,Read projector and nested allowlist before changes
+activities,M06,actorId,projection,11,26,string,Read projector and nested allowlist before changes
+activities,M06,after,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,at,projection,26,26,string,Read projector and nested allowlist before changes
+activities,M06,before,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,detail,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,draftId,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,edited,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,emailMessageId,projection,6,26,string,Read projector and nested allowlist before changes
+activities,M06,handoff,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,id,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,questionId,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,reason,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,recordedAt,projection,13,26,string,Read projector and nested allowlist before changes
+activities,M06,simulation,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,status,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,storeId,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,taskId,projection,0,26,No value in capture,Read projector and nested allowlist before changes
+activities,M06,text,projection,26,26,string,Read projector and nested allowlist before changes
+activities,M06,ticketId,projection,26,26,string,Read projector and nested allowlist before changes
+activities,M06,type,projection,26,26,string,Read projector and nested allowlist before changes
+communications,M02,actor,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,actor_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,ai_draft_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,ai_draft_version,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,ai_model,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,ai_prompt_version,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,ai_provider_preference,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,ai_template_version,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,attachments,example,8,8,array,Read projector and nested allowlist before changes
+communications,M02,attempt_history,example,8,8,array,Read projector and nested allowlist before changes
+communications,M02,body,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,cc,example,8,8,array,Read projector and nested allowlist before changes
+communications,M02,created_at,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,customer,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,customer_email,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,customer_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,customer_phone,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,delivery_status,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,direction,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,edited_after_approval,example,8,8,boolean,Read projector and nested allowlist before changes
+communications,M02,edited_before_approval,example,8,8,boolean,Read projector and nested allowlist before changes
+communications,M02,edited_from_original,example,8,8,boolean,Read projector and nested allowlist before changes
+communications,M02,email_topic_link,example,8,8,null,Read projector and nested allowlist before changes
+communications,M02,exception_reason,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,final_confirmed_at,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,from,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,from_name,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,generated_by,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,generated_by_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,in_reply_to,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,knowledge_sources,example,8,8,array,Read projector and nested allowlist before changes
+communications,M02,mailbox_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,market_route,example,8,8,null,Read projector and nested allowlist before changes
+communications,M02,message_escalation,example,8,8,null,Read projector and nested allowlist before changes
+communications,M02,message_outcome,example,8,8,null,Read projector and nested allowlist before changes
+communications,M02,message_reviewed_at,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,message_reviewed_by_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,message_state,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,needs_review,example,8,8,boolean,Read projector and nested allowlist before changes
+communications,M02,outbox_attempt_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,provider_message_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,queued_at,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,received_at,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,record_type,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,recorded_at,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,recorded_message_body,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,related_ticket_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,reply_attribution,example,8,8,object,Read projector and nested allowlist before changes
+communications,M02,reply_language,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,reply_origin,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,reply_origin_label,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,requires_outcome,example,8,8,boolean,Read projector and nested allowlist before changes
+communications,M02,responds_to_ids,example,8,8,array,Read projector and nested allowlist before changes
+communications,M02,result_at,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,reviewed_by,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,reviewed_by_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,sent_by,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,sent_by_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,simulated,example,8,8,boolean,Read projector and nested allowlist before changes
+communications,M02,source_message_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,source_message_key,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,status,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,subject,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,thread_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,ticket_id,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,ticket_version_at_queue,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,to,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,unread,example,8,8,boolean,Read projector and nested allowlist before changes
+communications,M02,updated_at,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,used_by,example,8,8,string,Read projector and nested allowlist before changes
+communications,M02,used_by_id,example,8,8,string,Read projector and nested allowlist before changes
+serviceRequests,M07,actor,projection,1,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,actorId,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,actorRole,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,affectedProduct,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,alternativeRequestId,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,answer,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,answerHistory,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,answeredAt,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,approval,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,approvedScope,projection,2,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,approverId,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,cancel,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,cancellation,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,condition,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,confirmation,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,createdAt,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,customerNotice,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,decidedAt,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,decisionHistory,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,decisionNotes,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,decisionReason,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,decisionVersion,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,dispatchEvidence,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,due,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,exceptionReason,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,execution,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,executionHistory,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,executionVersion,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,final,projection,5,5,boolean,Read projector and nested allowlist before changes
+serviceRequests,M07,history,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,id,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,itemLines,projection,5,5,array,Read projector and nested allowlist before changes
+serviceRequests,M07,items,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,kind,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,lines,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,orderSnapshot,projection,5,5,object,Read projector and nested allowlist before changes
+serviceRequests,M07,originalRequestId,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,owner,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,ownerId,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,previousId,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,proof,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,reason,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,refundEligibilityEvidence,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,refundTreatment,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,rejectedRevisionId,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,rejectionAcknowledged,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,replacementConfirmed,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,replacementLines,projection,5,5,array,Read projector and nested allowlist before changes
+serviceRequests,M07,replacementPath,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,requestedAt,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,requesterId,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,restoredRequestId,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,returnId,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,revision,projection,5,5,integer,Read projector and nested allowlist before changes
+serviceRequests,M07,scope,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,shipment,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,status,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,stockStatus,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,stop,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,submittedScope,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,supersededBy,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,ticketId,projection,5,5,string,Read projector and nested allowlist before changes
+serviceRequests,M07,updatedAt,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+serviceRequests,M07,waiver,projection,0,5,No value in capture,Read projector and nested allowlist before changes
+returns,M09,condition,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,createdAt,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,dateChecks,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,dispatch,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,dispatchEvidence,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,dispatchHistory,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,dispatchLines,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,dispatchedAt,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,due,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,history,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,hold,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,holdHistory,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,id,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,inspection,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,inspectionHistory,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,inspectionScope,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,items,projection,2,2,array,Read projector and nested allowlist before changes
+returns,M09,owner,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,ownerId,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,proof,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,receiptHistory,projection,2,2,array,Read projector and nested allowlist before changes
+returns,M09,receiptVersion,projection,2,2,integer,Read projector and nested allowlist before changes
+returns,M09,receipts,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,receivedAt,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,receivedBy,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,registeredAt,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,requestId,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,rma,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,sent,projection,2,2,boolean,Read projector and nested allowlist before changes
+returns,M09,shipments,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,stage,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,ticketId,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,tracking,projection,2,2,string,Read projector and nested allowlist before changes
+returns,M09,updatedAt,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,waiverHistory,projection,0,2,No value in capture,Read projector and nested allowlist before changes
+returns,M09,waivers,projection,2,2,array,Read projector and nested allowlist before changes
+returns,M09,warehouse,projection,2,2,string,Read projector and nested allowlist before changes
+returnWaivers,M09,actor,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,actorId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,createdAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,customerNotice,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,customerReason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,decidedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,decisionAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,decisionBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,decisionNote,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,due,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,dueAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,evidence,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,history,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,items,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,lines,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,outcome,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,owner,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,ownerId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,reason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,receiptSnapshot,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,remainingSnapshot,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,requestId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,requestedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,requestedBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,requesterId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,returnId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,revision,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,rma,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,roles,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,scope,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,snapshot,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,status,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,ticketId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,updatedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+returnWaivers,M09,version,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,amendment,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,approverId,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,attempt,projection,1,1,object,Read projector and nested allowlist before changes
+refunds,M09,attempts,projection,1,1,array,Read projector and nested allowlist before changes
+refunds,M09,authorization,projection,1,1,object,Read projector and nested allowlist before changes
+refunds,M09,brand,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,country,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,currency,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,customerId,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,decisionNote,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,evidence,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,final,projection,1,1,boolean,Read projector and nested allowlist before changes
+refunds,M09,goods,projection,1,1,integer,Read projector and nested allowlist before changes
+refunds,M09,history,projection,1,1,array,Read projector and nested allowlist before changes
+refunds,M09,id,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,ledgerBaseVersion,projection,1,1,integer,Read projector and nested allowlist before changes
+refunds,M09,ledgerId,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,order,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,orderKey,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,orderLedger,projection,1,1,object,Read projector and nested allowlist before changes
+refunds,M09,orderLedgerId,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,paid,projection,1,1,integer,Read projector and nested allowlist before changes
+refunds,M09,proposedBalance,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,proposedOrderCap,projection,1,1,integer,Read projector and nested allowlist before changes
+refunds,M09,reason,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,release,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,requestId,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,requestRevision,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,requestedAt,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,requestedScope,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,requesterId,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,revision,projection,1,1,integer,Read projector and nested allowlist before changes
+refunds,M09,sharedOrderBalance,projection,1,1,object,Read projector and nested allowlist before changes
+refunds,M09,shipping,projection,1,1,integer,Read projector and nested allowlist before changes
+refunds,M09,sourceHistoryIncomplete,projection,1,1,boolean,Read projector and nested allowlist before changes
+refunds,M09,sourceOrder,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+refunds,M09,status,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,ticketId,projection,1,1,string,Read projector and nested allowlist before changes
+refunds,M09,version,projection,1,1,integer,Read projector and nested allowlist before changes
+disputes,M09,amount,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,bankCredit,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,brand,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,capturedAmount,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,country,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,createdAt,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,createdBy,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,currency,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,customerNotice,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,due,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,externalReference,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,history,projection,1,1,array,Read projector and nested allowlist before changes
+disputes,M09,id,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,kind,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,lastProviderUpdate,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,latestSubmissionAt,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,nextCheck,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,notes,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,noticeHistory,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,orderNumber,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,orderReference,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,owner,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,ownerId,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,proof,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,provider,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,providerClosedAt,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,providerDeadline,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,providerPaymentId,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,reference,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,settlement,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,sourceOrderId,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,status,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,storeId,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,submissionIds,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,submitted,projection,1,1,boolean,Read projector and nested allowlist before changes
+disputes,M09,submittedAt,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,synthetic,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,ticketId,projection,1,1,string,Read projector and nested allowlist before changes
+disputes,M09,updatedAt,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+disputes,M09,version,projection,1,1,integer,Read projector and nested allowlist before changes
+followups,M08,backupId,projection,1,32,string,Read projector and nested allowlist before changes
+followups,M08,callObligations,projection,0,32,No value in capture,Read projector and nested allowlist before changes
+followups,M08,cancelledAt,projection,0,32,No value in capture,Read projector and nested allowlist before changes
+followups,M08,completedAt,projection,32,32,"null, string",Read projector and nested allowlist before changes
+followups,M08,completionRecordedAt,projection,0,32,No value in capture,Read projector and nested allowlist before changes
+followups,M08,coverage,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,createdAt,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,dueAt,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,firstMissedAt,projection,32,32,"null, string",Read projector and nested allowlist before changes
+followups,M08,history,projection,32,32,array,Read projector and nested allowlist before changes
+followups,M08,id,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,originalDueAt,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,outcome,projection,1,32,string,Read projector and nested allowlist before changes
+followups,M08,ownerAtFirstMiss,projection,32,32,"null, string",Read projector and nested allowlist before changes
+followups,M08,ownerId,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,questionId,projection,0,32,No value in capture,Read projector and nested allowlist before changes
+followups,M08,remindAt,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,sourceId,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,sourceType,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,status,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,step,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,ticketId,projection,32,32,string,Read projector and nested allowlist before changes
+followups,M08,title,projection,32,32,string,Read projector and nested allowlist before changes
+corrections,M07,actor,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,actorId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,after,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,at,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,baseVersion,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,before,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,createdAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,customerId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,decidedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,email,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,field,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,history,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,note,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,order,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,reason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,requestedBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,requestedById,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,requester,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,status,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,ticketId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+corrections,M07,value,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,due,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,history,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,items,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,matchHistory,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,matchSnapshot,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,matchedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,owner,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,ownerId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,proof,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,receivedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,recordedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,reference,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,returnId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,rma,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,status,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,ticketId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,tracking,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,warehouse,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+unmatchedParcels,M09,warehouseTimeZone,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+knowledge,M11,archivedAt,projection,0,6,No value in capture,Read projector and nested allowlist before changes
+knowledge,M11,body,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,categoryId,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,createdAt,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,history,projection,6,6,array,Read projector and nested allowlist before changes
+knowledge,M11,id,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,language,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,ownerId,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,productId,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,publishedAt,projection,0,6,No value in capture,Read projector and nested allowlist before changes
+knowledge,M11,publishedSnapshot,projection,5,6,object,Read projector and nested allowlist before changes
+knowledge,M11,publishedVersion,projection,5,6,integer,Read projector and nested allowlist before changes
+knowledge,M11,reviewDueAt,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,sourceLabel,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,status,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,storeId,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,synthetic,projection,6,6,boolean,Read projector and nested allowlist before changes
+knowledge,M11,title,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,updatedAt,projection,6,6,string,Read projector and nested allowlist before changes
+knowledge,M11,version,projection,6,6,integer,Read projector and nested allowlist before changes
+aiDrafts,M16,approvedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,approvedBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,createdAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,createdBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,edited,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,generatedBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,handoffReason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,handoffReasons,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,history,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,language,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,model,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,originalText,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,promptVersion,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,provider,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,rejectedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,rejectedBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,requiresHandoff,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,reviewReason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,reviewedBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,settingsVersion,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,simulation,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,sourceLabel,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,sources,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,status,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,storeId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,templateVersion,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,text,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,ticketId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,ticketVersion,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,updatedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,usedActor,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,usedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,usedBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiDrafts,M16,version,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,action,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,actor,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,actorId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,after,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,at,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,before,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,detail,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,draftId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,edited,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,emailMessageId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,handoff,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,questionId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,reason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,recordedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,simulation,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,status,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,storeId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,taskId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,text,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,ticketId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiEvents,M13,type,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+aiSettings,M16,autoClose,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSettings,M16,autoReviews,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSettings,M16,autoSend,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSettings,M16,globalPaused,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSettings,M16,knowledgeRequired,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSettings,M16,liveConnected,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSettings,M16,mode,projection,1,1,string,Read projector and nested allowlist before changes
+aiSettings,M16,provider,projection,1,1,string,Read projector and nested allowlist before changes
+aiSettings,M16,simulation,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSettings,M16,updatedAt,projection,1,1,string,Read projector and nested allowlist before changes
+aiSettings,M16,updatedBy,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+aiSettings,M16,version,projection,1,1,integer,Read projector and nested allowlist before changes
+reviews,M10,actor,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,actorId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,body,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,cancelledAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,channel,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,createdAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,createdBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,customerId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,customerName,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,deliveryStatus,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,demo,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,email,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,fulfilledAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,history,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,identityVerification,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,language,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,lineId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,linkSetupRequired,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,orderEvidence,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,orderId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,pauseReason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,pausedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,previousStopChecks,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,productHandle,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,productId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,providerEligibility,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,providerResultAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,providerSubmissionSupported,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,queuedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,reason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,requestedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,resultAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,reviewHold,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,scope,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,sendBy,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,sender,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,skippedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,sourceLineId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,sourceOrderId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,sourceVersion,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,status,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,stopCheck,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,storeId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,subject,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,submittedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,suppressed,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,target,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,targetKey,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,targetUrl,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,templateId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,templateVersion,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,ticketId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,to,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,type,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,vendorCheckRequired,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviews,M10,version,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,actor,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,actorId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,aliases,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,at,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,customerId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,email,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,orderId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,productId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,reason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,storeId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+reviewSuppressions,M10,type,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+shopifyOrders,M15,cancelled,projection,9,9,boolean,Read projector and nested allowlist before changes
+shopifyOrders,M15,createdAt,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,currency,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,customer,projection,9,9,object,Read projector and nested allowlist before changes
+shopifyOrders,M15,customerDataStatus,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,fulfilledAt,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,fulfillmentStatus,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,id,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,lastCheckedAt,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,lines,projection,9,9,array,Read projector and nested allowlist before changes
+shopifyOrders,M15,name,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,paymentBalance,projection,9,9,object,Read projector and nested allowlist before changes
+shopifyOrders,M15,paymentStatus,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,refunded,projection,9,9,boolean,Read projector and nested allowlist before changes
+shopifyOrders,M15,sourceDomain,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,sourceUpdatedAt,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,storeId,projection,9,9,string,Read projector and nested allowlist before changes
+shopifyOrders,M15,synthetic,projection,9,9,boolean,Read projector and nested allowlist before changes
+shopifyOrders,M15,version,projection,9,9,integer,Read projector and nested allowlist before changes
+shopifyConnections,M15,accessConfigured,projection,3,3,boolean,Read projector and nested allowlist before changes
+shopifyConnections,M15,canonicalHost,projection,3,3,null,Read projector and nested allowlist before changes
+shopifyConnections,M15,country,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,currency,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,domain,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,email,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,id,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,language,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,lastAttemptAt,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,lastCheckedAt,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,lastError,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,market,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,mode,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,name,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,readAllOrders,projection,3,3,boolean,Read projector and nested allowlist before changes
+shopifyConnections,M15,refreshHistory,projection,3,3,array,Read projector and nested allowlist before changes
+shopifyConnections,M15,setupStatus,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,source,projection,3,3,string,Read projector and nested allowlist before changes
+shopifyConnections,M15,status,projection,3,3,string,Read projector and nested allowlist before changes
+mailboxes,M15,country,projection,3,3,string,Read projector and nested allowlist before changes
+mailboxes,M15,effectiveHistoryStart,projection,0,3,No value in capture,Read projector and nested allowlist before changes
+mailboxes,M15,email,projection,3,3,string,Read projector and nested allowlist before changes
+mailboxes,M15,id,projection,3,3,string,Read projector and nested allowlist before changes
+mailboxes,M15,lastSyncedAt,projection,3,3,string,Read projector and nested allowlist before changes
+mailboxes,M15,liveConnected,projection,3,3,boolean,Read projector and nested allowlist before changes
+mailboxes,M15,name,projection,3,3,string,Read projector and nested allowlist before changes
+mailboxes,M15,simulated,projection,3,3,boolean,Read projector and nested allowlist before changes
+mailboxes,M15,status,projection,3,3,string,Read projector and nested allowlist before changes
+mailboxes,M15,storeId,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,authorisedEmail,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,createdAt,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,effectiveHistoryStart,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,email,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,history,projection,3,3,array,Read projector and nested allowlist before changes
+gmailSetup,M15,historyStart,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,id,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,includeSpam,projection,3,3,boolean,Read projector and nested allowlist before changes
+gmailSetup,M15,includeTrash,projection,3,3,boolean,Read projector and nested allowlist before changes
+gmailSetup,M15,liveConnected,projection,3,3,boolean,Read projector and nested allowlist before changes
+gmailSetup,M15,routingStoreId,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,separateMailbox,projection,3,3,boolean,Read projector and nested allowlist before changes
+gmailSetup,M15,simulation,projection,3,3,boolean,Read projector and nested allowlist before changes
+gmailSetup,M15,status,projection,3,3,string,Read projector and nested allowlist before changes
+gmailSetup,M15,test,projection,3,3,null,Read projector and nested allowlist before changes
+gmailSetup,M15,updatedAt,projection,0,3,No value in capture,Read projector and nested allowlist before changes
+gmailSetup,M15,updatedBy,projection,0,3,No value in capture,Read projector and nested allowlist before changes
+gmailSetup,M15,version,projection,3,3,integer,Read projector and nested allowlist before changes
+aiSetup,M15,createdAt,projection,1,1,string,Read projector and nested allowlist before changes
+aiSetup,M15,history,projection,1,1,array,Read projector and nested allowlist before changes
+aiSetup,M15,id,projection,1,1,string,Read projector and nested allowlist before changes
+aiSetup,M15,liveConnected,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSetup,M15,modelPreset,projection,1,1,string,Read projector and nested allowlist before changes
+aiSetup,M15,monthlyBudgetUSD,projection,1,1,integer,Read projector and nested allowlist before changes
+aiSetup,M15,provider,projection,1,1,string,Read projector and nested allowlist before changes
+aiSetup,M15,simulation,projection,1,1,boolean,Read projector and nested allowlist before changes
+aiSetup,M15,status,projection,1,1,string,Read projector and nested allowlist before changes
+aiSetup,M15,test,projection,1,1,null,Read projector and nested allowlist before changes
+aiSetup,M15,updatedAt,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+aiSetup,M15,updatedBy,projection,0,1,No value in capture,Read projector and nested allowlist before changes
+aiSetup,M15,version,projection,1,1,integer,Read projector and nested allowlist before changes
+calls,M03,agentUserId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,callUuid,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,cancellationReason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,cancelledAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,candidateCustomerIds,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,continuedTaskId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,createdAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,customerId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,direction,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,disposition,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,endedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,events,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,followupCompletedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,followupOutcome,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,followupRequired,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,history,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,identityCheckedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,identityEvidence,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,identityState,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,linkCandidateCustomerIds,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,marketId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,note,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,originalAgentUserId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,phone,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,providerAgentId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,providerCallId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,requestId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,safetyReviewTaskId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,simulated,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,status,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,ticketId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,updatedAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+calls,M03,version,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callSettings,M03,agentUserId,projection,1,1,string,Read projector and nested allowlist before changes
+callSettings,M03,dailyPlanningVolume,projection,1,1,integer,Read projector and nested allowlist before changes
+callSettings,M03,enabledMarkets,projection,1,1,array,Read projector and nested allowlist before changes
+callSettings,M03,liveConnected,projection,1,1,boolean,Read projector and nested allowlist before changes
+callSettings,M03,mode,projection,1,1,string,Read projector and nested allowlist before changes
+callSettings,M03,providerAgentId,projection,1,1,string,Read projector and nested allowlist before changes
+callSettings,M03,version,projection,1,1,integer,Read projector and nested allowlist before changes
+callEvents,M03,actor,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,actorId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,after,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,at,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,before,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,callUuid,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,eventId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,handoverReason,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,note,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,outcome,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+callEvents,M03,type,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+audit,M22,action,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,actor,projection,7,7,string,Read projector and nested allowlist before changes
+audit,M22,actorId,projection,7,7,string,Read projector and nested allowlist before changes
+audit,M22,after,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,at,projection,7,7,string,Read projector and nested allowlist before changes
+audit,M22,before,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,detail,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,draftId,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,edited,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,emailMessageId,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,handoff,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,id,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,questionId,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,reason,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,recordedAt,projection,7,7,string,Read projector and nested allowlist before changes
+audit,M22,simulation,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,status,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,storeId,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,taskId,projection,0,7,No value in capture,Read projector and nested allowlist before changes
+audit,M22,text,projection,7,7,string,Read projector and nested allowlist before changes
+audit,M22,ticketId,projection,7,7,string,Read projector and nested allowlist before changes
+audit,M22,type,projection,7,7,string,Read projector and nested allowlist before changes
+importBatches,M04,actorId,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,createdAt,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,duplicates,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,errors,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,history,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,id,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,name,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,preview,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,rows,projection,0,0,No value in capture,Read projector and nested allowlist before changes
+importBatches,M04,status,projection,0,0,No value in capture,Read projector and nested allowlist before changes

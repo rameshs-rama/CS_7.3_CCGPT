@@ -1,0 +1,396 @@
+[
+  {
+    "section": "User Management",
+    "scenario": "A01 Invited user cannot operate until activated. Open work blocks deactivation",
+    "result": "pass",
+    "details": {
+      "ticket": "DEMO-1002",
+      "error": "Hand over QA Temp’s open work before removing access (TASK-32, DEMO-1002). Keep the existing deadlines and history."
+    }
+  },
+  {
+    "section": "User Management",
+    "scenario": "A02 Mixed-case duplicate email and last active Super Admin",
+    "result": "pass"
+  },
+  {
+    "section": "User Management",
+    "scenario": "A03 UK manager handles UK but cannot enter a USA enquiry",
+    "result": "pass",
+    "details": {
+      "ticket": "DEMO-1001",
+      "error": "Your current role and country scope do not permit this action. Ask an eligible team member to continue."
+    }
+  },
+  {
+    "section": "User Management",
+    "scenario": "A04 A newly scoped UK Head of CS handles a US ticket",
+    "result": "pass",
+    "details": {
+      "displayedScope": "All markets",
+      "savedTicket": "DEMO-1002",
+      "country": "United States"
+    }
+  },
+  {
+    "section": "User Management",
+    "scenario": "A05 Delegated user assignment and self-approval authority",
+    "result": "pass",
+    "details": {
+      "account": "U1002",
+      "blocked": [
+        {
+          "at": "2026-12-29T06:11:36.595Z",
+          "actorId": "U1002",
+          "actor": "QA Temp",
+          "text": "Blocked user (new) change. A Super Admin must assign or change access beyond your own permissions."
+        },
+        {
+          "at": "2026-12-29T06:11:36.587Z",
+          "actorId": "U1002",
+          "actor": "QA Temp",
+          "text": "Blocked user (new) change. Only a separate Super Admin can assign or change privileged accounts."
+        },
+        {
+          "at": "2026-12-29T06:11:36.566Z",
+          "actorId": "U1002",
+          "actor": "QA Temp",
+          "text": "Blocked user U1002 change. Ask another Super Admin to change your own access or login email."
+        }
+      ],
+      "approvedBy": "U1",
+      "eligibleAfterSeparateAppointment": true
+    }
+  },
+  {
+    "section": "User Management",
+    "scenario": "A06 Role editor changes their own grant set",
+    "result": "pass",
+    "details": {
+      "before": [
+        "roles"
+      ],
+      "after": [
+        "roles"
+      ],
+      "blocked": {
+        "at": "2026-12-29T06:11:38.249Z",
+        "actorId": "U1002",
+        "actor": "QA Temp",
+        "text": "Blocked role (new) change. A Super Admin must grant or change access beyond your own permissions."
+      }
+    }
+  },
+  {
+    "section": "User Management",
+    "scenario": "A07 Renaming a namesake of the warehouse owner",
+    "result": "pass",
+    "details": {
+      "editedCS": "U1001",
+      "warehouse": [
+        [
+          "AR-104",
+          "U6",
+          "Demo logistics"
+        ],
+        [
+          "AR-611",
+          "U6",
+          "Demo logistics"
+        ],
+        [
+          "RET-104",
+          "U6",
+          "Demo logistics"
+        ],
+        [
+          "RET-611",
+          "U6",
+          "Demo logistics"
+        ]
+      ],
+      "taskOwnerId": "U6",
+      "correctRename": "Warehouse owner"
+    }
+  },
+  {
+    "section": "User Management",
+    "scenario": "A08 Master-only staff see the promised menu without customer access",
+    "result": "pass",
+    "details": {
+      "nav": [
+        "v7-plan",
+        "masters",
+        "category-shortcut",
+        "product-shortcut",
+        "profile"
+      ],
+      "stated": "My effective permissions✕Edit master dataFinal service decisions: Not granted"
+    }
+  },
+  {
+    "section": "Profile & Security",
+    "scenario": "A09 Developer profile, no service authority, one reset queue entry",
+    "result": "pass"
+  },
+  {
+    "section": "User Profile Requests",
+    "scenario": "A10 Reassigning staff email invalidates original pending request",
+    "result": "pass"
+  },
+  {
+    "section": "User Profile Requests",
+    "scenario": "A11 Account reviewer verifies their own request",
+    "result": "pass",
+    "details": {
+      "ref": "RESET-1003",
+      "refused": {
+        "at": "2026-12-29T06:11:42.775Z",
+        "actor": "QA Temp",
+        "actorId": "U1002",
+        "text": "RESET-1003 · Self-review refused. A different reviewer must verify this request."
+      },
+      "latest": "RESET-1004",
+      "verifiedBy": "U1"
+    }
+  },
+  {
+    "section": "Developer tools",
+    "scenario": "A12 Default developer diagnostics and limits",
+    "result": "pass"
+  },
+  {
+    "section": "Version 7.4 plan",
+    "scenario": "A13 Plan visible, developer email shortcut still denied",
+    "result": "pass"
+  },
+  {
+    "section": "Category Management",
+    "scenario": "A14 Parent and child creation, duplicate sibling rejection, unused subtree deletion",
+    "result": "pass"
+  },
+  {
+    "section": "Category Management",
+    "scenario": "A15 Move a used child, retain historical path, accept a new four-part email under the moved child",
+    "result": "pass",
+    "details": [
+      [
+        "DEMO-1001",
+        "Enquiry > Product > Available sizes",
+        "Enquiry > Order > Available sizes"
+      ],
+      [
+        "EMAIL-9",
+        "Enquiry > Order > Available sizes",
+        "Enquiry > Order > Available sizes"
+      ]
+    ]
+  },
+  {
+    "section": "Category Management",
+    "scenario": "A16 Archive a used parent, hide shortcuts, restore, prevent deletion of referenced categories",
+    "result": "pass"
+  },
+  {
+    "section": "Product Management",
+    "scenario": "A17 Duplicate SKU, create product, select capacity, archive and restore",
+    "result": "pass"
+  },
+  {
+    "section": "Product Management",
+    "scenario": "A18 Delete unused product and preserve linked product",
+    "result": "pass"
+  },
+  {
+    "section": "Master data",
+    "scenario": "A19 Countries require separate cover and block deactivation during market pause",
+    "result": "pass"
+  },
+  {
+    "section": "Master data",
+    "scenario": "A20 Query Statuses are fixed and read-only",
+    "result": "pass"
+  },
+  {
+    "section": "Master data",
+    "scenario": "A21 Query Filters rename propagates to approved product",
+    "result": "pass"
+  },
+  {
+    "section": "Master data",
+    "scenario": "A22 Query Channels rename followed by fresh Gmail enquiry and four questions",
+    "result": "pass",
+    "details": {
+      "result": "pass",
+      "expected": "The ticket and its four questions must retain the same channel ID after renaming.",
+      "actual": {
+        "ticket": "EMAIL-9",
+        "ticketChannel": "Support Mail",
+        "ticketChannelId": "QUE-1",
+        "questions": [
+          [
+            "Support Mail",
+            "QUE-1"
+          ],
+          [
+            "Support Mail",
+            "QUE-1"
+          ],
+          [
+            "Support Mail",
+            "QUE-1"
+          ],
+          [
+            "Support Mail",
+            "QUE-1"
+          ]
+        ]
+      },
+      "impact": "",
+      "source": "dist/email-v7.js incoming ticket and dist/cs-records.js ticketExportRows vs dist/question-analytics.js"
+    }
+  },
+  {
+    "section": "Master data",
+    "scenario": "A23 Query Types archive controls all shortcuts and preserves available alternatives",
+    "result": "pass"
+  },
+  {
+    "section": "Master data",
+    "scenario": "A24 Query Types create, duplicate prevention, edit and archive",
+    "result": "pass",
+    "details": {
+      "master": "Query Types",
+      "id": "M-1001",
+      "archived": true
+    }
+  },
+  {
+    "section": "Master data",
+    "scenario": "A25 Query Channels create, duplicate prevention, edit and archive",
+    "result": "pass",
+    "details": {
+      "master": "Query Channels",
+      "id": "M-1001",
+      "archived": true
+    }
+  },
+  {
+    "section": "Master data",
+    "scenario": "A26 Query Filters create, duplicate prevention, edit and archive",
+    "result": "pass",
+    "details": {
+      "master": "Query Filters",
+      "id": "M-1001",
+      "archived": true
+    }
+  },
+  {
+    "section": "Master data",
+    "scenario": "A27 Customer Outreach create, duplicate prevention, edit and archive",
+    "result": "pass",
+    "details": {
+      "master": "Customer Outreach",
+      "id": "M-1001",
+      "archived": true
+    }
+  },
+  {
+    "section": "Master data",
+    "scenario": "A28 Purchase Stores create, duplicate prevention, edit and archive",
+    "result": "pass",
+    "details": {
+      "master": "Purchase Stores",
+      "id": "M-1001",
+      "archived": true
+    }
+  },
+  {
+    "section": "Master data",
+    "scenario": "A29 Countries create, duplicate prevention, edit and archive",
+    "result": "pass",
+    "details": {
+      "master": "Countries",
+      "id": "M-1001",
+      "archived": true
+    }
+  },
+  {
+    "section": "Master data",
+    "scenario": "A30 CS cannot edit the nine master sections",
+    "result": "pass",
+    "details": [
+      "Categories",
+      "Products",
+      "Query Channels",
+      "Query Types",
+      "Query Filters",
+      "Customer Outreach",
+      "Purchase Stores",
+      "Countries",
+      "Query Statuses"
+    ]
+  },
+  {
+    "section": "Master data",
+    "scenario": "A31 Before any rename, a Gmail enquiry should carry its channel ID",
+    "result": "pass",
+    "details": {
+      "result": "pass",
+      "expected": "Channel ID should be QUE-1 even before any change of label.",
+      "actual": {
+        "ticket": "EMAIL-9",
+        "ticketChannel": "Email",
+        "ticketChannelId": "QUE-1",
+        "questions": [
+          [
+            "Email",
+            "QUE-1"
+          ],
+          [
+            "Email",
+            "QUE-1"
+          ],
+          [
+            "Email",
+            "QUE-1"
+          ],
+          [
+            "Email",
+            "QUE-1"
+          ]
+        ]
+      },
+      "impact": "",
+      "source": "dist/email-v7.js incoming ticket, dist/cs-records.js ticketExportRows"
+    }
+  },
+  {
+    "section": "Master data",
+    "scenario": "A32 Reuse the old channel name, then export each ticket cohort separately",
+    "result": "pass",
+    "details": {
+      "result": "pass",
+      "expected": "Separate channels must not return the same single-channel ticket rows. Block alias reuse or filter by immutable ID.",
+      "actual": {
+        "ids": [
+          [
+            "QUE-1",
+            "Support Mail"
+          ],
+          [
+            "M-1001",
+            "Email"
+          ]
+        ],
+        "counts": [
+          15,
+          0
+        ],
+        "overlap": []
+      },
+      "impact": "",
+      "source": "dist/admin.js renameMaster and dist/category-analytics.js lines 38-39 resolve the alias before the distinct current name"
+    }
+  }
+]

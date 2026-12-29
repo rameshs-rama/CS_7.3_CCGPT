@@ -1,0 +1,19 @@
+{
+  "id": "SUP-01",
+  "result": "PASS",
+  "eligibleBefore": true,
+  "blockedAfter": true,
+  "projection": [
+    {
+      "id": "SUPPRESS-73",
+      "storeId": "uk",
+      "customerId": "CUS-104",
+      "type": "store",
+      "reason": "Provider blocked reminder",
+      "actorId": "U2",
+      "at": "2026-12-24T10:00:00.000Z"
+    }
+  ],
+  "matched": true,
+  "credentialsOmitted": true
+}

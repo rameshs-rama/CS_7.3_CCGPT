@@ -1,0 +1,46 @@
+[
+  {
+    "scenario": "SD13 Shopify lookup preserves renamed call, requires verification and permits closure after a real disposition",
+    "status": "pass",
+    "details": {
+      "id": "DEMO-1001",
+      "order": "#1001",
+      "status": "Closed",
+      "channel": "Telephone",
+      "call": "CALL-DEMO-1",
+      "question": "DEMO-1001-Q1"
+    }
+  },
+  {
+    "scenario": "SD13 Opening another query for the same caller returns to the first pending ticket",
+    "status": "pass",
+    "details": {
+      "id": "DEMO-1001",
+      "order": "",
+      "status": "Closed",
+      "channel": "Call",
+      "call": "CALL-DEMO-1",
+      "question": "DEMO-1001-Q1"
+    }
+  },
+  {
+    "scenario": "SD13 Explicit separation preserves the live call for a different case",
+    "status": "pass",
+    "details": {
+      "id": "DEMO-1002",
+      "order": "",
+      "status": "Closed",
+      "channel": "Call",
+      "call": "CALL-DEMO-1",
+      "question": "DEMO-1002-Q1"
+    }
+  },
+  {
+    "scenario": "SD01 New identity clears draft details and SD13 wrong call market cannot be saved",
+    "status": "pass"
+  },
+  {
+    "scenario": "SD18 Team filters reset on user switch without navigating away",
+    "status": "pass"
+  }
+]

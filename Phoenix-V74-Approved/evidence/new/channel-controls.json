@@ -1,0 +1,32 @@
+[
+  {
+    "id": "UAT-03 positive manager review and reply",
+    "result": "PASS",
+    "outcome": {
+      "id": "DEMO-1001",
+      "manager": "U5",
+      "task": "TASK-33",
+      "status": "Closed"
+    }
+  },
+  {
+    "id": "UAT-10 pending topic and later courtesy",
+    "result": "PASS",
+    "outcome": {
+      "id": "EMAIL-9",
+      "questions": 2,
+      "second": "reply-1798524762057-10",
+      "status": "Closed"
+    }
+  },
+  {
+    "id": "UAT-10 explicit continuation proof",
+    "result": "PASS",
+    "outcome": {
+      "id": "EMAIL-9",
+      "question": "EMAIL-9-Q1",
+      "actor": "U2",
+      "status": "Closed"
+    }
+  }
+]

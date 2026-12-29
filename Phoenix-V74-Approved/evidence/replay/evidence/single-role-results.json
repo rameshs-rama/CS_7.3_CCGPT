@@ -1,0 +1,195 @@
+[
+  {
+    "role": "super",
+    "menu": [
+      "dashboard",
+      "inbox",
+      "calls",
+      "customers",
+      "new",
+      "tickets",
+      "requests",
+      "tasks",
+      "logistics",
+      "reviews",
+      "knowledge",
+      "insights",
+      "ai-insights",
+      "exports",
+      "connections",
+      "automation",
+      "developer-tools",
+      "v7-plan",
+      "masters",
+      "category-shortcut",
+      "product-shortcut",
+      "users",
+      "resets",
+      "profile"
+    ],
+    "limited": [],
+    "status": "pass"
+  },
+  {
+    "role": "cs",
+    "menu": [
+      "dashboard",
+      "inbox",
+      "calls",
+      "customers",
+      "new",
+      "tickets",
+      "requests",
+      "tasks",
+      "logistics",
+      "reviews",
+      "knowledge",
+      "insights",
+      "exports",
+      "v7-plan",
+      "masters",
+      "profile"
+    ],
+    "limited": [
+      "exports"
+    ],
+    "status": "pass"
+  },
+  {
+    "role": "cm",
+    "menu": [
+      "dashboard",
+      "inbox",
+      "calls",
+      "customers",
+      "new",
+      "tickets",
+      "requests",
+      "tasks",
+      "logistics",
+      "reviews",
+      "knowledge",
+      "insights",
+      "ai-insights",
+      "exports",
+      "v7-plan",
+      "masters",
+      "profile"
+    ],
+    "limited": [],
+    "status": "pass"
+  },
+  {
+    "role": "head",
+    "menu": [
+      "dashboard",
+      "inbox",
+      "calls",
+      "customers",
+      "new",
+      "tickets",
+      "requests",
+      "tasks",
+      "logistics",
+      "reviews",
+      "knowledge",
+      "insights",
+      "ai-insights",
+      "exports",
+      "v7-plan",
+      "masters",
+      "profile"
+    ],
+    "limited": [],
+    "status": "pass"
+  },
+  {
+    "role": "logistics",
+    "menu": [
+      "dashboard",
+      "inbox",
+      "calls",
+      "customers",
+      "new",
+      "tickets",
+      "requests",
+      "tasks",
+      "logistics",
+      "reviews",
+      "knowledge",
+      "insights",
+      "exports",
+      "v7-plan",
+      "masters",
+      "profile"
+    ],
+    "limited": [
+      "new",
+      "exports"
+    ],
+    "status": "pass"
+  },
+  {
+    "role": "finance",
+    "menu": [
+      "dashboard",
+      "inbox",
+      "calls",
+      "customers",
+      "new",
+      "tickets",
+      "requests",
+      "tasks",
+      "logistics",
+      "reviews",
+      "knowledge",
+      "insights",
+      "exports",
+      "v7-plan",
+      "masters",
+      "profile"
+    ],
+    "limited": [
+      "new"
+    ],
+    "status": "pass"
+  },
+  {
+    "role": "steward",
+    "menu": [
+      "dashboard",
+      "inbox",
+      "calls",
+      "customers",
+      "new",
+      "tickets",
+      "requests",
+      "tasks",
+      "logistics",
+      "reviews",
+      "knowledge",
+      "insights",
+      "exports",
+      "v7-plan",
+      "masters",
+      "profile"
+    ],
+    "limited": [
+      "new",
+      "insights",
+      "exports"
+    ],
+    "status": "pass"
+  },
+  {
+    "role": "developer",
+    "menu": [
+      "knowledge",
+      "developer-tools",
+      "v7-plan",
+      "profile"
+    ],
+    "limited": [],
+    "status": "pass"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "url": "https://support-desk-v7-international.ramesh-s325387.chatgpt.site/",
+  "files": [
+    {
+      "file": "AI-activity.csv",
+      "suggested": "ai-demo-activity.csv",
+      "bytes": 417,
+      "repeat": false
+    },
+    {
+      "file": "France-activity.csv",
+      "suggested": "ai-demo-activity.csv",
+      "bytes": 423,
+      "repeat": false
+    }
+  ],
+  "draft": "EMAIL-9",
+  "french": "EMAIL-10",
+  "errors": []
+}

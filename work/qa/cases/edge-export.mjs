@@ -1,0 +1,12 @@
+import {fixture,lib,t0,assert} from './setup.mjs';
+import {writeFileSync} from 'node:fs';
+const {reviewEligibility}=await lib('reviews-v7');
+const {demoDataExport}=await lib('cs-records');
+const {db,u,admin}=fixture(),id='V7-RESOLVED',t=db.tickets.find(x=>x.id===id);
+const initial=reviewEligibility(db,id,u,'store',t0);assert(initial.eligible,initial.reason);
+const row={id:'SUPPRESS-73',storeId:'uk',customerId:t.customerId,type:'store',reason:'Provider blocked reminder',actorId:u.id,at:t0};
+db.v7.reviewSuppressions.push({...row,secret:'not-for-export',token:'not-for-export'});
+const check=reviewEligibility(db,id,u,'store',t0);assert.equal(check.eligible,false);assert.equal(check.reason,row.reason);
+const result=demoDataExport(db,admin,t0);assert.deepEqual(result.datasets.reviewSuppressions,[row]);assert(!JSON.stringify(result).includes('not-for-export'));
+writeFileSync('evidence/edge-export.json',JSON.stringify({id:'SUP-01',result:'PASS',eligibleBefore:initial.eligible,blockedAfter:!check.eligible,projection:result.datasets.reviewSuppressions,matched:true,credentialsOmitted:true},null,2));
+console.log('PASS SUP-01 Imported review exclusion projected and honoured.');

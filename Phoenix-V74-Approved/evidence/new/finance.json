@@ -1,0 +1,92 @@
+[
+  {
+    "id": "F01",
+    "module": "Logistics",
+    "scenario": "Customer asks for a standard refund linked to an approved Return before any warehouse confirmation.",
+    "expected": "Keep the funds on hold until required receipt, stop or approved early-release evidence.",
+    "observed": "UI. Return AR-1004, Standard refund RF-1006 held at GBP 0. Received 0 of 1. No payment action.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F02",
+    "module": "Logistics",
+    "scenario": "Customer asks for a standard refund linked to an approved Replacement before any warehouse confirmation.",
+    "expected": "Keep the funds on hold until required receipt, stop or approved early-release evidence.",
+    "observed": "UI. Replacement AR-1004, Standard refund RF-1006 held at GBP 0. Received 0 of 1. No payment action.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F03",
+    "module": "Logistics",
+    "scenario": "Customer asks for a standard refund linked to an approved Cancellation before any warehouse confirmation.",
+    "expected": "Keep the funds on hold until required receipt, stop or approved early-release evidence.",
+    "observed": "UI. Cancellation AR-1004, Standard refund RF-1005 held at GBP 0. Warehouse stop and cancellation both unconfirmed. No payment action.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F04",
+    "module": "Logistics",
+    "scenario": "The agent logs a new successful refund with a provider event before the original purchase.",
+    "expected": "Prevent an impossible transaction chronology or route to historical payment reconciliation.",
+    "observed": "UI. RF-1002 paid GBP 0. A new provider event cannot predate the purchase or manager approval. Check the time or refer older evidence to Finance for reconciliation.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F05",
+    "module": "Ticket Requests",
+    "scenario": "A UK manager covering the service desk requests a replacement without a return and approves it on the same profile.",
+    "expected": "Block self-approval and wait for an independent reviewer.",
+    "observed": "Refusal shown to U4 and no shipment released.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F06",
+    "module": "Logistics",
+    "scenario": "Customer has a verified UK #1001 (£150 goods plus £12 shipping) on ticket one. Agent attempts the same order manually as 1001 for GBP 399.",
+    "expected": "Recognise the existing verified payment or hold the conflict.",
+    "observed": "UI. DEMO-1001 verified #1001 / DEMO-1002 manual. GBP 399 held before submission against GBP 162. This payment matches a Shopify order. Verify the Shopify order, customer and item on this ticket before continuing. Finance evidence cannot replace the verified balance.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F07",
+    "module": "Logistics",
+    "scenario": "One unit of the linked #1001 filter was returned. A new ticket requests the same return.",
+    "expected": "The second return must stop before creating another RMA.",
+    "observed": "UI. Return quantity exceeds the verified purchase for Phoenix gravity water filter · 8 litres. Purchased 1, already authorised 1. Check existing RMAs.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F08",
+    "module": "Ticket Requests",
+    "scenario": "One verified unit is damaged. The customer contacts support twice, both requesting no-return replacement for the same item.",
+    "expected": "Flag a repeated remedy on one order before second approval or dispatch.",
+    "observed": "Duplicate blocked. Shipments against this single unit 1",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F09",
+    "module": "Logistics",
+    "scenario": "Merchant receives a bank credit notice on a second complaint for a previously reserved refund.",
+    "expected": "Reject credit above the remaining payment after pending attempts.",
+    "observed": "UI. Reserved 125, credit 0. The bank credit and prior payments exceed or conflict with the verified captured amount. Keep this case open for Finance reconciliation.",
+    "result": "Pass",
+    "priority": ""
+  },
+  {
+    "id": "F10",
+    "module": "Logistics",
+    "scenario": "A customer asks whether an attempted cancellation can be marked complete after a confirmed dispatch.",
+    "expected": "Prevent simultaneous incompatible outcomes.",
+    "observed": "UI. Already dispatched: record cancellation not possible and link a separate return approval.",
+    "result": "Pass",
+    "priority": ""
+  }
+]

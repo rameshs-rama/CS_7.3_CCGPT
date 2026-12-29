@@ -1,0 +1,138 @@
+﻿"Module scope","Location","Scope","Binding","Target","Excerpt"
+"M02 M11 M13 M16 M17","ai-ui-v7.js:28:36","createAIUI > liveSearch","oninput","$(selector).oninput","$(selector).oninput=e=>{const caret=e.target.selectionStart;set(e.target.value);render();const el=$(selector);el.focus();el.setSelectionRange(caret,caret);}"
+"M11","ai-ui-v7.js:35:37","createAIUI > knowledge","onchange","$('#kb-state').onchange","$('#kb-state').onchange=e=>{kbStatus=e.target.value;render();}"
+"M11","ai-ui-v7.js:35:100","createAIUI > knowledge","onchange","$('#kb-market').onchange","$('#kb-market').onchange=e=>{kbMarket=e.target.value;render();}"
+"M11","ai-ui-v7.js:50:4","createAIUI > editArticle","onchange","fields.categoryId.onchange","fields.categoryId.onchange=fields.productId.onchange=update"
+"M11","ai-ui-v7.js:50:31","createAIUI > editArticle","onchange","fields.productId.onchange","fields.productId.onchange=update"
+"M02 M11","ai-ui-v7.js:61:166","createAIUI > viewDraft","oninput","$('#ai-draft-text').oninput","$('#ai-draft-text').oninput=cacheEdit"
+"M02 M11","ai-ui-v7.js:61:204","createAIUI > viewDraft","oninput","$('#ai-review-note').oninput","$('#ai-review-note').oninput=cacheEdit"
+"M02 M11","ai-ui-v7.js:63:23","createAIUI > viewDraft","onclick","$('#ai-approve').onclick","$('#ai-approve').onclick=()=>run(()=>{reviewAIDraft(db,id,user(),{baseVersion:version,draftVersion,text:$('#ai-draft-text').value,action:'approve',reason:$('#ai-review-note').value},now());close();render();viewDraft(id);"
+"M02 M11","ai-ui-v7.js:64:22","createAIUI > viewDraft","onclick","$('#ai-reject').onclick","$('#ai-reject').onclick=()=>run(()=>{reviewAIDraft(db,id,user(),{baseVersion:version,draftVersion,action:'reject',reason:$('#ai-review-note').value},now());close();render();viewDraft(id);})"
+"M02 M11","ai-ui-v7.js:65:19","createAIUI > viewDraft","onclick","$('#ai-use').onclick","$('#ai-use').onclick=()=>run(()=>{if(!db.v7.messages.some(m=>m.ticketId===t.id)||!permitted(db,user(),'emailSend',t))throw Error('An email conversation and reply permission are required.');useAIDraft(db,id,user(),{baseVe"
+"M16","ai-ui-v7.js:70:3","createAIUI > automation","onsubmit","$('#automation-form').onsubmit","$('#automation-form').onsubmit=e=>{e.preventDefault();try{saveAutomationSettings(db,user(),{baseVersion:ver,provider:$('#provider').value,mode:$('#mode').value,globalPaused:$('#globalPaused').checked,knowledgeRequired:tr"
+"M13","ai-ui-v7.js:74:3","createAIUI > insights","onsubmit","$('#ai-report-form').onsubmit","$('#ai-report-form').onsubmit=e=>{e.preventDefault();reportFrom=$('#ai-from').value;reportTo=$('#ai-to').value;reportMarket=$('#ai-store').value;render();}"
+"M12","category-analytics-ui.js:26:69","renderCategoryInsights","ontoggle","filterDetails.ontoggle","filterDetails.ontoggle=()=>a.filtersExpanded=filterDetails.open"
+"M12","category-analytics-ui.js:27:61","renderCategoryInsights","onchange","el.onchange","el.onchange=()=>{a[el.dataset.insightFilter]=el.value;a.categoryId='';a.filtersExpanded=true;if(el.dataset.insightFilter==='queryTypeId'){a.parentId='';a.childId='';}if(el.dataset.insightFilter==='parentId')a.childId='';"
+"M12","category-analytics-ui.js:28:2","renderCategoryInsights","onclick","root.querySelector('#category-insight-clear').onclick","root.querySelector('#category-insight-clear').onclick=()=>{for(const key of ['parentId','childId','categoryId','queryTypeId','productId','channel','country','brand'])a[key]='';render();}"
+"M12","category-analytics-ui.js:29:61","renderCategoryInsights","onclick","el.onclick","el.onclick=()=>{const action=actions[Number(el.dataset.categoryDrill)];if(action.level==='parent'){Object.assign(a,action.filters);render();}else onTickets(action.filters);}"
+"M12","category-analytics-ui.js:30:63","renderCategoryInsights","onclick","el.onclick","el.onclick=()=>onTickets(actions[Number(el.dataset.categoryTickets)].filters)"
+"Shared","portal.js:153:292","formModal","onsubmit","$('#edit-form').onsubmit","$('#edit-form').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));try{submit(v,e.target)}catch(error){$('#form-error').textContent=error.message}}"
+"Shared","portal.js:158:3118","shell","onchange","$('#demo-user').onchange","$('#demo-user').onchange=e=>{if(actor!==e.target.value){filter={};listPage=1;newDraft={};intakeReturn=false;claimSnapshot=null;}actor=e.target.value;close();if(!can('read'))page=can('developerTools')?'developer-tools':'p"
+"Shared","portal.js:158:3469","shell","oninput","$('#global-search').oninput","$('#global-search').oninput=e=>globalSearch(e.target.value)"
+"Shared","portal.js:159:78","bind","onchange","search.onchange","search.onchange=e=>{queueQueries[page]=e.target.value;render();}"
+"Shared","portal.js:159:190","bind","onclick","b.onclick","b.onclick=()=>navigate(b.dataset.nav)"
+"Shared","portal.js:159:276","bind","onclick","b.onclick","b.onclick=()=>action(b.dataset.act,b.dataset.arg)"
+"M06","portal.js:176:1497","ticketsPage","onchange","$('#ticket-search').onchange","$('#ticket-search').onchange=e=>{filter.q=e.target.value;listPage=1;render()}"
+"M06","portal.js:176:1575","ticketsPage","onchange","$('#ticket-status').onchange","$('#ticket-status').onchange=e=>{filter.status=e.target.value==='All statuses'?'':e.target.value;if(!filter.status||['Resolved','Closed'].includes(filter.status))delete filter.openOnly;listPage=1;render()}"
+"M04 M05","portal.js:177:886","customersPage","onchange","$('#customer-search').onchange","$('#customer-search').onchange=e=>{filter.customerQ=e.target.value;render()}"
+"M05","portal.js:206:1121","newQuery","oninput","$('#intake-contact').oninput","$('#intake-contact').oninput=e=>{changeLookup(e.target.value,$('#intake-phone-code').value)}"
+"M05","portal.js:206:1214","newQuery","onchange","$('#intake-phone-code').onchange","$('#intake-phone-code').onchange=e=>{changeLookup($('#intake-contact').value,e.target.value)}"
+"M05","portal.js:214:2","newQuery","onchange","f.elements.channel.onchange","f.elements.channel.onchange=()=>{captureIntake();proofState(newDraft.questions);}"
+"M05","portal.js:215:250","newQuery","oninput","f.oninput","f.oninput=()=>{captureIntake();proofState(newDraft.questions)}"
+"M05","portal.js:216:87","newQuery","onchange","f.elements[name].onchange","f.elements[name].onchange=()=>{captureIntake();if(name==='queryTypeId'){delete newDraft.mainCategoryId;delete newDraft.childCategoryId;}if(name==='mainCategoryId')delete newDraft.childCategoryId;if(name==='brand'){delete"
+"M05","portal.js:217:19","newQuery","onsubmit","f.onsubmit","f.onsubmit=e=>{e.preventDefault();if(saving)return;captureIntake();const v={...newDraft},q=db.masters['Query Types'].find(x=>x.id===v.queryTypeId&&x.active),r=db.categoryNodes.find(x=>x.id===v.mainCategoryId),child=db.ca"
+"M06","portal.js:259:89","classifyTicket > draw","onchange","form.elements[name].onchange","form.elements[name].onchange=()=>{Object.assign(draft,Object.fromEntries(new FormData(form)));if(name==='queryTypeId'){draft.mainCategoryId='';draft.childCategoryId='';}if(name==='mainCategoryId')draft.childCategoryId=''"
+"M06","portal.js:275:2","ticketPage","oninput","$('#note-text').oninput","$('#note-text').oninput=e=>db.drafts[actor+'|'+t.id]=e.target.value"
+"M06","portal.js:276:1615","ticketPage","onchange","$('#note-kind').onchange","$('#note-kind').onchange=conditional"
+"M06","portal.js:277:26","ticketPage","onsubmit","$('#note-form').onsubmit","$('#note-form').onsubmit=e=>{e.preventDefault();let error=$('#note-error');try{writable('work',t);}catch(ex){error.textContent=ex.message;return;}if(t.version!==version){error.textContent='The ticket changed. Your draft "
+"M07","portal.js:334:42","requestService > draw","onchange","el.onchange","el.onchange=()=>{const [key,i]=el.dataset.lineProduct.split(':');const old=draft[key][i];draft[key][i]={lineId:old.productId===el.value?old.lineId:'LINE-'+(++db.next),productId:el.value,expected:old.expected};}"
+"M07","portal.js:334:289","requestService > draw","oninput","el.oninput","el.oninput=()=>{const [key,i]=el.dataset.lineQty.split(':');draft[key][i].expected=el.value;}"
+"M07","portal.js:334:419","requestService > draw","onclick","el.onclick","el.onclick=()=>{draft[el.dataset.addLine].push({lineId:'LINE-'+(++db.next),productId:'',expected:1});draw();}"
+"M07","portal.js:334:568","requestService > draw","onclick","el.onclick","el.onclick=()=>{const [key,i]=el.dataset.removeLine.split(':');draft[key].splice(Number(i),1);draw();}"
+"M07","portal.js:335:97","requestService > draw","oninput","$('#search-'+key).oninput","$('#search-'+key).oninput=e=>{const q=e.target.value.toLowerCase();all(`[data-line-product^=""${key}:""]`).forEach(select=>[...select.options].forEach(option=>option.hidden=!!option.value&&option.value!==select.value&&!opt"
+"M07","portal.js:336:1058","requestService","onchange","$('#condition').onchange","$('#condition').onchange=arrangement"
+"M07","portal.js:336:1095","requestService","onchange","$('#kind').onchange","$('#kind').onchange=change"
+"M07","portal.js:354:1438","approval","onchange","$('#result').onchange","$('#result').onchange=()=>owners()"
+"M07","portal.js:354:1473","approval","onsubmit","$('#decision-form').onsubmit","$('#decision-form').onsubmit=e=>{e.preventDefault();try{let v=Object.fromEntries(new FormData(e.target));validateDue(v.due);if(!eligibleUsers(v.result==='Approve'?'logistics':'work',t).some(u=>u.id===v.owner))throw Error"
+"M07 M09","portal.js:429:4","reviewWaiver","onclick","$('#waiver-save').onclick","$('#waiver-save').onclick=()=>{try{validateDue(v.dueAt);if(!waiverNextOwners(v.result,t).some(u=>u.id===v.ownerId))throw Error('The next owner is no longer eligible.');decideReturnWaiver(db,r,w,user(),{result:v.result,no"
+"M07 M09","portal.js:435:473","reviewWaiver","onchange","$('#result').onchange","$('#result').onchange=owners"
+"M09","portal.js:518:2","receipt","oninput","$('#receivedAt').oninput","$('#receivedAt').oninput=sync"
+"M09","portal.js:518:32","receipt","onchange","$('#receivedAt').onchange","$('#receivedAt').onchange=sync"
+"M09","portal.js:587:2","financeRouteFields","onchange","$('#route').onchange","$('#route').onchange=refresh"
+"M09","portal.js:602:2","newRefund","onchange","$('#refund-scope').onchange","$('#refund-scope').onchange=()=>financeRouteFields(previous,requests)"
+"M09","portal.js:629:228","newDispute","onchange","$('#dispute-ticket').onchange","$('#dispute-ticket').onchange=owners"
+"M09","portal.js:630:2","newDispute","oninput","$('#dispute-find').oninput","$('#dispute-find').oninput=e=>{const q=e.target.value;for(const option of $('#dispute-ticket').options)option.hidden=option.value!==$('#dispute-ticket').value&&!recordMatches(db,ticket(option.value),q);}"
+"M09","portal.js:639:2","dispute","onchange","$('#result').onchange","$('#result').onchange=()=>{
+  const result=$('#result').value;
+  $('#provider-checks').innerHTML=(result==='Provider confirmed closed'?sel('Payment outcome','settlement',['Select outcome','No bank credit','Customer cre"
+"M09","portal.js:642:43","dispute","onchange","$('#settlement').onchange","$('#settlement').onchange=()=>{
+   $('#bank-evidence').innerHTML=$('#settlement').value!=='Customer credited'?'':(d.externalReference?'':field('Original dispute reference','externalReference','','text','required'))+sel("
+"M14","portal.js:671:1586","exportsPage","onsubmit","$('#export-form').onsubmit","$('#export-form').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target)),rows=v.dataset==='Tickets'?flatTickets(db.tickets.filter(t=>!t.test&&(!v.q||matches(t,v.q)))):v.dataset==='Questions'?que"
+"M19","portal.js:674:25","bindMasters","onchange","$('#master-select').onchange","$('#master-select').onchange=e=>{master=e.target.value;filter.masterQ='';render()}"
+"M19","portal.js:674:108","bindMasters","onchange","$('#master-search').onchange","$('#master-search').onchange=e=>{filter.masterQ=e.target.value;render()}"
+"M20","portal.js:681:15","categoryEditor","onchange","$('#catalog-query-type').onchange","$('#catalog-query-type').onchange=e=>{$('#catalog-parent').innerHTML=intakeOptions(parents.filter(p=>p.queryTypeId===e.target.value&&usableCategory(db,p)).map(p=>({...p,name:categoryPath(db,p)})),'','Choose main category"
+"M22","portal.js:689:1849","usersPage","onchange","$('#admin-search').onchange","$('#admin-search').onchange=e=>{filter.adminQ=e.target.value;render()}"
+"M22","portal.js:691:1190","editUser","onchange","$('#edit-form').onchange","$('#edit-form').onchange=effective"
+"M08","portal.js:841:1699","tasksPage","oninput","$('#task-search').oninput","$('#task-search').oninput=e=>{const caret=e.target.selectionStart;taskSearch=e.target.value;taskListPage=1;render();const input=$('#task-search');input.focus();input.setSelectionRange(caret,caret);}"
+"M08","portal.js:841:1898","tasksPage","onchange","$('#task-owner').onchange","$('#task-owner').onchange=e=>{taskOwnerFilter=e.target.value;taskListPage=1;render();}"
+"M08","portal.js:841:1985","tasksPage","onchange","$('#task-source').onchange","$('#task-source').onchange=e=>{taskSourceFilter=e.target.value;taskListPage=1;render();}"
+"M12","portal.js:877:55","bindFollowupInsights","onchange","$('#report-owner').onchange","$('#report-owner').onchange=e=>{reportOwner=e.target.value;render();}"
+"M12","portal.js:877:148","bindFollowupInsights","onchange","$('#report-source').onchange","$('#report-source').onchange=e=>{reportSource=e.target.value;render();}"
+"M08","portal.js:903:64","completeFollowup","onchange","outcome.onchange","outcome.onchange=()=>{$('#outside-email-proof').hidden=!manualEmail&&outcome.value!=='Answered by email';}"
+"Shared","portal.js:929:1","(module)","visibilitychange","document.addEventListener","document.addEventListener('visibilitychange',refreshReminderCount)"
+"M02 M03 M05 M06","question-editor.js:171:3","createQuestionEditor","onclick","host.onclick","host.onclick=e=>{
+    const btn=e.target.closest('[data-q-action]');
+    if(!btn||btn.disabled)return;
+    const action=btn.dataset.qAction,i=indexOf(btn),r=items[i];
+    const quick=action==='confirmRepeat'?duplicat"
+"M02 M03 M05 M06","question-editor.js:219:3","createQuestionEditor","oninput","host.oninput","host.oninput=e=>{
+    const el=e.target,i=indexOf(el),r=items[i],field=el.dataset.qField;
+    if(!r)return;
+    if(field==='search'){
+      const words=terms(el.value),box=get(i,'results');
+      const phrase=words."
+"M02 M03 M05 M06","question-editor.js:239:3","createQuestionEditor","onchange","host.onchange","host.onchange=e=>{
+    const el=e.target,i=indexOf(el),r=items[i],field=el.dataset.qField;
+    if(!r)return;
+    if(field==='product'){
+      if(!byId(products,el.value)||fixed(i,el.value))return;
+      r.productIds"
+"M02 M03 M05 M06","question-editor.js:257:3","createQuestionEditor","onkeydown","host.onkeydown","host.onkeydown=e=>{
+    const el=e.target,field=el.dataset.qField;
+    if(e.isComposing||!['search','productSearch'].includes(field))return;
+    if(e.key==='Escape'&&el.value){
+      e.preventDefault();e.stopPropagat"
+"M12 M14","question-insights.js:30:59","bindInsightViews","onclick","el.onclick","el.onclick=()=>{
+  const a=ctx.state,next=el.dataset.insightView;
+  if((a.view||'tickets')===next)return;
+  const q=a.questionReport??={};
+  if(next==='tickets'&&!applyPending(ctx,q))return;
+  const [source,target]="
+"M12 M14","question-insights.js:87:2","bindFilters","ontoggle","details.ontoggle","details.ontoggle=()=>f.expanded=details.open"
+"M12 M14","question-insights.js:88:2","bindFilters","onclick","root.querySelector('#voc-clear').onclick","root.querySelector('#voc-clear').onclick=()=>{ctx.state.questionReport=null;ctx.render();}"
+"M12 M14","question-insights.js:89:2","bindFilters","onsubmit","root.querySelector('#voc-dates').onsubmit","root.querySelector('#voc-dates').onsubmit=e=>{
+  e.preventDefault();
+  const {from,to,q}=Object.fromEntries(new FormData(e.target));
+  try{
+   reportDateRange(from,to);
+   if(to>today)throw Error('Choose a date on o"
+"M12 M14","question-insights.js:99:57","bindFilters","onchange","el.onchange","el.onchange=()=>{
+  const from=root.querySelector('#voc-from').value,to=root.querySelector('#voc-to').value;
+  try{
+   reportDateRange(from,to);if(to>today)throw Error('Choose a date on or before today.');
+  }catch(e"
+"M12 M14","question-insights.js:208:99","renderQuestionInsights","click","el.addEventListener","el.addEventListener('click',e=>{
+  if(root.querySelector('#voc-search').value.trim()!==(f.q||'')||root.querySelector('#voc-from').value!==f.from||root.querySelector('#voc-to').value!==f.to){
+   e.stopImmediatePropagati"
+"M12 M14","question-insights.js:214:55","renderQuestionInsights","onclick","el.onclick","el.onclick=()=>{if(applyPending(ctx,f)){f.mode=el.dataset.vocMode;reset();}}"
+"M12 M14","question-insights.js:215:55","renderQuestionInsights","onclick","el.onclick","el.onclick=()=>{if(applyPending(ctx,f)){f.kind=el.dataset.vocKind;reset();}}"
+"M12 M14","question-insights.js:216:56","renderQuestionInsights","onclick","el.onclick","el.onclick=()=>{f.drill=drills[Number(el.dataset.vocGroup)].key;f.page=1;show();}"
+"M12 M14","question-insights.js:217:12","renderQuestionInsights","onclick","root.querySelector('#voc-all').onclick","root.querySelector('#voc-all').onclick=reset"
+"M12 M14","question-insights.js:218:55","renderQuestionInsights","onclick","el.onclick","el.onclick=()=>{f.page=Number(el.dataset.vocPage);show();}"
+"M12 M14","question-insights.js:219:57","renderQuestionInsights","onclick","el.onclick","el.onclick=()=>{if(can('insights')&&can('read'))ctx.onTicket(el.dataset.vocTicket);}"
+"M12 M14","question-insights.js:220:57","renderQuestionInsights","onclick","el.onclick","el.onclick=()=>{
+  if(!canExport())return deniedPage('Exports','export');
+  if(root.querySelector('#voc-search').value.trim()!==(f.q||'')||root.querySelector('#voc-from').value!==f.from||root.querySelector('#voc-to').v"
+"M02 M06","v7-ui.js:25:36","createV7UI > liveSearch","oninput","$(selector).oninput","$(selector).oninput=e=>{const caret=e.target.selectionStart;set(e.target.value);render();const next=$(selector);next.focus();next.setSelectionRange(caret,caret);}"
+"M02 M06","v7-ui.js:54:54","createV7UI > inbox","onchange","$('#v7-inbox-market').onchange","$('#v7-inbox-market').onchange=e=>{inboxMarket=e.target.value;render();}"
+"M02 M06","v7-ui.js:54:127","createV7UI > inbox","onchange","$('#v7-inbox-view').onchange","$('#v7-inbox-view').onchange=e=>{inboxView=e.target.value;render();}"
+"M02 M06","v7-ui.js:135:4","createV7UI > conversation","oninput","$('#v7-reply').oninput","$('#v7-reply').oninput=e=>{if(!active())return;db.v7.replyDrafts??={};db.v7.replyDrafts[key]=e.target.value;refreshHolding(e.target.value);clearConfirmation();}"
+"M02 M06","v7-ui.js:136:4","createV7UI > conversation","oninput","$('#v7-cc').oninput","$('#v7-cc').oninput=clearConfirmation"
+"M02 M06","v7-ui.js:137:4","createV7UI > conversation","onchange","$('#v7-language').onchange","$('#v7-language').onchange=e=>{if(!active())return;db.v7.replyLanguage??={};db.v7.replyLanguage[key]=e.target.value;clearConfirmation();}"
+"M02 M06","v7-ui.js:138:4","createV7UI > conversation","onchange","f.onchange","f.onchange=clearConfirmationOnSelection"
+"M02 M06","v7-ui.js:143:4","createV7UI > conversation","onsubmit","f.onsubmit","f.onsubmit=e=>{e.preventDefault();try{if(!active())throw Error('Start work and reopen the current conversation before queueing.');
+   const m=queueReply(db,id,user(),{respondsTo:pendingMessages.length>1?[...f.querySelec"
+"M02 M06","v7-ui.js:187:1660","createV7UI > classify","oninput","$('#v7-category-search').oninput","$('#v7-category-search').oninput=e=>{const q=e.target.value.toLowerCase();$('#v7-category').innerHTML='<option value="""">Select an approved category...</option>'+leaves.filter(n=>categoryPath(db,n).toLowerCase().includes("
+"M04 M05 M06","v7-ui.js:192:3","createV7UI > shopModal","onsubmit","$('#v7-shop-search').onsubmit","$('#v7-shop-search').onsubmit=e=>{e.preventDefault();guard(()=>{shopQ=$('#v7-shop-query').value;shopMarket=$('#v7-shop-market').value;shopResult=searchShopify(db,user(),shopQ,shopMarket);shopModal();});}"
+"M10","v7-ui.js:216:4","createV7UI > review > show","onchange","$('#v7-review-type').onchange","$('#v7-review-type').onchange=e=>{type=e.target.value;show();}"
+"M10","v7-ui.js:217:4","createV7UI > review > show","onchange","$('#v7-review-language').onchange","$('#v7-review-language').onchange=e=>{language=e.target.value;show();}"

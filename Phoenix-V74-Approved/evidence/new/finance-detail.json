@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "Replacement",
+    "same": true,
+    "t1": "DEMO-1001",
+    "t": "DEMO-1001",
+    "actual": [
+      [
+        "DEMO-1001",
+        "CUS-104",
+        "United Kingdom",
+        "Phoenix Gravity Water Filters",
+        "#1001"
+      ]
+    ],
+    "sale": "#1001",
+    "capture": 162,
+    "created": "2026-12-17T06:12:14.126Z",
+    "q": "AR-1004",
+    "arrangement": "Return first, then replace",
+    "received": 0,
+    "stop": null,
+    "cancel": null,
+    "setup": {
+      "routeControls": "Replacement payment routeStandardDiscretionary early refundWait for acceptable inspection of all items. A return waiver alone cannot release payment.",
+      "routeHidden": false
+    },
+    "early": false,
+    "approved": "U4",
+    "earlyApproved": false,
+    "reviewed": false,
+    "paid": 0,
+    "decision": "Decide refund allocation · RF-1006✕Requested by Rithika · Standard · United Kingdom\n Phoenix gravity water filter · 8 litres · 1 of 1 · GBP 125.00 item ceiling\n \n \n Shopify demo · GBP 162 after prior credits and reservations · 0 committed to other allocations.Eligible goods 150 · delivery 12\n Physical quantities still missing. A return waiver alone cannot release funds. Complete receipt or request an independent earlier release decision.DEMO-1001 · #1001 · GBP 125 for this ticketGoods 125 + shipping 0. Customer wants the full product price refunded on this orderLinked service: AR-1004 · revision 1Current shared order cap: 0. Proposed shared cap after approval: 125.Already paid across this order: 0; reserved: 0.Evidence: Sample invoiceApprove this exact ticket allocation, service scope and shared cap. No payment will be sent.DecisionApproveRejectNeed informationDecision note or questionCancelRecord manager decision",
+    "hold": "Refund allocation · RF-1006✕ApprovedRequested by Rithika · Standard · United Kingdom\n Phoenix gravity water filter · 8 litres · 1 of 1 · GBP 125.00 item ceiling\n \n \n Shopify demo · GBP 162 after prior credits and reservations · 0 committed to other allocations.Eligible goods 150 · delivery 12\n Physical quantities still missing. A return waiver alone cannot release funds. Complete receipt or request an independent earlier release decision.Allocation totalGBP 125Goods 125 + shipping 0Allocation paidGBP 0Verified successful resultsShared order capGBP 1251 allocations; 0 paidShared reservedGBP 0Unknown / pending block fresh attemptsTicket / orderDEMO-1001 · #1001 · Phoenix Gravity Water FiltersShared ledgerLEDGER-RF-1006 · V",
+    "finalPaid": 125,
+    "finalStatus": "Closed",
+    "finalReference": "PAID-Replacement"
+  },
+  {
+    "kind": "Cancellation",
+    "same": true,
+    "t1": "DEMO-1001",
+    "t": "DEMO-1001",
+    "actual": [
+      [
+        "DEMO-1001",
+        "CUS-104",
+        "United Kingdom",
+        "Phoenix Gravity Water Filters",
+        "#1001"
+      ]
+    ],
+    "sale": "#1001",
+    "capture": 162,
+    "created": "2026-12-17T06:12:15.414Z",
+    "q": "AR-1004",
+    "arrangement": "Confirm warehouse stop",
+    "stop": null,
+    "cancel": null,
+    "setup": {
+      "routeControls": "Cancellation payment routeStandardDiscretionary early refundConfirm warehouse stop and order cancellation before payment. For an order already dispatched, use the alternative return.",
+      "routeHidden": false
+    },
+    "early": false,
+    "approved": "U4",
+    "earlyApproved": false,
+    "reviewed": false,
+    "paid": 0,
+    "decision": "Decide refund allocation · RF-1005✕Requested by Rithika · Standard · United Kingdom\n Phoenix gravity water filter · 8 litres · 1 of 1 · GBP 125.00 item ceiling\n \n \n Shopify demo · GBP 162 after prior credits and reservations · 0 committed to other allocations.Eligible goods 150 · delivery 12\n Confirm the warehouse stop and order cancellation before payment or request an independent early release decision.DEMO-1001 · #1001 · GBP 125 for this ticketGoods 125 + shipping 0. Customer wants the full product price refunded on this orderLinked service: AR-1004 · revision 1Current shared order cap: 0. Proposed shared cap after approval: 125.Already paid across this order: 0; reserved: 0.Evidence: Sample invoiceApprove this exact ticket allocation, service scope and shared cap. No payment will be sent.DecisionApproveRejectNeed informationDecision note or questionCancelRecord manager decision",
+    "hold": "Refund allocation · RF-1005✕ApprovedRequested by Rithika · Standard · United Kingdom\n Phoenix gravity water filter · 8 litres · 1 of 1 · GBP 125.00 item ceiling\n \n \n Shopify demo · GBP 162 after prior credits and reservations · 0 committed to other allocations.Eligible goods 150 · delivery 12\n Confirm the warehouse stop and order cancellation before payment or request an independent early release decision.Allocation totalGBP 125Goods 125 + shipping 0Allocation paidGBP 0Verified successful resultsShared order capGBP 1251 allocations; 0 paidShared reservedGBP 0Unknown / pending block fresh attemptsTicket / orderDEMO-1001 · #1001 · Phoenix Gravity Water FiltersShared ledgerLEDGER-RF-1005 · Version 2Linked service approvalAR",
+    "finalPaid": 125,
+    "finalStatus": "Closed",
+    "finalReference": "PAID-Cancellation"
+  },
+  {
+    "kind": "Return",
+    "same": true,
+    "t1": "DEMO-1001",
+    "t": "DEMO-1001",
+    "actual": [
+      [
+        "DEMO-1001",
+        "CUS-104",
+        "United Kingdom",
+        "Phoenix Gravity Water Filters",
+        "#1001"
+      ]
+    ],
+    "sale": "#1001",
+    "capture": 162,
+    "created": "2026-12-17T06:12:16.429Z",
+    "q": "AR-1004",
+    "arrangement": "Warehouse receipt required",
+    "received": 0,
+    "stop": null,
+    "cancel": null,
+    "setup": {
+      "routeControls": "Return payment routeStandardInspected items onlyEarlier entitlementDiscretionary early refundWait for acceptable inspection of all items. A return waiver alone cannot release payment.",
+      "routeHidden": false
+    },
+    "early": false,
+    "approved": "U4",
+    "earlyApproved": false,
+    "reviewed": false,
+    "paid": 0,
+    "decision": "Decide refund allocation · RF-1006✕Requested by Rithika · Standard · United Kingdom\n Phoenix gravity water filter · 8 litres · 1 of 1 · GBP 125.00 item ceiling\n \n \n Shopify demo · GBP 162 after prior credits and reservations · 0 committed to other allocations.Eligible goods 150 · delivery 12\n Physical quantities still missing. A return waiver alone cannot release funds. Complete receipt or request an independent earlier release decision.DEMO-1001 · #1001 · GBP 125 for this ticketGoods 125 + shipping 0. Customer wants the full product price refunded on this orderLinked service: AR-1004 · revision 1Current shared order cap: 0. Proposed shared cap after approval: 125.Already paid across this order: 0; reserved: 0.Evidence: Sample invoiceApprove this exact ticket allocation, service scope and shared cap. No payment will be sent.DecisionApproveRejectNeed informationDecision note or questionCancelRecord manager decision",
+    "hold": "Refund allocation · RF-1006✕ApprovedRequested by Rithika · Standard · United Kingdom\n Phoenix gravity water filter · 8 litres · 1 of 1 · GBP 125.00 item ceiling\n \n \n Shopify demo · GBP 162 after prior credits and reservations · 0 committed to other allocations.Eligible goods 150 · delivery 12\n Physical quantities still missing. A return waiver alone cannot release funds. Complete receipt or request an independent earlier release decision.Allocation totalGBP 125Goods 125 + shipping 0Allocation paidGBP 0Verified successful resultsShared order capGBP 1251 allocations; 0 paidShared reservedGBP 0Unknown / pending block fresh attemptsTicket / orderDEMO-1001 · #1001 · Phoenix Gravity Water FiltersShared ledgerLEDGER-RF-1006 · V",
+    "finalPaid": 125,
+    "finalStatus": "Closed",
+    "finalReference": "PAID-Return"
+  },
+  {
+    "kind": "Manual #1001",
+    "same": true,
+    "t1": "DEMO-1001",
+    "t": "DEMO-1002",
+    "actual": [
+      [
+        "DEMO-1002",
+        "CUS-104",
+        "United Kingdom",
+        "Phoenix Gravity Water Filters",
+        "#1001"
+      ],
+      [
+        "DEMO-1001",
+        "CUS-104",
+        "United Kingdom",
+        "Phoenix Gravity Water Filters",
+        "#1001"
+      ]
+    ],
+    "sale": "#1001",
+    "capture": 162,
+    "created": "2026-12-17T06:12:17.674Z",
+    "requested": 399,
+    "paid": 0,
+    "allocations": 0,
+    "hold": "This payment matches a Shopify order. Verify the Shopify order, customer and item on this ticket before continuing. Finance evidence cannot replace the verified balance."
+  },
+  {
+    "kind": "Manual 1001",
+    "same": true,
+    "t1": "DEMO-1001",
+    "t": "DEMO-1002",
+    "actual": [
+      [
+        "DEMO-1002",
+        "CUS-104",
+        "United Kingdom",
+        "Phoenix Gravity Water Filters",
+        "1001"
+      ],
+      [
+        "DEMO-1001",
+        "CUS-104",
+        "United Kingdom",
+        "Phoenix Gravity Water Filters",
+        "#1001"
+      ]
+    ],
+    "sale": "#1001",
+    "capture": 162,
+    "created": "2026-12-17T06:12:18.163Z",
+    "requested": 399,
+    "paid": 0,
+    "allocations": 0,
+    "hold": "This payment matches a Shopify order. Verify the Shopify order, customer and item on this ticket before continuing. Finance evidence cannot replace the verified balance."
+  }
+]
