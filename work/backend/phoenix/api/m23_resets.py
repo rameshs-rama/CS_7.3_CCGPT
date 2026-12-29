@@ -78,7 +78,7 @@ def forgotten(body: Forgotten, request: Request):
     """Signed-out request. The answer never reveals whether the account exists."""
     started, email, s = time.monotonic(), admin.normal_email(body.email), get_settings()
     for key, limit in (("forgot:" + digest(email)[:24], s.login_attempts), ("forgot-from:" + (request.client.host if request.client else ""), s.login_attempts * 10)):
-        if cache.attempts(key, s.login_window_seconds) > limit:
+        if not cache.take(key, s.login_window_seconds, limit):
             raise Denied(TOO_MANY, code="throttled")
 
     def run(ctx):

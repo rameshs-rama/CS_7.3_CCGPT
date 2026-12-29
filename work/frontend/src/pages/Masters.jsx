@@ -1,15 +1,25 @@
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {useLocation,useNavigate,useParams} from 'react-router-dom';
 import {useQuery,useQueryClient,keepPreviousData} from '@tanstack/react-query';
 import {api,get,post,put} from '../lib/api.js';
 import {useMe} from '../session.jsx';
-import {Badge,Btn,Denied,EditForm,Field,Head,SearchBox,Select,Table,useDialogs} from '../ui.jsx';
+import {Badge,Btn,Denied,EditForm,Field,Head,SearchBox,Select,Table,keepSection,lastSection,useDialogs} from '../ui.jsx';
 
 // Saves, refreshes every screen that shows approved choices, then confirms.
 function useAct(){
- const client=useQueryClient(),{close,toast}=useDialogs();
- const done=async message=>{close();await client.invalidateQueries();toast(message);};
- const attempt=async(work,message)=>{try{await work();await done(message);}catch(e){toast(e.message);}};
+ const client=useQueryClient(),{close,toast}=useDialogs(),busy=useRef(false);
+ const done=async message=>{
+  close();await client.invalidateQueries();toast(message);
+  requestAnimationFrame(()=>{if(document.activeElement===document.body)document.getElementById('main')?.focus();}); // the row that opened the dialog may be gone
+ };
+ const attempt=async(work,message)=>{
+  if(busy.current)return; // a double click sends one change
+  busy.current=true;
+  try{await work();await done(message);}catch(e){
+   if(e.status===409){close();await client.invalidateQueries();} // show the current record, so the next try starts from it
+   toast(e.message);
+  }finally{busy.current=false;}
+ };
  return {done,attempt};
 }
 
@@ -49,7 +59,7 @@ function useCategories({data}){
   modal('Delete '+r.name+'?',<><p>This affects {n} {n===1?'category':'categories'}:</p><ul>{r.tree.map(p=><li key={p}>{p}</li>)}</ul>
    <div className={'callout '+(used?'warn':'good')}>{used?`${r.usage.tickets} linked tickets and ${r.usage.articles} Knowledge Base reference(s) use this category or its children. Archive instead to preserve history. Articles using archived categories need reassignment before reuse.`:'No ticket or knowledge article refers to these categories. They will be removed together from category management and agent dropdowns.'}</div></>,
    <><Btn label="Cancel" action="close" onClick={close}/><Btn label={used?'Archive instead':n>1?'Delete main and child categories':'Delete category'} action={used?'category-archive-tree':'category-delete-confirm'} arg={id} cls={used?'primary':'danger'}
-    onClick={()=>attempt(()=>used?post(`/masters/categories/${id}/archive-tree`):api('DELETE','/masters/categories/'+id),'Category management updated. Historical tickets are unchanged.')}/></>);
+    onClick={()=>attempt(()=>used?post(`/masters/categories/${id}/archive-tree`,{stamp:r.stamp}):api('DELETE','/masters/categories/'+id,undefined,{params:{stamp:r.stamp}}),'Category management updated. Historical tickets are unchanged.')}/></>);
  };
  return {
   title:'Category Management',sub:'Create main categories and child categories. Keep agent choices consistent.',
@@ -84,7 +94,7 @@ function useProducts({data}){
   try{used=await get(`/masters/products/${p.id}/references`);}catch(e){return toast(e.message);}
   modal('Delete '+p.name+'?',<div className={'callout '+(used.total?'warn':'good')}>{used.total?(used.articles?used.articles+' Knowledge Base reference(s) use this product. Reassign affected articles before reuse.':'Existing tickets or service requests refer to this product.')+' Archive it to remove it from new-query choices without losing history.':'This product is unused and can be deleted from the catalogue.'}</div>,
    <><Btn label="Cancel" action="close" onClick={close}/><Btn label={used.total?'Archive product':'Delete product'} action={used.total?'product-archive':'product-delete-confirm'} arg={p.id} cls="danger"
-    onClick={()=>attempt(()=>used.total?put(`/masters/products/${p.id}/state`,{active:false}):api('DELETE','/masters/products/'+p.id),'Product choices updated.')}/></>);
+    onClick={()=>attempt(()=>used.total?put(`/masters/products/${p.id}/state`,{active:false,revision:p.revision}):api('DELETE','/masters/products/'+p.id,undefined,{params:{revision:p.revision}}),'Product choices updated.')}/></>);
  };
  return {
   title:'Product Management',sub:'Maintain approved products. Agents select a product instead of typing its name.',
@@ -134,11 +144,12 @@ function useRecords({data,slug,name}){
 function Screen({slug}){
  const navigate=useNavigate(),{state}=useLocation(); // a section picked from the list keeps keyboard focus on the list
  const [q,setQ]=useState('');
- const {data,error}=useQuery({queryKey:['masters',slug,q],queryFn:()=>get('/masters/'+slug,{q}),placeholderData:keepPreviousData});
+ const {data,error}=useQuery({queryKey:['masters',slug,q],queryFn:()=>get('/masters/'+slug,{q}),placeholderData:keepPreviousData}),known=!!data;
+ useEffect(()=>{if(known)keepSection(slug);},[known,slug]); // also when the address was opened directly
  if(error)return <div className="callout error" role="alert">{error.message}</div>;
  if(!data)return <p role="status">Loading…</p>;
  const Part={categories:Categories,products:Products}[slug]||Records;
- return <Part data={data} slug={slug} name={data.sections.find(s=>s.slug===slug).name} q={q} setQ={setQ} chosen={!!state?.chosen} go={s=>navigate('/masters/'+s,{state:{chosen:true}})}/>;
+ return <Part data={data} slug={slug} name={data.sections.find(s=>s.slug===slug).name} q={q} setQ={setQ} chosen={!!state?.chosen} go={s=>{navigate('/masters/'+s,{state:{chosen:true}});}}/>;
 }
 // One toolbar for the nine sections; each section supplies its title, actions and table.
 function Frame({data,slug,q,setQ,go,chosen,title,sub,actions,body}){
@@ -152,7 +163,8 @@ const Products=p=><Frame {...p} {...useProducts(p)}/>;
 const Records=p=><Frame {...p} {...useRecords(p)}/>;
 
 export default function Masters(){
- const me=useMe(),{section='categories'}=useParams();
+ const me=useMe(),{section}=useParams();
  if(!me.grants.includes('read')&&!me.grants.includes('masters'))return <Denied title="Master data"/>;
- return <Screen key={section} slug={section}/>;
+ const slug=section||lastSection();
+ return <Screen key={slug} slug={slug}/>;
 }

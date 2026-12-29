@@ -1,14 +1,13 @@
-import {useState} from 'react';
 import {useNavigate,useParams} from 'react-router-dom';
 import {keepPreviousData,useQuery} from '@tanstack/react-query';
 import {get} from '../lib/api.js';
 import {useCorrections} from '../corrections.jsx';
-import {Badge,Btn,Head,SearchBox,Table,Tabs} from '../ui.jsx';
+import {Badge,Btn,Head,SearchBox,Table,Tabs,useKept} from '../ui.jsx';
 
 const TABS={services:'Service approvals',waivers:'Return waivers',corrections:'Protected corrections'};
 
 function Corrections(){
- const [q,setQ]=useState('');
+ const [q,setQ]=useKept('corrections','');
  const {data,error}=useQuery({queryKey:['corrections',q],queryFn:()=>get('/corrections',{q}),placeholderData:keepPreviousData});
  const {review}=useCorrections();
  return <><div className="toolbar"><SearchBox id="queue-search" aria-label="Search this section" placeholder="Search customer email, phone, ticket or any record attribute..." value={q} onChange={setQ}/></div>

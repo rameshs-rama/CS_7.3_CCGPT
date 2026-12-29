@@ -161,7 +161,7 @@ def test_repeated_failures_are_throttled_with_and_without_redis(desk, monkeypatc
     assert http.post("/v1/session", json={**body, "password": LOCAL_PASSWORD}).status_code == 403
     monkeypatch.setenv("PHOENIX_REDIS_URL", "redis://127.0.0.1:1/0")
     from phoenix import settings
-    settings.get_settings.cache_clear(), cache.client.cache_clear(), cache._local.clear()
+    settings.get_settings.cache_clear(), cache.client.cache_clear()
     body["email"] = "divya.demo@example.com"
     assert [http.post("/v1/session", json=body).status_code for _ in range(6)] == [401] * 5 + [403]
 

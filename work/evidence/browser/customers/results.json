@@ -1,7 +1,7 @@
 {
  "suite": "customers",
- "at": "2026-12-29T07:12:36.565Z",
- "passed": 12,
+ "at": "2026-12-29T09:28:07.199Z",
+ "passed": 14,
  "failed": 0,
  "rows": [
   {
@@ -50,17 +50,27 @@
    "seen": ""
   },
   {
+   "label": "search results close on another screen; the list search waits for your return",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "search results also close on the menu item of the open screen; long unbroken text wraps",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "developer has no customer data; Finance sees no correction buttons",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "narrow 320px: list, history, queue and form fit",
+   "label": "narrow 390px: list, history, queue and form fit",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "narrow 390px: list, history, queue and form fit",
+   "label": "narrow 320px: list, history, queue and form fit",
    "result": "pass",
    "seen": ""
   }

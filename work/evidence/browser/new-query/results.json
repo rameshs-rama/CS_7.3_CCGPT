@@ -1,0 +1,108 @@
+{
+ "suite": "new-query",
+ "at": "2026-12-29T09:27:40.636Z",
+ "passed": 20,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "narrow 390px: lookup, form, topics and evidence fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "lookup: a pasted email shows the history before anything is created",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "unsure of the topic, overdue contact and owner choice",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an email answer needs its reply reference; the refusal keeps every entry",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "narrow 320px: lookup, form, topics and evidence fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a repeated question asks first: keep one, or keep it as a separate question",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "one contact, four questions: three answered now, one follow-up, saved as one ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "topic search by keyboard, products per question, notes and Mark all answered",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a new contact: add the customer once and continue; a double click saves one ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "unsaved work waits for its owner after leaving, reloading and signing in elsewhere; a colleague never sees it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a household sharing one address: choose the person; changing person clears order and questions",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the past ticket opens and Back to New Query keeps the entries",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the connection drops while saving: entries stay and the retry saves one ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Logistics and Finance cannot use New Query",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "received keeps the first time shown: after a refresh, and in an entry resumed days later",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a product and a topic archived mid-form can be replaced and saved",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a year typed as 0026 and a draft that cannot be stored are both explained",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a slow save never brings the entry back, and entries typed just before leaving are kept",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "demo: switching profile mid-entry leaves it with its writer",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a lost reply, then a change: the saved ticket is named, even after a reload, and no second one appears unasked",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

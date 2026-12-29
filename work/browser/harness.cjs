@@ -11,7 +11,7 @@ async function suite(name,run){
  const open=async(url,{width=1440,height=1000}={})=>{
   const page=await(await browser.newContext({viewport:{width,height}})).newPage();page.setDefaultTimeout(8000);
   page.on('pageerror',e=>problems.push('page error: '+e.message));
-  page.on('console',m=>{if(m.type()==='error'&&!/status of (401|403|404|409|422)/.test(m.text()))problems.push('console: '+m.text().slice(0,200));});
+  page.on('console',m=>{if(m.type()==='error'&&!(page.expectDrop&&/net::ERR_FAILED/.test(m.text()))&&!/status of (401|403|404|409|422)/.test(m.text()))problems.push('console: '+m.text().slice(0,200));});
   page.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url()))problems.push('external request: '+r.url());});
   await page.goto(url);
   return page;

@@ -7,6 +7,7 @@ from ..domain import customers as directory
 from ..domain.access import can
 from ..domain.admin import admin_log
 from ..domain.contacts import RecordSearch, contact_matches
+from ..domain.service import assert_service_worker
 from ..domain.tickets import staff_label, ticket_row
 from ..errors import Denied, NotFound, Refused
 from ..js import trim
@@ -62,7 +63,7 @@ def customers(q: str = "", session=Session):
                 counts[primary[t["customerId"]]] = counts.get(primary[t["customerId"]], 0) + 1
         return {"rows": [{**_person(c), "history": counts.get(primary[c["id"]], 0)} for c in ws.customers if look.customer(c)],
                 "mayAdd": can(ws, ctx.user, "work"), "mayImport": can(ws, ctx.user, "importPreview"), "countries": directory.country_choices(ws),
-                "pausedMarkets": any(not c["active"] and c.get("routing") for c in ws.master("Countries"))}
+                "pausedMarkets": directory.paused_markets(ws)}
     return read(session, build)
 
 
@@ -71,7 +72,7 @@ def match(value: str = "", code: str = "auto", session=Session):
     def build(ctx):
         ws = _reader(ctx)
         found = contact_matches(ws, value[:300], code if code in ("44", "33", "1") else "auto")
-        return {**{k: v for k, v in found.items() if k != "matches"},
+        return {**{k: v for k, v in found.items() if k != "matches"}, "countries": directory.country_choices(ws), "pausedMarkets": directory.paused_markets(ws),
                 "matches": [{**_person(c), "history": sum(not t.get("test") for t in ws.tickets.where(customerId=c["id"]))} for c in found["matches"]]}
     return read(session, build)
 
@@ -134,11 +135,11 @@ def keep_separate(customer_id: str, request: Request, session=Session):
 # Protected corrections ---------------------------------------------------------------------
 
 def _shown(ws, user, r):
-    """A refund identity value is shown only to its requester, reviewers and Finance."""
-    withheld = r["field"] == "financial" and not (can(ws, user, "finance") or can(ws, user, "correction") or r["requestedById"] == user["id"])
-    hide = lambda v: "Restricted to reviewers" if withheld and v else v  # noqa: E731
+    """Refund identity values go to reviewers and Finance. A requester sees only the value they proposed."""
+    closed = r["field"] == "financial" and not (can(ws, user, "finance") or can(ws, user, "correction"))
+    hide = lambda v, own=False: "Restricted to reviewers" if closed and not own and v else v  # noqa: E731
     return {**{k: r.get(k) for k in ("id", "field", "customerId", "otherId", "ticketId", "reason", "source", "plan", "status", "requestedBy", "requestedById", "createdAt", "needsFinance", "ownerId", "actor", "decidedAt", "note")},
-            "name": protected.NAMES[r["field"]], "customer": ws.customers.get(r["customerId"])["name"], "before": hide(r["before"]), "after": hide(r["after"]),
+            "name": protected.NAMES[r["field"]], "customer": ws.customers.get(r["customerId"])["name"], "before": hide(r["before"]), "after": hide(r["after"], r["requestedById"] == user["id"]),
             "waiting": r["status"] in protected.WAITING}
 
 
@@ -169,13 +170,19 @@ def correction(correction_id: str, session=Session):
 def request_correction(body: Correction, request: Request, session=Session):
     def run(ctx):
         ctx.about("customer", body.customerId)
-        values = body.model_dump()
+        values = {**body.model_dump(), "ticketId": body.ticketId or None}  # a blank ticket is no ticket
         if body.field in protected.MERGES:
             if not body.survivorConfirmed:
                 raise Refused("Verify the records and transfer plan first.")
+            if body.source not in protected.MERGE_EVIDENCE:
+                raise Refused("Choose the evidence source from the list.")
             values["plan"] = protected.MERGE_PLAN if body.field == "merge" else protected.UNDO_PLAN
         elif trim(body.source) not in protected.SOURCES:
             raise Refused("Choose the evidence source from the list.")
+        else:
+            values["otherId"] = None  # only a merge concerns a second customer
+        if body.ticketId and (ticket := ctx.ws.tickets.get(body.ticketId)):
+            assert_service_worker(ctx.ws, ticket, ctx.user, body.baseVersion)
         r = protected.request_correction(ctx.ws, ctx.user, values)
         ctx.about("correction", r["id"], r["reason"])
         return {"id": r["id"], "referred": bool(r["ownerId"])}

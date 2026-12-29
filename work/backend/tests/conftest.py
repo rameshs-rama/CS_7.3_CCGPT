@@ -26,7 +26,7 @@ def template():
     name = f"phoenix_tmpl_{WORKER}"
     admin = create_engine(OWNER + "postgres", isolation_level="AUTOCOMMIT")
     with admin.connect() as conn:
-        conn.execute(sql(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)"))
+        conn.execute(sql(f"DROP DATABASE IF EXISTS {name}"))
         conn.execute(sql(f"CREATE DATABASE {name}"))
     env = {**os.environ, "PHOENIX_OWNER_URL": OWNER + name}
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=BACKEND, env=env, check=True, capture_output=True)
@@ -37,7 +37,7 @@ def template():
     owner.dispose()
     yield name, admin
     with admin.connect() as conn:
-        conn.execute(sql(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)"))
+        conn.execute(sql(f"DROP DATABASE IF EXISTS {name}"))
 
 
 class Person:
@@ -101,7 +101,7 @@ class Desk:
 
 
 @pytest.fixture
-def desk(template, monkeypatch):
+def desk(template, monkeypatch, tmp_path):
     from phoenix import cache, database, settings
     name, admin = template
     mine = "phoenix_t_" + uuid.uuid4().hex[:12]
@@ -109,9 +109,9 @@ def desk(template, monkeypatch):
         conn.execute(sql(f"CREATE DATABASE {mine} TEMPLATE {name}"))
     monkeypatch.setenv("PHOENIX_DATABASE_URL", APP + mine)
     monkeypatch.setenv("PHOENIX_OWNER_URL", OWNER + mine)
+    monkeypatch.setenv("PHOENIX_VAR_DIR", str(tmp_path))  # captured links stay private to one test
     for held in (settings.get_settings, database.engine, cache.client):
         held.cache_clear()
-    cache._local.clear()
     try:
         cache.client().flushdb()
     except Exception:

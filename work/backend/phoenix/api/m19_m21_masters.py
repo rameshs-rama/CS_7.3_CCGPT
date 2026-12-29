@@ -1,5 +1,5 @@
 """M19 Master data, M20 Category Management, M21 Product Management."""
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Query, Request
 from pydantic import BaseModel, Field
 
 from ..domain import catalog, markets
@@ -30,6 +30,10 @@ class Route(BaseModel):
 
 class Revision(BaseModel):
     revision: int
+
+
+class Tree(BaseModel):
+    stamp: str = Field(max_length=40)
 
 
 class Category(BaseModel):
@@ -82,17 +86,18 @@ def categories(q: str = "", session=Session):
         ws, shared = ctx.ws, _shared(ctx)
         types, usage, needle = catalog.query_types(ws), catalog.CategoryUsage(ws), squash(q)
         nodes = [n for n in ws.category_nodes if not n.get("deleted")]
-        rows = []
+        rows, live = [], {n["id"]: catalog.category_path(ws, n) for n in nodes}
         for root in [n for n in nodes if not n.get("parentId")]:
             children = [n for n in nodes if n.get("parentId") == root["id"]]
-            if needle and not any(needle in squash(catalog.category_path(ws, n) + " " + n["id"]) for n in (root, *children)):
+            if needle and not any(needle in squash(live[n["id"]] + " " + n["id"]) for n in (root, *children)):
                 continue
             for n in (root, *children):
                 usable = catalog.usable_category(ws, n)
                 state = "Archived" if not n["active"] else "Query type archived" if not types.get(n["queryTypeId"], {}).get("active") else "Active" if usable else "Parent archived"
-                tree = [catalog.category_path(ws, x) for x in nodes if x["id"] in catalog.descendants(ws, n["id"])]
-                rows.append({**{k: n.get(k) for k in ("id", "name", "queryTypeId", "parentId", "active")}, "path": catalog.category_path(ws, n), "typeName": types.get(n["queryTypeId"], {}).get("name"),
-                             "usable": usable, "state": state, "children": 0 if n.get("parentId") else len(children), "usage": usage.of(n["id"]), "tree": tree, "revision": ws.category_nodes.revision(n)})
+                ids = usage.under[n["id"]]
+                tree = [live[i] for i in ids if i in live]
+                rows.append({**{k: n.get(k) for k in ("id", "name", "queryTypeId", "parentId", "active")}, "path": live[n["id"]], "typeName": types.get(n["queryTypeId"], {}).get("name"),
+                             "usable": usable, "state": state, "children": 0 if n.get("parentId") else len(children), "usage": usage.of(n["id"]), "tree": tree, "revision": ws.category_nodes.revision(n), "stamp": catalog.tree_stamp(ws, n["id"], ids)})
         return {**shared, "help": catalog.SECTIONS["categories"][1], "rows": rows, "queryTypes": [{"id": t["id"], "name": t["name"]} for t in types.values() if t["active"]]}
     return read(session, build)
 
@@ -162,13 +167,13 @@ def category_state(node_id: str, body: State, request: Request, session=Session)
 
 
 @router.post("/masters/categories/{node_id}/archive-tree")
-def archive_tree(node_id: str, request: Request, session=Session):
-    return _run(request, session, "category.archive-tree", "category", node_id, None, lambda ws, u: catalog.remove_category_tree(ws, u, node_id, delete=False))
+def archive_tree(node_id: str, body: Tree, request: Request, session=Session):
+    return _run(request, session, "category.archive-tree", "category", node_id, body, lambda ws, u: catalog.remove_category_tree(ws, u, node_id, delete=False, stamp=body.stamp))
 
 
 @router.delete("/masters/categories/{node_id}")
-def delete_category(node_id: str, request: Request, session=Session):
-    return _run(request, session, "category.delete", "category", node_id, None, lambda ws, u: catalog.remove_category_tree(ws, u, node_id, delete=True))
+def delete_category(node_id: str, request: Request, stamp: str = Query(max_length=40), session=Session):
+    return _run(request, session, "category.delete", "category", node_id, Tree(stamp=stamp), lambda ws, u: catalog.remove_category_tree(ws, u, node_id, delete=True, stamp=stamp))
 
 
 @router.post("/masters/products")
@@ -187,8 +192,8 @@ def product_state(product_id: str, body: State, request: Request, session=Sessio
 
 
 @router.delete("/masters/products/{product_id}")
-def delete_product(product_id: str, request: Request, session=Session):
-    return _run(request, session, "product.delete", "product", product_id, None, lambda ws, u: catalog.delete_product(ws, u, product_id))
+def delete_product(product_id: str, request: Request, revision: int, session=Session):
+    return _run(request, session, "product.delete", "product", product_id, Revision(revision=revision), lambda ws, u: catalog.delete_product(ws, u, product_id, revision))
 
 
 @router.put("/masters/countries/{country_id}/route")

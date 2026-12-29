@@ -3,7 +3,7 @@ import re
 import unicodedata
 
 from ..errors import STALE, Conflict, Denied, NotFound, Refused
-from ..js import squash, trim
+from ..js import has_hidden, same_look, squash, trim
 from .access import GLOBAL_ROLES, GLOBAL_SCOPES, eligible_user, grants_of, has_grant, same_person, task_owner_eligible, terminal
 from .config import COUNTRIES, GRANTS
 from .markets import check_market_staff
@@ -183,12 +183,13 @@ def save_role(ws, actor, role_id, values, revision=None):
         raise NotFound("Role not found.")
     if not has_grant(ws, actor, "roles"):
         raise Denied("Current role-management permission is required.")
-    name = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", trim(values["name"])))
+    name = re.sub(r"[\t\r\n]+", " ", unicodedata.normalize("NFKC", trim(values["name"])))
     if not name:
         raise Refused("Enter a meaningful role name.")
-    if any(unicodedata.category(c) in ("Cf", "Cc") for c in name):
+    if has_hidden(name):
         raise Refused("Remove hidden characters from the role name.")
-    if any(r["id"] != role_id and r["name"].lower() == name.lower() for r in ws.roles):
+    name = re.sub(r"\s+", " ", name)
+    if any(r["id"] != role_id and same_look(r["name"]) == same_look(name) for r in ws.roles):
         raise Refused("A role with this name already exists.")
     if any(g not in GRANTS for g in values["grants"]):
         raise Refused("Choose a listed permission.")

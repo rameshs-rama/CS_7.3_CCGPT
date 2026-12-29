@@ -45,8 +45,36 @@ suite('customers',async({signIn,check,shot})=>{
   await toast(boss,'already imported');await boss.fill('#global-search','UK-LEGACY-901');await boss.waitForSelector('.search-results [data-act=ticket]');assert.equal(await boss.locator('.search-results [data-act=ticket]').count(),1);await shot(boss,'global-search');
  });
  await check('global search by keyboard: open a customer, Escape clears',async()=>{
-  await cs.focus('#global-search');await cs.keyboard.type(mail);await cs.waitForSelector('.search-results [data-act=customer]');await cs.keyboard.press('Tab');await cs.keyboard.press('Tab');await cs.keyboard.press('Enter');await cs.waitForURL('**/customers/'+id);
+  await cs.focus('#global-search');await cs.keyboard.type(mail);await cs.waitForSelector('.search-results [data-act=customer]');await cs.keyboard.press('Tab');await cs.keyboard.press('Tab');await cs.keyboard.press('Enter');await cs.waitForURL('**/customers/'+id);await cs.waitForSelector('.fact-list');await cs.waitForTimeout(200);
   await cs.fill('#global-search','zzzz-none');await cs.waitForSelector('text=No match. Use New Query');await cs.focus('#global-search');await cs.keyboard.press('Escape');assert.equal(await cs.locator('.search-results').count(),0);
+ });
+ await check('search results close on another screen; the list search waits for your return',async()=>{
+  await cs.fill('#global-search','maya');await cs.waitForSelector('.search-results');await cs.click('[data-nav=requests]');await cs.waitForSelector('h1 >> text=Ticket Requests');assert.equal(await cs.locator('.search-results').count(),0);
+  await cs.click('[data-nav=customers]');await cs.fill('#customer-search','maya');await cs.waitForFunction(()=>document.querySelectorAll('#main tbody tr').length===1);await cs.click('#main [data-act=customer]');await cs.waitForSelector('.fact-list');await cs.click('[data-nav=customers]');await cs.waitForSelector('#customer-search');assert.equal(await cs.inputValue('#customer-search'),'maya');
+ });
+ await check('search results also close on the menu item of the open screen; long unbroken text wraps',async()=>{
+  const p=await signIn('U3'),long='Verylongname'.repeat(8)+Date.now(),fits=async(at,where)=>{const x=await p.locator(where).first().evaluate(e=>[e.scrollWidth,e.clientWidth]);assert(x[0]<=x[1]+1,at+' '+where+': '+x);};
+  await p.click('[data-nav=customers]');await p.waitForSelector('#customer-search');await p.waitForTimeout(200);await p.fill('#global-search','oliver');await p.waitForSelector('.search-results');await p.click('[data-nav=customers]');await p.waitForSelector('.search-results',{state:'detached'});
+  const add=async()=>{await p.click('[data-act=customer-add]');await p.fill('#edit-form [name=name]',long);await p.fill('#edit-form [name=email]',`long${Date.now()}@example.com`);await p.fill('#edit-form [name=phone]',long.slice(0,0));};
+  await add();const email=await p.inputValue('#edit-form [name=email]');await p.click('#edit-form button[type=submit]');await p.waitForSelector('#modal',{state:'hidden'});
+  for(const width of [1440,390,320]){
+   await p.setViewportSize({width,height:900});await p.goto(p.url().split('/').slice(0,3).join('/')+'/customers');
+   await p.click('[data-act=customer-add]');await p.fill('#edit-form [name=name]','Second');await p.fill('#edit-form [name=email]',email);await p.click('#edit-form button[type=submit]');
+   await p.waitForFunction(()=>document.querySelector('#form-error')?.textContent.trim());await fits(width,'.modal-body');await p.keyboard.press('Escape');
+   await p.fill('#global-search',long);await p.waitForSelector('.search-results [data-act=customer]');await fits(width,'.search-results');await p.keyboard.press('Escape');
+  }
+  // The review dialog and the duplicate list with a long link and a long name.
+  const link='https://example.com/'+'a'.repeat(90);await p.setViewportSize({width:1440,height:900});
+  await p.fill('#customer-search',email);await p.waitForFunction(()=>document.querySelectorAll('#main tbody tr').length===1);await p.click('#main [data-act=customer]');await p.waitForSelector('.fact-list');
+  const mine=p.url().split('/').pop();
+  const made=await p.evaluate(async([customerId,reason])=>{const s=await(await fetch('/v1/session')).json();const r=await fetch('/v1/corrections',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':s.csrfToken,'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({field:'email',customerId,after:'wrap.'+Date.now()+'@example.com',source:'Customer confirmation',reason,baseVersion:1})});return r.json();},[mine,'See '+link]);
+  await boss.goto(p.url().split('/').slice(0,3).join('/')+'/requests/corrections');
+  for(const width of [1440,390,320]){
+   await boss.setViewportSize({width,height:900});await boss.click(`#main [data-arg="${made.id}"]`);await boss.waitForSelector('#modal details');await boss.click('#modal details summary');
+   const x=await boss.locator('.modal-body').evaluate(e=>[e.scrollWidth,e.clientWidth]);assert(x[0]<=x[1]+1,width+' review: '+x);await boss.keyboard.press('Escape');
+  }
+  await boss.setViewportSize({width:1440,height:1000});
+  await p.context().close();
  });
  await check('developer has no customer data; Finance sees no correction buttons',async()=>{
   const [dev,money]=await Promise.all([signIn('U-DEVELOPER'),signIn('U7')]);assert(await dev.isDisabled('#global-search'));await dev.goto(DESK+'/customers');await dev.waitForSelector('text=not available for your current role');assert(!(await text(dev)).includes('Maya'));

@@ -19,7 +19,7 @@ function UserForm({user,data,grants}){
  const submit=async(v,{key})=>{
   const body={name:v.name,email:v.email,scope:global?'All markets':scope,status:v.status,roles:picked,revision:user?.revision};
   const r=user?await put('/admin/users/'+user.id,body,key):await post('/admin/users',body,key);
-  await saved('User and assigned roles saved. '+(r.invitation?(user?'The earlier invitation link stopped working. A new one is held locally. ':'')+'No invitation email was sent.':r.sessionsEnded?'Their open sessions ended.':''));
+  await saved('User and assigned roles saved. '+(r.invitation?(user?'The earlier invitation link stopped working. ':'')+(r.undelivered?'The new invitation could not be stored. Use New invitation to try again.':(user?'A new one is held locally. ':'')+'No invitation email was sent.'):r.sessionsEnded?'Their open sessions ended.':''));
  };
  return <EditForm save="Save user & roles" submit={submit}>
   <Field label="Full name" name="name" value={user?.name} required maxLength={200}/>
@@ -85,7 +85,7 @@ export default function Users(){
   catch(e){toast(e.message);}
  };
  const reissue=async id=>{
-  try{await post(`/admin/users/${id}/invitation`);await users.refetch();toast('New invitation held locally. Earlier links no longer work. No email was sent.');}
+  try{const r=await post(`/admin/users/${id}/invitation`);await users.refetch();toast(r.undelivered?'The invitation could not be stored. Select New invitation to try again.':'New invitation held locally. Earlier links no longer work. No email was sent.');}
   catch(e){toast(e.message);}
  };
  const failed=(current==='Users'?users:current==='Admin activity'?log:roles).error;

@@ -231,6 +231,10 @@ class Workspace:
 
 # PostgreSQL ---------------------------------------------------------------------------
 
+# Configuration holds no personal data, so its audit entries keep the old and new values.
+KEEP_VALUES = {"masters", "categories", "products"}
+
+
 class PgStore:
     def __init__(self, conn, changed_by=None):
         self.conn, self.changed_by = conn, changed_by
@@ -360,6 +364,9 @@ class PgStore:
         entry = {"table": table, "id": str(identity) if spec.key else str(meta["seq"]), "change": kind, "rowVersion": meta["row_version"]}
         if fields is not None:
             entry["fields"] = fields
+            if table in KEEP_VALUES:
+                entry["was"] = {k: old.get(k) for k in fields}
+                entry["now"] = {k: record.get(k) for k in fields}
         return entry
 
     def _key(self, col, identity):

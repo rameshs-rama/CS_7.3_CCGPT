@@ -1,7 +1,11 @@
 """Archived-market routing (reference: market-routing.js, BR-12)."""
+import re
+
 from ..errors import STALE, Conflict, Denied, Refused
 from ..js import from_ms, ms
-from .access import GLOBAL_SCOPES, can, has_grant
+from .access import GLOBAL_SCOPES, can, has_grant, terminal
+from .config import STORES
+from .signals import review_flags
 
 
 def holds(ws, user, grant, country):
@@ -36,10 +40,9 @@ def check_market_staff(ws, users, roles):
                 raise Refused("Reassign the archived-market lead or backup in Master data before changing access for " + country["name"] + ".")
 
 
-def service_log(ws, ticket, user, kind, text, at=None):
+def service_log(ws, ticket, user, kind, text, **detail):
     """v7Log: the same event on the ticket and in the service audit."""
-    at = at or ws.now
-    event = {"at": at, "recordedAt": at, "actorId": user["id"] if user else "system", "actor": user["name"] if user else "Email service (demo)", "type": kind, "text": text}
+    event = {"at": ws.now, "recordedAt": ws.now, "actorId": user["id"] if user else "system", "actor": user["name"] if user else "Email service (demo)", "type": kind, "text": text, **detail}
     if ticket:
         ticket.setdefault("events", []).append(event)
         ticket["lastEditor"] = event["actor"]
@@ -117,3 +120,59 @@ def staffed_due(received, shift, minutes=30):
         slice_ = min(end - at, left)
         at, left = at + slice_, left - slice_
     return from_ms(at)
+
+
+_URGENT = re.compile(r"charge.?back|bank dispute|disputed|safety|illness|unsafe|hospital|poison|mould|mold|allerg|injur|bleed|sick|contamin|blessure|moisiss|danger|rétrofactur|litige|malade|intoxic", re.I)
+
+
+def route_contact(ws, ticket, message, user, created=False):
+    """A contact from an archived market goes to its lead, with the backup alerted when it is overdue."""
+    country = next((s["country"] for s in STORES if message and s["id"] == message.get("mailboxId")), None) or ticket["country"]
+    market = market_row(ws, country)
+    if not market or market["active"]:
+        return None
+    route = market.get("routing")
+    if not route:
+        raise Refused("A lead and backup are required for this market.")
+    key = (message or {}).get("key") or "referral-" + ticket["id"]
+    if any(i["key"] == key for i in ticket.get("marketIntake") or []):
+        return None
+    received = (message or {}).get("receivedAt") or ticket["received"]
+    parts = [message.get("subject"), message.get("text")] if message else [ticket["category"], ticket["subject"], ticket.get("description"), *[q["text"] for q in ticket.get("questions") or []]]
+    body = " ".join(p or "" for p in parts)
+    urgent = review_flags(body)["safety"] or bool(_URGENT.search(body))
+    due = ms(staffed_due(received, route["shift"]))
+    if not terminal(ticket) and ticket.get("resolutionDue"):
+        due = min(due, ms(ticket["resolutionDue"]))
+    item = {"key": key, "country": country, "receivedAt": received, "createdAt": ws.now, "source": "Email" if message else ticket["channel"], "subject": (message or {}).get("subject") or ticket["subject"],
+            "leadId": route["leadId"], "backupId": route["backupId"], "ownerId": route["leadId"], "urgent": urgent, "dueAt": received if urgent else from_ms(due), "status": "Urgent human review" if urgent else "Awaiting acknowledgement"}
+    if urgent:
+        item["escalatedAt"], ticket["priority"] = ws.now, "High"
+    ticket.setdefault("marketIntake", []).append(item)
+    if created:
+        lead = ws.users.get(route["leadId"])
+        ticket.update(ownerId=lead["id"], owner=lead["name"])
+    service_log(ws, ticket, user, "Urgent archived market" if urgent else "Archived market - review", f"{country} / {route['leadId']} + {route['backupId']} / {item['dueAt']}")
+    return item
+
+
+def check_routes(ws):
+    """Alert the backup once for each overdue referral."""
+    count = 0
+    for ticket in ws.tickets:
+        for item in pending_market(ticket):
+            if item.get("escalatedAt") or ms(ws.now) < ms(item["dueAt"]):
+                continue
+            item.update(escalatedAt=ws.now, status="Overdue - backup alerted", ownerId=item["backupId"])
+            service_log(ws, ticket, None, "Archive escalation", f"{item['country']} / overdue / {item['backupId']}")
+            count += 1
+    return count
+
+
+def acknowledge_market(ws, ticket, user):
+    current, rows = ws.users.get((user or {}).get("id")), pending_market(ticket)
+    if not rows or not all(monitor_ok(ws, current, i["country"]) and current["id"] in (i["leadId"], i["backupId"]) for i in rows):
+        raise Refused("The assigned lead or backup must acknowledge this referral.")
+    for item in rows:
+        item.update(acknowledgedAt=ws.now, acknowledgedBy=current["id"], status="Acknowledged")
+    service_log(ws, ticket, current, "Archive referral acknowledged", f"{len(rows)} contact(s). Ticket obligations remain open.")

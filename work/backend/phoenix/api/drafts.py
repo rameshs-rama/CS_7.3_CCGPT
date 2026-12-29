@@ -1,0 +1,47 @@
+"""Unsaved work of the signed-in person. There is no way to name another account's draft."""
+import json
+
+from fastapi import APIRouter
+from pydantic import BaseModel
+
+from .. import drafts
+from ..database import engine
+from ..errors import NotFound, Refused
+from .http import Session
+
+router = APIRouter(tags=["Private drafts"])
+KINDS = {"contact": {"new"}}  # what may be kept, so nobody can fill the table with invented names
+
+
+class Draft(BaseModel):
+    body: dict
+
+
+def _known(kind, ref):
+    if ref not in KINDS.get(kind, ()):
+        raise NotFound("Draft not found.")
+
+
+@router.get("/drafts/{kind}/{ref}")
+def load(kind: str, ref: str, session=Session):
+    _known(kind, ref)
+    with engine().connect() as conn:
+        return drafts.load(conn, session["user_id"], kind, ref) or {"body": None}
+
+
+@router.put("/drafts/{kind}/{ref}")
+def keep(kind: str, ref: str, draft: Draft, session=Session):
+    _known(kind, ref)
+    if len(json.dumps(draft.body, ensure_ascii=False)) > drafts.LIMIT:
+        raise Refused("This draft is too long to keep. Shorten the details before leaving this screen.")
+    with engine().begin() as conn:
+        drafts.keep(conn, session["user_id"], kind, ref, draft.body)
+    return {"kept": True}
+
+
+@router.delete("/drafts/{kind}/{ref}")
+def discard(kind: str, ref: str, saved: str | None = None, session=Session):
+    _known(kind, ref)
+    with engine().begin() as conn:
+        drafts.discard(conn, session["user_id"], kind, ref, saved_as=saved)
+    return {"kept": False}

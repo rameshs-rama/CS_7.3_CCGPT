@@ -121,4 +121,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # `python -m` runs this file as a second copy. The handlers register with the imported one, so run that.
+    from phoenix.worker import main as run_worker
+    run_worker()

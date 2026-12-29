@@ -2,7 +2,7 @@
 import re
 
 from ..errors import Refused
-from ..js import trim
+from ..js import can_be_seen, trim
 from .admin import normal_email
 
 _PHONE = re.compile(r"\+?[0-9\s().-]+")
@@ -143,7 +143,9 @@ class RecordSearch:
 
 
 def customer_name(value):
-    name = trim(value)
-    if not name:
+    # Joiners and direction marks stay: some scripts need them. Overrides could disguise a name; the rest show nothing.
+    name = re.sub("[\u00ad\u200b\u2060-\u2064\ufeff\u202a-\u202e\u2066-\u2069]", "", str(value or ""))
+    name = trim(re.sub(r"[\x00-\x1f\x7f-\x9f]+", " ", name))
+    if not can_be_seen(name):
         raise Refused("Enter the customer name. Spaces alone are not a name.")
     return name

@@ -103,6 +103,11 @@ def test_staffed_deadline_matches_the_reference(pair, received):  # A17
             assert due == "2026-12-28T03:55:00.000Z"  # Monday 09:25 IST
 
 
+def tree(desk, node_id):
+    """What the deletion dialog would have been showing."""
+    return next(r["stamp"] for r in desk.person("U1").get("/masters/categories")["rows"] if r["id"] == node_id)
+
+
 # API -------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("user_id", ["U1", "U2", "U3", "U4", "U5", "U6", "U7", "U-DEVELOPER"])
@@ -111,7 +116,7 @@ def test_roles_read_or_change_master_data_as_granted(desk, user_id):
     held = person.get("/me")["grants"]
     assert person.call("GET", "/masters/categories").status_code == (200 if {"read", "masters"} & set(held) else 403)
     writes = [("POST", "/masters/query-channels", {"name": "Letter"}), ("PUT", "/masters/query-channels/QUE-1/state", {"active": False, "revision": desk.version("masters", "QUE-1", "Query Channels")}), ("POST", "/masters/categories", {"name": "X", "queryTypeId": "QUE-2"}),
-              ("PUT", "/masters/categories/MAIN-7/state", {"active": False, "revision": desk.version("categories", "MAIN-7")}), ("DELETE", "/masters/categories/MAIN-7", None), ("PUT", "/masters/products/SKU-1/state", {"active": False, "revision": desk.version("products", "SKU-1")}), ("DELETE", "/masters/products/SKU-1", None)]
+              ("PUT", "/masters/categories/MAIN-7/state", {"active": False, "revision": desk.version("categories", "MAIN-7")}), ("DELETE", "/masters/categories/MAIN-7?stamp=" + tree(desk, "MAIN-7"), None), ("PUT", "/masters/products/SKU-1/state", {"active": False, "revision": desk.version("products", "SKU-1")}), ("DELETE", f"/masters/products/SKU-1?revision={desk.version('products', 'SKU-1')}", None)]
     if "masters" not in held:
         for method, path, body in writes:
             person.refused(path, body, 403, method)
@@ -141,13 +146,13 @@ def test_unused_child_then_unused_tree_are_deleted_and_used_ones_kept(desk):  # 
     parent = boss.post("/masters/categories", {"name": "QA20 unlinked group", "queryTypeId": "QUE-2"})["id"]
     add = lambda n: boss.post("/masters/categories", {"name": n, "queryTypeId": "QUE-2", "child": True, "parentId": parent})["id"]  # noqa: E731
     single = add("QA20 single")
-    boss.call("DELETE", f"/masters/categories/{single}", expect=200)
+    boss.call("DELETE", f"/masters/categories/{single}?stamp={tree(desk, single)}", expect=200)
     assert parent in rows(boss, "categories") and single not in rows(boss, "categories")
     cascading = add("QA20 cascading")
-    boss.call("DELETE", f"/masters/categories/{parent}", expect=200)
+    boss.call("DELETE", f"/masters/categories/{parent}?stamp={tree(desk, parent)}", expect=200)
     left = rows(boss, "categories")
     assert parent not in left and cascading not in left and any(r["name"] == "Available sizes" and r["usable"] for r in left.values())
-    assert "Archive it instead" in boss.refused("/masters/categories/MAIN-7", None, 422, "DELETE")
+    assert "Archive it instead" in boss.refused("/masters/categories/MAIN-7?stamp=" + tree(desk, "MAIN-7"), None, 422, "DELETE")
 
 
 def test_product_lifecycle_and_mixed_case_sku(desk):  # QA21, A16
@@ -159,9 +164,9 @@ def test_product_lifecycle_and_mixed_case_sku(desk):  # QA21, A16
     for active in (False, True):
         boss.call("PUT", f"/masters/products/{made}/state", {"active": active, "revision": desk.version("products", made)}, expect=200)
         assert rows(boss, "products")[made]["active"] is active
-    boss.call("DELETE", f"/masters/products/{made}", expect=200)
+    boss.call("DELETE", f"/masters/products/{made}?revision={desk.version('products', made)}", expect=200)
     assert made not in rows(boss, "products")
-    boss.refused("/masters/products/SKU-1", None, 422, "DELETE")
+    assert "Archive it instead" in boss.refused(f"/masters/products/SKU-1?revision={desk.version('products', 'SKU-1')}", None, 422, "DELETE")
     eight = next(r for r in rows(boss, "query-filters").values() if r["name"] == "8 litres")
     boss.call("PUT", f"/masters/query-filters/{eight['id']}/state", {"active": False, "revision": eight["revision"]}, expect=200)
     assert "8 litres" not in boss.get("/masters/products")["capacities"]
@@ -192,9 +197,11 @@ def test_deleting_a_category_races_with_new_use_safely(desk):
                 raise Refused("Category removed")
             ctx.ws.tickets.get("DEMO-104")["categoryId"] = made
 
+        shown = tree(desk, made)
+
         def attempt(kind):
             if kind == "delete":
-                return boss.call("DELETE", f"/masters/categories/{made}").status_code == 200
+                return boss.call("DELETE", f"/masters/categories/{made}?stamp={shown}").status_code == 200
             try:
                 return bool(command("test.use", None, {}, use))
             except Refused:

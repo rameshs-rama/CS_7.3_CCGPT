@@ -31,7 +31,7 @@ export default function Shell({children}){
  const {me,mode,signOut,switchTo}=useSession();
  const {toast,close}=useDialogs();
  const navigate=useNavigate();
- const {pathname}=useLocation();
+ const {pathname,key:visit}=useLocation();
  const [menu,setMenu]=useState(false),toggle=useRef(),main=useRef();
  const demo=mode==='demo';
  const accounts=useQuery({queryKey:['demo-accounts'],queryFn:()=>get('/demo/accounts'),enabled:demo});
@@ -43,7 +43,7 @@ export default function Shell({children}){
  const change=async e=>{
   const row=accounts.data.accounts.find(a=>a.id===e.target.value);
   close();
-  try{await switchTo(row.id);navigate('/');toast('Demo view: '+row.name+'. Your records are kept. Reopen the request to continue.');}
+  try{if(!await switchTo(row.id))return;navigate('/');toast('Demo view: '+row.name+'. Your records are kept. Reopen the request to continue.');}
   catch(error){toast(error.message);}
  };
  const active=page=>pathname===pathOf(page)||page!=='masters'&&pathname.startsWith('/'+page+'/')||page==='masters'&&pathname.startsWith('/masters/')&&!['/masters/categories','/masters/products'].includes(pathname);
@@ -64,7 +64,7 @@ export default function Shell({children}){
    <header className="topbar">
     <img className="desk-mobile-logo" src="/assets/phoenix-gravity.png" alt="Phoenix Gravity" width="34" height="42"/>
     <button type="button" ref={toggle} data-act="menu" className="mobile-toggle" aria-label="Menu" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>☰</button>
-    <GlobalSearch key={me.id} read={read}/>
+    <GlobalSearch key={me.id+visit} read={read}/>
     {demo&&<><label className="demo-role-label" htmlFor="demo-user">Demo role</label>
      <select id="demo-user" className="role-control" aria-label="Demo role — switch view" value={me.id} onChange={change}>
       {(accounts.data?.accounts||[{id:me.id,name:me.name,roles:[me.roleNames],scope:me.scope}]).map(u=><option key={u.id} value={u.id}>{u.name} · {u.roles.join(' + ')} · {u.scope}</option>)}

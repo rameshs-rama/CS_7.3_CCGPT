@@ -41,7 +41,10 @@ database_up(){ psql_admin -d postgres -c "SELECT 1 FROM pg_database WHERE datnam
 service(){ local name="$1-$MODE"; shift; alive "$name" && return 0
   (cd "$WORK/backend" && exec setsid nohup "$@" >>"$VAR/log/$name.log" 2>&1 </dev/null & echo $! >"$VAR/run/$name.pid"); }
 stop_service(){ if alive "$1"; then kill "$(cat "$VAR/run/$1.pid")"; for _ in $(seq 100); do alive "$1" || break; sleep .1; done; fi; rm -f "$VAR/run/$1.pid"; }
-web_up(){ local conf="$VAR/nginx/$MODE.conf"
+# The interface served is always built from the current source.
+built(){ local web="$WORK/frontend"
+  if [ ! -f "$web/dist/index.html" ] || [ -n "$(find "$web/src" "$web/public" "$web/index.html" "$web/package.json" -newer "$web/dist/index.html" -print -quit 2>/dev/null)" ]; then echo "Building the interface"; (cd "$web" && { [ -d node_modules ] || npm ci --no-audit --no-fund; } && npx vite build >"$VAR/log/build.log" 2>&1) || { cat "$VAR/log/build.log" >&2; exit 1; }; fi; }
+web_up(){ built; local conf="$VAR/nginx/$MODE.conf"
   sed -e "s#@VAR@#$VAR#g;s#@MODE@#$MODE#g;s#@WEB@#$WEB#g;s#@A@#$A#g;s#@B@#$B#g;s#@ROOT@#$WORK/frontend/dist#g" "$WORK/infra/nginx.conf.template" >"$conf"
   if alive "nginx-$MODE"; then nginx -c "$conf" -p "$VAR/nginx" -s reload; else nginx -c "$conf" -p "$VAR/nginx"; fi; }
 apps_up(){ for port in $A $B; do service "api$port" "$PY" -m uvicorn phoenix.main:app --host 127.0.0.1 --port "$port" --no-server-header --no-access-log --proxy-headers --forwarded-allow-ips 127.0.0.1; done

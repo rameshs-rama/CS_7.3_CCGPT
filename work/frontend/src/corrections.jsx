@@ -44,7 +44,8 @@ export function useCorrections(){
  const duplicates=async id=>{
   let rows;
   try{rows=(await get(`/customers/${id}/duplicates`)).rows;}catch(e){return toast(e.message);}
-  const separate=async()=>{try{await post(`/customers/${id}/keep-separate`);close();await client.invalidateQueries();toast('Review recorded. Customer records remain separate.');}catch(e){toast(e.message);}};
+  let sent=false;
+  const separate=async()=>{if(sent)return;sent=true;try{await post(`/customers/${id}/keep-separate`);close();await client.invalidateQueries();toast('Review recorded. Customer records remain separate.');}catch(e){sent=false;toast(e.message);}};
   modal('Review possible duplicates',<><div className="callout warn">A shared email or phone alone cannot justify a merge. Keep different household members separate.</div>
    {rows.length?rows.map(x=><div key={x.id} className="queue-item"><h3>{x.name} · {x.id}</h3><p>{x.email}</p><Btn label="Open separate history" action="customer" arg={x.id} onClick={()=>{close();navigate('/customers/'+x.id);}}/> <Btn label="Review merge evidence" action="merge-request" arg={id+'|'+x.id} onClick={()=>merge(id,x.id)}/></div>):<p>No contact matches found for this customer.</p>}</>,
    <Btn label="Keep records separate" action="merge-separate" arg={id} cls="primary" onClick={separate}/>);

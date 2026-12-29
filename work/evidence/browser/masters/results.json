@@ -1,7 +1,7 @@
 {
  "suite": "masters",
- "at": "2026-12-29T07:13:06.875Z",
- "passed": 11,
+ "at": "2026-12-29T09:27:06.021Z",
+ "passed": 14,
  "failed": 0,
  "rows": [
   {
@@ -45,7 +45,22 @@
    "seen": ""
   },
   {
+   "label": "a product in use is archived from the Delete dialog, and a refusal is readable inside it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "an agent can look but not change",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an out-of-date delete is refused once, then works on the current record",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a section opened by its address is remembered",
    "result": "pass",
    "seen": ""
   },

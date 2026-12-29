@@ -60,17 +60,21 @@ def open_session(conn, user_id, client_label=""):
 def sign_in(email, password, address="", client_label=""):
     s, email = get_settings(), (email or "").strip().lower()
     throttle = f"login:{digest(email)[:24]}:{address}"
-    if cache.attempts(throttle, s.login_window_seconds) > s.login_attempts:  # counted before the check, so parallel guesses share one limit
-        raise Denied("Too many sign-in attempts. Wait 15 minutes or ask an administrator.", code="throttled")
-    with engine().begin() as conn:
-        row = conn.execute(sql("SELECT u.id,u.status,c.password_hash FROM users u LEFT JOIN credentials c ON c.user_id=u.id WHERE lower(u.email)=:e"), {"e": email}).first()
-        valid = _verify(row.password_hash if row and row.password_hash else _decoy(), password or "")
-        if row and row.password_hash and valid and row.status == "Active":
-            token, csrf, session_id = open_session(conn, row.id, client_label)
-            _event(conn, row.id, "sign-in", "committed", session_id=session_id)
+    with cache.password_check(throttle, s.login_window_seconds, s.login_attempts) as allowed:
+        if not allowed:
+            raise Denied("Too many sign-in attempts. Wait 15 minutes or ask an administrator.", code="throttled")
+        with engine().begin() as conn:
+            row = conn.execute(sql("SELECT u.id,u.status,c.password_hash FROM users u LEFT JOIN credentials c ON c.user_id=u.id WHERE lower(u.email)=:e"), {"e": email}).first()
+            valid = _verify(row.password_hash if row and row.password_hash else _decoy(), password or "")
+            if row and row.password_hash and valid and row.status == "Active":
+                token, csrf, session_id = open_session(conn, row.id, client_label)
+                _event(conn, row.id, "sign-in", "committed", session_id=session_id)
+            else:
+                token = None
+                _event(conn, row.id if row else None, "sign-in", "refused", "Sign-in refused")
+        if token:  # after the transaction: clearing may need a connection of its own
             cache.clear_attempts(throttle)
             return token, csrf, row.id
-        _event(conn, row.id if row else None, "sign-in", "refused", "Sign-in refused")
     raise SignInRequired(BAD_LOGIN, code="bad_credentials")
 
 
@@ -106,16 +110,20 @@ def revoke_sessions(conn, user_id, reason, keep=None):
 def step_up(session, password):
     """Confirm the password again before a sensitive administration change."""
     s, throttle = get_settings(), "step:" + session["user_id"]
-    if cache.attempts(throttle, s.login_window_seconds) > s.login_attempts:
-        raise Denied("Too many attempts. Sign in again.", code="throttled")
-    with engine().begin() as conn:
-        stored = conn.execute(sql("SELECT password_hash FROM credentials WHERE user_id=:u"), {"u": session["user_id"]}).scalar()
-        if stored and _verify(stored, password or ""):
-            conn.execute(sql("UPDATE sessions SET step_up_at=now() WHERE id=:i"), {"i": session["id"]})
-            _event(conn, session["user_id"], "step-up", "committed", session_id=str(session["id"]))
+    with cache.password_check(throttle, s.login_window_seconds, s.login_attempts) as allowed:
+        if not allowed:
+            raise Denied("Too many attempts. Sign in again.", code="throttled")
+        with engine().begin() as conn:
+            stored = conn.execute(sql("SELECT password_hash FROM credentials WHERE user_id=:u"), {"u": session["user_id"]}).scalar()
+            confirmed = bool(stored) and _verify(stored, password or "")
+            if confirmed:
+                conn.execute(sql("UPDATE sessions SET step_up_at=now() WHERE id=:i"), {"i": session["id"]})
+                _event(conn, session["user_id"], "step-up", "committed", session_id=str(session["id"]))
+            else:
+                _event(conn, session["user_id"], "step-up", "refused", "Password not confirmed", str(session["id"]))
+        if confirmed:
             cache.clear_attempts(throttle)
             return
-        _event(conn, session["user_id"], "step-up", "refused", "Password not confirmed", str(session["id"]))
     raise Denied("Password not recognised.", code="step_up_failed")
 
 

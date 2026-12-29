@@ -28,6 +28,10 @@ def country_choices(ws):
     return [c["name"] for c in ws.master("Countries") if c["active"] or c.get("routing")]
 
 
+def paused_markets(ws):
+    return any(not c["active"] and c.get("routing") for c in ws.master("Countries"))
+
+
 def add_customer(ws, user, values):
     country = values.get("country")
     if country not in country_choices(ws):

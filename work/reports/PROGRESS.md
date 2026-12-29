@@ -10,14 +10,14 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 
 | Order | Module | Status | Gap to close | Approved controls | Access | Reference code |
 |---|---|---|---|---|---|---|
-| 1 | M24 Profile & Security | Built; independent check done, 20 findings fixed and retested by the builder | No real identity: a role menu switches the account | MD-01, MD-11, MD-12 | all demo profiles | `portal.js`, `admin.js`, `access-v7.js` |
-| 2 | M22 User Management | Built; independent check done, 20 findings fixed and retested by the builder | Account changes keep limited history; sessions do not exist | MD-01, MD-11, MD-12 | users, roles, accounts as applicable | `admin.js`, `access-v7.js`, `workflow-access.js`, `portal.js` |
-| 3 | M23 User Profile Requests | Built; independent check done, 20 findings fixed and retested by the builder | Verification only; no link, expiry or password store | MD-12 | accounts | `admin.js`, `portal.js` |
-| 4 | M19 Master data | Built and tested; independent check pending | Changes live in one browser tab; no version check | Baseline | read for reference and masters for changes | `data.js`, `v7-bootstrap.js`, `portal.js`, `admin.js`, `catalog.js`, `market-routing.js` |
-| 5 | M20 Category Management | Built and tested; independent check pending | Deletion can race with new use | Baseline | masters | `catalog.js`, `admin.js`, `portal.js`, `category-analytics.js` |
-| 6 | M21 Product Management | Built and tested; independent check pending | SKU uniqueness is checked only on screen | Baseline | masters | `portal.js`, `catalog.js`, `operations.js`, `admin.js` |
-| 7 | M04 Customers | Built and tested; independent check pending | Protected corrections need independent review at commit (MD-12) | MD-02, MD-04, MD-10, MD-11, MD-12 | read, work, correction, importPreview, importPublish, merge | `catalog.js`, `cs-records.js`, `shopify-v7.js`, `portal.js` |
-| 8 | M05 New Query | Not started | No durable drafts; duplicate submissions possible | MD-02, MD-03, MD-04, MD-06 | read, work | `portal.js`, `manual-intake.js`, `question-editor.js`, `questions.js`, `question-suggestions.js` |
+| 1 | M24 Profile & Security | Built; **passed** its independent check | No real identity: a role menu switches the account | MD-01, MD-11, MD-12 | all demo profiles | `portal.js`, `admin.js`, `access-v7.js` |
+| 2 | M22 User Management | Built; **passed** its independent check | Account changes keep limited history; sessions do not exist | MD-01, MD-11, MD-12 | users, roles, accounts as applicable | `admin.js`, `access-v7.js`, `workflow-access.js`, `portal.js` |
+| 3 | M23 User Profile Requests | Built; **passed** its independent check | Verification only; no link, expiry or password store | MD-12 | accounts | `admin.js`, `portal.js` |
+| 4 | M19 Master data | Built; **passed** its independent check | Changes live in one browser tab; no version check | Baseline | read for reference and masters for changes | `data.js`, `v7-bootstrap.js`, `portal.js`, `admin.js`, `catalog.js`, `market-routing.js` |
+| 5 | M20 Category Management | Built; **passed** its independent check | Deletion can race with new use | Baseline | masters | `catalog.js`, `admin.js`, `portal.js`, `category-analytics.js` |
+| 6 | M21 Product Management | Built; **passed** its independent check | SKU uniqueness is checked only on screen | Baseline | masters | `portal.js`, `catalog.js`, `operations.js`, `admin.js` |
+| 7 | M04 Customers | Built; **passed** its independent check | Protected corrections need independent review at commit (MD-12) | MD-02, MD-04, MD-10, MD-11, MD-12 | read, work, correction, importPreview, importPublish, merge | `catalog.js`, `cs-records.js`, `shopify-v7.js`, `portal.js` |
+| 8 | M05 New Query | Built; **passed** its independent check | No durable drafts; duplicate submissions possible | MD-02, MD-03, MD-04, MD-06 | read, work | `portal.js`, `manual-intake.js`, `question-editor.js`, `questions.js`, `question-suggestions.js` |
 | 9 | M06 All Tickets | Not started | Claims and hand-overs are not safe between people | MD-02, MD-03, MD-04, MD-05, MD-06, MD-07, MD-10, MD-11, MD-12 | read, work, assign | `portal.js`, `workflow-access.js`, `work-handover.js`, `question-workspace.js`, `replacements.js` |
 | 10 | M08 Follow-ups | Not started | Deadlines are checked only while a tab is open | MD-03, MD-04, MD-05, MD-06, MD-07 | read plus the task-specific grant | `operations.js`, `workflow-access.js`, `portal.js` |
 | 11 | M01 My work | Not started | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
@@ -37,20 +37,21 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 
 ## Results so far (29 December 2026, fresh runs on this build)
 
-| Check | Result |
+| Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite (`work/backend/tests`) | 151 passed, 0 failed |
+| Backend suite, all modules built so far | 327 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
-| Browser: session, focus and invitations | 6 passed, 0 failed |
-| Browser: master data, categories, products | 11 passed, 0 failed |
-| Browser: customers and corrections | 12 passed, 0 failed |
+| Browser: session, focus, second tab, late replies, quick demo switching | 18 passed, 0 failed |
+| Browser: master data, categories, products | 14 passed, 0 failed |
+| Browser: customers and corrections | 14 passed, 0 failed |
+| Browser: New Query | 20 passed, 0 failed |
 
 Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
 ## Independent check of the foundation, M22, M23 and M24
 
-A separate agent compared 880 random account and role changes with the reference and found no difference. It found no way to gain extra access, no lost or duplicated write and no password-link leak. It confirmed 20 defects. Each is fixed; server-side ones have a check in `backend/tests/test_gate_findings.py`, and screen ones in `browser/session.cjs`. The agent has not rechecked the fixes.
+A separate agent compared 880 random account and role changes with the reference and found no difference. It found no way to gain extra access, no lost or duplicated write and no password-link leak. It confirmed 20 defects. Each is fixed; server-side ones have a check in `backend/tests/test_gate_findings.py`, and screen ones in `browser/session.cjs`. On recheck 18 of the 20 fixes held. Numbers 6 and 17 needed more work, which is listed below.
 
 | No. | Defect | Now |
 |---|---|---|
@@ -76,17 +77,81 @@ A separate agent compared 880 random account and role changes with the reference
 
 Two accounts of the same person also can no longer review each other’s reset (MD-01).
 
+## Second and third independent checks: M19, M20, M21, M04 and sign-in
+
+All have now passed: M04 on the third check, and M19, M20, M21 and sign-in on the fifth. The table lists what was found and fixed on the way.
+
+| Area | Defect | Now |
+|---|---|---|
+| Sign-in | A second tab could sign in as someone else while the first still showed the last person's form, typed password, searches or refund reference | The first tab clears everything before it shows the new person |
+| Sign-in | A late reply from the last person's session could sign out, prompt or close a form for the next person | Late replies are dropped |
+| Sign-in | With Redis down, each API process counted password attempts separately, so ten guesses were possible instead of five | Attempts are always counted in PostgreSQL, so a Redis fault cannot reset or split the count |
+| Sign-in | Several correct sign-ins at one moment could refuse each other | They all get in |
+| Password resets | A reset link that could not be stored was reported as an ordinary review | The reviewer is told, also when the request is repeated |
+| Master data | A category could be deleted with a child nobody had been shown | Refused until the current list is reviewed |
+| Master data | After an out-of-date refusal, the dialog could never succeed | It closes and the list reloads |
+| Master data | Blank-looking characters allowed blank names and lookalike product codes | Refused; Hindi and Persian joiners still work |
+| Master data | The history did not keep old and new names | Both are kept |
+| Customers | A colleague without the ticket could request an order correction on it | Refused; only the current worker can |
+| Customers | A stored refund reference was visible to more people than needed | Only correction reviewers and Finance see it |
+| Customers | A second pending correction was possible with a different or blank linked record | Refused |
+| Customers | Long unbroken names and links ran out of dialogs | They wrap |
+| Sign-in | With Redis down, about 20 correct sign-ins at once froze the API for 30 seconds | They all work |
+| Sign-in | One dropped connection while the person changed left a tab stuck on its opening screen | It keeps trying |
+| Sign-in | Signing in again in another tab made every save in the first tab fail | The first tab carries on for the same person |
+| Sign-in | The next person could land on the last person's page | They start on their own first page |
+| Demo mode | Quick role switching could show the wrong person | Only the last choice counts |
+| Categories | The list took seconds to open with more than 100 categories | One pass; 400 categories open in under two seconds |
+| Demo mode | Two tabs choosing a role at the same instant could leave one on the sign-in page | Both follow the person who is signed in |
+| Names | "O'Neil" with two kinds of apostrophe, or two kinds of dash, counted as different names | Treated as the same name |
+| Start script | The served interface could be older than its source | It is rebuilt at start when the source is newer |
+
+## Faults found while building M05
+
+- The background worker started without its scheduled deadline checks. Fixed; a test now starts the real worker.
+- Many saves at one moment could show a false conflict. Saves now take turns after three clashes; 30 at once all succeed.
+- Reassigning a refund follow-up left the refund's attempt list out of date. Found by comparing random changes with the reference, and fixed.
+
+## Independent check of M05 New Query
+
+The agent compared 1,596 random entries with the reference and found no difference. 120 simultaneous saves gave 120 tickets. Permissions, audit and the safety and payment rules held. It confirmed nine defects. The module passed on the third check. The last two rows below were found during the rechecks.
+
+| Defect | Rule | Now |
+|---|---|---|
+| "Received at" moved by itself while an entry waited, hiding a missed deadline | MD-03 | The time first shown is kept |
+| Demo mode: switching role within a second passed the entry to the next person | BR-14 | An entry stays with its writer |
+| A slow save brought the saved entry back as unsaved | M05.04 | It cannot return |
+| A lost reply followed by a change could create a second ticket | M05.04 | The saved ticket is named; a second one needs a choice |
+| A product archived while the form was open blocked saving | M05.02 | It can be replaced |
+| A topic archived while the form was open left a row nobody could change | M05.02 | Its lists open again |
+| A year typed as 0026 gave a server error | M05.02 | Refused with an explanation |
+| A very long entry was silently not stored | BR-14 | The limit is higher and the form says so |
+| More than 60 questions failed without a reason | M05.03 | 200 are accepted, and the limit is explained |
+| After a lost reply, repeating the save brought the saved entry back as unsaved | M05.04 | It is removed; a newer entry stays |
+| A stuck store blocked saving, and a quick return opened an older entry | BR-14 | Waiting is limited to four seconds, and the newest entry opens |
+
+## Decision for the owner
+
+An agent who guesses a customer's exact stored refund reference gets a different message from a wrong guess, so the guess is confirmed. The approved reference behaves the same way, so it is unchanged. A neutral message would close it.
+
 ## Differences from the reference to review
+
 
 - Real sign-in replaces the role menu. The role menu exists only in the separate demo mode.
 - User, role, download-market and reset decisions ask for the password again after 15 minutes. An access change ends that person’s open sessions.
 - Renaming a Country Manager keeps their extra download markets. The reference cleared them when the stored role order differed.
 - Invitation and reset links are written to `work/var/mail/` on this computer. No email is sent.
-- The refund identity reference is visible only to its requester, correction reviewers and Finance.
+- The stored refund identity reference is visible only to correction reviewers and Finance. A requester sees only the value they proposed.
+- Unsaved New Query entries are kept on the server for 14 days, private to the person who typed them, and removed on saving.
+- "Bank  dispute" typed with two spaces is recognised. The reference misses it.
+- "Deadline missed" is recorded by a scheduled check, so its history entry names the system and not whoever opened a screen.
 
 ## Known limits
 
 - The history import is the synthetic demonstration batch. Reading real files is not built.
 - Record search scans in memory. It suits the demo volume and has not been measured at scale.
 - Not tested yet: Redis or database outage on the full screens, backup and restore, a real screen reader, colour contrast.
+- Role, category and product names cannot contain emoji that carry a hidden variation mark. A Greek and a Latin letter that look the same still count as different.
+- If the server takes more than three seconds while the demo role is being changed, the last words typed in New Query can be lost. They are never shown to anyone else.
+- Two tabs open on the same unsaved New Query entry: the last one to type wins. They cannot create two tickets by accident.
 - Docker files are not written. Docker is not available here to test them.

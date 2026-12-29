@@ -25,7 +25,7 @@ export default function Resets(){
    return modal('Review '+r.id,<p className="callout warn">{reason} The request remains unchanged. This attempt is logged.</p>,<Btn label="Close" action="close" onClick={close}/>);
   }
   modal('Review '+r.id,<>{facts}<div className="callout">{r.message}</div>
-   <EditForm save={r.eligible?'Record verified reset request':'Mark reviewed'} submit={async(v,{key})=>{const done=await post(`/admin/resets/${id}/review`,{evidence:v.evidence||''},key);close();await refresh();toast(done.changed?'Review recorded. No reset link was sent.':'This review has already been recorded. Submit a fresh request.');}}>
+   <EditForm save={r.eligible?'Record verified reset request':'Mark reviewed'} submit={async(v,{key})=>{const done=await post(`/admin/resets/${id}/review`,{evidence:v.evidence||''},key);close();await refresh();toast(done.undelivered?'Review recorded, but the reset link could not be stored. Ask the staff member to send a new request.':done.changed?'Review recorded. No reset link was sent.':'This review has already been recorded. Submit a fresh request.');}}>
     <div className="wide"><Field label="How was identity checked? (optional)" name="evidence" maxLength={500}/></div></EditForm></>);
  };
  return <><Head title="User Profile Requests" sub="Legacy password-reset queue · Invitation and reset results remain explicit."/>

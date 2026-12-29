@@ -1,11 +1,14 @@
-import {createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
+import {createContext,useCallback,useContext,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
-import {get,post,del,setCsrf,setPasswordPrompt,setSignedOut} from './lib/api.js';
-import {Btn,useDialogs} from './ui.jsx';
+import {beforeLeaving,get,post,del,setCsrf,setPerson,setPasswordPrompt,setSignedOut,setSomeoneElse} from './lib/api.js';
+import {Btn,forgetKept,useDialogs} from './ui.jsx';
 
 const Session=createContext(null);
+const others=typeof BroadcastChannel==='undefined'?null:new BroadcastChannel('phoenix-session');
+const announce=()=>others?.postMessage('changed');
 // Nothing read by one person may stay on screen or in memory for the next.
-const forget=client=>{client.removeQueries({type:'inactive'});return client.resetQueries();};
+const home=()=>{history.replaceState(null,'','/');dispatchEvent(new PopStateEvent('popstate'));};
+const forget=client=>{forgetKept();client.removeQueries({type:'inactive'});return client.resetQueries();};
 export const useSession=()=>useContext(Session);
 export const useMe=()=>useContext(Session).me;
 
@@ -14,36 +17,65 @@ export function SessionProvider({children,signedOut}){
  const [phase,setPhase]=useState('starting');
  const [notice,setNotice]=useState('');
  const [mode,setMode]=useState('desk');
- const enter=useCallback(token=>{setCsrf(token);setNotice('');setPhase('in');},[]);
- const switchTo=useCallback(async userId=>{
-  const s=await post('/demo/session',{userId});
-  setCsrf(s.csrfToken);setPhase('in');await forget(client);
- },[client]);
+ const [holder,setHolder]=useState(null); // whose work this tab is showing
+ const enter=useCallback(s=>{sessionStorage.setItem('phoenix-last',s.userId);setCsrf(s.csrfToken);setPerson(s.userId);setHolder(s.userId);setNotice('');setPhase('in');},[]);
+ // Quick choices take turns and only the last one counts. False means a later choice replaced this one.
+ const wanted=useRef(''),line=useRef(Promise.resolve()),switching=useRef(false);
+ const switchTo=useCallback(userId=>{
+  wanted.current=userId;
+  const go=async()=>{
+   if(wanted.current!==userId)return false;
+   await beforeLeaving();switching.current=true;
+   try{const s=await post('/demo/session',{userId});enter(s);announce();forget(client);return true;}finally{switching.current=false;}
+  };
+  return line.current=line.current.then(go,go);
+ },[client,enter]);
  useEffect(()=>{
-  setSignedOut(message=>{setCsrf('');setPhase(p=>{if(p==='in')setNotice(message);return p==='locked'||p==='in'&&isOpen()?'locked':'out';});});
+  setSignedOut(message=>{if(switching.current)return;setCsrf('');setPhase(p=>{if(p==='in')setNotice(message);return p==='locked'||p==='in'&&isOpen()?'locked':'out';});});
   (async()=>{
    const health=await get('/health').catch(()=>null);
    setMode(health?.mode||'desk');
    const current=await get('/session').catch(()=>null);
-   if(current)return enter(current.csrfToken);
+   if(current)return enter(current);
    if(health?.mode==='demo')return switchTo('U2').catch(()=>setPhase('out'));
    setPhase('out');
   })();
  },[enter,switchTo,isOpen]);
- const me=useQuery({queryKey:['me'],queryFn:()=>get('/me',undefined,true),enabled:phase==='in',refetchOnWindowFocus:true,refetchInterval:60000});
- const signOut=useCallback(async()=>{await del('/session').catch(()=>{});setCsrf('');setPhase('out');forget(client);},[client]);
+ const me=useQuery({queryKey:['me'],queryFn:()=>get('/me',undefined,true),enabled:phase==='in',refetchOnWindowFocus:true,refetchInterval:q=>q.state.data?60000:3000});
+ const {refetch}=me;
+ useEffect(()=>{setSomeoneElse(()=>{if(!switching.current)refetch();});},[refetch]);
+ // Another tab of this browser may sign out or let a different person in. This tab follows at once.
+ useEffect(()=>{if(phase!=='in')return;const hear=async()=>{const s=await get('/session').catch(()=>null);if(s?.userId===holder)setCsrf(s.csrfToken);else if(s)refetch();};others?.addEventListener('message',hear);return()=>others?.removeEventListener('message',hear);},[phase,refetch,holder]);
+ const changed=phase==='in'&&!!me.data&&me.data.id!==holder;
+ useLayoutEffect(()=>{ // before anything is painted
+  if(!changed)return;
+  close();home();
+  let done=false;
+  const follow=async()=>{
+   while(!done){
+    const s=await get('/session').catch(e=>e.status===401?null:e);
+    if(done||!s)return; // signed out: the sign-in page is showing
+    if(s.userId){enter(s);forget(client);return;}
+    await new Promise(next=>{setTimeout(next,2000);}); // the connection dropped: keep trying
+   }
+  };
+  follow();
+  return()=>{done=true;};
+ },[changed,close,enter,client]);
+ const signOut=useCallback(async()=>{await beforeLeaving();await del('/session').catch(()=>{});setCsrf('');setPerson('');setPhase('out');announce();forget(client);},[client]);
  // Signing in again as the same person returns to the open form. Anyone else starts clean.
- const signedIn=async({userId,csrfToken})=>{
-  const same=phase==='locked'&&userId===me.data?.id;
-  if(!same)close();
-  enter(csrfToken);
-  if(same)client.invalidateQueries();else{if(phase==='locked')history.replaceState(null,'','/');await forget(client);}
+ const signedIn=async session=>{
+  const same=phase==='locked'&&session.userId===me.data?.id;
+  const last=holder||sessionStorage.getItem('phoenix-last'); // also after a reload
+  if(!same){close();if(last&&session.userId!==last)home();} // the next person does not open the last one's page
+  enter(session);announce();
+  if(same)client.invalidateQueries();else await forget(client);
  };
  const value={me:me.data,mode,enter:signedIn,signOut,switchTo,notice,locked:phase==='locked'};
  if(phase==='starting')return <p className="empty" role="status">Opening the support desk…</p>;
- return <Session.Provider value={value}><PasswordCheck/>
+ return <Session.Provider value={value}>{phase==='in'&&!changed&&<PasswordCheck key={holder}/>}
   {phase==='locked'&&<Locked>{signedOut}</Locked>}
-  {phase==='out'?signedOut:me.data?children:<p className="empty" role="status">{me.error?.message||'Opening the support desk…'}</p>}
+  {phase==='out'?signedOut:me.data&&!changed?children:<p className="empty" role="status">{me.error?.message||'Opening the support desk…'}</p>}
  </Session.Provider>;
 }
 
@@ -55,11 +87,13 @@ function Locked({children}){
 }
 
 // Confirms the password again before an administration change, then the original save continues.
+// It exists only while its own session does: when that ends, the waiting change is dropped with it.
 function PasswordCheck(){
  const dialog=useRef(),answer=useRef(null);
  const [error,setError]=useState('');
  const [open,setOpen]=useState(false);
- useEffect(()=>{setPasswordPrompt(()=>new Promise(resolve=>{answer.current=resolve;setError('');setOpen(true);dialog.current.showModal();}));},[]);
+ useEffect(()=>{setPasswordPrompt(()=>new Promise(resolve=>{answer.current=resolve;setError('');setOpen(true);dialog.current.showModal();}));
+  return()=>{setPasswordPrompt(null);answer.current?.(false);answer.current=null;};},[]);
  const finish=ok=>{answer.current?.(ok);answer.current=null;setOpen(false);if(dialog.current.open)dialog.current.close();};
  const submit=async e=>{
   e.preventDefault();

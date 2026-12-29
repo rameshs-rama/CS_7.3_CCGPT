@@ -1,6 +1,7 @@
 """Small helpers that keep the reference's date and text semantics in the Python port."""
 import json
 import re
+import unicodedata
 from datetime import datetime, timedelta, timezone
 
 IST = timedelta(hours=5, minutes=30)
@@ -32,7 +33,8 @@ def ms(value):
             parsed = datetime.fromisoformat(stamp(value))
     except ValueError:
         return None
-    return round(parsed.timestamp() * 1000)
+    # A slip such as year 0026 is not a date anyone means, and the edges of the calendar overflow.
+    return round(parsed.timestamp() * 1000) if 1000 <= parsed.year <= 9000 else None
 
 
 def from_ms(value) -> str:
@@ -80,3 +82,37 @@ def trim(value) -> str:
 def squash(value) -> str:
     """Trimmed, lower-case, single-spaced text used for case-insensitive comparisons."""
     return re.sub(r"\s+", " ", trim(value).lower())
+
+
+# Drawn as nothing although they are not spaces: fillers, joiners of no effect and variation marks.
+_UNSEEN = re.compile("[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u2800\u3164\ufe00-\ufe0f\uffa0\U00013441\U00013442\U0001d159\U000e0100-\U000e01ef]")
+_JOINERS = "\u200c\u200d"
+
+
+def can_be_seen(value):
+    """True when at least one character shows on screen. An accent or a filler alone does not."""
+    return any(unicodedata.category(c)[0] not in "CZM" and not _UNSEEN.match(c) for c in value)
+
+
+def has_hidden(value):
+    """Characters nobody can see. Joiners count unless the script needs them, as in Hindi or Persian."""
+    for n, c in enumerate(value):
+        if c in _JOINERS:
+            before, after = value[n - 1:n], value[n + 1:n + 2]
+            base = next((b for b in reversed(value[:n]) if not unicodedata.combining(b)), "")  # a letter keeps its accents
+            virama = 9 in [unicodedata.combining(x) for x in (before, after) if x] and before and after.strip()
+            arabic = c == "\u200c" and base and after and unicodedata.bidirectional(base) == "AL" and (unicodedata.bidirectional(after) == "AL" or after.isdigit())
+            if not (virama or arabic or before and unicodedata.combining(before) == 9 and not after.strip()):
+                return True
+        elif unicodedata.category(c) in ("Cf", "Cc", "Cn", "Co", "Cs") or _UNSEEN.match(c):
+            return True
+    return bool(value) and not can_be_seen(value)
+
+
+_VARIANTS = str.maketrans({**dict.fromkeys("\u2010\u2011\u2012\u2013\u2014\u2015\u2212", "-"), **dict.fromkeys("\u2018\u2019\u02bc\u2032", "'"), "\u064a": "\u06cc", "\u0649": "\u06cc", "\u0643": "\u06a9"})
+
+
+def same_look(value):
+    """One spelling for comparing names: width, case, spacing, joiners, dashes, apostrophes and keyboard variants of a letter make no difference."""
+    text = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", re.sub("[\u200c\u200d]", "", trim(value))))
+    return text.translate(_VARIANTS).casefold()

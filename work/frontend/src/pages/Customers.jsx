@@ -1,10 +1,9 @@
-import {useState} from 'react';
 import {useNavigate,useParams} from 'react-router-dom';
 import {keepPreviousData,useQuery,useQueryClient} from '@tanstack/react-query';
 import {get,post} from '../lib/api.js';
 import {useCorrections} from '../corrections.jsx';
 import {TicketRows} from '../tickets.jsx';
-import {Badge,Btn,Card,EditForm,Field,Head,SearchBox,Select,Table,useDialogs} from '../ui.jsx';
+import {Badge,Btn,Card,EditForm,Field,Head,SearchBox,Select,Table,useDialogs,useKept} from '../ui.jsx';
 
 const Problem=({error})=><div className="callout error" role="alert">{error.message}</div>;
 
@@ -19,7 +18,7 @@ export function AddCustomer({countries,pausedMarkets,prefill={},after}){
 function List(){
  const navigate=useNavigate(),client=useQueryClient();
  const {modal,close,toast}=useDialogs();
- const [q,setQ]=useState('');
+ const [q,setQ]=useKept('customers','');
  const {data,error}=useQuery({queryKey:['customers',q],queryFn:()=>get('/customers',{q}),placeholderData:keepPreviousData});
  const open=id=>navigate('/customers/'+id);
  const add=()=>modal('Add a customer',<AddCustomer {...data} after={async id=>{close();await client.invalidateQueries();open(id);toast('Customer added to the shared directory.');}}/>);

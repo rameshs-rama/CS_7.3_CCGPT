@@ -1,9 +1,10 @@
 """Master data, categories and products (reference: catalog.js, admin.js, portal.js 993-1003)."""
+import hashlib
 import re
 import unicodedata
 
 from ..errors import STALE, Conflict, Denied, NotFound, Refused
-from ..js import squash, trim
+from ..js import canonical, has_hidden, same_look, squash, trim
 from .access import has_grant
 from .admin import admin_log
 from .config import BRAND, COUNTRIES
@@ -24,8 +25,20 @@ FIXED = "Query Statuses"
 SIMPLE = [name for name, _ in SECTIONS.values() if name not in ("Categories", "Products")]
 
 
-def tidy_name(value):
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", trim(value)))
+def visible(value, what, kept=None):
+    """A name or code as typed, in one spelling. Characters nobody can see would allow lookalike duplicates."""
+    if kept is not None and value == kept:
+        return kept  # an older name does not block a change to something else
+    value = re.sub(r"[\t\r\n]+", " ", unicodedata.normalize("NFC", trim(value)))
+    if has_hidden(value):
+        raise Refused(f"Remove hidden characters from the {what}.")
+    return re.sub(r"\s+", " ", value)
+
+
+def tree_stamp(ws, node_id, ids=None):
+    """Identifies the exact categories a person was shown before removing them."""
+    held = sorted((i, ws.category_nodes.revision(ws.category_nodes.get(i))) for i in ids or descendants(ws, node_id))
+    return hashlib.sha256(canonical(held).encode()).hexdigest()[:20]
 
 
 def require_masters(ws, user):
@@ -40,22 +53,17 @@ def current_version(collection, record, revision):
 
 # Category tree -----------------------------------------------------------------------------
 
-def nodes_by_id(ws):
-    return {n["id"]: n for n in ws.category_nodes}
-
-
 def query_types(ws):
     return {q["id"]: q for q in ws.master("Query Types")}
 
 
 def category_path(ws, node):
-    nodes = nodes_by_id(ws)
-    node = nodes.get(node) if isinstance(node, str) else node
+    node = ws.category_nodes.get(node) if isinstance(node, str) else node
     if not node:
         return ""
     parts = [node["name"]]
     while node.get("parentId"):
-        above = nodes.get(node["parentId"])
+        above = ws.category_nodes.get(node["parentId"])
         if not above:
             return " > ".join(["Archived type", *parts])
         node = above
@@ -97,22 +105,35 @@ def knowledge_references(ws, key, ids):
 
 
 class CategoryUsage:
-    """Ticket and article references for the whole tree, gathered in one pass."""
+    """Ticket and article references for the whole tree, gathered in one pass. A record counts once for
+    each category it uses and once for everything above that category."""
 
     def __init__(self, ws):
-        self.ws = ws
-        paths = {category_path(ws, n): n["id"] for n in ws.category_nodes}
-        self.tickets, self.articles = {}, {a["id"]: _article_scopes(a, "categoryId") for a in ws.knowledge}
+        self.above, self.under = {}, {}
+        paths = {}
+        for n in ws.category_nodes:
+            paths[category_path(ws, n)] = n["id"]
+            node, line = n, []
+            while node:
+                line.append(node["id"])
+                self.under.setdefault(node["id"], []).append(n["id"])
+                node = ws.category_nodes.get(node.get("parentId"))
+            self.above[n["id"]] = line
+        self.counts = {}
+        for a in ws.knowledge:
+            self._add("articles", _article_scopes(a, "categoryId"))
         for t in ws.tickets:
             used = {t.get("categoryId"), paths.get(t.get("category"))}
             for q in t.get("questions") or []:
                 used |= {q.get("categoryId"), (q.get("categorySnapshot") or {}).get("categoryId")}
-            self.tickets[t["id"]] = used
+            self._add("tickets", used)
+
+    def _add(self, kind, used):
+        for node_id in {x for i in used for x in self.above.get(i, ())}:
+            self.counts[kind, node_id] = self.counts.get((kind, node_id), 0) + 1
 
     def of(self, node_id):
-        ids = set(descendants(self.ws, node_id))
-        tickets = sum(bool(used & ids) for used in self.tickets.values())
-        articles = sum(bool(used & ids) for used in self.articles.values())
+        tickets, articles = self.counts.get(("tickets", node_id), 0), self.counts.get(("articles", node_id), 0)
         return {"tickets": tickets, "articles": articles, "total": tickets + articles}
 
 
@@ -165,7 +186,7 @@ def save_category(ws, user, node_id, values, revision=None):
         current_version(ws.category_nodes, node, revision)
     child = bool(node["parentId"]) if node else values.get("child", False)
     query_id = node["queryTypeId"] if node else values.get("queryTypeId")
-    name = re.sub(r"\s+", " ", trim(values.get("name")))
+    name = visible(values.get("name"), "category name", (node or {}).get("name"))
     if not name:
         raise Refused("Enter a category name.")
     if len(name) > 80:
@@ -176,7 +197,7 @@ def save_category(ws, user, node_id, values, revision=None):
         raise Refused("Select an active query type.")
     parent = assert_child_parent(ws, values.get("parentId"), query_id, node and node["parentId"]) if child else None
     parent_id = parent["id"] if parent else None
-    if any(not n.get("deleted") and n["id"] != node_id and n["queryTypeId"] == query_id and n.get("parentId") == parent_id and n["name"].lower() == name.lower() for n in ws.category_nodes):
+    if any(not n.get("deleted") and n["id"] != node_id and n["queryTypeId"] == query_id and n.get("parentId") == parent_id and same_look(n["name"]) == same_look(name) for n in ws.category_nodes):
         raise Refused("A category with this name already exists at this level.")
     created = node is None
     if node:
@@ -200,10 +221,12 @@ def set_category_active(ws, user, node_id, active, revision=None):
     return node
 
 
-def remove_category_tree(ws, user, node_id, *, delete):
+def remove_category_tree(ws, user, node_id, *, delete, stamp=None):
     """Archive a tree, or delete one that nothing refers to."""
     require_masters(ws, user)
     _category(ws, node_id)
+    if stamp is not None and stamp != tree_stamp(ws, node_id):
+        raise Conflict("These categories changed after you opened this list. Review them again.")
     if delete and CategoryUsage(ws).of(node_id)["total"]:
         raise Refused("A ticket or knowledge article uses this category. Archive it instead.")
     for each in descendants(ws, node_id):
@@ -245,14 +268,14 @@ def save_product(ws, user, product_id, values, revision=None):
         raise Refused("Choose an approved capacity or keep the existing capacity.")
     if values.get("brand") != BRAND:
         raise Refused("Choose the Phoenix brand.")
-    name, sku = re.sub(r"\s+", " ", trim(values.get("name"))), re.sub(r"\s+", " ", trim(values.get("sku"))).upper()
+    name, sku = visible(values.get("name"), "product name", (product or {}).get("name")), visible(values.get("sku"), "SKU", (product or {}).get("sku")).upper()
     if not name:
         raise Refused("Enter a product name.")
     if not sku:
         raise Refused("Enter a SKU.")
     if len(name) > 100 or len(sku) > 50:
         raise Refused("Use at most 100 characters for the name and 50 for the SKU.")
-    if any(not p.get("deleted") and p["id"] != product_id and p["sku"].upper() == sku for p in ws.products):
+    if any(not p.get("deleted") and p["id"] != product_id and same_look(p["sku"]) == same_look(sku) for p in ws.products):
         raise Refused("This SKU already exists. Use a unique product code.")
     data = {"name": name, "sku": sku, "brand": BRAND, "capacity": "" if capacity == "Not applicable" else capacity}
     if product:
@@ -273,9 +296,10 @@ def set_product_active(ws, user, product_id, active, revision=None):
     return product
 
 
-def delete_product(ws, user, product_id):
+def delete_product(ws, user, product_id, revision=None):
     require_masters(ws, user)
     product = _product(ws, product_id)
+    current_version(ws.products, product, revision)
     if product_references(ws, product_id)["total"]:
         raise Refused("A ticket, service request or knowledge article uses this product. Archive it instead.")
     product.update(active=False, deleted=True)
@@ -301,15 +325,15 @@ def _editable(section):
 def save_master(ws, user, section, record_id, name, revision=None):
     require_masters(ws, user)
     _editable(section)
-    rows, name = ws.master(section), tidy_name(name)
-    record = _record(ws, section, record_id) if record_id else None
+    rows, record = ws.master(section), _record(ws, section, record_id) if record_id else None
+    name = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", visible(name, "name", (record or {}).get("name"))))
     if record:
         current_version(rows, record, revision)
     if not name:
         raise Refused("Enter a meaningful display name.")
     if len(name) > 100:
         raise Refused("Use at most 100 characters for the name.")
-    if any(r["id"] != record_id and tidy_name(r["name"]).lower() == name.lower() for r in rows):
+    if any(r["id"] != record_id and same_look(r["name"]) == same_look(name) for r in rows):
         raise Refused("A record with this name already exists.")
     if record:
         _rename(ws, section, record, name)

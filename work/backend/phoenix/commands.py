@@ -13,13 +13,14 @@ import time
 from sqlalchemy import text as sql
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
-from .database import current_time, engine
+from .database import current_time, engine, saving
 from .errors import STALE, Conflict, Refused
 from .js import canonical
 from .workspace import PgStore, Workspace
 
 log = logging.getLogger("phoenix")
 RETRIES = 8
+TOGETHER = 3  # attempts made alongside other saves before taking a turn alone
 REFUSAL_RETRIES = 30  # a refusal has no user waiting to retry it, so it tries for longer
 
 
@@ -56,12 +57,13 @@ def command(action, session, body, fn, *, request=None):
     for attempt in range(1, RETRIES + 1):
         ctx = None
         try:
-            with engine().connect().execution_options(isolation_level="SERIALIZABLE") as conn, conn.begin():
+            with saving(alone=attempt > TOGETHER) as conn:
                 if key:
                     stored = conn.execute(sql("SELECT request_hash,status,response FROM idempotency_keys WHERE actor_id=:a AND key=:k"), {"a": actor_id, "k": key}).first()
                     if stored:
                         if stored.request_hash != request_hash(action, body):
-                            raise Conflict("An earlier version of this entry was already saved. Refresh to review it before making another change.", code="idempotency_mismatch")
+                            raise Conflict("An earlier version of this entry was already saved. Refresh to review it before making another change.",
+                                           code="idempotency_mismatch", details={"saved": stored.response.get("id")})
                         return {**stored.response, "replayed": True}
                 ws = Workspace(PgStore(conn, changed_by=actor_id), current_time(conn))
                 user = live_user(ws, conn, session)
@@ -73,8 +75,14 @@ def command(action, session, body, fn, *, request=None):
                 if key:
                     conn.execute(sql("INSERT INTO idempotency_keys(actor_id,key,request_hash,status,response) VALUES(:a,:k,:h,200,CAST(:r AS jsonb))"),
                                  {"a": actor_id, "k": key, "h": request_hash(action, body), "r": json.dumps(result)})
+            # The change is already saved. A failed follow-up is reported, never presented as a failed save.
             for follow_up in ctx.after_commit:
-                follow_up()
+                try:
+                    follow_up()
+                except Exception as error:
+                    log.error("Follow-up after %s failed: %s", action, type(error).__name__)
+                    result = {**result, "undelivered": True}
+                    _keep_answer(actor_id, key, result)
             return result
         except Refused as refusal:
             if refusal.code != "step_up_required":  # a prompt for the password, not a denial
@@ -98,11 +106,20 @@ def command(action, session, body, fn, *, request=None):
             raise
 
 
+def _keep_answer(actor_id, key, result):
+    """A repeat of the same request gets the same answer, including that something was not stored."""
+    try:
+        with engine().begin() as conn:
+            conn.execute(sql("UPDATE idempotency_keys SET response=CAST(:r AS jsonb) WHERE actor_id=:a AND key=:k"), {"r": json.dumps(result), "a": actor_id, "k": key or ""})
+    except Exception:
+        log.exception("Could not keep the answer to a repeated request")
+
+
 def record_refusal(action, session, ctx, refusal, request):
     """Keep a consequential refusal after its work was rolled back. Never masks the refusal itself."""
     for attempt in range(1, REFUSAL_RETRIES + 1):
         try:
-            return _record_refusal(action, session, ctx, refusal, request, keep_history=attempt < REFUSAL_RETRIES)
+            return _record_refusal(action, session, ctx, refusal, request, keep_history=attempt < REFUSAL_RETRIES, alone=attempt > TOGETHER)
         except (Conflict, DBAPIError) as error:  # another refusal reached the same record first
             clash = isinstance(error, Conflict) or getattr(error.orig, "sqlstate", "") in {"40001", "40P01"}
             if not clash or attempt == REFUSAL_RETRIES:
@@ -114,8 +131,8 @@ def record_refusal(action, session, ctx, refusal, request):
             return
 
 
-def _record_refusal(action, session, ctx, refusal, request, keep_history):
-    with engine().connect().execution_options(isolation_level="SERIALIZABLE") as conn, conn.begin():
+def _record_refusal(action, session, ctx, refusal, request, keep_history, alone):
+    with saving(alone=alone) as conn:
         user = ctx.user if ctx else None
         changes = []
         if refusal.record and keep_history:

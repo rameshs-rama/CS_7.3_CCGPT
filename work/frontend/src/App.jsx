@@ -5,7 +5,7 @@ import {SessionProvider,useMe} from './session.jsx';
 import SignIn,{SetPassword} from './pages/SignIn.jsx';
 import {Denied,Head} from './ui.jsx';
 
-const screens={profile:lazy(()=>import('./pages/Profile.jsx')),users:lazy(()=>import('./pages/Users.jsx')),resets:lazy(()=>import('./pages/Resets.jsx')),'customers/:id?':lazy(()=>import('./pages/Customers.jsx')),'requests/:tab?':lazy(()=>import('./pages/Requests.jsx')),'masters/:section?':lazy(()=>import('./pages/Masters.jsx'))};
+const screens={new:lazy(()=>import('./pages/NewQuery.jsx')),profile:lazy(()=>import('./pages/Profile.jsx')),users:lazy(()=>import('./pages/Users.jsx')),resets:lazy(()=>import('./pages/Resets.jsx')),'customers/:id?':lazy(()=>import('./pages/Customers.jsx')),'requests/:tab?':lazy(()=>import('./pages/Requests.jsx')),'masters/:section?':lazy(()=>import('./pages/Masters.jsx'))};
 
 function Pending(){
  const me=useMe();

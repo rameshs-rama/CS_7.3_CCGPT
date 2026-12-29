@@ -40,6 +40,16 @@ export function SearchBox({value,onChange,...rest}){
  return <input value={text} {...rest} onChange={e=>{const v=e.target.value;setText(v);clearTimeout(timer.current);timer.current=setTimeout(()=>commit(v),300);}} onBlur={()=>commit(text)} onKeyDown={e=>{if(e.key==='Enter')commit(text);}}/>;
 }
 
+// Choices a person made on a list (search, last section) return when they come back to it.
+const kept=new Map();
+export const forgetKept=()=>kept.clear();
+export function useKept(key,initial){
+ const [value,setValue]=useState(()=>kept.get(key)??initial);
+ return [value,v=>{kept.set(key,v);setValue(v);}];
+}
+export const lastSection=()=>kept.get('masters')||'categories';
+export const keepSection=slug=>{kept.set('masters',slug);};
+
 // Dialog and message area ----------------------------------------------------------------
 const Dialogs=createContext(null);
 export const useDialogs=()=>useContext(Dialogs);
@@ -56,15 +66,18 @@ export function DialogProvider({children}){
  useEffect(()=>{if(view&&!dialog.current.open)dialog.current.showModal();},[view]);
  useEffect(()=>{if(!message)return;const t=setTimeout(()=>setMessage(''),4500);return()=>clearTimeout(t);},[message]);
  const value=useMemo(()=>({modal,close,toast,isOpen}),[modal,close,toast,isOpen]);
+ // Inside an open dialog the message must be part of it, or it stays blurred and unread behind it.
+ const note=<div id="toast" role="status" aria-live="polite" className={message?'show':''}>{message?.text}</div>;
  return <Dialogs.Provider value={value}>{children}
   <dialog id="modal" ref={dialog} aria-labelledby="modal-title" onClose={()=>setView(null)}>
    {view&&<div key={view.id} style={{display:'contents'}}>
     <div className="modal-head"><h2 id="modal-title">{view.title}</h2><Btn label="✕" action="close" cls="quiet" aria-label="Close" onClick={close}/></div>
     <div className="modal-body">{view.body}</div>
     {view.footer&&<div className="modal-actions">{view.footer}</div>}
+    {note}
    </div>}
   </dialog>
-  <div id="toast" role="status" aria-live="polite" className={message?'show':''}>{message?.text}</div>
+  {!view&&note}
  </Dialogs.Provider>;
 }
 
