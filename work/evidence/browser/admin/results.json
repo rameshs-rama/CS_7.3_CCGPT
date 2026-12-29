@@ -1,0 +1,83 @@
+{
+ "suite": "admin",
+ "at": "2026-12-29T07:13:40.490Z",
+ "passed": 15,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "sign-in refuses a wrong password without naming the account",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "ownership line, artwork and navigation match the approved shell",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "A05 A06 staff search by role label and by email",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "A04 work without read is refused and entries stay, then saved with read",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "A10 permission swap appears in Admin activity with the difference",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "create an account with keyboard only, effective permissions update",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Head of CS scope locks to All markets",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "M24 profile shows identity and permissions; reset request is queued",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "M23 another reviewer records the reset; the decision is then read-only",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "self-review is refused on screen",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "sign-out returns to sign-in and back-navigation stays signed out",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "isolated demo selector switches identity and its navigation",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "narrow screen 320px: menu, labels and forms fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "narrow screen 390px: menu, labels and forms fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "real sign-in offers no role selector",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

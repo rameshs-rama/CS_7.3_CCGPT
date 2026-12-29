@@ -1,0 +1,15 @@
+/* Additions for real sign-in. The approved styles are loaded first and stay unchanged. */
+.account-summary{font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;max-width:290px}
+.sign-in{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg)}
+.sign-in>div{width:min(430px,100%)}
+.sign-in .brand{background:var(--navy);padding:22px 21px;border-radius:0}
+.sign-in form>*+*{margin-top:16px}
+.sign-in .desk-owner{color:#456074;max-width:none;text-align:center;margin-top:16px}
+.password-check{width:min(430px,calc(100% - 32px))}
+.password-check:not([open]){display:none}
+.form-error span:empty{display:none}
+.topbar [data-act=sign-out]{white-space:nowrap}
+@media(max-width:700px){.account-summary{grid-column:1/-1;grid-row:2;max-width:none;padding-right:105px}.topbar [data-act=sign-out]{justify-self:end;grid-column:1/-1;grid-row:2}.sidebar:not(.open){visibility:hidden}}
+.plain-fieldset{border:0;padding:0;margin:0;min-width:0}.plain-fieldset legend{font-size:.875rem;font-weight:600;margin-bottom:.45rem;padding:0}
+button[aria-disabled=true]{opacity:.5;cursor:progress}
+.signed-out{width:100vw;height:100vh;max-width:none;max-height:none;border-radius:0;background:var(--bg)}.signed-out::backdrop{background:var(--bg)}

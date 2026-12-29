@@ -1,0 +1,20 @@
+import {createRoot} from 'react-dom/client';
+import {BrowserRouter} from 'react-router-dom';
+import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource/dm-sans/700.css';
+import '@fontsource/manrope/700.css';
+import '@fontsource/manrope/800.css';
+import './styles/styles.css';
+import './styles/v7.css';
+import './styles/question-editor.css';
+import './styles/question-insights.css';
+import './styles/questions.css';
+import './styles/app.css';
+import App from './App.jsx';
+import {DialogProvider} from './ui.jsx';
+
+const client=new QueryClient({defaultOptions:{queries:{retry:(n,e)=>e.status===0&&n<2}}});
+createRoot(document.getElementById('app')).render(<QueryClientProvider client={client}><BrowserRouter><DialogProvider><App/></DialogProvider></BrowserRouter></QueryClientProvider>);

@@ -1,0 +1,113 @@
+"""Compares the Python port with the approved JavaScript modules on identical records."""
+import copy
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+from phoenix.domain.catalog import category_choices
+from phoenix.errors import Refused
+from phoenix.seed import reference
+from phoenix.workspace import SPECS, MemoryStore, Workspace
+
+TOOLS = Path(__file__).resolve().parents[2] / "tools"
+ANCHOR = "2026-12-29T09:00:00.000Z"
+
+
+class Reference:
+    def __init__(self):
+        self.process = subprocess.Popen(["node", str(TOOLS / "ref-runner.mjs")], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                        text=True, encoding="utf8", env={**os.environ, "TZ": "Asia/Kolkata"})
+
+    def ask(self, **step):
+        self.process.stdin.write(json.dumps(step) + "\n")
+        self.process.stdin.flush()
+        line = self.process.stdout.readline()
+        if not line:
+            raise RuntimeError("The reference runner stopped")
+        return json.loads(line)
+
+    def close(self):
+        self.process.stdin.close()
+        self.process.wait(10)
+
+
+def tidy(value):
+    """Child lists are always present in the port; whole floats and integers are the same JSON number."""
+    if isinstance(value, dict):
+        return {k: tidy(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [tidy(v) for v in value]
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
+def differences(expected, actual, path=""):
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        for key in sorted({*expected, *actual}):
+            left, right = expected.get(key, "<absent>"), actual.get(key, "<absent>")
+            if {json.dumps(left, default=str), json.dumps(right, default=str)} == {'"<absent>"', "[]"} and key in ("questions", "events", "waivers", "attempts"):
+                continue
+            yield from differences(left, right, f"{path}.{key}")
+    elif isinstance(expected, list) and isinstance(actual, list):
+        if len(expected) != len(actual):
+            yield f"{path}: {len(expected)} entries in reference, {len(actual)} in port"
+        for n, (left, right) in enumerate(zip(expected, actual)):
+            yield from differences(left, right, f"{path}[{n}]")
+    elif expected != actual:
+        yield f"{path}: reference {json.dumps(expected, ensure_ascii=False)[:300]} · port {json.dumps(actual, ensure_ascii=False)[:300]}"
+
+
+class Pair:
+    """One scenario executed on both sides, step by step."""
+
+    def __init__(self, ref):
+        self.ref = ref
+        ref.ask(reset=True)
+        self.state, _ = reference()
+        self.now, self.user_id = ANCHOR, "U2"
+
+    def at(self, value):
+        self.now = value
+        return self
+
+    def acting(self, user_id):
+        self.user_id = user_id
+        return self
+
+    def step(self, js, py, *, input=None, compare=True, state=True):
+        """js: expression or body. py: function(ws, user, input). Returns the shared result or error text."""
+        theirs = self.ref.ask(at=self.now, **{"as": self.user_id}, run=js, input=input)
+        ws = Workspace(MemoryStore(copy.deepcopy(self.state)), self.now)
+        user = {"id": "system", "name": "Workflow"} if self.user_id == "system" else ws.users.get(self.user_id)
+        ws.actor = user
+        try:
+            value = py(ws, user, copy.deepcopy(input))
+            ws.flush()
+            ours, self.state = {"value": value}, ws.store.state
+        except Refused as error:
+            ours = {"error": error.message}
+            if error.record:
+                fresh = Workspace(MemoryStore(copy.deepcopy(self.state)), self.now, user)
+                error.record(fresh)
+                fresh.flush()
+                self.state = fresh.store.state
+        assert ours.get("error") == theirs.get("error"), f"reference: {theirs} · port: {ours}"
+        if compare and "value" in theirs:
+            found = list(differences(tidy(theirs["value"]), tidy(json.loads(json.dumps(ours["value"])))))
+            assert not found, "Different result:\n" + "\n".join(found[:20])
+        if state:
+            self.same_state()
+        return ours.get("value", ours.get("error"))
+
+    def same_state(self, ignore=()):
+        theirs = self.ref.ask(state=True)["value"]
+        # The reference stores a copy of the category list; the port derives it from the tree.
+        self.state["masters"]["Categories"] = category_choices(Workspace(MemoryStore(copy.deepcopy(self.state)), self.now))
+        keep = lambda d: {k: v for k, v in d.items() if k not in ignore}
+        found = list(differences(tidy(keep(theirs)), tidy(keep(self.state))))
+        found = [f for f in found if not re.match(r"^\.(v7\.(ai|cloudtalk|knowledge|review|email)\w*(\.\w*Next)?|v7\.\w*Next)\b.*Next", f)]
+        assert not found, f"{len(found)} differences from the reference:\n" + "\n".join(found[:25])
+
+
+__all__ = ["ANCHOR", "Pair", "Reference", "SPECS"]

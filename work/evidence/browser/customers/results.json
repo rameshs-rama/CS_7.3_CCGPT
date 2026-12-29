@@ -1,0 +1,68 @@
+{
+ "suite": "customers",
+ "at": "2026-12-29T07:12:36.565Z",
+ "passed": 12,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "list, search by local phone and by ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "add a customer: missing contact refused with entries kept, then saved",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the same contact is not added twice without confirming a different person",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-12 agent proposes an email; the current one stays in effect",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-12 requester opening the review is told they cannot decide",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-12 a different reviewer approves; the old address is kept as history",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "household members stay separate; keeping them apart is recorded",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "D09 sample import twice gives one ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "global search by keyboard: open a customer, Escape clears",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "developer has no customer data; Finance sees no correction buttons",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "narrow 320px: list, history, queue and form fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "narrow 390px: list, history, queue and form fit",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

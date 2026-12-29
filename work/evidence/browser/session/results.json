@@ -1,0 +1,38 @@
+{
+ "suite": "session",
+ "at": "2026-12-29T07:13:35.444Z",
+ "passed": 6,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "narrow menu returns focus: Escape to the menu button, a choice to the page",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "focus stays on Save after a refusal and after cancelling the password check",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "session ends mid-form: a different person never sees the entries",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an invited account shows New invitation; changing it says the link was replaced",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "automatic refresh is marked as background work",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

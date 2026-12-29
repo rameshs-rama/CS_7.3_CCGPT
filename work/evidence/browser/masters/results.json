@@ -1,0 +1,63 @@
+{
+ "suite": "masters",
+ "at": "2026-12-29T07:13:06.875Z",
+ "passed": 11,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "M20 create a main category, then a child from its shortcut",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "M20 duplicate child is refused with entries kept; no parent is refused by the form",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "A11 archived parent disappears from both child entry points, then returns",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "QA20 delete an unused hierarchy; a used one offers Archive instead",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "QA21 product create, mixed-case duplicate, archive, restore, delete",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "M19 nine sections open; lifecycle states are read-only",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "M19 pause France with a lead and backup, change the route, restore",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "M19 a stale form is refused after somebody else saves",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an agent can look but not change",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "narrow 390px: sections, table and form fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "narrow 320px: sections, table and form fit",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

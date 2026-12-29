@@ -1,0 +1,39 @@
+/* Existing Support Desk palette, tabs, KPI cards and tables. */
+.voc-report{overflow-wrap:anywhere}
+.voc-controls,.voc-outcomes{margin-bottom:20px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:9px}
+.voc-controls summary{cursor:pointer;font-size:.875rem}
+.voc-controls details{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.voc-fields{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.voc-fields>div{flex:1;min-width:160px}
+.voc-fields .voc-search{flex:2;min-width:220px}
+.voc-fields button{min-height:43px}
+.voc-attributes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.voc-report .card-head{flex-wrap:wrap}
+.voc-report .card-head h2{font-size:1.06rem}
+.voc-report .rank{grid-template-columns:20px minmax(0,1fr) auto}
+.voc-report .rank .meta{display:block;margin-top:5px}
+.voc-report .rank .link-button{font-weight:600;color:var(--teal-dark)}
+.voc-report .rank .link-button:hover{text-decoration:underline}
+.voc-report .rank+.rank{border-top:1px solid #edf1f4}
+.voc-report .rank-num{padding-top:2px}
+.voc-report .voc-text{margin-top:6px;white-space:pre-wrap;max-width:46ch}
+.voc-report #voc-matches{scroll-margin-top:120px}
+.voc-report #voc-matches:focus{outline:2px solid var(--teal);outline-offset:3px;border-radius:9px}
+.voc-report .stat .meta{line-height:1.5}
+.voc-report .voc-outcomes{margin-top:-8px}
+.voc-bars,.voc-legend{display:flex;align-items:center}
+.voc-bars{height:9px;overflow:hidden;border-radius:6px;background:#edf1f4}
+.voc-bars div{height:100%}
+.voc-legend{justify-content:space-between;gap:8px 14px;margin-top:12px;flex-wrap:wrap;font-size:.84rem}
+.voc-legend i{display:inline-block;height:9px;width:9px;border-radius:50%;margin-right:6px}
+.voc-immediate{background:var(--teal)}
+.voc-later{background:#617fbb}
+.voc-pending{background:#d89739}
+.voc-report .meta{color:#526a7d}
+@media(max-width:700px){
+ .voc-controls,.voc-outcomes{padding:14px}
+ .voc-fields>div,.voc-fields .voc-search{min-width:100%}
+ .voc-fields button{flex:1}
+ .voc-legend{display:grid;gap:9px}
+ .voc-report .card-head .actions{width:100%;flex-wrap:wrap}
+}

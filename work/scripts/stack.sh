@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Local Phoenix stack on loopback only: PostgreSQL 16, Redis, two API processes, worker, Nginx.
+#   stack.sh start [desk|demo|test]   stop | status | restart [mode] | reset [mode] | migrate [mode]
+# desk = real sign-in (http://127.0.0.1:8480)   demo = approved role selector (:8481)   test = clock control (:8482)
+# Each mode has its own database, Redis database, API ports and Nginx port.
+set -euo pipefail
+WORK="$(cd "$(dirname "$0")/.." && pwd)"; VAR="${PHOENIX_VAR_DIR:-$WORK/var}"; PY="$WORK/backend/.venv/bin/python"
+PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/16/bin 2>/dev/null || dirname "$(command -v postgres)")}"
+PGPORT_LOCAL=55432; REDIS_PORT=56379
+mkdir -p "$VAR"/{log,run,backup,nginx}
+mode_env(){ MODE="${1:-desk}"; case "$MODE" in
+  desk) DB=phoenix; RDB=0; A=8101; B=8102; WEB=8480;; demo) DB=phoenix_demo; RDB=1; A=8111; B=8112; WEB=8481;;
+  test) DB=phoenix_test; RDB=2; A=8121; B=8122; WEB=8482;; *) echo "Unknown mode $MODE" >&2; exit 2;; esac
+  export PHOENIX_MODE=$MODE PHOENIX_DATABASE_URL="postgresql+psycopg://phoenix_app:phoenix_app_local@127.0.0.1:$PGPORT_LOCAL/$DB" \
+   PHOENIX_OWNER_URL="postgresql+psycopg://phoenix_owner:phoenix_owner_local@127.0.0.1:$PGPORT_LOCAL/$DB" PHOENIX_REDIS_URL="redis://127.0.0.1:$REDIS_PORT/$RDB" PHOENIX_VAR_DIR="$VAR"; }
+pg(){ if [ "$(id -u)" = 0 ]; then (cd /; runuser -u postgres -- "$@"); else "$@"; fi; }
+psql_admin(){ pg "$PGBIN/psql" -h "$VAR/run" -p $PGPORT_LOCAL -U postgres -v ON_ERROR_STOP=1 -qAt "$@"; }
+alive(){ [ -f "$VAR/run/$1.pid" ] && kill -0 "$(cat "$VAR/run/$1.pid")" 2>/dev/null; }
+wait_for(){ for _ in $(seq 100); do "$@" >/dev/null 2>&1 && return 0; sleep .1; done; echo "Timed out: $*" >&2; return 1; }
+data_up(){
+  if [ ! -s "$VAR/pg/PG_VERSION" ]; then
+    mkdir -p "$VAR/pg"; [ "$(id -u)" = 0 ] && chown postgres "$VAR/pg" "$VAR/run" "$VAR/backup"
+    pg "$PGBIN/initdb" -D "$VAR/pg" -U postgres --auth-local=trust --auth-host=scram-sha-256 -E UTF8 --locale=C.UTF-8 >"$VAR/log/initdb.log"
+    pg tee -a "$VAR/pg/postgresql.conf" >/dev/null <<C
+listen_addresses='127.0.0.1'
+port=$PGPORT_LOCAL
+unix_socket_directories='$VAR/run'
+max_connections=120
+C
+  fi
+  pg "$PGBIN/pg_ctl" -D "$VAR/pg" status >/dev/null 2>&1 || pg "$PGBIN/pg_ctl" -D "$VAR/pg" -w -l "$VAR/pg/server.log" start >/dev/null
+  psql_admin -d postgres -c "DO \$\$ BEGIN
+    IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='phoenix_owner') THEN CREATE ROLE phoenix_owner LOGIN CREATEDB PASSWORD 'phoenix_owner_local'; END IF;
+    IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='phoenix_app') THEN CREATE ROLE phoenix_app LOGIN PASSWORD 'phoenix_app_local'; END IF; END \$\$"
+  redis-cli -p $REDIS_PORT ping >/dev/null 2>&1 || redis-server --port $REDIS_PORT --bind 127.0.0.1 --save '' --appendonly no --maxmemory 128mb --maxmemory-policy allkeys-lru --daemonize yes --pidfile "$VAR/run/redis.pid" --logfile "$VAR/log/redis.log" >/dev/null
+}
+database_up(){ psql_admin -d postgres -c "SELECT 1 FROM pg_database WHERE datname='$DB'" | grep -q 1 || psql_admin -d postgres -c "CREATE DATABASE $DB OWNER phoenix_owner"
+  psql_admin -d "$DB" -c "REVOKE CREATE ON SCHEMA public FROM PUBLIC; GRANT ALL ON SCHEMA public TO phoenix_owner"
+  (cd "$WORK/backend" && "$PY" -m alembic upgrade head 2>>"$VAR/log/migrate.log")
+  [ "$(psql_admin -d "$DB" -c 'SELECT count(*) FROM users')" != 0 ] || (cd "$WORK/backend" && "$PY" -m phoenix.seed); }
+service(){ local name="$1-$MODE"; shift; alive "$name" && return 0
+  (cd "$WORK/backend" && exec setsid nohup "$@" >>"$VAR/log/$name.log" 2>&1 </dev/null & echo $! >"$VAR/run/$name.pid"); }
+stop_service(){ if alive "$1"; then kill "$(cat "$VAR/run/$1.pid")"; for _ in $(seq 100); do alive "$1" || break; sleep .1; done; fi; rm -f "$VAR/run/$1.pid"; }
+web_up(){ local conf="$VAR/nginx/$MODE.conf"
+  sed -e "s#@VAR@#$VAR#g;s#@MODE@#$MODE#g;s#@WEB@#$WEB#g;s#@A@#$A#g;s#@B@#$B#g;s#@ROOT@#$WORK/frontend/dist#g" "$WORK/infra/nginx.conf.template" >"$conf"
+  if alive "nginx-$MODE"; then nginx -c "$conf" -p "$VAR/nginx" -s reload; else nginx -c "$conf" -p "$VAR/nginx"; fi; }
+apps_up(){ for port in $A $B; do service "api$port" "$PY" -m uvicorn phoenix.main:app --host 127.0.0.1 --port "$port" --no-server-header --no-access-log --proxy-headers --forwarded-allow-ips 127.0.0.1; done
+  service worker "$PY" -m phoenix.worker
+  for port in $A $B; do wait_for curl -fsS "http://127.0.0.1:$port/v1/health"; done; web_up; wait_for curl -fsS "http://127.0.0.1:$WEB/v1/health"; }
+apps_down(){ stop_service "nginx-$MODE"; stop_service "worker-$MODE"; stop_service "api$A-$MODE"; stop_service "api$B-$MODE"; }
+case "${1:-status}" in
+ data) data_up;;
+ start) mode_env "${2:-desk}"; data_up; database_up; apps_up; echo "Phoenix $MODE is ready at http://127.0.0.1:$WEB/";;
+ stop) for m in desk demo test; do mode_env $m; apps_down; done; redis-cli -p $REDIS_PORT shutdown nosave >/dev/null 2>&1 || true; pg "$PGBIN/pg_ctl" -D "$VAR/pg" -m fast stop >/dev/null 2>&1 || true; echo Stopped;;
+ restart) mode_env "${2:-desk}"; apps_down; data_up; database_up; apps_up; echo "Phoenix $MODE restarted at http://127.0.0.1:$WEB/";;
+ reset) mode_env "${2:-desk}"; apps_down; data_up; psql_admin -d postgres -c "DROP DATABASE IF EXISTS $DB WITH (FORCE)"; redis-cli -p $REDIS_PORT -n $RDB flushdb >/dev/null; database_up; apps_up; echo "Phoenix $MODE reset to synthetic records at http://127.0.0.1:$WEB/";;
+ migrate) mode_env "${2:-desk}"; data_up; database_up;;
+ status) pg "$PGBIN/pg_ctl" -D "$VAR/pg" status 2>/dev/null | head -1 || echo "PostgreSQL stopped"; for f in "$VAR"/run/*.pid; do [ -e "$f" ] || continue; n=$(basename "$f" .pid); alive "$n" && echo "$n running" || echo "$n stopped"; done;;
+ *) sed -n 2,6p "$0";;
+esac
