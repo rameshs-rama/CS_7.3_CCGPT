@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Every browser check against freshly reset test and demo records. The checks share those records, so the order matters.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+export PHOENIX_DESK=http://127.0.0.1:8482 PHOENIX_DEMO=http://127.0.0.1:8481
+fresh(){ ./scripts/stack.sh reset test >/dev/null & ./scripts/stack.sh reset demo >/dev/null & wait; }
+bad=0
+together(){ local pids=(); for s in "$@"; do { timeout 260 node "browser/$s.cjs" | grep -A6 'FAIL\|passed,'; exit "${PIPESTATUS[0]}"; } & pids+=($!); done; for p in "${pids[@]}"; do wait "$p" || bad=1; done; }
+fresh; together followups; together slow
+together new-query session tickets
+together admin masters customers
+fresh; together my-work
+fresh; exit $bad

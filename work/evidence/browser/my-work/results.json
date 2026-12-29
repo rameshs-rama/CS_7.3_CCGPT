@@ -1,0 +1,43 @@
+{
+ "suite": "my-work",
+ "at": "2026-12-29T17:39:00.528Z",
+ "passed": 7,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "D13 every card opens the full list it counted",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the preview shows up to six, and the full list keeps the chosen tab",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "H01 and H02 a request, a refusal and a withdrawal each tell the right person",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "upcoming actions: up to four, opened here, and the counts follow a change",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a failed refresh or first load leaves a usable page, and the tab needs no request",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "without read access there is no shared page; without work access no New query button",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "390 and 320 px, and keyboard alone",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

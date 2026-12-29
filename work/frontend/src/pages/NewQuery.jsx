@@ -77,7 +77,7 @@ function Desk(){
   if(!mine||more)return;
   if(d.step!==2)show(start({lookup:d.lookup,phoneCode:d.phoneCode}));
   else if(another||!here())show(start());
-  else{latest.current=null;close();navigate('/tickets/'+reply.id);}
+  else{show(null);close();navigate('/tickets/'+reply.id);}
  };
  const back=async()=>{if(draft.relatedId){const id=draft.relatedId;await clear();if(live.current)navigate('/tickets/'+id);}else edit({step:1});};
  const openSaved=async id=>{await clear();if(live.current)navigate('/tickets/'+id);};

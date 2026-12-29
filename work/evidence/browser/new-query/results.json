@@ -1,6 +1,6 @@
 {
  "suite": "new-query",
- "at": "2026-12-29T16:45:01.870Z",
+ "at": "2026-12-29T17:37:18.888Z",
  "passed": 20,
  "failed": 0,
  "rows": [
@@ -10,12 +10,12 @@
    "seen": ""
   },
   {
-   "label": "unsure of the topic, overdue contact and owner choice",
+   "label": "lookup: a pasted email shows the history before anything is created",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "lookup: a pasted email shows the history before anything is created",
+   "label": "unsure of the topic, overdue contact and owner choice",
    "result": "pass",
    "seen": ""
   },
@@ -45,12 +45,12 @@
    "seen": ""
   },
   {
-   "label": "a new contact: add the customer once and continue; a double click saves one ticket",
+   "label": "unsaved work waits for its owner after leaving, reloading and signing in elsewhere; a colleague never sees it",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "unsaved work waits for its owner after leaving, reloading and signing in elsewhere; a colleague never sees it",
+   "label": "a new contact: add the customer once and continue; a double click saves one ticket",
    "result": "pass",
    "seen": ""
   },

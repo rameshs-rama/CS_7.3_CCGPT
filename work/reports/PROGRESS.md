@@ -19,8 +19,8 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 7 | M04 Customers | Built; **passed** its independent check | Protected corrections need independent review at commit (MD-12) | MD-02, MD-04, MD-10, MD-11, MD-12 | read, work, correction, importPreview, importPublish, merge | `catalog.js`, `cs-records.js`, `shopify-v7.js`, `portal.js` |
 | 8 | M05 New Query | Built; **passed** its independent check | No durable drafts; duplicate submissions possible | MD-02, MD-03, MD-04, MD-06 | read, work | `portal.js`, `manual-intake.js`, `question-editor.js`, `questions.js`, `question-suggestions.js` |
 | 9 | M06 All Tickets | Built; checked independently three times. The last five minor fixes are tested, not independently rechecked | Claims and hand-overs are not safe between people | MD-02, MD-03, MD-04, MD-05, MD-06, MD-07, MD-10, MD-11, MD-12 | read, work, assign | `portal.js`, `workflow-access.js`, `work-handover.js`, `question-workspace.js`, `replacements.js` |
-| 10 | M08 Follow-ups | Built and independently checked | Deadlines are checked only while a tab is open | MD-03, MD-04, MD-05, MD-06, MD-07 | read plus the task-specific grant | `operations.js`, `workflow-access.js`, `portal.js` |
-| 11 | M01 My work | Not started | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
+| 10 | M08 Follow-ups | Built; **passed** its independent check | Deadlines are checked only while a tab is open | MD-03, MD-04, MD-05, MD-06, MD-07 | read plus the task-specific grant | `operations.js`, `workflow-access.js`, `portal.js` |
+| 11 | M01 My work | Built; checked independently, one defect fixed and tested | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
 | 12 | M02 Email inbox | Not started | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
 | 13 | M03 Calls | Not started | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
 | 14 | M07 Ticket Requests | Only the Protected corrections tab (with M04) | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
@@ -40,7 +40,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 437 passed, 0 failed |
+| Backend suite, all modules built so far | 461 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
 | Browser: session, focus, second tab, late replies, quick demo switching | 18 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
@@ -49,8 +49,9 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Browser: All Tickets | 27 passed, 0 failed |
 | Browser: Follow-ups | 20 passed, 0 failed |
 | Browser: slow or failing line, all screens | 11 passed, 0 failed |
+| Browser: My work | 7 passed, 0 failed |
 
-Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
+`work/scripts/browser.sh` runs every browser check in order on freshly reset records. Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
 ## Independent check of the foundation, M22, M23 and M24
 
@@ -231,11 +232,28 @@ Found while fixing: a dialog opened straight after closing another could appear 
 | Words added after returning to the page were removed when the first save succeeded | Medium | Fixed: each entry carries a version, and a save removes only the version it saved |
 | An alert already read could show again after the tab was hidden | Low | Fixed |
 
-These last five fixes were tested by the builder only. The independent check of the next module covers them as well.
+The independent check of My work covered these five as well, and all of them held.
 
 **For the owner to decide:** during a pending takeover the current worker can still add a new customer question with its follow-up, as in the approved app. M08.03 says a takeover "cannot be bypassed with an extra commitment". The approved behaviour is kept until decided.
 
+## Independent check of M01 My work
+
+98 counts, 70 card and tab checks and 35 hand-over checks agreed with the full lists, the database and the approved page. Every race for the same work had one winner, and looking at a ticket changed nothing. One defect was confirmed:
+
+| Defect | Level | State |
+|---|---|---|
+| One failed answer after changing tab emptied the page for up to 30 seconds | Medium | Fixed: both tabs arrive together, a failed refresh leaves the page as it was, and a failed first load offers Try again |
+
+It also suspected that words typed in New Query while the new ticket's page was still loading would be left behind without a message. The entry form now closes first. The fixes to this defect and suspicion were tested by the builder only.
+
+**Not checked yet:** the "Rejected — action needed" card with a real rejected request, because request decisions arrive with M07. The comparison with the approved code covers it with prepared records.
+
+**Difference from the approved page:** "+ New query" appears only for people who may record contacts.
+
 ## Known limits
+
+- When access is removed while a page is open, the server refuses everything at once, but records already on screen can stay visible for up to a minute, until the next refresh.
+- Leaving New Query during a slow save and coming back before it finishes shows the saved entry until the page is left again. Saving it again opens the same ticket; it never makes a second one.
 
 - The server accepts any real date from year 1000 to 9000. New Query itself starts at year 2000; the ticket update form has no such limit, but asks for a reason when a contact predates the ticket.
 - If your own ticket update is still saving when you open Change status, the status form asks you to reopen it, because the ticket has changed since.

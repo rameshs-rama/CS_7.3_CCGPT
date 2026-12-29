@@ -1,6 +1,6 @@
 {
  "suite": "session",
- "at": "2026-12-29T16:44:32.818Z",
+ "at": "2026-12-29T17:36:56.448Z",
  "passed": 18,
  "failed": 0,
  "rows": [
@@ -20,22 +20,12 @@
    "seen": ""
   },
   {
-   "label": "a dropped connection while the person changes does not leave the tab stuck",
-   "result": "pass",
-   "seen": ""
-  },
-  {
    "label": "after a reload too, the next person does not open the last person’s page",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "the password prompt survives the same person signing in again elsewhere; one save",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "an invited account shows New invitation; changing it says the link was replaced",
+   "label": "a dropped connection while the person changes does not leave the tab stuck",
    "result": "pass",
    "seen": ""
   },
@@ -45,12 +35,27 @@
    "seen": ""
   },
   {
+   "label": "an invited account shows New invitation; changing it says the link was replaced",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
    "result": "pass",
    "seen": ""
   },
   {
+   "label": "the password prompt survives the same person signing in again elsewhere; one save",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "a reply from an earlier sign-in of the same person is dropped too",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "demo: two tabs choosing a role at the same instant both keep working",
    "result": "pass",
    "seen": ""
   },
@@ -61,11 +66,6 @@
   },
   {
    "label": "the next person starts on their own first page, and text typed just before signing out is kept for its writer",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "demo: two tabs choosing a role at the same instant both keep working",
    "result": "pass",
    "seen": ""
   },

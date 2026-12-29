@@ -12,7 +12,7 @@ suite('followups',async({signIn,check,shot,browser})=>{
   const two=await lead.context().newPage();await two.goto(DESK);await two.waitForSelector('.reminder-button');await two.waitForTimeout(1500);assert.doesNotMatch(await two.locator('#toast').innerText(),/alert/);await two.close();return said;
  });
  await check('the menu opens the list; tabs, owner and type filter it',async()=>{
-  await cs.click('[data-nav=tasks]');await cs.waitForSelector('.table-footer');assert.equal(await cs.locator('h1').innerText(),'Follow-ups');await shot(cs,'list');const all=await total(cs);
+  await cs.click('[data-nav=tasks]');await cs.waitForSelector('#task-search');await cs.waitForSelector('.table-footer');assert.equal(await cs.locator('h1').innerText(),'Follow-ups');await shot(cs,'list');const all=await total(cs);
   for(const view of ['Mine','Overdue','Decisions','Rejected','History']){await settled(cs,()=>cs.click(`[data-act=task-view][data-arg="${view}"]`));assert.equal(await cs.getAttribute(`[data-act=task-view][data-arg="${view}"]`,'aria-pressed'),'true');}
   assert.match(await text(cs),/Completed/);await settled(cs,()=>cs.click('[data-act=task-view][data-arg=Open]'));assert.equal(await total(cs),all);
   await settled(cs,()=>cs.selectOption('#task-owner','U7'));const finance=await total(cs);assert(finance>0&&finance<all);assert.match(await text(cs),/Vijaykumar/);

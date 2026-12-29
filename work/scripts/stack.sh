@@ -15,7 +15,7 @@ mode_env(){ MODE="${1:-desk}"; case "$MODE" in
    PHOENIX_OWNER_URL="postgresql+psycopg://phoenix_owner:phoenix_owner_local@127.0.0.1:$PGPORT_LOCAL/$DB" PHOENIX_REDIS_URL="redis://127.0.0.1:$REDIS_PORT/$RDB" PHOENIX_VAR_DIR="$VAR"; }
 pg(){ if [ "$(id -u)" = 0 ]; then (cd /; runuser -u postgres -- "$@"); else "$@"; fi; }
 psql_admin(){ pg "$PGBIN/psql" -h "$VAR/run" -p $PGPORT_LOCAL -U postgres -v ON_ERROR_STOP=1 -qAt "$@"; }
-alive(){ [ -f "$VAR/run/$1.pid" ] && kill -0 "$(cat "$VAR/run/$1.pid")" 2>/dev/null; }
+alive(){ [ -f "$VAR/run/$1.pid" ] && kill -0 "$(cat "$VAR/run/$1.pid" 2>/dev/null)" 2>/dev/null; }
 wait_for(){ for _ in $(seq 100); do "$@" >/dev/null 2>&1 && return 0; sleep .1; done; echo "Timed out: $*" >&2; return 1; }
 data_up(){
   if [ ! -s "$VAR/pg/PG_VERSION" ]; then
@@ -43,7 +43,11 @@ service(){ local name="$1-$MODE"; shift; alive "$name" && return 0
 stop_service(){ if alive "$1"; then kill "$(cat "$VAR/run/$1.pid")"; for _ in $(seq 100); do alive "$1" || break; sleep .1; done; fi; rm -f "$VAR/run/$1.pid"; }
 # The interface served is always built from the current source.
 built(){ local web="$WORK/frontend"
-  if [ ! -f "$web/dist/index.html" ] || [ -n "$(find "$web/src" "$web/public" "$web/index.html" "$web/package.json" -newer "$web/dist/index.html" -print -quit 2>/dev/null)" ]; then echo "Building the interface"; (cd "$web" && { [ -d node_modules ] || npm ci --no-audit --no-fund; } && npx vite build >"$VAR/log/build.log" 2>&1) || { cat "$VAR/log/build.log" >&2; exit 1; }; fi; }
+  # One build at a time, whichever stacks start together. File contents decide, not dates: copied files keep old dates.
+  exec 8>"$VAR/build.lock"; flock 8
+  local stamp; stamp="$(cd "$web" && find src public index.html package.json package-lock.json vite.config.* -type f 2>/dev/null | LC_ALL=C sort | xargs -d '\n' sha256sum | sha256sum)"
+  if [ ! -f "$web/dist/index.html" ] || [ "$(cat "$VAR/build.stamp" 2>/dev/null)" != "$stamp" ]; then echo "Building the interface"; (cd "$web" && { [ -d node_modules ] || npm ci --no-audit --no-fund; } && npx vite build >"$VAR/log/build.log" 2>&1 8>&-) || { cat "$VAR/log/build.log" >&2; exit 1; }; echo "$stamp" >"$VAR/build.stamp"; fi
+  exec 8>&-; }
 web_up(){ built; local conf="$VAR/nginx/$MODE.conf"
   sed -e "s#@VAR@#$VAR#g;s#@MODE@#$MODE#g;s#@WEB@#$WEB#g;s#@A@#$A#g;s#@B@#$B#g;s#@ROOT@#$WORK/frontend/dist#g" "$WORK/infra/nginx.conf.template" >"$conf"
   if alive "nginx-$MODE"; then nginx -c "$conf" -p "$VAR/nginx" -s reload; else nginx -c "$conf" -p "$VAR/nginx"; fi; }

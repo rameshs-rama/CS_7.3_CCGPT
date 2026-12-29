@@ -99,3 +99,8 @@ TASK_LIST = handler("const can=g=>user().status==='Active'&&userHas(user(),g),ti
                     "let {view:taskView,q:taskSearch,owner:taskOwnerFilter,source:taskSourceFilter,by:reportOwner,kind:reportSource,from,to}=input;const insights={from,to};" + _LISTS, "return matchingTasks().map(t=>t.id);")
 REMINDERS = handler("const can=g=>user().status==='Active'&&userHas(user(),g),ticket=id=>db.tickets.find(t=>t.id===id),inScope=t=>userInScope(user(),t);let insights={},reportOwner='All',reportSource='All',taskView='Open',taskSearch='',taskOwnerFilter='All',taskSourceFilter='All';" + _LISTS,
                     cut("const tasks=flow.reminders(actor);\n for", "\n modal('My reminders") + ";return {rows:tasks.map(t=>t.id),team:managerEscalations().map(t=>t.id)};")
+
+# ---- my work (M01)
+MY_WORK = handler("const active=t=>!['Resolved','Closed'].includes(t.status),tab='Tickets assigned to me';" + cut("const isOverdue=", "\n") + "\n" + cut("const open=db.tickets.filter(t=>!t.test&&active(t))", "\n const tile=")
+                  + "\n" + cut("const rows=db.tickets.filter(t=>t.workNotice", "\n").replace("const rows", "const noticed"),
+                  "const ids=x=>x.map(t=>t.id);return {open:ids(open),own:ids(rows),notices:ids(noticed),tasks:{Mine:ids(mine),Overdue:ids(overdue),Decisions:ids(decisions),Rejected:ids(rejected)}};")
