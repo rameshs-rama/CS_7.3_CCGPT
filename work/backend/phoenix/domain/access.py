@@ -7,6 +7,7 @@ from ..errors import Denied, Refused
 
 GLOBAL_SCOPES = ("All markets", "All warehouses")
 GLOBAL_ROLES = ("super", "head")
+NO_RETURN = "Replace without a return"
 NO_PERMISSION = "Your current role and country scope do not permit this action. Ask an eligible team member to continue."
 
 
@@ -41,6 +42,25 @@ def manager_may_decide(user, record):
     return (bool(user) and user.get("status") == "Active"
             and (any(r in GLOBAL_ROLES for r in user["roles"])
                  or "cm" in user["roles"] and user["scope"] in ("All markets", record["country"])))
+
+
+def approvers(ws, ticket):
+    """Everyone who may decide a service request for this market."""
+    return [u for u in ws.users if u["status"] == "Active" and has_grant(ws, u, "read") and manager_may_decide(u, ticket)]
+
+
+def eligible_users(ws, grant, ticket):
+    return [u for u in ws.users if eligible_user(ws, u, grant, ticket)]
+
+
+def preferred_owner(ws, grant, ticket):
+    """The person whose role is this work, else the first who may do it."""
+    pool = eligible_users(ws, grant, ticket)
+    return next((u["id"] for u in pool if grant in u["roles"]), pool[0]["id"] if pool else "")
+
+
+def role_names(ws, user):
+    return " + ".join(r["name"] for r in (ws.roles.get(i) for i in user["roles"]) if r)
 
 
 def current_user(ws, supplied):
@@ -81,6 +101,17 @@ def assert_commitment_editor(ticket, user):
 def person_id(user):
     """The human behind an account. Two accounts of one person never count as independent."""
     return user.get("personId") or user["id"]
+
+
+def exception_askers(ws, request):
+    """Everyone who asked for this no-return exception, in this revision or an earlier one. None of them may decide it."""
+    found, seen = [], set()
+    while request and request.get("id") not in seen:
+        seen.add(request.get("id"))
+        if request.get("kind") == "Replacement" and request.get("condition") == NO_RETURN:
+            found.append(request.get("requesterId"))
+        request = ws.requests.get(request.get("previousId"))
+    return found
 
 
 def same_person(ws, left_id, right_id):
@@ -155,9 +186,8 @@ def task_owner_eligible(ws, user, task, roles=None):
         return bool(call) and ws.setting("calls").get("agentUserId") == user["id"] and holds("work") and user_in_scope(user, {"country": country})
     if kind == "request" and step == "decision":
         request = ws.requests.get(task["sourceId"])
-        if request and request.get("kind") == "Replacement" and request.get("condition") == "Replace without a return":
-            submitted = ws.users.get(request.get("requesterId"))
-            if not submitted or submitted["id"] == user["id"] or person_id(submitted) == person_id(user):
+        if request and request.get("kind") == "Replacement" and request.get("condition") == NO_RETURN:
+            if not ws.users.get(request.get("requesterId")) or any(same_person(ws, asker, user["id"]) for asker in exception_askers(ws, request)):
                 return False
     if kind in ("request", "waiver", "refund") and step == "decision":
         return bool(record) and manager_may_decide(user, record)

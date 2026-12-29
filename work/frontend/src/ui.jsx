@@ -15,6 +15,7 @@ export const Field=({label,name,value='',type='text',hint,...rest})=>
  <div><label htmlFor={name}>{label}</label><input id={name} name={name} type={type} defaultValue={value} {...rest}/>{hint&&<div className="field-hint">{hint}</div>}</div>;
 export const Select=({label,name,id=name,options,value,...rest})=>
  <div><label htmlFor={id}>{label}</label><select id={id} name={name} defaultValue={value} {...rest}>{options.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return <option key={v} value={v}>{l}</option>;})}</select></div>;
+export const people=rows=>rows.map(u=>[u.id,u.label]);
 export const Area=({label,name,value='',...rest})=>
  <div className="wide"><label htmlFor={name}>{label}</label><textarea id={name} name={name} defaultValue={value} {...rest}/></div>;
 export const Head=({title,sub,children})=>
@@ -99,7 +100,7 @@ export function DialogProvider({children}){
   if(!view)return;
   shown.current=view.id;
   if(!dialog.current.open)dialog.current.showModal();
-  else if(!dialog.current.contains(document.activeElement))dialog.current.querySelector('[data-act=close]').focus(); // one dialog replaced another
+  else if(!dialog.current.contains(document.activeElement)){const title=dialog.current.querySelector('#modal-title');title.tabIndex=-1;title.focus();} // one dialog replaced another: not on Close, where a second Enter would lose the work
  },[view]);
  useEffect(()=>{if(!notice||message||!visible)return;let read=false;const seen=setTimeout(()=>{read=true;notice.seen();},2000),t=setTimeout(()=>setNotice(null),4500);return()=>{clearTimeout(seen);clearTimeout(t);if(read)setNotice(null);};},[notice,message,visible]);
  useEffect(()=>{if(!message)return;const t=setTimeout(()=>setMessage(''),4500);return()=>clearTimeout(t);},[message]);

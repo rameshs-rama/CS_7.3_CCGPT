@@ -56,6 +56,18 @@ class TaskBook:
         self.sync(ticket_id)
         return task
 
+    def transition(self, source_type, source_id, ticket_id, step, title, owner_id, due_at, reason):
+        """The next step of a request, waiver or return. Its other open steps end with this one."""
+        current = next((t for t in self.ws.tasks.where(sourceType=source_type, sourceId=source_id, step=step, status="open")), None)
+        if not current:
+            self.finish_source(source_type, source_id, reason)
+            return self.create(ticket_id=ticket_id, source_type=source_type, source_id=source_id, step=step, title=title, owner_id=owner_id, due_at=due_at)
+        if current["ownerId"] != owner_id or ms(current["dueAt"]) != ms(stamp(due_at)):
+            self.revise(current, owner_id=owner_id, due_at=due_at, reason=reason)
+        current["title"] = title
+        self.sync(ticket_id)
+        return current
+
     def _review_for(self, task):
         ticket = self.ws.tickets.get(task["ticketId"])
         notes = [*self.ws.messages.where(ticketId=task["ticketId"]), *((ticket or {}).get("pendingContacts") or [])]

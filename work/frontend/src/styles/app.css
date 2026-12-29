@@ -11,8 +11,10 @@
 .topbar [data-act=sign-out]{white-space:nowrap}
 @media(max-width:700px){.account-summary{grid-column:1/-1;grid-row:2;max-width:none;padding-right:105px}.topbar [data-act=sign-out]{justify-self:end;grid-column:1/-1;grid-row:2}.sidebar:not(.open){visibility:hidden}}
 .plain-fieldset{border:0;padding:0;margin:0;min-width:0}.plain-fieldset legend{font-size:.875rem;font-weight:600;margin-bottom:.45rem;padding:0}
+#modal-title:focus{outline:none}
 button[aria-disabled=true]{opacity:.5;cursor:progress}
 .signed-out{width:100vw;height:100vh;max-width:none;max-height:none;border-radius:0;background:var(--bg)}.signed-out::backdrop{background:var(--bg)}
 .page-head h1,.modal-body,.search-results,.fact-list dd{overflow-wrap:anywhere}
 .modal-body th,.modal-body td{overflow-wrap:break-word}
 .modal-body form,.modal-body details,.search-results>*{min-width:0;max-width:100%}
+@media(max-width:700px){.modal-body .form-grid{grid-template-columns:minmax(0,1fr)}}

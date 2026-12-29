@@ -49,8 +49,8 @@ suite('followups',async({signIn,check,shot,browser})=>{
   await lead.locator('#modal [data-act=task-open]').first().click();await lead.waitForFunction(()=>/Follow-up · TASK/.test(document.querySelector('#modal').innerText));await lead.keyboard.press('Escape');
  });
  await check('one dialog replacing another keeps the keyboard in it; Escape returns to the button',async()=>{
-  const at=()=>lead.evaluate(()=>document.activeElement.dataset.act+'|'+!!document.activeElement.closest('#modal'));await lead.focus('.reminder-button');await lead.keyboard.press('Enter');await lead.waitForSelector('#modal [data-act=task-open]');await lead.focus('#modal [data-act=task-open]');await lead.keyboard.press('Enter');
-  await lead.waitForFunction(()=>/Follow-up · TASK/.test(document.querySelector('#modal').innerText));assert.equal(await at(),'close|true');await lead.focus('#modal [data-act=task-edit]');await lead.keyboard.press('Enter');await lead.waitForSelector('#task-new-owner');assert.equal(await at(),'close|true');
+  const at=()=>lead.evaluate(()=>(document.activeElement.dataset.act||document.activeElement.id)+'|'+!!document.activeElement.closest('#modal'));await lead.focus('.reminder-button');await lead.keyboard.press('Enter');await lead.waitForSelector('#modal [data-act=task-open]');await lead.focus('#modal [data-act=task-open]');await lead.keyboard.press('Enter');
+  await lead.waitForFunction(()=>/Follow-up · TASK/.test(document.querySelector('#modal').innerText));assert.equal(await at(),'modal-title|true');await lead.focus('#modal [data-act=task-edit]');await lead.keyboard.press('Enter');await lead.waitForSelector('#task-new-owner');assert.equal(await at(),'modal-title|true');
   await lead.keyboard.press('Escape');assert.match(await lead.evaluate(()=>document.activeElement.className),/reminder-button/);
  });
  await check('Escape in the same moment a dialog changes closes it for good',async()=>{

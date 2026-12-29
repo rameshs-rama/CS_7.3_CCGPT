@@ -1,7 +1,7 @@
 """M24 Profile & Security: who is operating the desk and what they may do."""
 from fastapi import APIRouter
 
-from ..domain.access import can, grants_of, manager_may_decide, navigation
+from ..domain.access import can, grants_of, manager_may_decide, navigation, role_names
 from ..domain.config import COUNTRIES, GRANTS
 from ..settings import get_settings
 from .http import Session, read
@@ -15,7 +15,7 @@ def profile(ctx):
     return {
         "id": user["id"], "name": user["name"], "email": user["email"], "status": user["status"],
         "roles": [{"id": r["id"], "name": r["name"]} for r in (ws.roles.get(i) for i in user["roles"]) if r],
-        "roleNames": " + ".join(r["name"] for r in (ws.roles.get(i) for i in user["roles"]) if r),
+        "roleNames": role_names(ws, user),
         "scope": user["scope"], "displayZone": "India Standard Time (IST)", "now": ctx.now,
         "permissions": [{"key": g, "label": label, "granted": g in held} for g, label in GRANTS.items()],
         "grants": sorted(held),

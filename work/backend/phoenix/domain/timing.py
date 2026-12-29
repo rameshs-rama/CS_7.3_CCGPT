@@ -40,6 +40,14 @@ def future_time(value, now):
     return value + "+05:30"
 
 
+def validate_due(value, now):
+    """The next deadline somebody agrees to."""
+    try:
+        return future_time(value, now)
+    except Refused as error:
+        raise Refused("Choose a future deadline in IST.") from error
+
+
 def manual_activity(ticket, *, at, recorded_at, kind, reason=None, reference=None, allow_history=False, corrected_from=None, task_id=None):
     event, entry = ms(at), ms(recorded_at)
     if event is None and re.fullmatch(_LOCAL.pattern + r"\+05:30", str(at or ""), re.ASCII):

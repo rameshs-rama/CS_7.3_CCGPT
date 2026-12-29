@@ -3,6 +3,7 @@ from .. import drafts
 from ..commands import command
 from ..database import current_time, engine
 from ..domain.markets import check_routes
+from ..domain.requests import release_escalated
 from ..domain.tasks import TaskBook
 from ..domain.triage import check_payment_reviews
 from ..js import ms
@@ -41,6 +42,11 @@ def _when_needed(action, check):
 @tick
 def escalate_overdue_referrals():
     _when_needed("market.escalate", check_routes)
+
+
+@tick
+def route_escalated_requests():
+    _when_needed("request.route", release_escalated)
 
 
 @tick

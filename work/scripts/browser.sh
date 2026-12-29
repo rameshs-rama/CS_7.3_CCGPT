@@ -10,5 +10,6 @@ fresh; together followups; together slow
 together session # opens many pages at once: it needs the machine to itself
 together new-query tickets
 together admin masters customers
+fresh; together requests
 fresh; together my-work; together inbox calls
 fresh; exit $bad

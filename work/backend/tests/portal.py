@@ -117,3 +117,23 @@ CALL = page("", "MODE='save';const v=input.values;({setup:()=>configureCloudTalk
                 "follow:()=>completeCallFollowup(db,input.id,user(),v,now())})[input.call]();")
 CALL_QUESTIONS = opened(_WORK, "openQuestions(input.id,input.callId)", "input.values||{}", "{}")
 UNRELATED = opened("function act(a,arg){switch(a){" + cut("case 'call-unrelated':{", " case 'questions-open'") + "}}", "act('call-unrelated',input.id)")
+
+# ---- service requests and return waivers (M07). Changes made before a refusal stay, as they do on the page.
+_LINES = "const all=()=>[],lineSummary=blank;"
+_SERVICE = (_LINES + cut("function validateDue", "\n") + "\n" + cut("function nextServiceRevision", "function latestCommitment") + "const latestCommitment=blank,roleNames=u=>u.roles.map(id=>db.roles.find(r=>r.id===id)?.name).filter(Boolean).join(' + ');"
+            + cut("function preferredOwner", "\n") + "\n" + cut("function csOwner", "\n") + "\n" + cut("function transitionTask", "\nfunction decisionBadges") + "\n" + cut("function syncReturnWork", "\nfunction openReturn") + "\n")
+_REQUEST = (cut("function requestService(id,previous){", "\n if(prior.length){\n  const explain") + "}").replace("'LINE-'+(++db.next)", "'LINE-0'").replace(" formModal(previous?", " Object.assign(draft,structuredClone(input.draft));formModal(previous?", 1)
+SUBMIT = opened(_SERVICE + _REQUEST, "requestService(input.id,db.requests.find(r=>r.id===input.previousId))")
+ESCALATED = page(_SERVICE + cut("function releaseEscalatedRequests", "function nextServiceRevision"), "releaseEscalatedRequests();")
+_DECIDE = cut("function saveDecision(id){", "\nfunction cancellation(id){").replace("return toast(", "return stop(").replace("return denied(", "return stop('OPEN: '+")
+DECIDE = handler(STUBS + _SERVICE + _DECIDE, """MODE='save';const r=db.requests.find(x=>x.id===input.id);
+const decisionDraft={expectedSnapshot:serviceDecisionSnapshot(r),reviewedBy:actor,...input.values};saveDecision(r.id);render();return null;""")
+ANSWER_REQUEST = opened(_SERVICE + cut("function answerRequest(id){", "\n"), "answerRequest(input.id)")
+_WAIVER = (_SERVICE + "const returnBalanceTable=blank,waiverSummary=blank,openReturn=()=>{};" + cut("function waiverContext(id)", "\n") + "\n" + cut("function requestWaiver(id){", "\nfunction waiverSummary").replace("reviewWaiver(w.id)", "null") + "\n"
+           + cut("function waiverNextOwners", "\n") + "\n")
+ASK_WAIVER = opened(_WAIVER, "requestWaiver(input.id)")
+DECIDE_WAIVER = opened(_WAIVER + "" + cut("function reviewWaiver(id){", "\nfunction waiverNextOwners").replace("close();render();reviewWaiver(id);", "close();render();").replace("catch(e){$('#waiver-save-error').textContent=e.message;}", "catch(e){throw e;}"),
+                       "reviewWaiver(input.id)").replace(");render();return null;", ");$('#waiver-save').onclick();render();return null;", 1)
+ANSWER_WAIVER = opened(_WAIVER + cut("function answerWaiver(id){", "\nfunction withdrawWaiver").replace("reviewWaiver(id);", ""), "answerWaiver(input.id)")
+WITHDRAW_WAIVER = opened(_WAIVER + cut("function withdrawWaiver(id){", "\nfunction syncReturnWork"), "withdrawWaiver(input.id)")
+LINK_DUPLICATE = page("", "MODE='save';const t=ticket(input.id);assertServiceWorker(db,t,user(),t.version);const q=linkDuplicate(db,t,input.requestId,user(),now());log(t,'Linked replacement',q.id+' on '+q.ticketId+'. Existing decision and quantity retained.');")

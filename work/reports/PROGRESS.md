@@ -23,7 +23,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 11 | M01 My work | Built; checked independently, one defect fixed and tested | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
 | 12 | M02 Email inbox | Built; checked independently, five defects fixed and tested, not independently rechecked | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
 | 13 | M03 Calls | Built; checked independently by two agents, all confirmed defects fixed and tested, not independently rechecked | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
-| 14 | M07 Ticket Requests | Only the Protected corrections tab (with M04) | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
+| 14 | M07 Ticket Requests | Built; checked independently by two agents, all confirmed defects fixed and tested, not independently rechecked. Two rules need an owner decision | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
 | 15 | M09 Logistics | Not started | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
 | 16 | M15 Connections | Not started | Connections are browser-local; no secret storage | MD-12 | integrationsManage | `v7-ui.js`, `onboarding-v7.js`, `onboarding-ui-v7.js`, `v7-config.js`, `shopify-v7.js`, `cloudtalk-v7.js` |
 | 17 | M11 Knowledge Base | Not started | Publishing can race; no server version | MD-06 | kbRead, kbEdit, kbPublish | `knowledge-v7.js`, `ai-ui-v7.js`, `ai-assist-v7.js`, `catalog.js` |
@@ -40,7 +40,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 609 passed, 0 failed |
+| Backend suite, all modules built so far | 763 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
 | Browser: session, focus, second tab, late replies, quick demo switching | 19 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
@@ -52,6 +52,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Browser: My work | 7 passed, 0 failed |
 | Browser: Email inbox | 19 passed, 0 failed |
 | Browser: Calls | 13 passed, 0 failed |
+| Browser: Ticket Requests and return waivers | 21 passed, 0 failed |
 
 `work/scripts/browser.sh` runs every browser check in order on freshly reset records. Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
@@ -348,3 +349,58 @@ Staff cases for calls were replayed in the browser suite. Staff acceptance stays
 ### Not checked for M03
 
 Real calls, French calls in the browser, more than one page of calls in the browser, a real screen reader, and browsers other than Chromium.
+
+## Independent check of M07 Ticket Requests
+
+Two separate agents checked this module, one on the server rules and one on the screens. They found no half-saved decision, no lost update and no wrong access by role or market. The confirmed defects are fixed and each has a test. The agents have not rechecked the fixes; that recheck is part of the M09 gate, because M09 builds on them.
+
+### Rules
+
+| Defect | Decision | Level | Now |
+|---|---|---|---|
+| When a colleague revised a no-return request, the manager who first asked for it could approve it | MD-01 | High | Nobody who asked in any revision may decide it |
+| Rejecting a change brought the older approval back without holding its unit in between, so two approved replacements could cover one purchased unit | MD-02 | High | The unit stays reserved while the change is open |
+| The same order typed as `# 1001`, `##1001`, in wide digits or with another dash was not recognised | MD-02 | High | Recognised as one order, in the desk and in the database |
+| Evidence made only of invisible characters was accepted for waivers and extra replacements | MD-02 | Medium | Refused |
+| A no-return request waiting for information could not be answered once no independent manager was left | MD-01 | Medium | The answer sends it to the escalation queue |
+| Rejecting the second of two open changes left no request in force | MD-02 | Medium | The last approved scope returns |
+| A request decided within seconds of a manager becoming available kept saying "Escalated" | MD-01 | Low | Cleared with the decision, and kept in its history |
+| A long reason with answers could not be revised | | Low | Accepted |
+| Searching requests took over three seconds with 3,000 extra requests | | Speed | Tickets and customers are read once; not timed again |
+
+The first six also exist in the approved demo code. The desk follows the approved decision text.
+
+### Screens
+
+| Defect | Level | Now |
+|---|---|---|
+| A manager with step 1 open could approve after the customer's answer had changed the request, without seeing it | High | The decision covers only what step 1 showed; otherwise it opens again |
+| A decision that failed after the dialog was closed gave no message | High | Reported |
+| A double click on "Review decision" recorded the decision and skipped the confirmation | High | The confirm button waits half a second |
+| Back after "This request changed" kept showing the old request | Medium | Reads it again |
+| Back worked while a decision was saving | Medium | Waits |
+| Reason and evidence were lost when switching choices | Medium | Kept |
+| A consent tick came back after changing the decision and back | Medium | Must be ticked again |
+| Past deadline refused only at the last step; second Enter closed the dialog; an old search hid a ticket's own requests; no sign while linking a duplicate; focus lost after removing a line or signing in again | Low | Fixed |
+
+### Needs an owner decision
+
+1. **May a manager approve their own waiver of a whole return?** The approved demo allows it and so does this build. When the waiver covers everything on a "return first" replacement, the effect is a replacement without a return, which MD-01 says needs a second person. Recommended: require a second person in that case.
+2. **How many items may a replacement send when a return is expected?** The approved demo sets no limit: one item back and 50 out is accepted if a manager approves. MD-02 limits only replacements without a return. Recommended: limit it to the quantity bought.
+
+### M07 differences to review
+
+- Escalated requests are given to an available manager by the system, signed "Workflow". The reference does it when someone opens a page.
+- Requests are listed newest first, 25 to a page.
+- Opening your own no-return request to decide it is refused and the attempt stays in its history.
+- A rejected change cannot be revised; revise the approved request instead.
+- If a colleague is working on the ticket, the request form offers a takeover first.
+- If the ticket changes while a request form is open, the form cannot be saved and must be opened again. The reference has the same rule.
+
+### Not in M07 yet
+
+Registering an RMA, receipts, dispatch, carrying out a cancellation, refunds, disputes and unmatched parcels arrive with M09. Reasons for a second replacement that need an earlier shipment are tested with prepared records until then.
+
+### Not checked for M07
+
+The "Review changed order" dialog and more than 25 requests in the browser, a real screen reader, real phones, and browsers other than Chromium.

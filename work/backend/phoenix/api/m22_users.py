@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 from ..accounts import INVITATION, has_password, issue_link, revoke_links
 from ..auth import require_step_up, revoke_sessions
 from ..domain import admin
-from ..domain.access import can
+from ..domain.access import can, role_names
 from ..domain.config import COUNTRIES, GRANTS
 from ..errors import Denied, NotFound, Refused
 from ..js import squash
@@ -46,7 +46,7 @@ class Markets(BaseModel):
 
 def _user(ws, u):
     return {**{k: u.get(k) for k in ("id", "name", "email", "roles", "scope", "status")}, "extraDownloadMarkets": u.get("extraDownloadMarkets") or [],
-            "roleNames": " + ".join(r["name"] for r in (ws.roles.get(i) for i in u["roles"]) if r), "revision": ws.users.revision(u)}
+            "roleNames": role_names(ws, u), "revision": ws.users.revision(u)}
 
 
 def _role(ws, r):

@@ -9,12 +9,13 @@ Stores: PgStore for the application, MemoryStore for domain and parity tests.
 """
 import copy
 import json
+import unicodedata
 from dataclasses import dataclass, field
 
 from sqlalchemy import text as sql
 
 from .errors import STALE, Conflict
-from .js import canonical
+from .js import canonical, trim
 
 
 @dataclass(frozen=True)
@@ -34,6 +35,28 @@ class Spec:
     columns: dict = field(default_factory=dict)   # record field -> generated column
     children: tuple = ()
     newest_first: bool = False
+    derived: dict = field(default_factory=dict)   # name -> (generated column, function(record)) for values found inside the record
+
+    def column(self, name):
+        return self.derived[name][0] if name in self.derived else self.columns[name]
+
+    def value(self, record, name):
+        return self.derived[name][1](record) if name in self.derived else record.get(name)
+
+
+DASHES = "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58"
+BLANK = "\t\n\v\f\r \u1680\u2028\u2029\u00ad\u200b\u200c\u200d\u2060\ufeff"
+_SPELLING = {**dict.fromkeys(map(ord, DASHES), "-"), **dict.fromkeys(map(ord, BLANK))}
+
+
+def reference_key(value):
+    """One order, however it was typed: #1001, # 1001 and 1001. Migration 0007 computes the same key in the database."""
+    return unicodedata.normalize("NFKC", trim(value)).translate(_SPELLING).lstrip("#").lower()
+
+
+def _on_link(ticket):
+    link = ticket.get("shopifyLink") or {}
+    return None if link.get("invalidatedAt") else reference_key(link.get("orderName"))
 
 
 SPECS = {
@@ -46,11 +69,14 @@ SPECS = {
     "tickets": Spec("tickets", "tickets",
                     columns={"customerId": "customer_id", "status": "status", "ownerId": "owner_id", "workerId": "worker_id",
                              "contactId": "contact_id", "productId": "product_id", "categoryId": "category_id", "country": "country", "pendingCallId": "pending_call_id"},
+                    derived={"linkedOrder": ("linked_order", _on_link)},
                     children=(Child("questions", "questions", "ticket_id"),
                               Child("events", "ticket_events", "ticket_id", append_only=True))),
     "tasks": Spec("tasks", "tasks", columns={"ticketId": "ticket_id", "status": "status", "sourceType": "source_type",
                                               "sourceId": "source_id", "step": "step", "ownerId": "owner_id"}),
-    "requests": Spec("service_requests", "requests", columns={"ticketId": "ticket_id", "kind": "kind", "previousId": "previous_id"}),
+    "requests": Spec("service_requests", "requests", columns={"ticketId": "ticket_id", "kind": "kind", "previousId": "previous_id"},
+                     derived={"orderRef": ("order_ref", lambda r: reference_key((r.get("orderSnapshot") or {}).get("order"))), "storeOrder": ("store_order", lambda r: (r.get("orderSnapshot") or {}).get("orderId")),
+                              "escalated": ("escalated", lambda r: "yes" if r.get("escalatedAt") else None)}),
     "returns": Spec("returns", "returns", columns={"ticketId": "ticket_id", "requestId": "request_id"},
                     children=(Child("waivers", "return_waivers", "return_id"),)),
     "unmatched": Spec("unmatched_parcels", "unmatched", columns={"status": "status"}),
@@ -115,7 +141,7 @@ class Collection:
 
     def where(self, **match):
         """Records matching every field. Uses an index when the field has a column."""
-        indexed = {k: v for k, v in match.items() if k in self.spec.columns}
+        indexed = {k: v for k, v in match.items() if k in self.spec.columns or k in self.spec.derived}
         if indexed and not self.complete:
             question = canonical(indexed)
             if question not in self.asked:
@@ -123,7 +149,7 @@ class Collection:
                 self.asked.add(question)
         elif not self.complete:
             self.all()
-        return self._ordered(r for r in self.rows.values() if all((r.get(k) or "") == (v or "") for k, v in match.items()))
+        return self._ordered(r for r in self.rows.values() if all((self.spec.value(r, k) or "") == (v or "") for k, v in match.items()))
 
     def latest(self, page, size):
         """One page, newest first: (records, page shown, pages, total). For lists that only grow."""
@@ -140,6 +166,10 @@ class Collection:
     def revision(self, record):
         """The stored version a screen sends back so a stale save is refused."""
         return self.meta.get(record[self.spec.key], {}).get("row_version", 1)
+
+    def place(self, record):
+        """Where a stored record comes in the order it was made. None for one that is not stored yet."""
+        return self.meta.get(record[self.spec.key], {}).get("seq")
 
     def _ordered(self, records):
         order = {id(r): self.meta.get(k, {}).get("seq") or float("inf") for k, r in self.rows.items()}
@@ -265,7 +295,7 @@ class PgStore:
             params["section"] = col.section
         key_column = spec.key or "id"
         for n, (name, value) in enumerate(match.items()):
-            column = key_column if name == spec.key else spec.columns[name]
+            column = key_column if name == spec.key else spec.column(name)
             if value in (None, ""):
                 where.append(f"{column} IS NULL")
             else:
@@ -451,7 +481,7 @@ class MemoryStore:
             rows = rows[::-1]
         found = []
         for n, r in enumerate(rows):
-            if all((r.get(k) or "") == (v or "") for k, v in match.items()):
+            if all((col.spec.value(r, k) or "") == (v or "") for k, v in match.items()):
                 r = copy.deepcopy(r)
                 for child in col.spec.children:
                     r.setdefault(child.key, [])

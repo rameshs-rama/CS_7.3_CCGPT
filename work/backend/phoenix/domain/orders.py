@@ -4,6 +4,7 @@ import re
 
 from ..errors import Refused
 from ..js import ms, trim
+from ..workspace import reference_key
 from .config import BRAND, STORE
 from .contacts import emails_of, normal_phone
 from .markets import service_log
@@ -12,9 +13,23 @@ WAITING = ("Queued locally", "Paused after reopen", "Paused for customer reply")
 SENT = ("Submitted to Judge.me (demo)", "Submission outcome unknown")
 
 
-def order_reference(value):
-    """#1001 and 1001 are the same order."""
-    return re.sub(r"^#", "", trim(value)).lower()
+order_reference = reference_key
+
+
+def _on_order(collection, name, reference):
+    """Records for one order. The database lower-cases plain letters only, so any other reference is compared here."""
+    return collection.where(**{name: reference}) if reference.isascii() else [r for r in collection if collection.spec.value(r, name) == reference]
+
+
+def tickets_verified_on(ws, reference):
+    """Tickets whose current purchase link names this order."""
+    return _on_order(ws.tickets, "linkedOrder", reference) if reference else []
+
+
+def requests_on_order(ws, reference, store_order):
+    """Requests that may concern one order, and older ones that never recorded theirs."""
+    found = [*(_on_order(ws.requests, "orderRef", reference) if reference else []), *(ws.requests.where(storeOrder=store_order) if store_order else []), *ws.requests.where(orderRef=None)]
+    return sorted({r["id"]: r for r in found}.values(), key=lambda r: ws.requests.place(r) or float("inf"))
 
 
 def invalidate_link(ws, ticket, user, reason):

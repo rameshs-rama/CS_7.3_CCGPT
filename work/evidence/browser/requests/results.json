@@ -1,0 +1,113 @@
+{
+ "suite": "requests",
+ "at": "2026-12-29T23:38:32.210Z",
+ "passed": 21,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "list: scope, state and next owner; search and ticket filter",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a role without service work sees no request button, and the list stays readable",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a colleague is working on the ticket: takeover is offered instead of the form",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "return request: product search, second line, missing tick refused, entries kept",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a manager asks for information; the agent answers; the same revision is approved",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "two managers have the same decision open: the second is told to look again",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-01 a manager cannot decide their own no-return request; the attempt is listed",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-01 the other manager must confirm the exception, then it is approved with their name",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-02 the same fault again: refused as a second replacement, joined to the first",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a revision is rejected: the approved scope and its return stay in effect",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the rejection shows on My work until the customer is told",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "return waiver: asked by logistics, questioned, answered, approved; receipts unchanged",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "\"Open related action\" on a decision leads to the request, on a waiver update to the ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "keyboard only: open, continue, decide and go back",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a decision covers only what step 1 showed; Back reads the request again",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a double click on \"Review decision\" never records it; a second Enter keeps the dialog",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "saving: Back waits; a loss after Escape is reported, a success too",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "step 2: a past deadline is refused there; a changed choice needs its tick again",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an earlier search does not hide a ticket's own requests",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "390px: list, form and decision fit the screen",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "320px: list, form and decision fit the screen",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

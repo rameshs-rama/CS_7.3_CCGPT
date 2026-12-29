@@ -11,7 +11,7 @@ from .questions import assert_no_repeats, check_question_access, prepare_questio
 from .returns import pending_receipt_check
 from .tasks import TaskBook
 from .tickets import question_summary, ticket_log
-from .timing import check_answer_time, future_time, historical_proof, outside_proof
+from .timing import check_answer_time, historical_proof, outside_proof, validate_due
 
 TITLES = ("Contact customer", "Check customer response", "Share troubleshooting steps", "Confirm delivery with customer", "Confirm refund update", "Review unresolved issue")
 OUTCOMES = ("Customer contacted", "Customer reply reviewed", "Troubleshooting shared", "Issue reviewed")
@@ -48,10 +48,7 @@ def add_followup(ws, ticket, user, *, version, title, owner_id, due_at):
         raise Conflict("The ticket changed. Review the latest activity before adding a follow-up.")
     if title not in TITLES:
         raise Refused("Choose the next action from the list.")
-    try:
-        due = future_time(due_at, ws.now)
-    except Refused as error:
-        raise Refused("Choose a future deadline in IST.") from error
+    due = validate_due(due_at, ws.now)
     if not eligible_user(ws, ws.users.get(owner_id), "work", ticket):
         raise Refused("Select an active CS owner in this country scope.")
     task = TaskBook(ws, user).create(ticket_id=ticket["id"], source_id=f"FOLLOWUP-{ws.next_id('record')}", title=title, owner_id=owner_id, due_at=due)
@@ -87,10 +84,7 @@ def snooze_task(ws, task, user, *, version, minutes=None, at=None):
         raise Denied("Snooze another person’s reminder is not allowed for your current role.")
     _current(task, version)
     if at is not None:
-        try:
-            minutes = (ms(future_time(at, ws.now)) - ms(ws.now)) / 60000
-        except Refused as error:
-            raise Refused("Choose a future deadline in IST.") from error
+        minutes = (ms(validate_due(at, ws.now)) - ms(ws.now)) / 60000
     TaskBook(ws, user).snooze(task, minutes or 15)
 
 

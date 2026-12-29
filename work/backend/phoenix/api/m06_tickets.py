@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from .. import drafts
 from ..database import engine
 from ..domain import classification, concerns, followups, handover, status, updates
-from ..domain.access import assert_active_work, can, eligible_user, manager_may_decide, task_owner_eligible, terminal, user_in_scope
+from ..domain.access import assert_active_work, can, eligible_user, manager_may_decide, role_names, task_owner_eligible, terminal, user_in_scope
 from ..domain.catalog import usable_category
 from ..domain.config import STORE, STORE_BY_COUNTRY
 from ..domain.contacts import RecordSearch
@@ -147,7 +147,16 @@ def _ticket(ws, ticket_id):
 def _people(ws, users):
     """Choices of a person: the name, the address when two people share it, and their roles."""
     names = [u["name"] for u in ws.users]
-    return [{"id": u["id"], "name": u["name"], "label": " · ".join([u["name"], *([u.get("email") or u["id"]] if names.count(u["name"]) > 1 else []), " + ".join(r["name"] for r in (ws.roles.get(i) for i in u["roles"]) if r)])} for u in users]
+    return [{"id": u["id"], "name": u["name"], "label": " · ".join([u["name"], *([u.get("email") or u["id"]] if names.count(u["name"]) > 1 else []), role_names(ws, u)])} for u in users]
+
+
+def _opens(task, ticket):
+    """What "Open related action" leads to. None is the ticket itself."""
+    if task["step"] == "email-escalation":
+        return None if any((m.get("escalation") or {}).get("taskId") == task["id"] for m in concerns.notes(ticket or {})) else "conversation"
+    if task["step"] == "customer-update" or task["sourceType"] == "request" and task["step"] in ("rejection", "remedy"):
+        return None
+    return task["sourceType"] if task["sourceType"] in ("call", "request", "waiver", "return") else None
 
 
 def _others_changes(ticket, user):
@@ -468,7 +477,7 @@ def task_detail(task_id: str, session=Session):
         may_edit, may_finish = followups.may_manage_task(ws, user, task), followups.may_complete_task(ws, user, task)
         out = {**task_row(ws, task, ws.now), **{k: task.get(k) for k in ("originalDueAt", "caseDueAt", "questionDueAt", "questionId", "remindAt", "completedAt", "outcome", "coverage", "ownerId")}, "history": history, "version": followups.task_version(task),
                "mayEdit": may_edit, "mayComplete": may_finish, "maySnooze": task["step"] not in followups.FIXED and task["ownerId"] == user["id"] and task["status"] == "open", "remindDefault": ist_local(future(.5, ws.now)), "now": ist_local(ws.now),
-               "opens": "conversation" if task["step"] == "email-escalation" and not any((m.get("escalation") or {}).get("taskId") == task["id"] for m in concerns.notes(ticket or {})) else "call" if task["sourceType"] == "call" else None,
+               "opens": _opens(task, ticket),
                "needsClassification": bool(ticket) and bool(classification.completion_issue(task, ticket))}
         if may_edit:
             out["people"] = _people(ws, [u for u in ws.users if task_owner_eligible(ws, u, task)])

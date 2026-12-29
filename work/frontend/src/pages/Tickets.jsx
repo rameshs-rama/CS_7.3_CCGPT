@@ -11,6 +11,7 @@ import {useCapture} from '../capture.jsx';
 import {useConversation} from '../conversation.jsx';
 import {ProofPanel,blankProof,proofForServer} from '../questions.jsx';
 import {Referral} from '../referral.jsx';
+import {useService} from '../requests.jsx';
 import {useMe} from '../session.jsx';
 import {TicketRows} from '../tickets.jsx';
 import {Area,Badge,Btn,Card,Denied,DraftUnread,EditForm,Field,Head,SearchBox,Select,useDialogs,useLive} from '../ui.jsx';
@@ -63,22 +64,22 @@ function useActions(t){
 const HANDED='Handover recorded. Assigned owner and deadlines unchanged.';
 
 function Page({t}){
- const navigate=useNavigate(),[params]=useSearchParams(),here=useLocation(),follow=useFollowups(),mail=useConversation(),calls=useCalls(),capture=useCapture(),a=useActions(t),{may}=t;
- // "Open related action" on an email task, or "Capture call questions" on a call, leads straight to its dialog, once.
- const wanted=here.state?.open,from=here.state?.call;
- useEffect(()=>{if(wanted){navigate(here.pathname+here.search,{replace:true,state:null});if(wanted==='conversation')mail.open(t.id);else if(wanted==='questions')capture(t.id,'',from);}},[wanted]); // eslint-disable-line react-hooks/exhaustive-deps
+ const navigate=useNavigate(),[params]=useSearchParams(),here=useLocation(),follow=useFollowups(),mail=useConversation(),calls=useCalls(),capture=useCapture(),service=useService(),a=useActions(t),{may}=t;
  const handover=useHandover(t,a);
+ // "Open related action" on an email task, or "Capture call questions" on a call, leads straight to its dialog, once. So does a request for a ticket a colleague is working on.
+ const wanted=here.state?.open,from=here.state?.call;
+ useEffect(()=>{if(wanted){navigate(here.pathname+here.search,{replace:true,state:null});if(wanted==='conversation')mail.open(t.id);else if(wanted==='questions')capture(t.id,'',from);else if(wanted==='takeover'&&t.worker&&!t.mine)handover.ask();}},[wanted]); // eslint-disable-line react-hooks/exhaustive-deps
  const work=()=>t.mine||!t.worker?a.press('/work',{start:!t.mine}):handover.ask();
  const assign=()=>a.form('assign',f=>a.modal('Assign ticket '+t.id,<EditForm save="Save ticket owner" submit={(v,{key})=>a.send('/assignment',{version:f.version,ownerId:v.ownerId},'',key)}>
   <Select label="Ticket owner" name="ownerId" id="ticket-owner" options={people(f.people)} value={f.ownerId}/><Note>Each follow-up has its own responsible person. Change those in Follow-ups when a task also needs handover.</Note></EditForm>));
  return <>{params.get('from')==='new'&&<Btn label="← Back to new query" action="intake-resume" cls="back-link" onClick={()=>navigate('/new')}/>}
-  <Head title={t.id+' · '+t.subject} sub={[t.customer.name,t.brand,t.orderName||'No order linked'].join(' · ')}><Btn label="Email conversation" action="v7-conversation" arg={t.id} onClick={()=>mail.open(t.id)}/><Btn label="Call customer" action="ct-outbound" arg={t.id} onClick={()=>calls.dial(t)}/><Btn label="Customer history" action="customer" arg={t.customerId} onClick={()=>navigate('/customers/'+t.customerId)}/></Head>
+  <Head title={t.id+' · '+t.subject} sub={[t.customer.name,t.brand,t.orderName||'No order linked'].join(' · ')}><Btn label="Email conversation" action="v7-conversation" arg={t.id} onClick={()=>mail.open(t.id)}/><Btn label="Call customer" action="ct-outbound" arg={t.id} onClick={()=>calls.dial(t)}/><Btn label="Customer history" action="customer" arg={t.customerId} onClick={()=>navigate('/customers/'+t.customerId)}/>{may.record&&<Btn label="Request service action" action="service" arg={t.id} cls="primary" onClick={()=>t.active&&t.worker&&!t.mine?handover.ask():service.ask(t.id)}/>}</Head>
   {!t.active&&<div className="callout warn spaced">Reopen this ticket using Change status before adding a follow-up or requesting a service action.</div>}
   <Referral t={t}/>
   <div className="v7-context">{t.context.map(([label,strong,detail])=><div key={label}><span className="meta">{label}</span><strong>{strong}</strong><span>{detail}</span></div>)}</div>
   {t.type==='Unclassified'&&<div className="callout warn spaced">{t.mine?'Capture all questions, including those you answered straight away.':'The agent working on this ticket can classify the email and capture every question.'} {t.initialClassification&&may.capture&&<Btn label="Classify incoming email" action="v7-classify" arg={t.id} cls="small" onClick={()=>capture(t.id)}/>}</div>}
   <Triage t={t} follow={follow}/>
-  {t.linkedServices.map(s=><div key={s.id} className="callout spaced">This contact is linked to Replacement {s.id} · {s.status} · {s.reference}</div>)}
+  {t.linkedServices.map(s=><div key={s.id} className="callout spaced">This contact is linked to <Btn label={'Replacement '+s.id} action="approval" arg={s.id} cls="link" onClick={()=>service.open(s.id)}/> · {s.status} · {s.reference}</div>)}
   <div className="welcome-note"><span className="avatar">{(t.worker||'—').slice(0,2).toUpperCase()}</span><p><strong>Working now: {t.worker||'Nobody'}</strong><br/>Assigned to: {t.owner} · Last change: {t.lastEditor} · Ticket revision {t.version}</p>
    <div className="actions" style={{marginLeft:'auto'}}>{may.work&&t.active&&!t.handover&&<Btn label={t.mine?'Stop working':t.worker?'Request takeover':'Start working'} action="claim" arg={t.id} onClick={work}/>}{may.assign&&<Btn label="Assign ticket" action="assign" arg={t.id} onClick={assign}/>}</div></div>
   {t.notice&&<div className="callout spaced">{t.notice} · Now working: {t.worker}</div>}
@@ -238,7 +239,7 @@ function Details({t,a}){
   ['Task owner / due',<>{t.taskOwner}<br/>{fmt(t.due)}</>],['Received · entry lag',t.lag===null?'Time unverified':fmt(t.received)+' · '+t.lag+' min'],['Resolution target',<>{fmt(t.resolutionDue)}<span className="sub">{t.slaBasis||'Existing target retained'}</span></>],['Evidence',t.evidence.join(', ')||'None recorded']];
  return <Card title="Ticket details"><Badge>{t.status}</Badge>{t.decisions.map((d,i)=><span key={i} className="decision-line"><Badge>{d.kind+': '+d.status}</Badge>{d.reason&&<span className="sub">{d.reason}</span>}</span>)}
   <dl className="fact-list spaced">{rows.map(([k,v])=><Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
-  <div className="actions spaced">{may.record&&<Btn label="Change status" action="status" arg={t.id} onClick={status}/>}{may.record&&<Btn label="Correct order link" action="ticket-correction" arg={t.id} onClick={order}/>}{may.classify&&<Btn label="Edit classification" action="classify-ticket" arg={t.id} onClick={classify}/>}</div></Card>;
+  <div className="actions spaced">{may.record&&<Btn label="Change status" action="status" arg={t.id} onClick={status}/>}<Btn label="Linked service requests" action="requests-ticket" arg={t.id} onClick={()=>navigate('/requests/services?ticket='+t.id)}/>{may.record&&<Btn label="Correct order link" action="ticket-correction" arg={t.id} onClick={order}/>}{may.classify&&<Btn label="Edit classification" action="classify-ticket" arg={t.id} onClick={classify}/>}</div></Card>;
 }
 
 function Classification({a,f}){

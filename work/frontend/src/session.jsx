@@ -84,7 +84,7 @@ export function SessionProvider({children,signedOut}){
 // The session ended while a form was open. Sign-in covers the whole desk; the entries wait behind it.
 function Locked({children}){
  const dialog=useRef();
- useEffect(()=>{dialog.current.showModal();},[]);
+ useEffect(()=>{const before=document.activeElement;dialog.current.showModal();return()=>{if(before?.isConnected)before.focus();};},[]);
  return <dialog id="signed-out" className="signed-out" ref={dialog} aria-label="Sign in again" onKeyDown={e=>{if(e.key==='Escape')e.preventDefault();}} onCancel={e=>e.preventDefault()} onClose={()=>dialog.current?.showModal()}>{children}</dialog>;
 }
 
