@@ -1,0 +1,103 @@
+{
+ "suite": "inbox",
+ "at": "2026-12-29T19:41:57.831Z",
+ "passed": 19,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "the inbox shows its counts, filters by view and country, and finds words of a message",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C32 an automatic reply is held; the country and the search both apply to it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C01 and C10 the first answer closes nothing about the next question; both are kept",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C02 a signed acknowledgement stays an acknowledgement and settles nothing",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C11 a private draft comes back with its acknowledgement choice and language, and only for its writer",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C05 with two messages waiting, the reply says which it answers",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C06 thanks after an answer is recorded as a courtesy",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C15 and C17 an injury holds replies until a manager decides",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C38 a bank dispute and a safety concern show two separate reviews",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a failed or unknown result is visible, and another contact can settle it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a draft that cannot be read is never replaced; writing opens again once it can",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C11 choices made before the first word are kept, and words typed during a save keep them too",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "customer history, Back and the filters last used",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "mail that arrives while a reply is written keeps the words and asks to look again",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a double press, or an answer lost on the way, queues one reply",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an email task opens its conversation",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "roles: Logistics reads, no access without the read right, and a UK manager cannot answer US mail",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "French mail: accents, language and store address",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "390 and 320 px, and keyboard alone",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

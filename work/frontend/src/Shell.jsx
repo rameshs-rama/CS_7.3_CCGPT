@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {useQuery} from '@tanstack/react-query';
 import {get} from './lib/api.js';
+import {MarketAlert} from './referral.jsx';
 import {Reminders} from './reminders.jsx';
 import {useSession} from './session.jsx';
 import {Btn,useDialogs} from './ui.jsx';
@@ -77,7 +78,7 @@ export default function Shell({children}){
     {!demo&&<Btn label="Sign out" action="sign-out" onClick={signOut}/>}
    </header>
    <div className="demo-strip"><span><strong>Version 7.4 · {demo?'Demo':'Local desk'}</strong> <span className="long">· Synthetic data · No live email, AI, reviews or calls · Changes are saved on this computer</span></span></div>
-   <main id="main" ref={main} className="content" tabIndex={-1}>{children}</main>
+   <main id="main" ref={main} className="content" tabIndex={-1}>{read&&<MarketAlert key={me.id}/>}{children}</main>
   </div>
  </>;
 }

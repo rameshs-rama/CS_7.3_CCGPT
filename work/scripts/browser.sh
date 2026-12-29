@@ -9,5 +9,5 @@ together(){ local pids=(); for s in "$@"; do { timeout 260 node "browser/$s.cjs"
 fresh; together followups; together slow
 together new-query session tickets
 together admin masters customers
-fresh; together my-work
+fresh; together my-work; together inbox
 fresh; exit $bad

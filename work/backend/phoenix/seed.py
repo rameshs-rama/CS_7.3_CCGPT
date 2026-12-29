@@ -59,6 +59,7 @@ def load(conn, at=None, password=LOCAL_PASSWORD):
         conn.execute(sql("INSERT INTO settings_docs(key,data) VALUES(:k,CAST(:d AS jsonb))"), {"k": name, "d": json.dumps({"value": dig(state, path)})})
     conn.execute(sql("SELECT setval('record_ids',:n)"), {"n": state["next"]})
     conn.execute(sql("SELECT setval('task_ids',:n)"), {"n": state["taskNext"]})
+    conn.execute(sql("SELECT setval('email_ids',:n)"), {"n": state["v7"]["emailNext"]})
     hashed = hash_password(password)
     for user in state["users"]:
         conn.execute(sql("INSERT INTO credentials(user_id,password_hash) VALUES(:u,:h)"), {"u": user["id"], "h": hashed})

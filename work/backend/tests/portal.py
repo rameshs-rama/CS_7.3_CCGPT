@@ -89,7 +89,7 @@ if(v.correctedFrom)EL['#note-time'].dataset.correctedFrom=v.correctedFrom+'+05:3
 QUESTIONS = (Path(__file__).resolve().parents[2] / "app/dist/question-workspace.js").read_text(encoding="utf8")
 _WORK = QUESTIONS[QUESTIONS.index(" function summary(t){"):QUESTIONS.index(" function panel(t){")] + QUESTIONS[QUESTIONS.index(" function openQuestions("):QUESTIONS.index(" return {panel,openQuestions")]
 _WORK = "const ctx={area,field,sel,local,now},options=()=>({}),proofPanel=()=>'',showProof=()=>{};" + _WORK.replace("createQuestionEditor(", "((o)=>({read:()=>[],forSave:()=>structuredClone(input.rows)}))(")
-ADD_QUESTIONS = opened(_WORK.replace("element('edit-form')", "{values:input.proof||{}}"), "openQuestions(input.id)", "{}")
+ADD_QUESTIONS = opened(_WORK.replace("element('edit-form')", "{values:input.proof||{}}"), "openQuestions(input.id,'',input.messageId||'')", "{}")
 ANSWER_SEVERAL = opened(_WORK, "answerSeveral(input.id)", "input.values", "{values:{...(input.proof||{}),question:input.questions}}")
 
 # ---- follow-up list and reminders (M08)
@@ -104,3 +104,9 @@ REMINDERS = handler("const can=g=>user().status==='Active'&&userHas(user(),g),ti
 MY_WORK = handler("const active=t=>!['Resolved','Closed'].includes(t.status),tab='Tickets assigned to me';" + cut("const isOverdue=", "\n") + "\n" + cut("const open=db.tickets.filter(t=>!t.test&&active(t))", "\n const tile=")
                   + "\n" + cut("const rows=db.tickets.filter(t=>t.workNotice", "\n").replace("const rows", "const noticed"),
                   "const ids=x=>x.map(t=>t.id);return {open:ids(open),own:ids(rows),notices:ids(noticed),tasks:{Mine:ids(mine),Overdue:ids(overdue),Decisions:ids(decisions),Rejected:ids(rejected)}};")
+
+# ---- email inbox (M02). The module functions run whole, with the page's own sweep afterwards.
+MAIL = page("", "MODE='save';({receive:()=>receiveEmail(db,input.values,user(),now()),read:()=>markEmailReviewed(db,input.id,user(),input.values,now()),queue:()=>queueReply(db,input.id,user(),input.values,now()),"
+            "result:()=>simulateReplyResult(db,input.item,user(),input.result,now()),other:()=>recordAlternativeContact(db,input.id,user(),input.values,now()),topic:()=>linkExistingTopic(db,input.id,user(),input.values,now()),"
+            "courtesy:()=>recordCourtesy(db,input.id,user(),input.values,now()),flag:()=>flagEmailConcern(db,input.id,user(),input.values,now()),decide:()=>reviewEmailConcern(db,input.id,user(),input.values,now()),"
+            "outside:()=>recordOutsideReply(db,input.id,user(),input.values,now()),ack:()=>acknowledgeMarket(db,ticket(input.id),user(),now()),routes:()=>checkRoutes(db,now())})[input.call]();")

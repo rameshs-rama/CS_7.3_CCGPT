@@ -113,6 +113,10 @@ class RecordSearch:
     def ticket(self, ticket):
         return self._found(ticket, ticket, self.ws.customers.get(ticket["customerId"]), ticket)
 
+    def text(self, words):
+        """Words that belong to no record of their own, such as one message."""
+        return not self.raw or not self.impossible and value_matches(words, self.needle)
+
     def customer(self, customer):
         if not self.raw:
             return True

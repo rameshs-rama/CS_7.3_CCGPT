@@ -15,30 +15,36 @@ export function unsaved(text,saved){
  return word(rest[0])&&word(was.at(-1))?text:rest.trim();
 }
 
+// What is worth storing: words, or a choice made before the first word.
+const holds=({text,key,...choices})=>!!text||Object.values(choices).some(Boolean); // eslint-disable-line no-unused-vars
+
 export function useDraft(path,owner){
- const [draft,setDraft]=useState(null),latest=useRef(null),timer=useRef(null),here=useRef(false);
- const show=useCallback(body=>{latest.current={text:body?.text||'',key:body?.key||newKey()};setDraft(latest.current);return latest.current.text;},[]);
+ const [draft,setDraft]=useState(null),[unread,setUnread]=useState(false),latest=useRef(null),timer=useRef(null),here=useRef(false);
+ const show=useCallback(body=>{latest.current={...body,text:body?.text||'',key:body?.key||newKey()};setDraft(latest.current);return latest.current.text;},[]);
  const store=useCallback(()=>{
   clearTimeout(timer.current);timer.current=null;
   const body=latest.current;
-  if(body)sent=sent.then(()=>body.text?put(path,{body},undefined,{owner,signal:AbortSignal.timeout(15000)}):del(path)).catch(()=>{});
+  if(body)sent=sent.then(()=>holds(body)?put(path,{body},undefined,{owner,signal:AbortSignal.timeout(15000)}):del(path)).catch(()=>{});
   return sent;
  },[path,owner]);
- const edit=useCallback(text=>{
-  latest.current={text,key:latest.current?.key||newKey()};
+ const edit=useCallback((text,more)=>{ // `more`: choices kept with the words, such as the language
+  latest.current={...latest.current,...more,text,key:latest.current?.key||newKey()};
   setDraft(latest.current);clearTimeout(timer.current);timer.current=setTimeout(store,700);
  },[store]);
  useEffect(()=>{
   let gone=false;here.current=true;
-  (async()=>{
+  let next;
+  // Until the stored entry was read nothing can be typed: new words would replace it unseen.
+  const read=async()=>{
    await settled();
-   const kept=(await get(path).catch(()=>null))?.body;
-   if(!gone&&!latest.current)show(kept);
-  })();
+   try{const kept=await get(path);if(!gone&&!latest.current)show(kept.body);if(!gone)setUnread(false);}
+   catch{if(!gone){setUnread(true);next=setTimeout(read,3000);}}
+  };
+  read();
   const flush=()=>timer.current?store():sent;
   const closing=()=>{if(timer.current)put(path,{body:latest.current},undefined,{owner,keepalive:true}).catch(()=>{});};
   leaving.add(flush);addEventListener('pagehide',closing);
-  return()=>{gone=true;here.current=false;leaving.delete(flush);removeEventListener('pagehide',closing);flush();};
+  return()=>{gone=true;clearTimeout(next);here.current=false;leaving.delete(flush);removeEventListener('pagehide',closing);flush();};
  },[path,store,show,owner]);
  // These words are saved. Only words that were not among them stay, as the next entry; the answer says what is left.
  // A page that was left does nothing: the server settles its stored copy, and a newer page may already be writing.
@@ -46,11 +52,11 @@ export function useDraft(path,owner){
   const more=unsaved(latest.current.text,saved);
   clearTimeout(timer.current);timer.current=null;
   if(!here.current)return more;
-  show({text:more});
+  show(more?{...latest.current,text:more,key:''}:null); // what is left keeps its choices, such as acknowledgement only
   if(more)store();else sent=sent.then(()=>get(path)).catch(()=>{}); // a slow store may still land behind the save; reading settles it
   return more;
  },[path,store,show]);
  // The same words are wanted once more, as an entry of their own.
- const again=useCallback(()=>{show({text:latest.current.text});store();},[store,show]);
- return {draft,edit,clear,again};
+ const again=useCallback(()=>{show({...latest.current,key:''});store();},[store,show]);
+ return {draft,unread,edit,clear,again};
 }

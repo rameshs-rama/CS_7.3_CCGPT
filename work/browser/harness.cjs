@@ -29,7 +29,7 @@ async function suite(name,run){
  const check=async(label,fn,{breaks}={})=>{
   const before=problems.length;
   try{const seen=await fn();if(breaks)problems.length=before;rows.push({label,result:'pass',seen:seen??''});console.log('pass  '+label);}
-  catch(e){rows.push({label,result:'FAIL',seen:e.message.slice(0,600)});console.log('FAIL  '+label+'\n      '+e.message.split('\n').slice(0,4).join('\n      '));}
+  catch(e){rows.push({label,result:'FAIL',seen:e.message.slice(0,1500)});console.log('FAIL  '+label+'\n      '+e.message.split('\n').slice(0,14).join('\n      '));}
  };
  const shot=(page,file)=>page.screenshot({path:path.join(out,file+'.png'),fullPage:false});
  try{await run({browser,open,signIn,check,shot,out});}finally{await browser.close();}

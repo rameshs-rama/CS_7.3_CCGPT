@@ -101,4 +101,13 @@ suite('slow',async({signIn,check,shot})=>{
   }
   await p.context().close();
  });
+ await check('a stored entry that cannot be read is never replaced by a blank page',async()=>{
+  const p=await signIn('U3');p.expectDrop=true;
+  for(const [path,box,words] of [['/tickets/DEMO-803','#note-text','Kept update '+stamp],['/new?fresh=1','#intake-contact','kept.'+stamp+'@example.com']]){
+   const store='**/v1/drafts/'+(path.startsWith('/new')?'contact':'ticket')+'/**',stored=p.waitForResponse(r=>/drafts/.test(r.url())&&r.request().method()==='PUT'&&r.request().postData().includes(words)).then(()=>'',e=>e);
+   await p.goto(DESK+path);await p.waitForSelector(box+':not([disabled])');await p.fill(box,words);const lost=await stored;if(lost)throw lost;await p.route(store,r=>r.request().method()==='GET'?r.abort():r.continue());await p.reload();await p.waitForSelector('[data-draft=unread]');
+   assert.equal(await p.locator(box+':not([disabled])').count(),0);await p.unroute(store);await p.waitForFunction(([b,w])=>document.querySelector(b)?.value===w,[box,words]);assert.equal(await p.locator('[data-draft=unread]').count(),0);await p.fill(box,'');await p.waitForTimeout(1000);
+  }
+  await p.context().close();
+ },{breaks:true});
 });

@@ -82,6 +82,7 @@ class FollowUp(Versioned):
 
 
 class Questions(Versioned):
+    messageId: str = Field("", max_length=250)
     questions: list[Question] = Field(max_length=200)
     proof: Proof | None = None
 
@@ -287,7 +288,7 @@ def ticket_page(ticket_id: str, session=Session):
                 "worker": staff_label(ws, t.get("workerId"), t.get("worker") or ""), "owner": staff_label(ws, t.get("ownerId"), t.get("owner") or ""), "ownerId": t.get("ownerId"),
                 "active": active, "initialClassification": bool(initial), "unread": bool(email.get("unread")),
                 "may": {"work": work and inside, "record": work, "assign": can(ws, user, "assign") and inside, "supervise": work and inside and manager_may_decide(user, t),
-                        "classify": classification.may_classify(ws, user, t) and not initial, "ask": active and mine and work and inside and not initial},
+                        "classify": classification.may_classify(ws, user, t) and not initial, "ask": active and mine and work and inside and (not initial or can(ws, user, "emailSend")), "capture": active and mine and work and inside and can(ws, user, "emailSend")},
                 "mine": mine, "othersChanges": _others_changes(t, user), "context": _context_cells(ws, t), "referral": _referral(ws, t, user), "triage": _triage(ws, t, user),
                 "linkedServices": [{"id": r["id"], "status": r["status"], "reference": (r.get("shipment") or {}).get("reference") or "Not dispatched"} for r in ws.requests if any(x["ticketId"] == t["id"] for x in r.get("linkedContacts") or [])],
                 "handover": {"to": book.owner(current["toId"]), "own": current["toId"] == user["id"]} if current else None,
@@ -302,7 +303,7 @@ def ticket_page(ticket_id: str, session=Session):
 
 
 @router.get("/tickets/{ticket_id}/forms/{form}")
-def form_choices(ticket_id: str, form: Literal["assign", "handover", "classification", "followup", "questions", "order"], session=Session):
+def form_choices(ticket_id: str, form: Literal["assign", "handover", "classification", "followup", "questions", "order"], message: str = "", session=Session):
     """What one dialog offers right now. The save checks every choice again."""
     def build(ctx):
         ws, user = ctx.ws, ctx.user
@@ -327,9 +328,12 @@ def form_choices(ticket_id: str, form: Literal["assign", "handover", "classifica
             lines = (order or {}).get("lines") or [] if order and order["storeId"] == link.get("storeId") else []
             return {**out, "order": t.get("order") or link.get("orderName") or "", "customerId": t["customerId"], "lines": [{"id": x["id"], "title": x["title"]} for x in lines if x["id"] != link.get("lineId") and x.get("eligible") and x.get("brand") == t["brand"]]}
         if form == "questions":
-            message = followups.latest_inbound(ws, t) if t.get("email") else None
-            first = {"id": message["id"], "at": message.get("receivedAt") or message.get("recordedAt"), "text": message.get("text") or t.get("description") or ""} if message else None
-            return {**out, "choices": choices(ws, user, t["country"]), "channel": t["channel"], "existing": len(t.get("questions") or []), "created": t["created"], "manual": not message and followups.email_intake(t), "message": first,
+            source = followups.question_message(ws, t, user, message)
+            first = {"id": source["id"], "at": source.get("receivedAt") or source.get("recordedAt"), "text": source.get("text") or t.get("description") or ""} if source else None
+            initial = bool((t.get("email") or {}).get("initialClassification"))
+            if initial and not can(ws, user, "emailSend"):
+                raise Denied("Complete the incoming email classification with an authorised agent first.")
+            return {**out, "choices": choices(ws, user, t["country"]), "channel": t["channel"], "existing": len(t.get("questions") or []), "created": t["created"], "manual": not source and followups.email_intake(t), "message": first, "initial": initial,
                     "manualAnswer": followups.email_intake(t) and not t.get("email"), "waiting": [q["id"] for q, _ in followups.waiting_questions(ws, t)]}
         if not classification.may_classify(ws, user, t):
             raise Denied("Edit classification is not allowed for your current role.")
@@ -396,7 +400,7 @@ def add_followup(ticket_id: str, body: FollowUp, request: Request, session=Sessi
 
 @router.post("/tickets/{ticket_id}/questions")
 def add_questions(ticket_id: str, body: Questions, request: Request, session=Session):
-    return _change(request, session, ticket_id, "ticket.questions", body, lambda ctx, t: followups.add_questions(ctx.ws, t, ctx.user, version=body.version, rows=[q.model_dump() for q in body.questions], proof=body.proof and body.proof.model_dump()),
+    return _change(request, session, ticket_id, "ticket.questions", body, lambda ctx, t: followups.add_questions(ctx.ws, t, ctx.user, version=body.version, rows=[q.model_dump() for q in body.questions], proof=body.proof and body.proof.model_dump(), message_id=body.messageId),
                    lambda t, summary: {"summary": summary})
 
 
@@ -460,6 +464,7 @@ def task_detail(task_id: str, session=Session):
         may_edit, may_finish = followups.may_manage_task(ws, user, task), followups.may_complete_task(ws, user, task)
         out = {**task_row(ws, task, ws.now), **{k: task.get(k) for k in ("originalDueAt", "caseDueAt", "questionDueAt", "questionId", "remindAt", "completedAt", "outcome", "coverage", "ownerId")}, "history": history, "version": followups.task_version(task),
                "mayEdit": may_edit, "mayComplete": may_finish, "maySnooze": task["step"] not in followups.FIXED and task["ownerId"] == user["id"] and task["status"] == "open", "remindDefault": ist_local(future(.5, ws.now)), "now": ist_local(ws.now),
+               "opens": "conversation" if task["step"] == "email-escalation" and not any((m.get("escalation") or {}).get("taskId") == task["id"] for m in concerns.notes(ticket or {})) else None,
                "needsClassification": bool(ticket) and bool(classification.completion_issue(task, ticket))}
         if may_edit:
             out["people"] = _people(ws, [u for u in ws.users if task_owner_eligible(ws, u, task)])

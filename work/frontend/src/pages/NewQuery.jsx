@@ -7,7 +7,7 @@ import {fmt} from '../lib/format.js';
 import {spot} from '../lib/spot.js';
 import {ProofPanel,QuestionEditor,REVIEW,blankProof,newRow,proofForServer} from '../questions.jsx';
 import {useMe} from '../session.jsx';
-import {Badge,Btn,Card,Denied,Head,Table,useDialogs,useLive} from '../ui.jsx';
+import {Badge,Btn,Card,Denied,DraftUnread,Head,Table,useDialogs,useLive} from '../ui.jsx';
 import {AddCustomer} from './Customers.jsx';
 
 const DRAFT='/drafts/contact/new';
@@ -27,7 +27,7 @@ export default function NewQuery(){
 
 function Desk(){
  const [params,setParams]=useSearchParams(),navigate=useNavigate(),client=useQueryClient(),{toast,close}=useDialogs(),live=useLive();
- const {id:owner}=useMe(),[draft,setDraft]=useState(null),[unkept,setUnkept]=useState('');
+ const {id:owner}=useMe(),[draft,setDraft]=useState(null),[unkept,setUnkept]=useState(''),[unread,setUnread]=useState(false);
  const latest=useRef(null),timer=useRef();
  // One store at a time and in order. `owner` keeps an entry with the person who typed it, whoever uses this tab next.
  const store=useCallback(()=>{
@@ -54,18 +54,20 @@ function Desk(){
  },[store,owner]);
  const customer=params.get('customer'),linked=params.get('linked')||'',fresh=params.get('fresh');
  useEffect(()=>{
-  let gone=false;
-  (async()=>{
+  let gone=false,next;
+  // A stored entry that could not be read is asked for again. A blank form would replace it unseen.
+  const read=()=>(async()=>{
    if(customer){
     const {customer:c}=await get('/intake/'+customer);
     if(!gone)edit(start({lookup:c.email||c.phone,customerId:c.id,boundId:c.id,step:linked?2:1,relatedId:linked}));
    }else if(fresh)edit(start());
-   else{await settled();const kept=waiting?.owner===owner?waiting.body:(await get(DRAFT)).body;if(!gone&&!latest.current){latest.current=kept?.lookup!==undefined?kept:start();setDraft(latest.current);}}
+   else{await settled();const kept=waiting?.owner===owner?waiting.body:(await get(DRAFT)).body;if(!gone)setUnread(false);if(!gone&&!latest.current){latest.current=kept?.lookup!==undefined?kept:start();setDraft(latest.current);}}
    if((customer||fresh)&&!gone)setParams({},{replace:true});
-  })().catch(e=>{if(!gone){toast(e.message);latest.current=start();setDraft(latest.current);}});
-  return()=>{gone=true;};
+  })().catch(e=>{if(gone)return;if(customer){toast(e.message);setParams({},{replace:true});}else{setUnread(true);next=setTimeout(read,3000);}});
+  read();
+  return()=>{gone=true;clearTimeout(next);};
  },[customer,linked,fresh,edit,setParams,toast,owner]);
- if(!draft)return <p role="status">Loading…</p>;
+ if(!draft)return unread?<DraftUnread/>:<p role="status">Loading…</p>;
  const clear=()=>{show(null);waiting=null;sent=sent.then(()=>del(DRAFT)).catch(()=>{});return settled();};
  // `here`: the person has not opened anything else over the entry. Whoever has moved on is told, and left where they are.
  const done=async(reply,another,saved,here)=>{

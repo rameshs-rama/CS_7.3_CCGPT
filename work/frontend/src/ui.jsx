@@ -1,5 +1,5 @@
 // Shared controls. Markup follows the approved design: same classes, ids and data attributes.
-import {createContext,useCallback,useContext,useEffect,useId,useMemo,useRef,useState,useSyncExternalStore} from 'react';
+import {createContext,useCallback,useContext,useEffect,useId,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import {newKey} from './lib/api.js';
 import {spot} from './lib/spot.js';
 
@@ -44,6 +44,8 @@ export function SearchBox({value,onChange,...rest}){
  return <input value={text} {...rest} onChange={e=>{const v=e.target.value;setText(v);clearTimeout(timer.current);timer.current=setTimeout(()=>commit(v),300);}} onBlur={()=>commit(text)} onKeyDown={e=>{if(e.key==='Enter')commit(text);}}/>;
 }
 
+export const DraftUnread=()=><p className="callout warn" role="status" data-draft="unread">Your saved draft could not be read yet. Writing opens again as soon as it is available.</p>;
+
 // Choices a person made on a list (search, last section) return when they come back to it.
 const kept=new Map();
 export const forgetKept=()=>kept.clear();
@@ -78,6 +80,8 @@ export function DialogProvider({children}){
  const opening=useCallback(async(ask,show)=>{catchUp();const wanted=spot.ask(),here=spot.stay(),found=await ask();if(wanted()&&here())show(found);},[catchUp]);
  const isOpen=useCallback(()=>!!dialog.current?.open,[]);
  const toast=useCallback(text=>setMessage(text&&{text}),[]);
+ // The browser's Back shows another page. A dialog about the earlier one must not stay on top of it.
+ useEffect(()=>{addEventListener('popstate',close);return()=>removeEventListener('popstate',close);},[close]);
  // For a save whose form has gone by the time it fails.
  const missed=useCallback(problem=>toast(!problem.status||problem.status>=500?'Your last change may not have been saved. Check the record before entering it again.':'Your last change was not saved. '+problem.message),[toast]);
  // A button that saves without a form: pressing it again before the answer never sends a second change.
@@ -89,7 +93,8 @@ export function DialogProvider({children}){
  // A notice nobody asked for (a due reminder) waits for the answer to what the person just did, then has its full time.
  const [notice,setNotice]=useState(null),visible=useVisible();
  const announce=useCallback((text,seen)=>setNotice(text&&{text,seen}),[]);
- useEffect(()=>{
+ // Before the browser can take another key: Escape on a dialog that was not marked as shown yet would bring it back.
+ useLayoutEffect(()=>{
   if(!view)return;
   shown.current=view.id;
   if(!dialog.current.open)dialog.current.showModal();

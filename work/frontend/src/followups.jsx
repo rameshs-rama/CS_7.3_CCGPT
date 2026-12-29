@@ -33,7 +33,7 @@ export function useFollowups(){
  const {modal,close,toast,start,once,opening}=useDialogs(),client=useQueryClient(),navigate=useNavigate();
  const load=async(path,show)=>{try{await opening(()=>get(path),show);}catch(e){toast(e.message);}};
  const saved=async(at,message)=>{at.close();await reload(client);if(message)toast(message);};
- const go=id=>{close();navigate('/tickets/'+id);};
+ const go=(id,open)=>{close();navigate('/tickets/'+id,open&&{state:{open}});};
 
  const open=id=>load('/tasks/'+id,t=>modal('Follow-up · '+t.id,<>
   <Badge>{t.overdue?'Overdue':t.status}</Badge><h3 className="spaced">{t.title}</h3>
@@ -42,7 +42,7 @@ export function useFollowups(){
    <dt>First missed deadline</dt><dd>{fmt(t.firstMissedAt)}{t.missedBy&&' · '+t.missedBy}</dd><dt>Reminder time</dt><dd>{fmt(t.remindAt)}</dd><dt>Completed</dt><dd>{fmt(t.completedAt)} · {t.outcome||'—'}</dd></dl>
   <div className="callout spaced">{t.coverage==='complete'?'Task history is recorded below.':'Migrated sample: earlier task history is unavailable. Excluded from historical missed-follow-up totals.'}</div>
   <div className="timeline spaced">{t.history.map((h,i)=><div key={i} className="event"><strong>{h.action}</strong><p>{h.reason}{h.before&&<><br/>Was: {h.before.owner} · {fmt(h.before.dueAt)}<br/>Now: {h.after.owner} · {fmt(h.after.dueAt)}</>}</p><span className="meta">{h.actor} · {fmt(h.at)}</span></div>)}</div></>,
-  <>{t.ticketId&&<Btn label={t.status==='open'?'Open related action':'View ticket'} action={t.status==='open'?'task-source':'ticket'} arg={t.status==='open'?t.id:t.ticketId} cls={t.status==='open'?'primary':''} onClick={()=>go(t.ticketId)}/>}
+  <>{t.ticketId&&<Btn label={t.status==='open'?'Open related action':'View ticket'} action={t.status==='open'?'task-source':'ticket'} arg={t.status==='open'?t.id:t.ticketId} cls={t.status==='open'?'primary':''} onClick={()=>go(t.ticketId,t.status==='open'&&t.opens)}/>}
    {t.mayComplete&&<Btn label={t.questionId?'Record answer':'Complete follow-up'} action="task-complete" arg={t.id} onClick={()=>complete(t.id)}/>}
    {t.mayEdit&&<Btn label="Change owner / deadline" action="task-edit" arg={t.id} onClick={()=>edit(t.id)}/>}
    {t.maySnooze&&<Btn label="Remind in 15 minutes" action="task-snooze" arg={t.id} onClick={()=>snooze(t)}/>}</>));

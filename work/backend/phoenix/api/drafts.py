@@ -21,7 +21,7 @@ class Draft(BaseModel):
 def _known(session, kind, ref):
     if ref in KINDS.get(kind, ()):
         return
-    if kind == "ticket" and read(session, lambda ctx: can(ctx.ws, ctx.user, "read") and ctx.ws.tickets.get(ref) is not None):
+    if kind in ("ticket", "reply") and read(session, lambda ctx: can(ctx.ws, ctx.user, "read") and ctx.ws.tickets.get(ref) is not None):
         return
     raise NotFound("Draft not found.")
 

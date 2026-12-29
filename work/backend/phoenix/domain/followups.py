@@ -4,6 +4,7 @@ from ..js import ist_local, ms, stamp, trim
 from .access import assert_commitment_editor, can, eligible_user, has_grant, require_action, task_owner_eligible, user_in_scope
 from .classification import completion_issue
 from .concerns import hold_safety, incoming
+from .email import classify_email, latest_inbound
 from .evidence import ANSWERS, answer_evidence
 from .intake import attach_proof, email_intake
 from .questions import assert_no_repeats, check_question_access, prepare_questions, record_questions, recorded_summary
@@ -165,21 +166,31 @@ def answer_several(ws, ticket, user, *, version, question_ids, note, confirmed, 
     ticket_log(ws, ticket, user, "Questions answered", ", ".join(ids) + " · " + detail)
 
 
-def latest_inbound(ws, ticket):
-    when = lambda m: ms(m.get("receivedAt") or m.get("recordedAt") or m.get("at")) or 0  # noqa: E731
-    return max(incoming(ws, ticket["id"]), key=lambda m: (when(m), str(m["id"])), default=None)
+def question_message(ws, ticket, user, message_id=""):
+    """The email these questions come from: the one the person chose, or the latest."""
+    if not message_id:
+        return latest_inbound(ws, ticket["id"]) if ticket.get("email") else None
+    message = next((m for m in incoming(ws, ticket["id"]) if m["id"] == message_id), None)
+    if not message or not can(ws, user, "emailSend"):
+        raise Refused("Review the selected email before capturing questions.")
+    return message
 
 
-def add_questions(ws, ticket, user, *, version, rows, proof=None):
-    """More questions on the same contact, linked to the email they came from when there is one."""
+def add_questions(ws, ticket, user, *, version, rows, proof=None, message_id=""):
+    """Questions on the same contact, linked to the email they came from. The first one classifies a new email."""
     user = check_question_access(ws, ticket, user, version)
-    if (ticket.get("email") or {}).get("initialClassification"):
-        raise Refused("Use Review email questions to classify this email first.")
-    message = latest_inbound(ws, ticket) if ticket.get("email") else None
-    prepared = prepare_questions(ws, ticket, user, rows, message_id=message["id"] if message else "")
+    initial = bool((ticket.get("email") or {}).get("initialClassification"))
+    if initial and not can(ws, user, "emailSend"):
+        raise Refused("Complete the incoming email classification with an authorised agent first.")
+    message = question_message(ws, ticket, user, message_id)
+    prepared = prepare_questions(ws, ticket, user, rows, initial=initial, message_id=message["id"] if message else "")
     assert_no_repeats(rows)
     if not message:
         attach_proof(ticket, prepared, proof, user, ws.now)
+    if initial:
+        first = rows[0]
+        classify_email(ws, ticket["id"], user, version=version, query_type_id=first.get("queryTypeId"), main_category_id=first.get("mainCategoryId"), child_category_id=first.get("childCategoryId") or "",
+                       product_id=next(iter(first.get("productIds") or []), ""))
     record_questions(ticket, prepared, TaskBook(ws, user))
     ticket_log(ws, ticket, user, "Questions recorded", recorded_summary(prepared))
     reported = trim(" ".join(q["text"] for q in prepared if q["text"]))

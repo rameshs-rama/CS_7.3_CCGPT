@@ -53,6 +53,13 @@ suite('followups',async({signIn,check,shot,browser})=>{
   await lead.waitForFunction(()=>/Follow-up · TASK/.test(document.querySelector('#modal').innerText));assert.equal(await at(),'close|true');await lead.focus('#modal [data-act=task-edit]');await lead.keyboard.press('Enter');await lead.waitForSelector('#task-new-owner');assert.equal(await at(),'close|true');
   await lead.keyboard.press('Escape');assert.match(await lead.evaluate(()=>document.activeElement.className),/reminder-button/);
  });
+ await check('Escape in the same moment a dialog changes closes it for good',async()=>{
+  for(let i=0;i<5;i++){
+   await lead.focus('.reminder-button');await lead.keyboard.press('Enter');await lead.waitForSelector('#modal [data-act=task-open]');
+   await lead.evaluate(()=>new Promise(go=>{const title=()=>document.querySelector('#modal-title')?.textContent,was=title(),look=new MutationObserver(()=>{if(title()!==was){look.disconnect();document.querySelector('#modal').close();go();}});look.observe(document.querySelector('#modal'),{childList:true,subtree:true,characterData:true});document.querySelector('#modal [data-act=task-open]').click();}));
+   await lead.waitForTimeout(300);assert.equal(await lead.locator('#modal[open]').count(),0,'the closed dialog came back');
+  }
+ });
  await check('a dialog opened straight after closing another is never empty',async()=>{
   for(let i=0;i<15;i++){await lead.focus('.reminder-button');await lead.keyboard.press('Enter');await lead.waitForFunction(()=>document.querySelector('#modal[open]'));await lead.waitForTimeout(20*(i%4));assert.match(await lead.locator('#modal').innerText(),/My reminders/);await lead.keyboard.press('Escape');}
   await lead.waitForFunction(()=>!document.querySelector('#modal').open);

@@ -1,7 +1,7 @@
 {
  "suite": "followups",
- "at": "2026-12-29T17:34:22.858Z",
- "passed": 20,
+ "at": "2026-12-29T19:34:49.122Z",
+ "passed": 21,
  "failed": 0,
  "rows": [
   {
@@ -41,6 +41,11 @@
   },
   {
    "label": "one dialog replacing another keeps the keyboard in it; Escape returns to the button",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Escape in the same moment a dialog changes closes it for good",
    "result": "pass",
    "seen": ""
   },

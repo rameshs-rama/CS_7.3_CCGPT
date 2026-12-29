@@ -44,7 +44,7 @@ suite('masters',async({signIn,check,shot})=>{
   await row(boss,P).locator('[data-act=product-delete]').click();await boss.waitForSelector('text=This product is unused');await boss.click('[data-act=product-delete-confirm]');await saved(boss);await boss.waitForSelector('text=No matching records');
  });
  await check('M19 nine sections open; lifecycle states are read-only',async()=>{
-  await go(boss,'masters');await boss.waitForSelector('#master-select');await boss.selectOption('#master-select','query-channels');await boss.waitForURL('**/query-channels');await boss.waitForSelector('#master-select');
+  await go(boss,'masters');await boss.waitForSelector('#master-select');await boss.selectOption('#master-select','query-channels');await boss.waitForURL('**/query-channels');await boss.waitForFunction(()=>document.querySelector('#master-select')?.value==='query-channels'&&document.querySelectorAll('#main tbody tr').length>1);
   const names=await boss.locator('#master-select option').allInnerTexts();assert.equal(names.length,9);
   for(const slug of ['query-channels','query-types','query-filters','customer-outreach','purchase-stores','countries','query-statuses']){await boss.selectOption('#master-select',slug);await boss.waitForURL('**/'+slug);await boss.waitForFunction(s=>document.querySelector('#master-select')?.value===s&&document.querySelectorAll('#main tbody tr').length>1,slug);}
   assert.equal(await boss.locator('[data-act=master-add],[data-act=master-edit]').count(),0);await shot(boss,'statuses');

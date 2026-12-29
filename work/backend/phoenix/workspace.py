@@ -83,7 +83,7 @@ SETTINGS = {  # single-record configuration documents
     "ai": "v7.ai.settings", "ai_provider": "v7.onboarding.ai", "calls": "v7.cloudtalk.config",
     "reviews": "v7.reviewSettings", "shopify": "v7.shopifyClock",
 }
-SEQUENCES = {"record": "next", "task": "taskNext"}
+SEQUENCES = {"record": "next", "task": "taskNext", "email": "v7.emailNext"}
 MISSING = object()
 
 
@@ -428,7 +428,7 @@ class MemoryStore:
 
     def __init__(self, state):
         self.state = state
-        self.counters = {k: state.get(v, 0) for k, v in SEQUENCES.items()}
+        self.counters = {k: 0 if dig(state, v) is MISSING else dig(state, v) for k, v in SEQUENCES.items()}
 
     def next_id(self, sequence):
         self.counters[sequence] = self.counters.get(sequence, 0) + 1
@@ -465,7 +465,7 @@ class MemoryStore:
         for name, held in ws._settings.items():
             self._put(SETTINGS[name], copy.deepcopy(held["value"]))
         for sequence, key in SEQUENCES.items():
-            self.state[key] = self.counters[sequence]
+            self._put(key, self.counters[sequence])
         return summary
 
     def _put(self, path, value):

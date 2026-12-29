@@ -21,7 +21,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 9 | M06 All Tickets | Built; checked independently three times. The last five minor fixes are tested, not independently rechecked | Claims and hand-overs are not safe between people | MD-02, MD-03, MD-04, MD-05, MD-06, MD-07, MD-10, MD-11, MD-12 | read, work, assign | `portal.js`, `workflow-access.js`, `work-handover.js`, `question-workspace.js`, `replacements.js` |
 | 10 | M08 Follow-ups | Built; **passed** its independent check | Deadlines are checked only while a tab is open | MD-03, MD-04, MD-05, MD-06, MD-07 | read plus the task-specific grant | `operations.js`, `workflow-access.js`, `portal.js` |
 | 11 | M01 My work | Built; checked independently, one defect fixed and tested | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
-| 12 | M02 Email inbox | Not started | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
+| 12 | M02 Email inbox | Built; checked independently, five defects fixed and tested, not independently rechecked | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
 | 13 | M03 Calls | Not started | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
 | 14 | M07 Ticket Requests | Only the Protected corrections tab (with M04) | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
 | 15 | M09 Logistics | Not started | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
@@ -40,16 +40,17 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 461 passed, 0 failed |
+| Backend suite, all modules built so far | 540 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
 | Browser: session, focus, second tab, late replies, quick demo switching | 18 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
 | Browser: customers and corrections | 14 passed, 0 failed |
 | Browser: New Query | 20 passed, 0 failed |
 | Browser: All Tickets | 27 passed, 0 failed |
-| Browser: Follow-ups | 20 passed, 0 failed |
-| Browser: slow or failing line, all screens | 11 passed, 0 failed |
+| Browser: Follow-ups | 21 passed, 0 failed |
+| Browser: slow or failing line, all screens | 12 passed, 0 failed |
 | Browser: My work | 7 passed, 0 failed |
+| Browser: Email inbox | 19 passed, 0 failed |
 
 `work/scripts/browser.sh` runs every browser check in order on freshly reset records. Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
@@ -269,3 +270,36 @@ It also suspected that words typed in New Query while the new ticket's page was 
 - If the server takes more than three seconds while the demo role is being changed, the last words typed in New Query can be lost. They are never shown to anyone else.
 - Two tabs open on the same unsaved New Query entry: the last one to type wins. They cannot create two tickets by accident.
 - Docker files are not written. Docker is not available here to test them.
+
+## Independent check of M02 Email inbox
+
+A separate agent compared random email work with the approved code (25 runs, no unexplained difference) and tested roles, markets, simultaneous events, interruptions and hostile input. It found no permission leak, no reply to a wrong recipient and no message wrongly counted as answered. It confirmed five defects. Each is fixed and has its own test. The agent has not rechecked the fixes.
+
+| Defect | Level | Now |
+|---|---|---|
+| If a stored draft could not be read, the box opened empty and new words replaced the draft. Also possible for ticket updates and New Query | Medium | Nothing can be typed until the draft is read; the page keeps trying and says so |
+| Words typed while a reply was being queued lost their language and "Acknowledgement only" choice | Low | The choices stay with the words |
+| Language or "Acknowledgement only", chosen before the first word, was not kept | Low | Kept |
+| The conversation did not show the customer history line | Low | Shown, with View history |
+| New mail landed on the last page of a long inbox | Low | Newest customer mail is first (see below) |
+
+Also corrected from its minor notes: the browser's Back closes a dialog that belongs to the page just left; the inbox filters return when coming back through the menu; a reply made only of invisible characters is refused.
+
+Found while retesting: Escape pressed in the same instant a dialog changed could bring the dialog back and block the page. It affected every screen and caused two follow-up browser checks to fail once. Reproduced with a test, then fixed. In that same run one session check also failed once; it passed in the seven runs since, and its cause was not established.
+
+Staff cases C01, C02, C05, C06, C10, C11, C13 to C17, C32 and C38 were replayed. Staff acceptance stays blank.
+
+### M02 differences to review
+
+- The inbox lists 25 tickets a page, newest customer mail first. The reference shows every row on one page, oldest first; with pages, new mail would have stayed out of sight.
+- A reply being written is a private draft kept on the server for 14 days. The reference keeps it only while the page is open.
+- One reply per ticket can be open at a time. The database enforces it as well as the desk. Stored email text, sender, recipients and authorship cannot be rewritten or deleted.
+- "Try incoming email" and the outcome buttons appear only for people who may use them. The reference shows them to more people and then refuses.
+- The outbox lists the latest 50 attempts and every open one.
+- Messages for a mailbox outside the approved three are held in Exceptions.
+- No mailbox is connected. Raw provider events are accepted only by the test desk, unsigned. Verifying a real provider's signature is a release item.
+- A customer's own address is accepted as CC, as in the reference.
+
+### Not checked for M02
+
+Real delivery, a real screen reader, browsers other than Chromium, and the backup person acknowledging an archived-market referral first.

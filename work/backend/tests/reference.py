@@ -40,7 +40,12 @@ def tidy(value, by_desk=False):
             value = {**value, "actorId": "system", "actor": "Workflow"}  # documented difference: the desk notices it, not the person who acts next
         return {k: tidy(v, by_desk) for k, v in value.items()}
     if isinstance(value, list):
-        return [tidy(v, by_desk) for v in value]
+        rows = [tidy(v, by_desk) for v in value]
+        if by_desk:  # documented difference: the desk notes a missed Finance check and its escalation in either order, at one moment
+            for n in range(1, len(rows)):
+                if [r.get("action") if isinstance(r, dict) else None for r in rows[n - 1:n + 1]] == ["Finance review escalated", "Deadline missed"] and rows[n - 1]["at"] == rows[n]["at"]:
+                    rows[n - 1:n + 1] = rows[n], rows[n - 1]
+        return rows
     return int(value) if isinstance(value, float) and value.is_integer() else value
 
 

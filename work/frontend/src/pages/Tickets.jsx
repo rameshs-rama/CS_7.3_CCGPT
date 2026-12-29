@@ -1,15 +1,18 @@
 // All Tickets: the shared list and the ticket page. Every permission shown here is checked again by the server.
-import {Fragment,useRef,useState} from 'react';
+import {Fragment,useEffect,useRef,useState} from 'react';
 import {useLocation,useNavigate,useParams,useSearchParams} from 'react-router-dom';
 import {keepPreviousData,useQuery,useQueryClient} from '@tanstack/react-query';
 import {get,idIn,post,reload} from '../lib/api.js';
 import {useDraft} from '../lib/draft.js';
 import {fmt,local} from '../lib/format.js';
 import {EarlierTime,Note,TaskRows,people,useFollowups} from '../followups.jsx';
-import {ProofPanel,QuestionEditor,blankProof,newRow,proofForServer} from '../questions.jsx';
+import {useCapture} from '../capture.jsx';
+import {useConversation} from '../conversation.jsx';
+import {ProofPanel,blankProof,proofForServer} from '../questions.jsx';
+import {Referral} from '../referral.jsx';
 import {useMe} from '../session.jsx';
 import {TicketRows} from '../tickets.jsx';
-import {Area,Badge,Btn,Card,Denied,EditForm,Field,Head,SearchBox,Select,useDialogs,useLive} from '../ui.jsx';
+import {Area,Badge,Btn,Card,Denied,DraftUnread,EditForm,Field,Head,SearchBox,Select,useDialogs,useLive} from '../ui.jsx';
 
 export default function Tickets(){
  const {id}=useParams();
@@ -59,17 +62,20 @@ function useActions(t){
 const HANDED='Handover recorded. Assigned owner and deadlines unchanged.';
 
 function Page({t}){
- const navigate=useNavigate(),[params]=useSearchParams(),follow=useFollowups(),a=useActions(t),{may}=t;
+ const navigate=useNavigate(),[params]=useSearchParams(),here=useLocation(),follow=useFollowups(),mail=useConversation(),capture=useCapture(),a=useActions(t),{may}=t;
+ // "Open related action" on an email task leads straight to the conversation, once.
+ const wanted=here.state?.open==='conversation';
+ useEffect(()=>{if(wanted){navigate(here.pathname+here.search,{replace:true,state:null});mail.open(t.id);}},[wanted]); // eslint-disable-line react-hooks/exhaustive-deps
  const handover=useHandover(t,a);
  const work=()=>t.mine||!t.worker?a.press('/work',{start:!t.mine}):handover.ask();
  const assign=()=>a.form('assign',f=>a.modal('Assign ticket '+t.id,<EditForm save="Save ticket owner" submit={(v,{key})=>a.send('/assignment',{version:f.version,ownerId:v.ownerId},'',key)}>
   <Select label="Ticket owner" name="ownerId" id="ticket-owner" options={people(f.people)} value={f.ownerId}/><Note>Each follow-up has its own responsible person. Change those in Follow-ups when a task also needs handover.</Note></EditForm>));
  return <>{params.get('from')==='new'&&<Btn label="← Back to new query" action="intake-resume" cls="back-link" onClick={()=>navigate('/new')}/>}
-  <Head title={t.id+' · '+t.subject} sub={[t.customer.name,t.brand,t.orderName||'No order linked'].join(' · ')}><Btn label="Customer history" action="customer" arg={t.customerId} onClick={()=>navigate('/customers/'+t.customerId)}/></Head>
+  <Head title={t.id+' · '+t.subject} sub={[t.customer.name,t.brand,t.orderName||'No order linked'].join(' · ')}><Btn label="Email conversation" action="v7-conversation" arg={t.id} onClick={()=>mail.open(t.id)}/><Btn label="Customer history" action="customer" arg={t.customerId} onClick={()=>navigate('/customers/'+t.customerId)}/></Head>
   {!t.active&&<div className="callout warn spaced">Reopen this ticket using Change status before adding a follow-up or requesting a service action.</div>}
-  <Referral t={t} a={a}/>
+  <Referral t={t}/>
   <div className="v7-context">{t.context.map(([label,strong,detail])=><div key={label}><span className="meta">{label}</span><strong>{strong}</strong><span>{detail}</span></div>)}</div>
-  {t.type==='Unclassified'&&<div className="callout warn spaced">{t.mine?'Capture all questions, including those you answered straight away.':'The agent working on this ticket can classify the email and capture every question.'}</div>}
+  {t.type==='Unclassified'&&<div className="callout warn spaced">{t.mine?'Capture all questions, including those you answered straight away.':'The agent working on this ticket can classify the email and capture every question.'} {t.initialClassification&&may.capture&&<Btn label="Classify incoming email" action="v7-classify" arg={t.id} cls="small" onClick={()=>capture(t.id)}/>}</div>}
   <Triage t={t} follow={follow}/>
   {t.linkedServices.map(s=><div key={s.id} className="callout spaced">This contact is linked to Replacement {s.id} · {s.status} · {s.reference}</div>)}
   <div className="welcome-note"><span className="avatar">{(t.worker||'—').slice(0,2).toUpperCase()}</span><p><strong>Working now: {t.worker||'Nobody'}</strong><br/>Assigned to: {t.owner} · Last change: {t.lastEditor} · Ticket revision {t.version}</p>
@@ -86,15 +92,6 @@ function Page({t}){
    <Card title="Add an update">{may.record?<Update t={t} a={a} takeover={handover.ask}/>:<p>You can view all activity. Your role controls which operational actions you may record.</p>}</Card>
    <Details t={t} a={a}/></div>
   <section className="card spaced"><div className="card-head"><h2>Follow-ups for this ticket</h2>{may.record&&<Btn label="+ Add follow-up" action="task-add" arg={t.id} onClick={()=>follow.add(t.id)}/>}</div><TaskRows rows={t.tasks}/></section></>;
-}
-
-function Referral({t,a}){
- const {archived,items,mayAcknowledge}=t.referral;
- if(!archived)return null;
- if(!items.length)return <div className="callout warn spaced">Archived market · Use a human reply. Review invitations are paused.</div>;
- return <div className="callout warn spaced"><strong>Archived market - review</strong><br/>{items.map((i,n)=><div key={n}>{n>0&&<hr/>}{i.status} · {i.source} · {i.subject}<br/>Received {fmt(i.receivedAt)} · Due {fmt(i.dueAt)}<br/>Lead: {i.lead} · Backup: {i.backup}</div>)}
-  {mayAcknowledge&&<div className="actions spaced"><Btn label="Acknowledge referral" action="v7-ref-ack" arg={t.id} cls="small" onClick={()=>a.press('/referral',{},'Referral acknowledged. Review the conversation and next actions.')}/></div>}
-  <div className="meta">Acknowledgement keeps ticket work, ownership and deadlines intact.</div></div>;
 }
 
 function Triage({t,follow}){
@@ -135,25 +132,17 @@ function Contacts({t,a}){
 
 function Questions({t,a,follow}){
  const navigate=useNavigate(),rows=t.questions,waiting=rows.filter(q=>q.waiting),{ask}=t.may,offer=t.active&&t.may.work;
- const add=()=>a.form('questions',f=>a.modal('Add questions · '+t.id,<AddQuestions a={a} f={f}/>));
+ const capture=useCapture(),add=()=>capture(t.id);
  const several=()=>a.form('questions',f=>a.modal('Record a shared answer',<AnswerSeveral t={t} a={a} f={f}/>));
  const help=t.unread&&rows.length?'Review the latest email for new questions. Open Email conversation to mark it reviewed.':offer&&!t.mine?'Select Start working above to capture or answer questions.':t.initialClassification?'Review the first topic for ticket classification. Check every suggested question before saving.'
   :rows.length?'Keep related topics together. Use a linked ticket for a different order or independent service request.':'No individual questions recorded. Add only the questions the customer actually asked.';
- return <Card title={t.questionSummary||'Questions'} actions={ask&&<><Btn label={rows.length?'+ Add another question':'+ Add questions'} action="questions-open" arg={t.id} cls="small primary" onClick={add}/>
-   {waiting.length>1&&<Btn label="Answer several" action="questions-answer" arg={t.id} cls="small" onClick={several}/>}<Btn label="New linked ticket" action="questions-link" arg={t.id} cls="small quiet" onClick={()=>navigate(`/new?customer=${t.customerId}&linked=${t.id}`)}/></>}>
+ return <Card title={t.questionSummary||'Questions'} actions={ask&&<><Btn label={t.initialClassification?'Review email questions':rows.length?'+ Add another question':'+ Add questions'} action="questions-open" arg={t.id} cls="small primary" onClick={add}/>
+   {waiting.length>1&&<Btn label="Answer several" action="questions-answer" arg={t.id} cls="small" onClick={several}/>}{!t.initialClassification&&<Btn label="New linked ticket" action="questions-link" arg={t.id} cls="small quiet" onClick={()=>navigate(`/new?customer=${t.customerId}&linked=${t.id}`)}/>}</>}>
   {rows.map((q,i)=><div key={q.id} className="question-line"><strong>Q{i+1}</strong><div><strong>{q.category}</strong>{q.text&&<p>{q.text}</p>}<span className="sub">{q.productNames.join(' · ')}{q.sourceCallId&&' · Call '+q.sourceCallId}</span>
     {q.history.length>0&&<details className="q-history"><summary>Question history</summary>{q.history.map((h,n)=><p key={n}>{h.action} · {h.by} · {fmt(h.at)}<br/>{h.reason}</p>)}</details>}</div>
    <div><span className={'badge '+(q.done?'green':'amber')}>{q.immediate?'Answered immediately':q.done?'Answered':'Follow-up'}</span><span className="sub">{q.by} · {fmt(q.at)}</span>{q.missed&&<span className="sub danger">Overdue · owner alerted</span>}{!q.done&&q.recoveryDueAt&&<span className="sub">Recovery · {fmt(q.recoveryDueAt)}</span>}</div>
    <div className="actions">{q.waiting&&t.mine&&offer&&<Btn label="Record answer" action="task-complete" arg={q.taskId} cls="small" onClick={()=>follow.complete(q.taskId)}/>}{q.taskId&&<Btn label={q.taskId} action="task-open" arg={q.taskId} cls="small link" onClick={()=>follow.open(q.taskId)}/>}</div></div>)}
   <div className="field-hint">{help}</div>{t.related.length>0&&<div className="actions">Linked tickets {t.related.map(x=><Btn key={x} label={x} action="ticket" arg={x} cls="small link" onClick={()=>navigate('/tickets/'+x)}/>)}</div>}</Card>;
-}
-
-function AddQuestions({a,f}){
- const editor=useRef(),[rows,setRows]=useState(()=>[newRow({},f.choices)]),[proof,setProof]=useState(blankProof),needs=f.manual&&rows.some(r=>r.status==='Answered');
- return <EditForm save="Save questions" submit={(_,{key})=>a.send('/questions',{version:f.version,questions:editor.current.check(),proof:needs?proofForServer(proof):null},r=>r.summary+'. Ticket status unchanged.',key)}>
-  <Note>Choose an approved topic for each question, including those answered straight away. The original ticket category stays unchanged.{f.message&&<details><summary>Customer email · {fmt(f.message.at)}</summary><p className="q-email">{f.message.text}</p></details>}</Note>
-  <div id="q-editor" className="wide"><QuestionEditor ref={editor} choices={f.choices} rows={rows} onChange={setRows} channel={f.channel} existingCount={f.existing}/></div>
-  {needs&&<ProofPanel proof={proof} onChange={setProof} choices={f.choices} created={f.created}/>}</EditForm>;
 }
 
 function AnswerSeveral({t,a,f}){
@@ -167,7 +156,7 @@ function AnswerSeveral({t,a,f}){
 
 const REPLY='Customer reply received',SENT='Customer update sent',REMEDY='Remedy outcome confirmed';
 function Update({t,a,takeover}){
- const me=useMe(),live=useLive(),{draft,edit,clear,again}=useDraft('/drafts/ticket/'+t.id,me.id);
+ const me=useMe(),live=useLive(),{draft,unread,edit,clear,again}=useDraft('/drafts/ticket/'+t.id,me.id);
  const [kind,setKind]=useState('Internal note'),[at,setAt]=useState(null),[from,setFrom]=useState(''),[earlier,setEarlier]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false),[round,setRound]=useState(0);
  const [seen,setSeen]=useState({version:t.version,others:t.othersChanges}),time=useRef();
  // The version this update was written against. Someone else's change must be read before it is saved.
@@ -187,8 +176,8 @@ function Update({t,a,takeover}){
  };
  const submit=async e=>{
   e.preventDefault();
-  if(busy)return;
-  const v=Object.fromEntries(new FormData(e.currentTarget)),text=draft?.text||'';
+  if(busy||!draft)return;
+  const v=Object.fromEntries(new FormData(e.currentTarget)),text=draft.text;
   setError('');
   if(kind!==REPLY&&t.worker&&!t.mine)return takeover();
   setBusy(true);
@@ -211,7 +200,7 @@ function Update({t,a,takeover}){
  const flag=()=>a.modal('Flag a safety concern',<EditForm save="Send for review" submit={(v,{key})=>a.send('/safety',{report:v.report},'Safety review requested.',key)}><Area label="What did the customer report?" name="report" required maxLength={2000}/><Note>A manager must assess this report. The portal will not contact the customer.</Note></EditForm>);
  return <form id="note-form" onSubmit={submit}>{t.active&&t.may.work&&<div className="actions"><Btn label="Flag safety concern" action="flag-safety" arg={t.id} cls="small" onClick={flag}/></div>}
   <label htmlFor="note-kind">Update type</label><select id="note-kind" value={kind} onChange={e=>setKind(e.target.value)}>{['Internal note',REPLY,SENT,REMEDY].map(k=><option key={k}>{k}</option>)}</select>
-  <label className="spaced" htmlFor="note-text">Update</label><textarea id="note-text" required maxLength={10000} disabled={!draft} placeholder="Add the useful detail. Your name and recorded time are automatic." value={draft?.text||''} onChange={e=>edit(e.target.value)}/>
+  <label className="spaced" htmlFor="note-text">Update</label><textarea id="note-text" required maxLength={10000} disabled={!draft} placeholder="Add the useful detail. Your name and recorded time are automatic." value={draft?.text||''} onChange={e=>edit(e.target.value)}/>{unread&&<DraftUnread/>}
   <div className="spaced"><div><label htmlFor="note-time">Occurred at (IST)</label><input id="note-time" type="datetime-local" required ref={time} value={value} onChange={e=>when(e.target.value)}/></div></div>
   <div className="callout warn spaced" id="earlier-warning" role="status" hidden={!early}>{early&&<><strong>This time is before the ticket was created.</strong><p>Check the date or record a genuine earlier contact. The case deadline stays unchanged.</p>
    <div className="actions"><button type="button" id="fix-activity-time" onClick={()=>{setAt(null);setEarlier(false);time.current.focus();}}>Correct date</button><button type="button" id="keep-activity-time" onClick={()=>setEarlier(true)}>Record earlier contact</button></div>

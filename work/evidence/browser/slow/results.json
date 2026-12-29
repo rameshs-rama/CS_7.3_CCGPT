@@ -1,7 +1,7 @@
 {
  "suite": "slow",
- "at": "2026-12-29T17:36:04.733Z",
- "passed": 11,
+ "at": "2026-12-29T19:36:41.949Z",
+ "passed": 12,
  "failed": 0,
  "rows": [
   {
@@ -56,6 +56,11 @@
   },
   {
    "label": "Next pressed while a new filter loads does not skip its first page",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a stored entry that cannot be read is never replaced by a blank page",
    "result": "pass",
    "seen": ""
   }

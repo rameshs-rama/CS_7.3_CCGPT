@@ -45,7 +45,7 @@ def settle(conn, user_id, kind, ref, just_saved=False):
     text, saved = str(body.get("text") or "").strip(), saved.strip()
     rest = "" if just_saved and saved.startswith(text) else _unsaved(text, saved)
     if rest:
-        keep(conn, user_id, kind, ref, {"text": rest, "key": str(uuid.uuid4())})
+        keep(conn, user_id, kind, ref, {**body, "text": rest, "key": str(uuid.uuid4())})
     else:
         discard(conn, user_id, kind, ref)
     return load(conn, user_id, kind, ref)
