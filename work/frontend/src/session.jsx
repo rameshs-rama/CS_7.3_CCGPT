@@ -1,6 +1,7 @@
 import {createContext,useCallback,useContext,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {beforeLeaving,get,post,del,setCsrf,setPerson,setPasswordPrompt,setSignedOut,setSomeoneElse} from './lib/api.js';
+import {spot} from './lib/spot.js';
 import {Btn,forgetKept,useDialogs} from './ui.jsx';
 
 const Session=createContext(null);
@@ -13,12 +14,12 @@ export const useSession=()=>useContext(Session);
 export const useMe=()=>useContext(Session).me;
 
 export function SessionProvider({children,signedOut}){
- const client=useQueryClient(),{isOpen,close}=useDialogs();
+ const client=useQueryClient(),{isOpen,close,toast}=useDialogs();
  const [phase,setPhase]=useState('starting');
  const [notice,setNotice]=useState('');
  const [mode,setMode]=useState('desk');
  const [holder,setHolder]=useState(null); // whose work this tab is showing
- const enter=useCallback(s=>{sessionStorage.setItem('phoenix-last',s.userId);setCsrf(s.csrfToken);setPerson(s.userId);setHolder(s.userId);setNotice('');setPhase('in');},[]);
+ const enter=useCallback(s=>{spot.cancel();sessionStorage.setItem('phoenix-last',s.userId);setCsrf(s.csrfToken);setPerson(s.userId);setHolder(s.userId);setNotice('');setPhase('in');},[]);
  // Quick choices take turns and only the last one counts. False means a later choice replaced this one.
  const wanted=useRef(''),line=useRef(Promise.resolve()),switching=useRef(false);
  const switchTo=useCallback(userId=>{
@@ -31,7 +32,7 @@ export function SessionProvider({children,signedOut}){
   return line.current=line.current.then(go,go);
  },[client,enter]);
  useEffect(()=>{
-  setSignedOut(message=>{if(switching.current)return;setCsrf('');setPhase(p=>{if(p==='in')setNotice(message);return p==='locked'||p==='in'&&isOpen()?'locked':'out';});});
+  setSignedOut(message=>{if(switching.current)return;setCsrf('');spot.cancel();setPhase(p=>{if(p==='in')setNotice(message);return p==='locked'||p==='in'&&isOpen()?'locked':'out';});});
   (async()=>{
    const health=await get('/health').catch(()=>null);
    setMode(health?.mode||'desk');
@@ -49,7 +50,7 @@ export function SessionProvider({children,signedOut}){
  const changed=phase==='in'&&!!me.data&&me.data.id!==holder;
  useLayoutEffect(()=>{ // before anything is painted
   if(!changed)return;
-  close();home();
+  close();toast('');home();
   let done=false;
   const follow=async()=>{
    while(!done){
@@ -61,13 +62,13 @@ export function SessionProvider({children,signedOut}){
   };
   follow();
   return()=>{done=true;};
- },[changed,close,enter,client]);
- const signOut=useCallback(async()=>{await beforeLeaving();await del('/session').catch(()=>{});setCsrf('');setPerson('');setPhase('out');announce();forget(client);},[client]);
+ },[changed,close,toast,enter,client]);
+ const signOut=useCallback(async()=>{await beforeLeaving();await del('/session').catch(()=>{});setCsrf('');setPerson('');spot.cancel();close();toast('');setPhase('out');announce();forget(client);},[client,close,toast]);
  // Signing in again as the same person returns to the open form. Anyone else starts clean.
  const signedIn=async session=>{
   const same=phase==='locked'&&session.userId===me.data?.id;
   const last=holder||sessionStorage.getItem('phoenix-last'); // also after a reload
-  if(!same){close();if(last&&session.userId!==last)home();} // the next person does not open the last one's page
+  if(!same){close();toast('');if(last&&session.userId!==last)home();} // the next person does not open the last one's page
   enter(session);announce();
   if(same)client.invalidateQueries();else await forget(client);
  };
@@ -89,12 +90,18 @@ function Locked({children}){
 // Confirms the password again before an administration change, then the original save continues.
 // It exists only while its own session does: when that ends, the waiting change is dropped with it.
 function PasswordCheck(){
- const dialog=useRef(),answer=useRef(null);
+ const dialog=useRef(),waiting=useRef([]); // one answer serves every change that is waiting for it
+ const [away,setAway]=useState(false);
  const [error,setError]=useState('');
  const [open,setOpen]=useState(false);
- useEffect(()=>{setPasswordPrompt(()=>new Promise(resolve=>{answer.current=resolve;setError('');setOpen(true);dialog.current.showModal();}));
-  return()=>{setPasswordPrompt(null);answer.current?.(false);answer.current=null;};},[]);
- const finish=ok=>{answer.current?.(ok);answer.current=null;setOpen(false);if(dialog.current.open)dialog.current.close();};
+ const settle=useCallback(ok=>{for(const go of waiting.current.splice(0))go(ok);},[]);
+ useEffect(()=>{setPasswordPrompt(here=>new Promise(resolve=>{
+   waiting.current.push(resolve);
+   if(!here)setAway(true);
+   if(waiting.current.length===1){setAway(!here);setError('');setOpen(true);dialog.current.showModal();}
+  }));
+  return()=>{setPasswordPrompt(null);settle(false);};},[settle]);
+ const finish=ok=>{settle(ok);setOpen(false);if(dialog.current.open)dialog.current.close();};
  const submit=async e=>{
   e.preventDefault();
   try{await post('/session/step-up',{password:new FormData(e.currentTarget).get('confirm-password')});finish(true);}
@@ -102,7 +109,7 @@ function PasswordCheck(){
  };
  return <dialog id="password-check" className="password-check" ref={dialog} aria-labelledby="password-check-title" onClose={()=>finish(false)}>
   {open&&<><div className="modal-head"><h2 id="password-check-title">Confirm it is you</h2></div>
-  <form className="modal-body" onSubmit={submit}><p>This changes staff access. Enter your password to continue.</p>
+  <form className="modal-body" onSubmit={submit}><p>{away?'An earlier change to staff access is still waiting to be saved. Enter your password to finish it, or cancel to drop it. A form you opened since stays as it is.':'This changes staff access. Enter your password to continue.'}</p>
    <label htmlFor="confirm-password">Password</label><input id="confirm-password" name="confirm-password" type="password" autoComplete="current-password" required autoFocus/>
    <div className="form-error" role="alert">{error}</div>
    <div className="form-footer"><Btn label="Cancel" onClick={()=>finish(false)}/><button className="primary" type="submit">Continue</button></div></form></>}

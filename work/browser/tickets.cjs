@@ -12,7 +12,7 @@ suite('tickets',async({signIn,check,shot})=>{
  const free=async()=>{for(const p of [cs,peer])for(const id of [T,O]){await go(p,id);const b=p.locator('[data-act=claim]');if(await b.count()&&(await b.innerText())==='Stop working'){await b.click();await has(p,'Working now: Nobody');}}};
  await free();
  await check('list searches, filters by status, pages and clears',async()=>{
-  await go(cs);await shot(cs,'list');const rows=()=>cs.locator('#main tbody tr').count();assert.equal(await rows(),10);
+  await go(cs);await cs.waitForSelector('#main tbody tr');await shot(cs,'list');const rows=()=>cs.locator('#main tbody tr').count();assert.equal(await rows(),10);
   await cs.click('[data-act=next-page]');await has(cs,'Page 2 of');await cs.fill('#ticket-search','maya.demo@example.com');await cs.keyboard.press('Enter');await has(cs,'Page 1 of');assert((await text(cs,'tbody')).includes('Maya Rao'));
   await cs.click('[data-act=clear-filters]');await cs.selectOption('#ticket-status','Closed');await cs.waitForFunction(()=>[...document.querySelectorAll('tbody tr')].every(r=>r.innerText.includes('Closed')));
   await cs.reload();await cs.waitForSelector('tbody tr');assert.equal(await cs.inputValue('#ticket-status'),'Closed');await cs.click('[data-act=clear-filters]');await cs.waitForFunction(()=>document.querySelector('#ticket-status').value==='');
@@ -115,7 +115,7 @@ suite('tickets',async({signIn,check,shot})=>{
  await check('a colleague’s change is still shown after one’s own dialog action',async()=>{
   await cs.fill('#note-text','Written before '+stamp);await go(peer,T);await peer.selectOption('#note-kind','Customer reply received');await peer.fill('#note-text','Thanks');await peer.click('#note-form [type=submit]');await toast(peer,'Reply recorded');
   await cs.click('[data-act=task-add]');await cs.waitForSelector('#follow-owner');assert((await text(cs,'#follow-owner')).includes(' · CS Executive'));await submit(cs);await toast(cs,'Follow-up added');await cs.waitForSelector('#note-moved');
-  await cs.click('[data-act=note-reviewed]');await cs.click('#note-form [type=submit]');await has(cs,'Written before '+stamp);await cs.locator('[data-act=contact-courtesy]').first().click();await submit(cs);await closed(cs);
+  await cs.click('[data-act=note-reviewed]');await cs.click('#note-form [type=submit]');await has(cs,'Written before '+stamp);const settled=await cs.locator('[data-act=contact-courtesy]').first().getAttribute('data-arg');await cs.locator('[data-act=contact-courtesy]').first().click();await submit(cs);await closed(cs);await cs.waitForFunction(id=>!document.querySelector(`[data-act=contact-courtesy][data-arg="${id}"]`),settled);
  });
  await check('the customer reply needs an outcome from the current worker',async()=>{
   assert(!(await peer.locator('[data-act=contact-reviewed]').count()));await cs.locator('[data-act=contact-courtesy]').first().click();await submit(cs);await closed(cs);await cs.waitForFunction(()=>!document.querySelector('[data-act=contact-courtesy]'));

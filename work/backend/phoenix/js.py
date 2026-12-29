@@ -31,7 +31,8 @@ def ms(value):
             parsed = datetime.fromisoformat(value).replace(tzinfo=timezone.utc)
         else:
             parsed = datetime.fromisoformat(stamp(value))
-    except ValueError:
+        parsed = parsed.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
         return None
     # A slip such as year 0026 is not a date anyone means, and the edges of the calendar overflow.
     return round(parsed.timestamp() * 1000) if 1000 <= parsed.year <= 9000 else None

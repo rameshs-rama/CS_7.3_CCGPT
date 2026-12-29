@@ -19,10 +19,12 @@ def keep(conn, user_id, kind, ref, body):
       ON CONFLICT(user_id,kind,ref) DO UPDATE SET body=EXCLUDED.body,updated_at=now()"""), {"u": user_id, "k": kind, "r": ref, "b": json.dumps(body)})
 
 
-def discard(conn, user_id, kind, ref, saved_as=None):
-    """With `saved_as`, only the entry saved under that key, or one that names none; a different entry stays."""
-    conn.execute(sql("DELETE FROM private_drafts WHERE user_id=:u AND kind=:k AND ref=:r AND (CAST(:s AS text) IS NULL OR COALESCE(body->>'key',:s)=:s)"),
-                 {"u": user_id, "k": kind, "r": ref, "s": saved_as})
+def discard(conn, user_id, kind, ref, saved_as=None, rev=None):
+    """With `saved_as`, only the entry saved under that key, or one that names none; a different entry stays.
+    With `rev` as well, words typed after that moment stay: the stored entry has moved on."""
+    conn.execute(sql("DELETE FROM private_drafts WHERE user_id=:u AND kind=:k AND ref=:r AND (CAST(:s AS text) IS NULL OR COALESCE(body->>'key',:s)=:s) "
+                     "AND (CAST(:v AS numeric) IS NULL OR jsonb_typeof(body->'rev') IS DISTINCT FROM 'number' OR (CASE WHEN jsonb_typeof(body->'rev')='number' THEN (body->>'rev')::numeric END)<=:v)"),
+                 {"u": user_id, "k": kind, "r": ref, "s": saved_as, "v": rev})
 
 
 def _unsaved(text, saved):
@@ -51,3 +53,4 @@ def settle(conn, user_id, kind, ref, just_saved=False):
 
 def purge(conn):
     conn.execute(sql("DELETE FROM private_drafts WHERE updated_at<now()-make_interval(days=>:d)"), {"d": KEEP_DAYS})
+    conn.execute(sql("DELETE FROM reminder_alerts a USING tasks t WHERE t.id=a.task_id AND t.status<>'open'"))

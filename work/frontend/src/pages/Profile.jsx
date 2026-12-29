@@ -4,11 +4,11 @@ import {Btn,Card,Head,useDialogs} from '../ui.jsx';
 
 export default function Profile(){
  const {me,mode}=useSession();
- const {modal,toast}=useDialogs();
- const reset=async()=>{
+ const {modal,toast,once}=useDialogs();
+ const reset=()=>once('reset',async()=>{
   try{await post('/me/reset-request',{},newKey());toast('Password-reset request added to the administrator queue.');}
   catch(error){toast(error.message);}
- };
+ });
  const markets=Object.entries(me.serviceApprover).filter(([,ok])=>ok).map(([name])=>name);
  const permissions=()=>modal('My effective permissions',<>
   <ul>{me.permissions.filter(p=>p.granted).map(p=><li key={p.key}>{p.label}</li>)}</ul>

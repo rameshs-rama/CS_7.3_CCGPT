@@ -1,6 +1,6 @@
 import {useNavigate,useParams} from 'react-router-dom';
 import {keepPreviousData,useQuery,useQueryClient} from '@tanstack/react-query';
-import {get,idIn,post} from '../lib/api.js';
+import {get,idIn,post,reload} from '../lib/api.js';
 import {useCorrections} from '../corrections.jsx';
 import {TicketRows} from '../tickets.jsx';
 import {Badge,Btn,Card,EditForm,Field,Head,SearchBox,Select,Table,useDialogs,useKept} from '../ui.jsx';
@@ -8,7 +8,7 @@ import {Badge,Btn,Card,EditForm,Field,Head,SearchBox,Select,Table,useDialogs,use
 const Problem=({error})=><div className="callout error" role="alert">{error.message}</div>;
 
 export function AddCustomer({countries,pausedMarkets,prefill={},after}){
- return <EditForm save="Save customer" submit={async(v,{key})=>after((await post('/customers',{...v,differentPerson:!!v.differentPerson},key)).id)}>
+ return <EditForm save="Save customer" submit={async(v,{key,at})=>after((await post('/customers',{...v,differentPerson:!!v.differentPerson},key)).id,at)}>
   <Field label="Customer name" name="name" required maxLength={120}/><Field label="Email (or enter a phone below)" name="email" type="email" value={prefill.email} maxLength={254}/>
   <Field label="Phone with country code" name="phone" value={prefill.phone} maxLength={40}/><Select label="Country" name="country" options={countries}/>
   {pausedMarkets&&<div className="wide callout">Contacts from archived markets use the monitored referral queue.</div>}
@@ -17,19 +17,17 @@ export function AddCustomer({countries,pausedMarkets,prefill={},after}){
 
 function List(){
  const navigate=useNavigate(),client=useQueryClient();
- const {modal,close,toast}=useDialogs();
+ const {modal,toast,start,once,opening}=useDialogs();
  const [q,setQ]=useKept('customers','');
  const {data,error}=useQuery({queryKey:['customers',q],queryFn:()=>get('/customers',{q}),placeholderData:keepPreviousData});
  const open=id=>navigate('/customers/'+id);
- const add=()=>modal('Add a customer',<AddCustomer {...data} after={async id=>{close();await client.invalidateQueries();open(id);toast('Customer added to the shared directory.');}}/>);
- const importHistory=async()=>{
-  let batch;
-  try{batch=await get('/customers/import');}catch(e){return toast(e.message);}
-  const publish=async()=>{try{const done=await post('/customers/import');close();await client.invalidateQueries();toast(done.imported?'One historical ticket imported; customer history updated.':'This source ticket was already imported; no duplicate created.');}catch(e){toast(e.message);}};
+ const add=()=>modal('Add a customer',<AddCustomer {...data} after={async(id,at)=>{const here=at.here();at.close();const still=start();await reload(client);if(here&&still.here())open(id);toast('Customer added to the shared directory.');}}/>);
+ const importHistory=()=>opening(()=>get('/customers/import'),batch=>{
+  const publish=()=>once('publish',async()=>{const at=start();try{const done=await post('/customers/import');at.close();await reload(client);toast(done.imported?'One historical ticket imported; customer history updated.':'This source ticket was already imported; no duplicate created.');}catch(e){toast(e.message);}});
   modal('Preview history import',<><div className="callout good">Demonstration batch · 3 synthetic source rows. Real file ingestion belongs to the implementation phase.</div>
    <Table headers={['Source row','Match','Proposed handling']}>{batch.rows.map(r=><tr key={r[0]}>{r.map(c=><td key={c}>{c}</td>)}</tr>)}</Table>
    <p className="meta">Publishing imports one safe ticket, skips one stale update and holds one ambiguous record. Repeating this batch does not duplicate the ticket.</p></>,batch.mayPublish&&<Btn label="Publish safe demo row" action="import-publish" cls="primary" onClick={publish}/>);
- };
+ }).catch(e=>toast(e.message));
  return <><Head title="Customers" sub="One shared directory · Historical tickets and new enquiries together.">{data?.mayImport&&<Btn label="Import history" action="import" onClick={importHistory}/>}{data?.mayAdd&&<Btn label="+ New customer" action="customer-add" cls="primary" onClick={add}/>}</Head>
   <div className="toolbar"><SearchBox id="customer-search" placeholder="Search name, email, phone, order or ticket..." aria-label="Search customers" value={q} onChange={setQ}/></div>
   {error&&<Problem error={error}/>}

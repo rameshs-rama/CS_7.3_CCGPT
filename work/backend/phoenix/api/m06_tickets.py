@@ -173,7 +173,7 @@ def tickets(q: str = "", status: str = "", open_only: bool = False, owner: str =
 def task_row(ws, task, now):
     label = lambda i: staff_label(ws, i, TaskBook(ws).owner(i)) if i else ""  # noqa: E731
     overdue = task["status"] == "open" and ms(task["dueAt"]) < ms(now)
-    return {**{k: task.get(k) for k in ("id", "ticketId", "sourceId", "sourceType", "step", "title", "status", "dueAt", "recoveryDueAt", "firstMissedAt")}, "owner": label(task["ownerId"]), "missedBy": label(task.get("ownerAtFirstMiss")),
+    return {**{k: task.get(k) for k in ("id", "ticketId", "sourceId", "sourceType", "step", "title", "status", "dueAt", "recoveryDueAt", "firstMissedAt")}, "owner": label(task["ownerId"]) or "Needs reassignment", "missedBy": label(task.get("ownerAtFirstMiss")),
             "overdue": overdue, "minutesLate": max(1, int((ms(now) - ms(task["dueAt"])) // 60000)) if overdue else 0}
 
 

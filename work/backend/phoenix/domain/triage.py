@@ -82,6 +82,8 @@ def assign_finance(ws, task):
     backup = next((u for u in ws.users if u is not owner and "super" in u["roles"] and u["status"] == "Active"), None)
     old, workflow = task["ownerId"], {"at": ws.now, "actorId": "system", "actor": "Workflow"}
     owner_id, backup_id = owner["id"] if owner else "", backup["id"] if backup else ""
+    if old and old != owner_id:
+        TaskBook(ws).check([task])  # a missed deadline stays with the person who held it, even when the work moves now
     if old != owner_id or task.get("backupId") != backup_id:
         task.update(ownerId=owner_id, backupId=backup_id)
     if old != owner_id:

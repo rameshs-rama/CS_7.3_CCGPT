@@ -91,3 +91,11 @@ _WORK = QUESTIONS[QUESTIONS.index(" function summary(t){"):QUESTIONS.index(" fun
 _WORK = "const ctx={area,field,sel,local,now},options=()=>({}),proofPanel=()=>'',showProof=()=>{};" + _WORK.replace("createQuestionEditor(", "((o)=>({read:()=>[],forSave:()=>structuredClone(input.rows)}))(")
 ADD_QUESTIONS = opened(_WORK.replace("element('edit-form')", "{values:input.proof||{}}"), "openQuestions(input.id)", "{}")
 ANSWER_SEVERAL = opened(_WORK, "answerSeveral(input.id)", "input.values", "{values:{...(input.proof||{}),question:input.questions}}")
+
+# ---- follow-up list and reminders (M08)
+_LISTS = (cut("const isOverdue=", "\n") + "\n" + cut("function mayManageTask", "\n") + "\n" + cut("function managerEscalations", "function reminderLabel") + cut("function reportScope", "\nfunction followupInsights")
+          + "\n" + cut("function matchingTasks", "\n"))
+TASK_LIST = handler("const can=g=>user().status==='Active'&&userHas(user(),g),ticket=id=>db.tickets.find(t=>t.id===id),inScope=t=>userInScope(user(),t);"
+                    "let {view:taskView,q:taskSearch,owner:taskOwnerFilter,source:taskSourceFilter,by:reportOwner,kind:reportSource,from,to}=input;const insights={from,to};" + _LISTS, "return matchingTasks().map(t=>t.id);")
+REMINDERS = handler("const can=g=>user().status==='Active'&&userHas(user(),g),ticket=id=>db.tickets.find(t=>t.id===id),inScope=t=>userInScope(user(),t);let insights={},reportOwner='All',reportSource='All',taskView='Open',taskSearch='',taskOwnerFilter='All',taskSourceFilter='All';" + _LISTS,
+                    cut("const tasks=flow.reminders(actor);\n for", "\n modal('My reminders") + ";return {rows:tasks.map(t=>t.id),team:managerEscalations().map(t=>t.id)};")

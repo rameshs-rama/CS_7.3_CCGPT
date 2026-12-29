@@ -33,12 +33,14 @@ class Reference:
         self.process.wait(10)
 
 
-def tidy(value):
+def tidy(value, by_desk=False):
     """Child lists are always present in the port; whole floats and integers are the same JSON number."""
     if isinstance(value, dict):
-        return {k: tidy(v) for k, v in value.items()}
+        if by_desk and value.get("action") == "Deadline missed" and "actorId" in value:
+            value = {**value, "actorId": "system", "actor": "Workflow"}  # documented difference: the desk notices it, not the person who acts next
+        return {k: tidy(v, by_desk) for k, v in value.items()}
     if isinstance(value, list):
-        return [tidy(v) for v in value]
+        return [tidy(v, by_desk) for v in value]
     return int(value) if isinstance(value, float) and value.is_integer() else value
 
 
@@ -94,7 +96,7 @@ class Pair:
                 self.state = fresh.store.state
         assert ours.get("error") == theirs.get("error"), f"reference: {theirs} · port: {ours}"
         if compare and "value" in theirs:
-            found = list(differences(tidy(theirs["value"]), tidy(json.loads(json.dumps(ours["value"])))))
+            found = list(differences(tidy(theirs["value"], by_desk=True), tidy(json.loads(json.dumps(ours["value"])), by_desk=True)))
             assert not found, "Different result:\n" + "\n".join(found[:20])
         if state:
             self.same_state()
@@ -105,7 +107,7 @@ class Pair:
         # The reference stores a copy of the category list; the port derives it from the tree.
         self.state["masters"]["Categories"] = category_choices(Workspace(MemoryStore(copy.deepcopy(self.state)), self.now))
         keep = lambda d: {k: v for k, v in d.items() if k not in ignore}
-        found = list(differences(tidy(keep(theirs)), tidy(keep(self.state))))
+        found = list(differences(tidy(keep(theirs), by_desk=True), tidy(keep(self.state), by_desk=True)))
         found = [f for f in found if not re.match(r"^\.(v7\.(ai|cloudtalk|knowledge|review|email)\w*(\.\w*Next)?|v7\.\w*Next)\b.*Next", f)]
         assert not found, f"{len(found)} differences from the reference:\n" + "\n".join(found[:25])
 

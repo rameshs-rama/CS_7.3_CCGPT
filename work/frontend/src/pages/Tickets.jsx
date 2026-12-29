@@ -2,14 +2,14 @@
 import {Fragment,useRef,useState} from 'react';
 import {useLocation,useNavigate,useParams,useSearchParams} from 'react-router-dom';
 import {keepPreviousData,useQuery,useQueryClient} from '@tanstack/react-query';
-import {get,idIn,post} from '../lib/api.js';
+import {get,idIn,post,reload} from '../lib/api.js';
 import {useDraft} from '../lib/draft.js';
 import {fmt,local} from '../lib/format.js';
 import {EarlierTime,Note,TaskRows,people,useFollowups} from '../followups.jsx';
 import {ProofPanel,QuestionEditor,blankProof,newRow,proofForServer} from '../questions.jsx';
 import {useMe} from '../session.jsx';
 import {TicketRows} from '../tickets.jsx';
-import {Area,Badge,Btn,Card,Denied,EditForm,Field,Head,SearchBox,Select,useDialogs} from '../ui.jsx';
+import {Area,Badge,Btn,Card,Denied,EditForm,Field,Head,SearchBox,Select,useDialogs,useLive} from '../ui.jsx';
 
 export default function Tickets(){
  const {id}=useParams();
@@ -23,8 +23,8 @@ function List(){
  const [box,setBox]=useState({at:here.key,n:0});
  if(here.key!==box.at)setBox({at:here.key,n:box.n+(here.state?.typed?0:1)});
  const at=k=>params.get(k)||'',filter={q:at('q'),status:at('status'),open_only:at('open')?'true':'',owner:at('owner'),page:at('page')};
- const {data,error}=useQuery({queryKey:['tickets',filter],queryFn:()=>get('/tickets',filter),placeholderData:keepPreviousData});
- const set=(v,typed)=>{const next=new URLSearchParams(params);next.delete('page');for(const [k,x] of Object.entries(v))if(x)next.set(k,x);else next.delete(k);setParams(next,{replace:true,state:{typed}});};
+ const {data,error,isPlaceholderData:changing}=useQuery({queryKey:['tickets',filter],queryFn:()=>get('/tickets',filter),placeholderData:keepPreviousData});
+ const set=(v,typed)=>{const next=new URLSearchParams(window.location.search);if(v.page&&(changing||(next.get('q')||'')!==filter.q))return;next.delete('page');for(const [k,x] of Object.entries(v))if(x)next.set(k,x);else next.delete(k);setParams(next,{replace:true,state:{typed}});};
  const pick=status=>set({status,...(!status||['Resolved','Closed'].includes(status)?{open:''}:{})});
  const clear=()=>setParams({},{replace:true});
  return <><Head title="All Tickets" sub="Search across every team member, customer and linked reference.">{data?.mayWork&&<Btn label="+ New query" action="new" cls="primary" onClick={()=>navigate('/new')}/>}</Head>
@@ -47,14 +47,14 @@ function Ticket({id}){
 }
 
 function useActions(t){
- const {modal,close,toast}=useDialogs(),client=useQueryClient(),base='/tickets/'+t.id;
- const refresh=()=>client.invalidateQueries();
- const send=async(path,body,message,key)=>{const reply=await post(base+path,{version:t.version,...body},key);close();await refresh();if(message)toast(typeof message==='function'?message(reply):message);return reply;};
+ const {modal,close,toast,missed,start,opening}=useDialogs(),client=useQueryClient(),base='/tickets/'+t.id;
+ const refresh=()=>reload(client);
+ const send=async(path,body,message,key)=>{const at=start(),reply=await post(base+path,{version:t.version,...body},key);at.close();await refresh();if(message)toast(typeof message==='function'?message(reply):message);return reply;};
  // A button press has no form to hold the message, so a refusal is announced and the page is read again.
  const busy=useRef(false);
- const press=async(path,body,message)=>{if(busy.current)return;busy.current=true;try{await send(path,body,message);}catch(e){close();toast(e.message);refresh();}finally{busy.current=false;}};
- const form=async(name,show)=>{try{show(await get(base+'/forms/'+name));}catch(e){toast(e.message);refresh();}};
- return {modal,close,toast,send,press,form,refresh};
+ const press=async(path,body,message)=>{if(busy.current)return toast('Still saving. Your first press counts.');busy.current=true;const at=start();try{await send(path,body,message);}catch(e){at.close();toast(e.message);refresh();}finally{busy.current=false;}};
+ const form=async(name,show)=>{try{await opening(()=>get(base+'/forms/'+name),show);}catch(e){toast(e.message);refresh();}};
+ return {modal,close,toast,missed,start,send,press,form,refresh};
 }
 const HANDED='Handover recorded. Assigned owner and deadlines unchanged.';
 
@@ -167,7 +167,7 @@ function AnswerSeveral({t,a,f}){
 
 const REPLY='Customer reply received',SENT='Customer update sent',REMEDY='Remedy outcome confirmed';
 function Update({t,a,takeover}){
- const me=useMe(),{draft,edit,clear,again}=useDraft('/drafts/ticket/'+t.id,me.id);
+ const me=useMe(),live=useLive(),{draft,edit,clear,again}=useDraft('/drafts/ticket/'+t.id,me.id);
  const [kind,setKind]=useState('Internal note'),[at,setAt]=useState(null),[from,setFrom]=useState(''),[earlier,setEarlier]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false),[round,setRound]=useState(0);
  const [seen,setSeen]=useState({version:t.version,others:t.othersChanges}),time=useRef();
  // The version this update was written against. Someone else's change must be read before it is saved.
@@ -197,6 +197,7 @@ function Update({t,a,takeover}){
     kind===REPLY?'Reply recorded. Confirm the outcome before committing or closing.':'Update recorded. No message was sent by this portal.',draft.key);
    done(clear(text));
   }catch(problem){
+   if(!live.current)return a.missed(problem);
    if(problem.code==='idempotency_mismatch'&&problem.details?.entry)already(problem.details.entry,text);
    else{setError(problem.message);if(problem.code==='takeover')takeover();}
    if(problem.status===409)await a.refresh(); // stays busy, so the next press carries what is on the page
@@ -237,10 +238,10 @@ function Details({t,a}){
   <Select label="New status" name="status" options={t.statuses} value={t.statuses.includes(t.status)?t.status:t.statuses[0]}/><Area label="Reason / resolution note" name="note" required maxLength={4000}/>
   <div className="wide"><label className="check"><input type="checkbox" name="confirmed"/>Customer confirmation or reviewed closure is recorded</label></div></EditForm>);
  const classify=()=>a.form('classification',f=>a.modal('Edit classification · '+t.id,<Classification a={a} f={f}/>));
- const order=()=>a.form('order',f=>a.modal('Request an order-link correction',<EditForm save="Submit correction" submit={async(v,{key})=>{
+ const order=()=>a.form('order',f=>a.modal('Request an order-link correction',<EditForm save="Submit correction" submit={async(v,{key,at})=>{
    if(v.changeLine&&v.order.trim()!==f.order)throw Error('Choose either a new number or another item on this order.');
    await post('/corrections',{field:v.changeLine?'orderItem':'order',customerId:f.customerId,ticketId:t.id,after:v.changeLine||v.order,source:'Customer confirmation',reason:v.reason,baseVersion:f.version},key);
-   a.close();await a.refresh();navigate('/requests/corrections');a.toast('Correction requested. Current values stay in effect.');}}>
+   const here=at.here();at.close();const still=a.start();await a.refresh();if(here&&still.here())navigate('/requests/corrections');a.toast('Correction requested. Current values stay in effect.');}}>
   <Field label="Proposed order number" name="order" value={f.order} required maxLength={120}/>{f.lines.length>0&&<Select label="Or change the item on this order" name="changeLine" id="change-line" options={[['','Order number only'],...f.lines.map(x=>[x.id,x.title+' · '+x.id])]}/>}
   <Area label="Reason and customer confirmation" name="reason" required maxLength={2000}/><Note>Independent approval is required. Verify the corrected order again before using it.</Note></EditForm>));
  const rows=[['Customer',c.name],['Email ID',<>{c.email||'Not recorded'} {Copy(c.email)}</>],['Mobile number',<>{c.phone||'Not recorded'} {Copy(c.phone)}</>],['Order number',<>{t.orderName||'No order linked'} {Copy(t.order)}</>],['Category',t.category],['Product / SKU',(t.product||'Not recorded')+' · '+(t.sku||'—')],['Next action',t.nextAction],

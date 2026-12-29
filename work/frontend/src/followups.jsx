@@ -2,7 +2,7 @@
 import {useRef,useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {useQueryClient} from '@tanstack/react-query';
-import {get,post} from './lib/api.js';
+import {get,post,reload} from './lib/api.js';
 import {fmt,local} from './lib/format.js';
 import {Area,Badge,Btn,EditForm,Field,Select,Table,useDialogs} from './ui.jsx';
 
@@ -30,9 +30,9 @@ export function EarlierTime({label,name,created,reasons,initial,required=true}){
 }
 
 export function useFollowups(){
- const {modal,close,toast}=useDialogs(),client=useQueryClient(),navigate=useNavigate();
- const load=async(path,show)=>{try{show(await get(path));}catch(e){toast(e.message);}};
- const saved=async message=>{close();await client.invalidateQueries();if(message)toast(message);};
+ const {modal,close,toast,start,once,opening}=useDialogs(),client=useQueryClient(),navigate=useNavigate();
+ const load=async(path,show)=>{try{await opening(()=>get(path),show);}catch(e){toast(e.message);}};
+ const saved=async(at,message)=>{at.close();await reload(client);if(message)toast(message);};
  const go=id=>{close();navigate('/tickets/'+id);};
 
  const open=id=>load('/tasks/'+id,t=>modal('Follow-up · '+t.id,<>
@@ -49,7 +49,7 @@ export function useFollowups(){
 
  const edit=id=>load('/tasks/'+id,t=>{
   if(!t.mayEdit)return toast('Your current role cannot manage this task.');
-  modal('Change follow-up owner / deadline',<EditForm save="Save task change" submit={async(v,{key})=>{await post(`/tasks/${id}/changes`,{version:t.version,ownerId:v.ownerId,dueAt:v.dueAt,reason:v.reason},key);await saved('Task updated everywhere; previous deadline retained.');}}>
+  modal('Change follow-up owner / deadline',<EditForm save="Save task change" submit={async(v,{key,at})=>{await post(`/tasks/${id}/changes`,{version:t.version,ownerId:v.ownerId,dueAt:v.dueAt,reason:v.reason},key);await saved(at,'Task updated everywhere; previous deadline retained.');}}>
    <Select label="Responsible person" name="ownerId" id="task-new-owner" options={people(t.people)} value={t.ownerId}/>
    <Field label={t.caseDueAt&&t.firstMissedAt?'Recovery time (IST) · keep shown time for an owner-only change':'Task due (IST)'} name="dueAt" type="datetime-local" value={local(t.recoveryDueAt||t.dueAt)} required/>
    <Area label="Reason for changing this commitment" name="reason" required maxLength={2000}/>
@@ -63,19 +63,21 @@ export function useFollowups(){
   modal(t.questionId?'Record answer · '+t.questionId:'Complete customer follow-up',<Completion t={t} saved={saved}/>);
  });
 
- const snooze=async t=>{try{await post(`/tasks/${t.id}/reminder`,{version:t.version});await saved('Reminder moved by 15 minutes. Task deadline is unchanged.');}catch(e){toast(e.message);}};
+ const snooze=t=>once('snooze-'+t.id,async()=>{const at=start();try{await post(`/tasks/${t.id}/reminder`,{version:t.version});await saved(at,'Reminder moved by 15 minutes. Task deadline is unchanged.');}catch(e){toast(e.message);}});
 
- const add=ticketId=>load(`/tickets/${ticketId}/forms/followup`,f=>modal('Add a customer follow-up',<EditForm save="Add follow-up" submit={async(v,{key})=>{await post(`/tickets/${ticketId}/follow-ups`,{version:f.version,title:v.title,ownerId:v.ownerId,dueAt:v.dueAt},key);await saved('Follow-up added with an automatic reminder.');}}>
+ const remind=async(t,time,{key,at})=>{await post(`/tasks/${t.id}/reminder`,{version:t.version,at:time},key);await saved(at,'Reminder changed; deadline retained.');};
+
+ const add=ticketId=>load(`/tickets/${ticketId}/forms/followup`,f=>modal('Add a customer follow-up',<EditForm save="Add follow-up" submit={async(v,{key,at})=>{await post(`/tickets/${ticketId}/follow-ups`,{version:f.version,title:v.title,ownerId:v.ownerId,dueAt:v.dueAt},key);await saved(at,'Follow-up added with an automatic reminder.');}}>
   <Select label="Next action" name="title" options={f.titles}/><Select label="Responsible person" name="ownerId" id="follow-owner" options={people(f.people)} value={f.me}/><Field label="Due at (IST)" name="dueAt" type="datetime-local" value={f.dueAt} required/></EditForm>));
- return {open,edit,complete,snooze,add};
+ return {open,edit,complete,snooze,remind,add};
 }
 
 const BY_CHANNEL={Email:'Answered by email',Phone:'Answered by phone',Chat:'Answered in chat','In person':'Answer shared with customer'};
 function Completion({t,saved}){
  const q=t.question,[outcome,setOutcome]=useState(BY_CHANNEL[q?.evidence?.channel]||(q?.manualEmail?'Answered by email':t.outcomes[0]));
  const proof=q?.offerProof&&(q.manualEmail||outcome==='Answered by email');
- return <EditForm save="Record completed action" submit={async(v,{key})=>{
-   await post(`/tasks/${t.id}/completion`,{version:t.version,outcome:v.outcome,note:v.note,confirmed:!!v.actual,...(proof?{contactAt:v.contactAt,reference:v.reference}:{})},key);await saved();}}>
+ return <EditForm save="Record completed action" submit={async(v,{key,at})=>{
+   await post(`/tasks/${t.id}/completion`,{version:t.version,outcome:v.outcome,note:v.note,confirmed:!!v.actual,...(proof?{contactAt:v.contactAt,reference:v.reference}:{})},key);await saved(at);}}>
   {q&&<Note><strong>{q.category}</strong><br/>{q.text}</Note>}
   <div><label htmlFor="outcome">Outcome</label><select id="outcome" name="outcome" value={outcome} onChange={e=>setOutcome(e.target.value)}>{t.outcomes.map(o=><option key={o}>{o}</option>)}</select></div>
   {proof&&<div className="wide" id="outside-email-proof"><p className="field-hint">This ticket has no portal email. Record the original evidence for an outside reply.</p>

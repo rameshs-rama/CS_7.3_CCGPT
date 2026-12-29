@@ -73,6 +73,9 @@ def _text(value):
     return re.sub(r"\s", "", str(value).lower())
 
 
+_SHARED_REVIEW = ("ticketId", "ticketIds", "status", "orderReference", "brand", "country", "safetyTaskIds", "evidenceIds")
+
+
 def value_matches(value, needle):
     if value is None:
         return False
@@ -124,6 +127,24 @@ class RecordSearch:
         ticket = self.ws.tickets.get(record.get("ticketId")) if record.get("ticketId") else None
         customer_id = record.get("customerId") or (ticket or {}).get("customerId")
         return self._found(record, ticket, self.ws.customers.get(customer_id) if customer_id else None, ticket)
+
+    def task(self, task, owner):
+        """A follow-up matches its own question only, never a sibling mentioned elsewhere on the ticket."""
+        ticket = self.ws.tickets.get(task["ticketId"]) if task.get("ticketId") else None
+        shown = ticket
+        if ticket:
+            questions = ticket.get("questions") or []
+            exact = next((q for q in questions if q["id"].lower() == self.raw.lower()), None)
+            if exact:
+                return exact["id"] == task.get("questionId")
+            shown = {**{k: v for k, v in ticket.items() if k not in ("questions", "events")}, "question": next((q for q in questions if q["id"] == task.get("questionId")), None)}
+        record = {**task, "owner": owner}
+        if not self.show_financial and task.get("paymentReview"):
+            # Only what the ticket already shows everyone. A new Finance detail stays unsearchable until it is listed here.
+            review = task["paymentReview"]
+            record = {k: v for k, v in record.items() if k not in ("outcome", "history")}
+            record["paymentReview"] = {k: review[k] for k in _SHARED_REVIEW if k in review}
+        return self._found(record, ticket, self.ws.customers.get(ticket["customerId"]) if ticket else None, shown)
 
     def _found(self, record, ticket, customer, shown):
         if not self.raw:

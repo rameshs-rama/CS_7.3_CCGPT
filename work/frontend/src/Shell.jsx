@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {useQuery} from '@tanstack/react-query';
 import {get} from './lib/api.js';
+import {Reminders} from './reminders.jsx';
 import {useSession} from './session.jsx';
 import {Btn,useDialogs} from './ui.jsx';
 
@@ -72,6 +73,7 @@ export default function Shell({children}){
       {(accounts.data?.accounts||[{id:me.id,name:me.name,roles:[me.roleNames],scope:me.scope}]).map(u=><option key={u.id} value={u.id}>{u.name} · {u.roles.join(' + ')} · {u.scope}</option>)}
      </select></>}
     <span className={demo?'demo-role-summary':'account-summary'}>{me.name} · {me.roleNames} · {me.scope}</span>
+    {read&&<Reminders key={me.id} me={me}/>}
     {!demo&&<Btn label="Sign out" action="sign-out" onClick={signOut}/>}
    </header>
    <div className="demo-strip"><span><strong>Version 7.4 · {demo?'Demo':'Local desk'}</strong> <span className="long">· Synthetic data · No live email, AI, reviews or calls · Changes are saved on this computer</span></span></div>

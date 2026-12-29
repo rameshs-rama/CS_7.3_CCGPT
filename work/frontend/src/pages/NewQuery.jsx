@@ -2,11 +2,12 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {useNavigate,useSearchParams} from 'react-router-dom';
 import {keepPreviousData,useQuery,useQueryClient} from '@tanstack/react-query';
-import {del,get,leaving,newKey,post,put} from '../lib/api.js';
+import {del,get,leaving,newKey,post,put,reload} from '../lib/api.js';
 import {fmt} from '../lib/format.js';
+import {spot} from '../lib/spot.js';
 import {ProofPanel,QuestionEditor,REVIEW,blankProof,newRow,proofForServer} from '../questions.jsx';
 import {useMe} from '../session.jsx';
-import {Badge,Btn,Card,Denied,Head,Table,useDialogs} from '../ui.jsx';
+import {Badge,Btn,Card,Denied,Head,Table,useDialogs,useLive} from '../ui.jsx';
 import {AddCustomer} from './Customers.jsx';
 
 const DRAFT='/drafts/contact/new';
@@ -25,26 +26,29 @@ export default function NewQuery(){
 }
 
 function Desk(){
- const [params,setParams]=useSearchParams(),navigate=useNavigate(),client=useQueryClient(),{toast}=useDialogs();
+ const [params,setParams]=useSearchParams(),navigate=useNavigate(),client=useQueryClient(),{toast,close}=useDialogs(),live=useLive();
  const {id:owner}=useMe(),[draft,setDraft]=useState(null),[unkept,setUnkept]=useState('');
- const latest=useRef(null),timer=useRef(),held=useRef(false);
+ const latest=useRef(null),timer=useRef();
  // One store at a time and in order. `owner` keeps an entry with the person who typed it, whoever uses this tab next.
  const store=useCallback(()=>{
   clearTimeout(timer.current);timer.current=null;
   const body=latest.current;
-  if(body&&!held.current){
+  if(body){
    waiting={owner,body};
    sent=sent.then(()=>waiting&&put(DRAFT,{body},undefined,{owner,signal:AbortSignal.timeout(15000)})).then(()=>{if(waiting?.body===body)waiting=null;setUnkept('');},e=>{if(!['other_person','sign_in_required'].includes(e.code))setUnkept(e.status===422?e.message:'Your unsaved entries are not being stored at the moment. Save before leaving this screen.');});
   }
   return sent;
  },[owner]);
- // The newest copy is stored first, so the save removes this entry and not an earlier one. Nothing is stored during the save.
- const hold=useCallback(()=>{if(timer.current)store();held.current=true;return settled();},[store]);
- const release=useCallback(()=>{held.current=false;return store();},[store]);
- const edit=useCallback(change=>setDraft(d=>{const next=typeof change==='function'?change(d):{...d,...change};latest.current=next;clearTimeout(timer.current);timer.current=setTimeout(store,700);return next;}),[store]);
+ const keep=useCallback(()=>{if(timer.current)store();return settled();},[store]);
+ // `rev` grows with every change of the entry. A save removes the entry it saved, never what was typed since (BR-14).
+ const show=useCallback(next=>{clearTimeout(timer.current);timer.current=null;latest.current=next;setDraft(next);},[]);
+ const edit=useCallback(change=>setDraft(d=>{
+  const next=typeof change==='function'?change(d):{...d,...change},moved=Object.keys({...d,...next}).every(k=>k==='step'||d?.[k]===next[k]);
+  latest.current=moved||next.rev>(d?.rev||0)?next:{...next,rev:Math.max((d?.rev||0)+1,Date.now())};clearTimeout(timer.current);timer.current=setTimeout(store,700);return latest.current;
+ }),[store]);
  useEffect(()=>{
   const flush=()=>timer.current?store():sent;
-  const closing=()=>{if(timer.current&&latest.current&&!held.current)put(DRAFT,{body:latest.current},undefined,{owner,keepalive:true}).catch(()=>{});};
+  const closing=()=>{if(timer.current&&latest.current)put(DRAFT,{body:latest.current},undefined,{owner,keepalive:true}).catch(()=>{});};
   leaving.add(flush);addEventListener('pagehide',closing);
   return()=>{leaving.delete(flush);removeEventListener('pagehide',closing);flush();};
  },[store,owner]);
@@ -62,22 +66,27 @@ function Desk(){
   return()=>{gone=true;};
  },[customer,linked,fresh,edit,setParams,toast,owner]);
  if(!draft)return <p role="status">Loading…</p>;
- const clear=async()=>{latest.current=null;waiting=null;await hold();await del(DRAFT).catch(()=>{});held.current=false;};
- const done=async(reply,another,key)=>{
-  waiting=null;sent=sent.then(()=>del(DRAFT+'?saved='+key)).catch(()=>{}); // a slow store may still land behind the save
-  clearTimeout(timer.current);timer.current=null;latest.current=null;held.current=false; // saving the contact removed the stored draft
-  await client.invalidateQueries();
-  toast(reply.id+(reply.overdue?' created · Already overdue. Follow-up owners alerted.':' created.'));
-  if(another){latest.current=start();setDraft(latest.current);}else navigate('/tickets/'+reply.id);
+ const clear=()=>{show(null);waiting=null;sent=sent.then(()=>del(DRAFT)).catch(()=>{});return settled();};
+ // `here`: the person has not opened anything else over the entry. Whoever has moved on is told, and left where they are.
+ const done=async(reply,another,saved,here)=>{
+  if(waiting?.body.key===saved.key&&!(waiting.body.rev>saved.rev))waiting=null;
+  sent=sent.then(()=>del(`${DRAFT}?saved=${saved.key}&rev=${saved.rev}`)).catch(()=>{}); // a slow store may still land behind the save
+  await reload(client);
+  const d=live.current?latest.current:null,mine=d?.key===saved.key,more=mine&&d.rev>saved.rev;
+  toast(reply.id+(reply.overdue?' created · Already overdue. Follow-up owners alerted.':' created.')+(more?' What you typed since is still here.':''));
+  if(!mine||more)return;
+  if(d.step!==2)show(start({lookup:d.lookup,phoneCode:d.phoneCode}));
+  else if(another||!here())show(start());
+  else{latest.current=null;close();navigate('/tickets/'+reply.id);}
  };
- const back=async()=>{if(draft.relatedId){const id=draft.relatedId;await clear();navigate('/tickets/'+id);}else edit({step:1});};
- const openSaved=async id=>{await clear();navigate('/tickets/'+id);};
- return <>{draft.step===2&&draft.customerId?<Issue key={draft.customerId+(draft.relatedId||'')} draft={draft} edit={edit} back={back} done={done} hold={hold} release={release} openSaved={openSaved}/>:<Lookup draft={draft} edit={edit}/>}
+ const back=async()=>{if(draft.relatedId){const id=draft.relatedId;await clear();if(live.current)navigate('/tickets/'+id);}else edit({step:1});};
+ const openSaved=async id=>{await clear();if(live.current)navigate('/tickets/'+id);};
+ return <>{draft.step===2&&draft.customerId?<Issue key={draft.customerId+(draft.relatedId||'')} draft={draft} edit={edit} back={back} done={done} keep={keep} store={store} openSaved={openSaved}/>:<Lookup draft={draft} edit={edit}/>}
   <div role="status">{unkept&&<div className="callout warn" id="draft-unkept">{unkept}</div>}</div></>;
 }
 
 function Lookup({draft,edit}){
- const {modal,close,toast}=useDialogs();
+ const {modal,toast}=useDialogs();
  const [asked,setAsked]=useState([draft.lookup,draft.phoneCode]);
  useEffect(()=>{const t=setTimeout(()=>setAsked([draft.lookup,draft.phoneCode]),250);return()=>clearTimeout(t);},[draft.lookup,draft.phoneCode]);
  const {data,error}=useQuery({queryKey:['match',...asked],queryFn:()=>get('/customers/match',{value:asked[0],code:asked[1]}),placeholderData:keepPreviousData});
@@ -87,8 +96,8 @@ function Lookup({draft,edit}){
  const only=settled&&data.matches.length===1?data.matches[0].id:'';
  useEffect(()=>{if(only&&draft.customerId!==only)edit(d=>forPerson(d,only));},[only,draft.customerId,edit]);
  const chosen=data?.matches.find(c=>c.id===draft.customerId);
- const add=()=>modal('Add a customer',<AddCustomer countries={data.countries} pausedMarkets={data.pausedMarkets} prefill={{email:data.email,phone:data.phone}} after={async id=>{
-  const {customer:c}=await get('/intake/'+id);close();edit(start({lookup:c.email||c.phone,customerId:id,boundId:id,step:2}));toast('Customer added to the shared directory.');}}/>);
+ const add=()=>modal('Add a customer',<AddCustomer countries={data.countries} pausedMarkets={data.pausedMarkets} prefill={{email:data.email,phone:data.phone}} after={async(id,at)=>{
+  const {customer:c}=await get('/intake/'+id),here=at.here();at.close();if(here)edit(start({lookup:c.email||c.phone,customerId:id,boundId:id,step:2}));toast('Customer added to the shared directory.');}}/>);
  return <><Head title="New Query" sub="Check the customer’s history before recording a new issue."/><Steps step={1}/>
   <Card title="Find the customer"><div className="form-grid"><div><label htmlFor="intake-contact">Email ID or mobile number</label><input id="intake-contact" placeholder="Paste email or mobile number..." value={draft.lookup} autoComplete="off" onChange={e=>change({lookup:e.target.value})}/><div className="field-hint">Checks automatically as you paste. Email case and phone spacing are ignored.</div></div>
    <div><label htmlFor="intake-phone-code">Country code · for a local mobile number</label><select id="intake-phone-code" value={draft.phoneCode} onChange={e=>change({phoneCode:e.target.value})}>{CODES.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div></div>
@@ -128,9 +137,9 @@ function Issue({draft,edit,back,...rest}){
 
 const pick=(rows,value,empty)=><><option value="">{empty}</option>{rows.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</>;
 const later=(value,by)=>new Date(Date.parse(value+'Z')+by).toISOString().slice(0,16);
-function IssueForm({data,readAt,draft,edit,back,done,hold,release,openSaved}){
+function IssueForm({data,readAt,draft,edit,back,done,keep,store,openSaved}){
  const {customer:c,choices,tickets,linked}=data,{all}=useHistory();
- const editor=useRef(),form=useRef(),saving=useRef(false);
+ const editor=useRef(),form=useRef(),saving=useRef(false),live=useLive(),past=useRef(0),{missed,start:begin}=useDialogs();
  const [error,setError]=useState(''),[already,setAlready]=useState(''),[busy,setBusy]=useState(false);
  // The time first shown is the time received, however long the entry waits (MD-03). The key travels with the
  // entry too: saving it again after a lost reply, a reload or from a second tab can never add a second ticket.
@@ -155,24 +164,25 @@ function IssueForm({data,readAt,draft,edit,back,done,hold,release,openSaved}){
  const node=choices.categories.find(n=>n.id===(childCategoryId||mainCategoryId)),path=mainCategoryId===REVIEW?'Needs classification':node?[choices.queryTypes.find(q=>q.id===queryTypeId)?.name,choices.categories.find(n=>n.id===node.parentId)?.name,node.name].filter(Boolean).join(' > '):'Choose from the dropdowns.';
  const set=v=>edit({...v});
  const setProduct=id=>edit(d=>({...d,productId:id,capacity:choices.products.find(p=>p.id===id)?.capacity||'Not applicable',questions:rows.map((r,i)=>i?r:{...r,productIds:[id,...r.productIds.filter(x=>x!==productId&&x!==id)].filter(Boolean)})}));
- const submit=e=>{e.preventDefault();save(e.nativeEvent.submitter?.value==='another',draft.key);};
- const save=async(another,key)=>{
+ const submit=e=>{e.preventDefault();save(e.nativeEvent.submitter?.value==='another',{key:draft.key,rev:draft.rev||0});};
+ const save=async(another,entry)=>{
   if(saving.current)return;
-  saving.current=true;setBusy(true);setError('');setAlready('');
+  saving.current=true;setBusy(true);setError('');setAlready('');const at=begin();
   try{
    const questions=editor.current.check();
-   await hold();
-   const reply=await post('/contacts',{customerId:c.id,channelId,queryTypeId,mainCategoryId,childCategoryId,productId,capacity,order:draft.order||'',received,description:draft.description||'',questions,proof:needsProof?proofForServer(proof):null,relatedId:linked?.id||'',relatedVersion:linked?.version??null},key);
-   await done(reply,another,key);
+   await keep();
+   const reply=await post('/contacts?rev='+entry.rev,{customerId:c.id,channelId,queryTypeId,mainCategoryId,childCategoryId,productId,capacity,order:draft.order||'',received,description:draft.description||'',questions,proof:needsProof?proofForServer(proof):null,relatedId:linked?.id||'',relatedVersion:linked?.version??null},entry.key);
+   await done(reply,another,entry,()=>at.here()||spot.id>0&&spot.id===past.current);
   }catch(problem){
+   if(!live.current)return missed(problem);
    const saved=problem.code==='idempotency_mismatch'&&problem.details?.saved;
    setAlready(saved||'');setError(saved?`This contact was already saved as ${saved}. Open it to check, or save this version as a separate ticket.`:problem.message);
-   release();
+   store(); // the answer may have been lost after the save removed the stored entry
   }
   finally{saving.current=false;setBusy(false);}
  };
  return <><Head title="New Query" sub="Choose the first question below. Add every other topic under Questions, including those answered immediately."/><Steps step={2}/>
-  <div className="welcome-note"><span className="avatar">{c.name.slice(0,2).toUpperCase()}</span><p><strong>{c.name}</strong><br/>{c.email} · {c.phone} · {tickets.length} past tickets</p><div className="actions" style={{marginLeft:'auto'}}><Btn label="Review history" action="intake-history" arg={c.id} onClick={()=>all(data)}/><Btn label={linked?'Cancel linked ticket':'Change customer'} action="intake-change" onClick={back}/></div></div>
+  <div className="welcome-note"><span className="avatar">{c.name.slice(0,2).toUpperCase()}</span><p><strong>{c.name}</strong><br/>{c.email} · {c.phone} · {tickets.length} past tickets</p><div className="actions" style={{marginLeft:'auto'}}><Btn label="Review history" action="intake-history" arg={c.id} onClick={()=>{all(data);past.current=spot.id;}}/><Btn label={linked?'Cancel linked ticket':'Change customer'} action="intake-change" onClick={back}/></div></div>
   {data.paused&&<div className="callout warn">Archived market. This contact will go to the assigned lead for review. No automated reply or review invitation.</div>}
   {!data.allowed&&<div className="callout warn" role="alert">This customer is outside your market. Ask a colleague who covers {c.country} to record the contact.</div>}
   <Card title={linked?'New order or independent issue · linked to '+linked.id:'Record the new issue'}><form id="new-form" ref={form} onSubmit={submit}><div className="form-grid">
@@ -191,7 +201,7 @@ function IssueForm({data,readAt,draft,edit,back,done,hold,release,openSaved}){
    {needsProof&&<ProofPanel proof={proof} choices={choices} onChange={p=>set({proof:p})}/>}
    <div className="wide"><label htmlFor="description">Customer message / extra details (optional)</label><textarea id="description" name="description" maxLength={10000} value={draft.description||''} onChange={e=>set({description:e.target.value})}/></div>
    <div className="wide"><div className="form-error" id="new-error" role="alert">{error}</div>
-    {already&&<div className="actions spaced"><Btn label={'Open '+already} action="intake-open-saved" cls="primary" onClick={()=>openSaved(already)}/><Btn label="Save as a separate ticket" action="intake-save-separate" onClick={()=>{const key=newKey();edit({key});save(false,key);}}/></div>}<div className="form-footer"><Btn label={linked?'Cancel linked ticket':'Back to customer check'} action="intake-change" onClick={back}/>
+    {already&&<div className="actions spaced"><Btn label={'Open '+already} action="intake-open-saved" cls="primary" onClick={()=>openSaved(already)}/><Btn label="Save as a separate ticket" action="intake-save-separate" onClick={()=>{const next={key:newKey(),rev:Math.max((draft.rev||0)+1,Date.now())};edit(next);save(false,next);}}/></div>}<div className="form-footer"><Btn label={linked?'Cancel linked ticket':'Back to customer check'} action="intake-change" onClick={back}/>
     {!linked&&<button type="submit" name="mode" value="another" aria-disabled={busy}>Save and start a separate ticket</button>}<button type="submit" name="mode" value="open" className="primary" aria-disabled={busy}>{data.paused?'Send to monitored queue':busy?'Saving…':'Save and open ticket'}</button></div></div>
   </div></form></Card></>;
 }

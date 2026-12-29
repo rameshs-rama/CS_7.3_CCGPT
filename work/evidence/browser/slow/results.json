@@ -1,0 +1,63 @@
+{
+ "suite": "slow",
+ "at": "2026-12-29T16:43:56.642Z",
+ "passed": 11,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "New Query: a save that finishes after leaving stays out of the way",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "New Query: the history opened during a save does not cover the new ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "New Query: Cancel linked ticket finishing late does not pull the person back",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "New Query: words typed while a save runs are never lost",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a save that fails after leaving the page is reported: ticket update and New Query",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "two staff changes waiting for the password: one answer saves both, and the check says which is waiting",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "nothing opens or stays over the sign-in page: slow dialog, slow sign-out, ended session",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Keep reading closes the takeover dialog",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a second press during a save sends nothing more and says so, on every plain button",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an alert is used up only while somebody can see it: hidden tab, or sign-in cover",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Next pressed while a new filter loads does not skip its first page",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

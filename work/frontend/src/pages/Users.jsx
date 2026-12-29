@@ -1,13 +1,13 @@
 import {useRef,useState} from 'react';
 import {useQuery,useQueryClient,keepPreviousData} from '@tanstack/react-query';
-import {get,post,put} from '../lib/api.js';
+import {get,post,put,reload} from '../lib/api.js';
 import {fmt} from '../lib/format.js';
 import {useMe} from '../session.jsx';
 import {Badge,Btn,Denied,EditForm,Field,Head,SearchBox,Select,Table,Tabs,useDialogs} from '../ui.jsx';
 
 const useSaved=()=>{
- const client=useQueryClient(),{close,toast}=useDialogs();
- return async message=>{close();await client.invalidateQueries();toast(message);};
+ const client=useQueryClient(),{toast}=useDialogs();
+ return async(at,message)=>{at.close();await reload(client);toast(message);};
 };
 
 function UserForm({user,data,grants}){
@@ -16,10 +16,10 @@ function UserForm({user,data,grants}){
  const [scope,setScope]=useState(user?.scope||'All markets');
  const global=picked.some(r=>['super','head'].includes(r)),cm=picked.includes('cm');
  const held=[...new Set(data.roles.filter(r=>picked.includes(r.id)).flatMap(r=>r.grants))];
- const submit=async(v,{key})=>{
+ const submit=async(v,{key,at})=>{
   const body={name:v.name,email:v.email,scope:global?'All markets':scope,status:v.status,roles:picked,revision:user?.revision};
   const r=user?await put('/admin/users/'+user.id,body,key):await post('/admin/users',body,key);
-  await saved('User and assigned roles saved. '+(r.invitation?(user?'The earlier invitation link stopped working. ':'')+(r.undelivered?'The new invitation could not be stored. Use New invitation to try again.':(user?'A new one is held locally. ':'')+'No invitation email was sent.'):r.sessionsEnded?'Their open sessions ended.':''));
+  await saved(at,'User and assigned roles saved. '+(r.invitation?(user?'The earlier invitation link stopped working. ':'')+(r.undelivered?'The new invitation could not be stored. Use New invitation to try again.':(user?'A new one is held locally. ':'')+'No invitation email was sent.'):r.sessionsEnded?'Their open sessions ended.':''));
  };
  return <EditForm save="Save user & roles" submit={submit}>
   <Field label="Full name" name="name" value={user?.name} required maxLength={200}/>
@@ -36,7 +36,7 @@ function UserForm({user,data,grants}){
 function MarketsForm({user,markets}){
  const saved=useSaved();
  const choices=markets.filter(c=>c!==user.scope);
- return <EditForm save="Save download access" submit={async(v,{key})=>{await put(`/admin/users/${user.id}/download-markets`,{markets:choices.filter((c,i)=>v['market-'+i]),revision:user.revision},key);await saved('Download access updated.');}}>
+ return <EditForm save="Save download access" submit={async(v,{key,at})=>{await put(`/admin/users/${user.id}/download-markets`,{markets:choices.filter((c,i)=>v['market-'+i]),revision:user.revision},key);await saved(at,'Download access updated.');}}>
   <div className="wide callout">Default · {user.scope}. Select additional markets for service CSV files only. Approval authority stays the same. Removing access invalidates old file links.</div>
   <div className="wide">{choices.map((c,i)=><label key={c} className="check"><input type="checkbox" name={'market-'+i} defaultChecked={user.extraDownloadMarkets.includes(c)}/> {c}</label>)}</div>
  </EditForm>;
@@ -45,10 +45,10 @@ function MarketsForm({user,markets}){
 function RoleForm({role,grants,mayEdit}){
  const saved=useSaved();
  const form=useRef();
- const submit=async(v,{key})=>{
+ const submit=async(v,{key,at})=>{
   const body={name:v.name,grants:Object.keys(grants).filter(g=>v['grant-'+g]),revision:role?.revision};
   const r=role?await put('/admin/roles/'+role.id,body,key):await post('/admin/roles',body,key);
-  await saved('Role saved. '+(r.sessionsEnded?'Assigned users sign in again to receive the changes.':'Assigned users inherit the changes.'));
+  await saved(at,'Role saved. '+(r.sessionsEnded?'Assigned users sign in again to receive the changes.':'Assigned users inherit the changes.'));
  };
  const fields=<>
   <Field label="Role name" name="name" value={role?.name} required readOnly={!mayEdit} maxLength={200}/>
@@ -59,7 +59,7 @@ function RoleForm({role,grants,mayEdit}){
 
 export default function Users(){
  const me=useMe();
- const {modal,toast}=useDialogs();
+ const {modal,toast,once,opening}=useDialogs();
  const people=me.grants.includes('users'),roleAdmin=me.grants.includes('roles');
  const [tab,setTab]=useState(people?'Users':'Roles & permissions');
  const [q,setQ]=useState('');
@@ -71,23 +71,23 @@ export default function Users(){
  if(!people&&!roleAdmin)return <Denied title="User Management"/>;
  // Always open a form on the stored version, not on a list that may be minutes old.
  const openUser=async id=>{
-  try{const [data,r]=await Promise.all([get('/admin/users'),get('/admin/roles')]);const user=data.users.find(u=>u.id===id);
-   modal(user?'Assign roles · '+user.name:'Create a user',<UserForm user={user} data={data} grants={r.grants}/>);}
+  try{await opening(()=>Promise.all([get('/admin/users'),get('/admin/roles')]),([data,r])=>{const user=data.users.find(u=>u.id===id);
+   modal(user?'Assign roles · '+user.name:'Create a user',<UserForm user={user} data={data} grants={r.grants}/>);});}
   catch(e){toast(e.message);}
  };
  const openRole=async id=>{
-  try{const r=await get('/admin/roles'),role=r.roles.find(x=>x.id===id);
-   modal(role?'Review role · '+role.name:'Create a custom role',<RoleForm role={role} grants={r.grants} mayEdit={r.mayEdit}/>);}
+  try{await opening(()=>get('/admin/roles'),r=>{const role=r.roles.find(x=>x.id===id);
+   modal(role?'Review role · '+role.name:'Create a custom role',<RoleForm role={role} grants={r.grants} mayEdit={r.mayEdit}/>);});}
   catch(e){toast(e.message);}
  };
  const openMarkets=async id=>{
-  try{const data=await get('/admin/users'),user=data.users.find(u=>u.id===id);modal('Download markets · '+user.name,<MarketsForm user={user} markets={data.markets}/>);}
+  try{await opening(()=>get('/admin/users'),data=>{const user=data.users.find(u=>u.id===id);modal('Download markets · '+user.name,<MarketsForm user={user} markets={data.markets}/>);});}
   catch(e){toast(e.message);}
  };
- const reissue=async id=>{
+ const reissue=id=>once('invite-'+id,async()=>{
   try{const r=await post(`/admin/users/${id}/invitation`);await users.refetch();toast(r.undelivered?'The invitation could not be stored. Select New invitation to try again.':'New invitation held locally. Earlier links no longer work. No email was sent.');}
   catch(e){toast(e.message);}
- };
+ });
  const failed=(current==='Users'?users:current==='Admin activity'?log:roles).error;
  return <>
   <Head title="User Management" sub="Assign each person their roles and operational scope. Review effective permissions.">

@@ -80,7 +80,7 @@ suite('new-query',async({signIn,open,check,shot})=>{
   }],
   ['the connection drops while saving: entries stay and the retry saves one ticket',async()=>{
    const p=await signIn('U4');await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.fill('#order','DROP-'+stamp);
-   p.expectDrop=true;await p.route('**/v1/contacts',async r=>{await r.fetch();await r.abort();},{times:1});await save(p);await refused(p,'could not be reached');assert.equal(await p.inputValue('#order'),'DROP-'+stamp);await save(p);await saved(p);
+   p.expectDrop=true;await p.route(/\/v1\/contacts(\?|$)/,async r=>{await r.fetch();await r.abort();},{times:1});await save(p);await refused(p,'could not be reached');assert.equal(await p.inputValue('#order'),'DROP-'+stamp);await save(p);await saved(p);
    await p.fill('#global-search','DROP-'+stamp);await p.waitForSelector('.search-results [data-act=ticket]');assert.equal(await p.locator('.search-results [data-act=ticket]').count(),1);
   }],
   ['Logistics and Finance cannot use New Query',async()=>{
@@ -103,19 +103,19 @@ suite('new-query',async({signIn,open,check,shot})=>{
   }],
   ['a slow save never brings the entry back, and entries typed just before leaving are kept',async()=>{
    const p=await signIn('U2');await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.fill('#order','SLOW-'+stamp);
-   await p.route('**/v1/contacts',async r=>{await new Promise(f=>setTimeout(f,1500));await r.continue();},{times:1});await save(p);await saved(p);await p.waitForTimeout(900);await p.click('[data-nav=new]');await p.waitForSelector('#intake-contact');assert.equal(await p.inputValue('#intake-contact'),'');
+   await p.route(/\/v1\/contacts(\?|$)/,async r=>{await new Promise(f=>setTimeout(f,1500));await r.continue();},{times:1});await save(p);await saved(p);await p.waitForTimeout(900);await p.click('[data-nav=new]');await p.waitForSelector('#intake-contact');assert.equal(await p.inputValue('#intake-contact'),'');
    await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.waitForTimeout(900);p.expectDrop=true;await p.route('**/v1/drafts/**',r=>r.request().method()==='PUT'?new Promise(()=>{}):r.continue(),{times:1});await p.fill('#order','HUNG-'+stamp);await p.waitForTimeout(800);await save(p);await saved(p);
    await start(p);await p.waitForTimeout(900);await p.fill('#order','LAST-'+stamp);await p.reload();await p.waitForSelector('#new-form');assert.equal(await p.inputValue('#order'),'LAST-'+stamp);
   }],
   ['a lost reply, then a change: the saved ticket is named, even after a reload, and no second one appears unasked',async()=>{
    const p=await signIn('U2'),order='LOST-'+stamp;await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.fill('#order',order);
-   p.expectDrop=true;await p.route('**/v1/contacts',async r=>{await r.fetch();await r.abort();},{times:1});await save(p);await refused(p,'could not be reached');await p.fill('#description','One more detail');
+   p.expectDrop=true;await p.route(/\/v1\/contacts(\?|$)/,async r=>{await r.fetch();await r.abort();},{times:1});await save(p);await refused(p,'could not be reached');await p.fill('#description','One more detail');
    for(let i=0;i<2;i++){await save(p);await refused(p,'already saved as');}
    await p.waitForTimeout(900);await p.reload();await p.waitForSelector('#new-form');await save(p);await refused(p,'already saved as');await shot(p,'already-saved');
    const count=async()=>{await p.fill('#global-search','');await p.fill('#global-search',order);await p.waitForSelector('.search-results [data-act=ticket]');const n=await p.locator('.search-results [data-act=ticket]').count();await p.fill('#global-search','');return n;};
    assert.equal(await count(),1);await p.click('[data-act=intake-save-separate]');await saved(p);await p.waitForTimeout(300);assert.equal(await count(),2);
-   await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.route('**/v1/contacts',async r=>{await r.fetch();await r.abort();},{times:1});await save(p);await refused(p,'could not be reached');await p.fill('#order','X');await save(p);await refused(p,'already saved as');
-   const id=(await p.textContent('#new-error')).match(/as (\S+)\. /)[1];await p.click('[data-act=intake-open-saved]');assert.equal(await saved(p),id);await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.route('**/v1/contacts',async r=>{await r.fetch();await r.abort();},{times:1});await save(p);await refused(p,'could not be reached');await p.waitForTimeout(900);await save(p);await saved(p);await p.click('[data-nav=new]');await p.waitForSelector('#intake-contact');assert.equal(await p.inputValue('#intake-contact'),'');
+   await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.route(/\/v1\/contacts(\?|$)/,async r=>{await r.fetch();await r.abort();},{times:1});await save(p);await refused(p,'could not be reached');await p.fill('#order','X');await save(p);await refused(p,'already saved as');
+   const id=(await p.textContent('#new-error')).match(/as (\S+)\. /)[1];await p.click('[data-act=intake-open-saved]');assert.equal(await saved(p),id);await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.route(/\/v1\/contacts(\?|$)/,async r=>{await r.fetch();await r.abort();},{times:1});await save(p);await refused(p,'could not be reached');await p.waitForTimeout(900);await save(p);await saved(p);await p.click('[data-nav=new]');await p.waitForSelector('#intake-contact');assert.equal(await p.inputValue('#intake-contact'),'');
   }]]),
  lane([['a product and a topic archived mid-form can be replaced and saved',async()=>{
    const p=await signIn('U3');await start(p);await p.selectOption('#channel','Call');await quick(p,'Available sizes');await p.selectOption('#productId',{index:1});const gone=await p.inputValue('#productId');

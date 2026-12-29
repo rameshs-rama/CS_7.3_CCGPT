@@ -294,6 +294,25 @@ def test_safety_report_through_the_api_alerts_a_manager_with_backup(desk):  # A1
     assert done["held"] and task["step"] == "email-escalation" and task["ownerId"] == "U4" and task["backupId"] == "U5" and task["safetyReview"]["triageStatus"] == "Manager review"
 
 
+def test_a_save_removes_only_the_words_it_saved(desk):  # BR-14
+    agent, stored = desk.person("U2"), lambda rev: {"body": {"key": "entry-1", "rev": rev, "description": f"moment {rev}"}}
+    for rev, left in ((4, False), (5, False), (6, True)):  # an earlier moment, the saved one, and words typed since
+        agent.call("PUT", "/drafts/contact/new", stored(rev), expect=200)
+        agent.call("DELETE", "/drafts/contact/new", saved="entry-1", rev=5, expect=200)
+        assert (agent.get("/drafts/contact/new")["body"] is not None) == left
+    for odd in ("7", None, {"a": 1}, [9]):  # a stored entry without a usable number is judged by its key alone
+        agent.call("PUT", "/drafts/contact/new", stored(odd), expect=200)
+        agent.call("DELETE", "/drafts/contact/new", saved="entry-2", rev=5, expect=200)
+        assert agent.get("/drafts/contact/new")["body"]
+        agent.call("DELETE", "/drafts/contact/new", saved="entry-1", rev=5, expect=200)
+        assert agent.get("/drafts/contact/new")["body"] is None
+    agent.call("PUT", "/drafts/contact/new", stored(6), expect=200)
+    sent = agent.call("POST", "/contacts", body(desk, [(SIZES, "Follow-up")]), key="entry-1", rev=5, expect=200)
+    assert agent.get("/drafts/contact/new")["body"]["description"] == "moment 6"
+    again = agent.call("POST", "/contacts", body(desk, [(SIZES, "Follow-up")]), key="entry-1", rev=6, expect=200)
+    assert again.json()["id"] == sent.json()["id"] and agent.get("/drafts/contact/new")["body"] is None
+
+
 def test_drafts_are_private_to_their_owner(desk):  # BR-14
     mine, other = desk.person("U2"), desk.person("U3")
     mine.call("PUT", "/drafts/contact/new", {"body": {"order": "FAMILY-1", "description": "private note"}}, expect=200)
@@ -395,6 +414,12 @@ def test_impossible_years_are_refused_not_crashed(desk, year, field):
     else:
         sent = body(desk, [(SIZES, "Answered")], channelId="QUE-1", proof={"channel": "Email", "at": when, "reference": "MAIL-1"})
     assert desk.person("U2").refused("/contacts", sent, 422)
+
+
+@pytest.mark.parametrize("when", ["0001-01-01T00:00", "0001-01-01T05:29", "1000-01-01T00:00", "1000-01-01T05:29", "9000-12-31T23:59", "9999-12-31T23:59"])
+def test_the_edges_of_the_calendar_do_not_crash(desk, when):
+    assert desk.person("U2").call("POST", "/contacts", body(desk, received=when)).status_code == 422
+    assert desk.person("U2").call("POST", "/contacts", body(desk, [(SIZES, "Follow-up", {"dueAt": when})])).status_code < 500
 
 
 def test_many_questions_and_spaced_dispute_wording(desk):

@@ -64,7 +64,7 @@ suite('admin',async({open,signIn,check,shot})=>{
  });
  const narrow=[390,320].map(width=>check('narrow screen '+width+'px: menu, labels and forms fit',async()=>{
   const p=await signIn('U1',{width,height:844});await noOverflow(p);await p.click('[data-act=menu]');await p.waitForTimeout(250);await shot(p,'menu-'+width);await p.click('[data-nav=users]');await p.waitForSelector('[data-act=user-edit]');await noOverflow(p);
-  await p.click('[data-act=user-add]');await noOverflow(p);await shot(p,'user-form-'+width);await p.keyboard.press('Escape');await p.click('[data-act=menu]');await p.click('[data-nav=profile]');await p.waitForSelector('.fact-list');await noOverflow(p);await shot(p,'profile-'+width);
+  await p.click('[data-act=user-add]');await p.waitForSelector('#edit-form');await noOverflow(p);await shot(p,'user-form-'+width);await p.keyboard.press('Escape');await p.click('[data-act=menu]');await p.click('[data-nav=profile]');await p.waitForSelector('.fact-list');await noOverflow(p);await shot(p,'profile-'+width);
  }));
  narrow.push(check('isolated demo selector switches identity and its navigation',async()=>{
   const p=await open(DEMO);await p.waitForSelector('#demo-user');assert.equal(await p.inputValue('#demo-user'),'U2');assert.equal(await p.locator('#demo-user option').count(),8);

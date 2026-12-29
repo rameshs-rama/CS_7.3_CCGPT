@@ -1,0 +1,108 @@
+{
+ "suite": "followups",
+ "at": "2026-12-29T16:42:19.186Z",
+ "passed": 20,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "a due follow-up is announced once, not again after a reload or in a second tab",
+   "result": "pass",
+   "seen": "1 follow-up alert due. Open Reminders to review."
+  },
+  {
+   "label": "the menu opens the list; tabs, owner and type filter it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "pages move and a new filter returns to the first page",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "typing an exact task lists it first and keeps the cursor",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "open, change owner and deadline: refused without a reason, then saved everywhere",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "reminders: snooze by 15 minutes, choose a time, deadline unchanged",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a manager sees team overdue work in the button and panel",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "one dialog replacing another keeps the keyboard in it; Escape returns to the button",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a dialog opened straight after closing another is never empty",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the answer to a save and a new alert can both be read, for their full time",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a desk opened in a hidden tab announces as soon as it is looked at",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a tap on a ticket straight after typing keeps the search",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "typing and then tapping Next at once keeps the search, on both lists",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a slow save never closes the next form, and a failed one is reported",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a dialog that arrives late never replaces the one in use, or opens on another page",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an alert waiting behind a save message survives a reload and signing out, for that person only",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Missed in period states its dates; a wrong period is explained",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "without read access there is no list, search or reminder button",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "small screens: 390 and 320 px, list and reminder panel",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "keyboard alone: tabs, search and a task dialog",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

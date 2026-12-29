@@ -8,8 +8,11 @@ async function suite(name,run){
  const out=process.env.PHOENIX_OUT||path.join(__dirname,'../evidence/browser',name);
  fs.mkdirSync(out,{recursive:true});
  const browser=await chromium.launch(),rows=[],problems=[];
- const open=async(url,{width=1440,height=1000}={})=>{
-  const page=await(await browser.newContext({viewport:{width,height}})).newPage();page.setDefaultTimeout(8000);
+ const open=async(url,{width=1440,height=1000,touch=false,away=false}={})=>{
+  const context=await browser.newContext({viewport:{width,height},hasTouch:touch});
+  await context.route(u=>/^https?:$/.test(u.protocol)&&u.hostname!=='127.0.0.1',r=>r.abort()); // nothing leaves this computer
+  if(away)await context.addInitScript(()=>{window.away=true;Object.defineProperty(document,'visibilityState',{get:()=>window.away?'hidden':'visible'});}); // a tab nobody is looking at
+  const page=await context.newPage();page.setDefaultTimeout(8000);
   page.on('pageerror',e=>problems.push('page error: '+e.message));
   page.on('console',m=>{if(m.type()==='error'&&!(page.expectDrop&&/net::ERR_FAILED/.test(m.text()))&&!/status of (401|403|404|409|422)/.test(m.text()))problems.push('console: '+m.text().slice(0,200));});
   page.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url()))problems.push('external request: '+r.url());});

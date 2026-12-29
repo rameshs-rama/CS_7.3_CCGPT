@@ -27,15 +27,16 @@ class TaskBook:
         self.check(rows)
         return sorted(rows, key=lambda t: ms(t["dueAt"]))
 
-    def event(self, task, action, **detail):
-        task["history"].append({"at": self.now, "actorId": self.actor["id"], "actor": self.actor["name"], "action": action, **detail})
+    def event(self, task, action, by=None, **detail):
+        by = by or self.actor
+        task["history"].append({"at": self.now, "actorId": by["id"], "actor": by["name"], "action": action, **detail})
 
     def check(self, tasks):
-        """Record a passed deadline once, with whoever owned it at that moment."""
+        """Record a passed deadline once, with whoever owned it at that moment. The desk notices it, never the person who acts next."""
         late = [t for t in tasks if t["status"] == "open" and not t.get("firstMissedAt") and ms(t["dueAt"]) < ms(self.now)]
         for task in late:
             task["firstMissedAt"], task["ownerAtFirstMiss"] = task["dueAt"], task["ownerId"]
-            self.event(task, "Deadline missed", deadline=task["dueAt"], ownerId=task["ownerId"])
+            self.event(task, "Deadline missed", by=SYSTEM, deadline=task["dueAt"], ownerId=task["ownerId"])
         return late
 
     def create(self, *, title, owner_id, due_at, ticket_id=None, source_type="ticket", source_id=None, step="followup", coverage="complete", created_at=None, number=None):

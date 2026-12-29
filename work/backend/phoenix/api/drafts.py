@@ -44,8 +44,8 @@ def keep(kind: str, ref: str, draft: Draft, session=Session):
 
 
 @router.delete("/drafts/{kind}/{ref}")
-def discard(kind: str, ref: str, saved: str | None = None, session=Session):
+def discard(kind: str, ref: str, saved: str | None = None, rev: int | None = None, session=Session):
     _known(session, kind, ref)
     with engine().begin() as conn:
-        drafts.discard(conn, session["user_id"], kind, ref, saved_as=saved)
+        drafts.discard(conn, session["user_id"], kind, ref, saved_as=saved, rev=rev)
     return {"kept": False}

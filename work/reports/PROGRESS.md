@@ -19,7 +19,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 7 | M04 Customers | Built; **passed** its independent check | Protected corrections need independent review at commit (MD-12) | MD-02, MD-04, MD-10, MD-11, MD-12 | read, work, correction, importPreview, importPublish, merge | `catalog.js`, `cs-records.js`, `shopify-v7.js`, `portal.js` |
 | 8 | M05 New Query | Built; **passed** its independent check | No durable drafts; duplicate submissions possible | MD-02, MD-03, MD-04, MD-06 | read, work | `portal.js`, `manual-intake.js`, `question-editor.js`, `questions.js`, `question-suggestions.js` |
 | 9 | M06 All Tickets | Built; checked independently three times. The last five minor fixes are tested, not independently rechecked | Claims and hand-overs are not safe between people | MD-02, MD-03, MD-04, MD-05, MD-06, MD-07, MD-10, MD-11, MD-12 | read, work, assign | `portal.js`, `workflow-access.js`, `work-handover.js`, `question-workspace.js`, `replacements.js` |
-| 10 | M08 Follow-ups | Not started | Deadlines are checked only while a tab is open | MD-03, MD-04, MD-05, MD-06, MD-07 | read plus the task-specific grant | `operations.js`, `workflow-access.js`, `portal.js` |
+| 10 | M08 Follow-ups | Built and independently checked | Deadlines are checked only while a tab is open | MD-03, MD-04, MD-05, MD-06, MD-07 | read plus the task-specific grant | `operations.js`, `workflow-access.js`, `portal.js` |
 | 11 | M01 My work | Not started | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
 | 12 | M02 Email inbox | Not started | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
 | 13 | M03 Calls | Not started | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
@@ -40,13 +40,15 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 390 passed, 0 failed |
+| Backend suite, all modules built so far | 437 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
 | Browser: session, focus, second tab, late replies, quick demo switching | 18 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
 | Browser: customers and corrections | 14 passed, 0 failed |
 | Browser: New Query | 20 passed, 0 failed |
 | Browser: All Tickets | 27 passed, 0 failed |
+| Browser: Follow-ups | 20 passed, 0 failed |
+| Browser: slow or failing line, all screens | 11 passed, 0 failed |
 
 Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
@@ -174,11 +176,72 @@ An agent who guesses a customer's exact stored refund reference gets a different
 - Unsaved New Query entries are kept on the server for 14 days, private to the person who typed them, and removed on saving.
 - "Bank  dispute" typed with two spaces is recognised. The reference misses it.
 - "Deadline missed" is recorded by a scheduled check, so its history entry names the system and not whoever opened a screen. When an urgent Finance check passes its deadline, "Deadline missed" is written before "Finance review escalated"; the reference timer writes them the other way round. The person who held the check at the deadline is therefore the one recorded.
+- A reminder alert is announced once per person and reminder time, across tabs, reloads and downtime. The reference repeats it in every tab.
+- When an overdue Finance check moves to another person, the missed deadline stays with the person who held it. The reference page can name the new owner.
+- Searching follow-ups never confirms Finance proof details to people without Finance access.
 - An unfinished ticket update is kept on the server for 14 days, private to its writer. The reference keeps it only while the page is open.
 - "Remedy outcome confirmed" accepts only Return and Replacement requests. The approved form offers only those; the server now enforces it.
 
+## Independent check of M08 Follow-ups
+
+A separate agent compared 7,200 list and 720 reminder results with the approved code (no difference) and repeated D14, D15, H04 and H05 in the browser. It confirmed six defects. Each now has its own test.
+
+| Defect | Level | State |
+|---|---|---|
+| Search could confirm bank references and outcomes of a Finance check to people without Finance access, once those fields are stored (M10) | Medium | Fixed: only details already shown on the ticket are searched |
+| A reminder alert and a "saved" message replaced each other | Medium | Fixed: the alert waits, then has its full time |
+| Search words were lost when a ticket was tapped straight after typing | Low | Fixed |
+| Keyboard focus left the dialog when one dialog replaced another | Low | Fixed |
+| "Deadline missed" was signed by the next person to act | Low | Fixed: signed by the system |
+| A desk opened in a hidden tab announced late | Low | Fixed |
+
+Found while fixing: a dialog opened straight after closing another could appear empty (fixed). Two browser tests acted before the page was ready and were corrected to wait.
+
+**First recheck.** Four of the six fixes held fully. It confirmed four more defects, each now fixed with its own test:
+
+| Defect | Level | State |
+|---|---|---|
+| On a slow connection, a late save or a late dialog closed or replaced a different form, and its typed words were lost. Older than M08 and shared by all screens | Medium | Fixed for every dialog in the desk; a save that fails after its form was closed is now reported |
+| A date in the first hours of year 1 gave a server error (introduced by an earlier fix) | Low | Fixed: refused as invalid |
+| An alert waiting behind a save message was lost on reload or sign-out, or replaced by a newer one | Low | Fixed: kept for the same person until read, and totals add up |
+| Typing a search and tapping Next at once lost the search | Low | Fixed on Follow-ups and All Tickets |
+
+**Second recheck** by a different agent. It confirmed ten more defects, in code that did not use the shared dialog handling. Nine are fixed, each with a browser check that fails on the previous build and passes now (`browser/slow.cjs`):
+
+| Defect | Level | State |
+|---|---|---|
+| New Query: a late save pulled the person off the page they had moved to | High | Fixed |
+| Two staff changes waiting for the password: one was lost without a word | High | Fixed: one answer saves both, and either loss is reported |
+| A dialog with customer or ticket data could stay over the sign-in page | High | Fixed for slow dialogs, slow sign-out and ended sessions |
+| A ticket update or New Query that failed after leaving the page was not reported | Medium | Fixed |
+| A late password check opened over a different form without explanation | Medium | It still opens, because the change needs it, but now says it belongs to an earlier change |
+| "Keep reading" in the takeover dialog did nothing (introduced by the previous fix) | Medium | Fixed |
+| A second press on five plain buttons sent a second change, or said nothing | Medium | Fixed: one change, and the person is told |
+| A reminder alert was used up in a hidden tab or behind the sign-in page | Medium | Fixed: only visible time counts |
+| Next pressed while a new filter was loading skipped its first page | Low | Fixed on both lists |
+| Year 1000 is accepted as a date | Low | Not changed: see Known limits |
+
+**Recheck of these ten.** Nine held on the original steps; year 1000 stays a documented limit. It confirmed five more defects, four of them ways New Query could lose words typed while a slow save was running. All five are fixed, and their checks fail on the previous build:
+
+| Defect | Level | State |
+|---|---|---|
+| A finished save closed whatever dialog was open, and its typed words were lost (introduced by the previous fix) | Medium | Fixed: the dialog stays and the new ticket is announced |
+| "Back to customer check" during a save did not count as leaving, and the next customer's address was lost | Medium | Fixed |
+| A failed first save put its old entry back over a newer one | Medium | Fixed |
+| Words added after returning to the page were removed when the first save succeeded | Medium | Fixed: each entry carries a version, and a save removes only the version it saved |
+| An alert already read could show again after the tab was hidden | Low | Fixed |
+
+These last five fixes were tested by the builder only. The independent check of the next module covers them as well.
+
+**For the owner to decide:** during a pending takeover the current worker can still add a new customer question with its follow-up, as in the approved app. M08.03 says a takeover "cannot be bypassed with an extra commitment". The approved behaviour is kept until decided.
+
 ## Known limits
 
+- The server accepts any real date from year 1000 to 9000. New Query itself starts at year 2000; the ticket update form has no such limit, but asks for a reason when a contact predates the ticket.
+- If your own ticket update is still saving when you open Change status, the status form asks you to reopen it, because the ticket has changed since.
+- Reminders: if the server records an alert as announced but its reply is lost on the way, only the Reminders count shows it.
+- For M10: the approved code writes the Finance proof reference into the ticket history, where any reader could find it by searching. The Finance check must keep that reference out of the shared history.
+- Follow-ups: Export matching tasks and the missed-task export arrive with M14, and the other report filters for "Missed in period" with M12. Open related action opens the ticket until the service modules are built.
 - If the desk cannot be reached while an unfinished update is being kept, the words stay in the box but are lost if the page is then reloaded. The next keystroke tries again.
 - On the ticket page, Email conversation, Shopify order, Review request, AI reply draft, Call customer, Request service action, Linked service requests, Verify payment and View dispute arrive with their own modules. Export all matches arrives with M13 and M14.
 - The history import is the synthetic demonstration batch. Reading real files is not built.

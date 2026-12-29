@@ -1,6 +1,6 @@
 {
  "suite": "session",
- "at": "2026-12-29T12:16:02.918Z",
+ "at": "2026-12-29T16:44:32.818Z",
  "passed": 18,
  "failed": 0,
  "rows": [
@@ -20,27 +20,12 @@
    "seen": ""
   },
   {
-   "label": "after a reload too, the next person does not open the last person’s page",
-   "result": "pass",
-   "seen": ""
-  },
-  {
    "label": "a dropped connection while the person changes does not leave the tab stuck",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "the same person signs in again in another tab: the open form keeps working",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "an invited account shows New invitation; changing it says the link was replaced",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
+   "label": "after a reload too, the next person does not open the last person’s page",
    "result": "pass",
    "seen": ""
   },
@@ -50,12 +35,22 @@
    "seen": ""
   },
   {
-   "label": "a reply from an earlier sign-in of the same person is dropped too",
+   "label": "an invited account shows New invitation; changing it says the link was replaced",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "demo: two tabs choosing a role at the same instant both keep working",
+   "label": "the same person signs in again in another tab: the open form keeps working",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a reply from an earlier sign-in of the same person is dropped too",
    "result": "pass",
    "seen": ""
   },
@@ -66,6 +61,11 @@
   },
   {
    "label": "the next person starts on their own first page, and text typed just before signing out is kept for its writer",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "demo: two tabs choosing a role at the same instant both keep working",
    "result": "pass",
    "seen": ""
   },

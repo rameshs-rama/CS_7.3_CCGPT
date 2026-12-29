@@ -1,6 +1,7 @@
 // Shared controls. Markup follows the approved design: same classes, ids and data attributes.
-import {createContext,useCallback,useContext,useEffect,useId,useMemo,useRef,useState} from 'react';
+import {createContext,useCallback,useContext,useEffect,useId,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import {newKey} from './lib/api.js';
+import {spot} from './lib/spot.js';
 
 export const Btn=({label,action,arg='',cls='',onClick,children,...rest})=>
  <button type="button" className={cls} data-act={action} data-arg={arg} onClick={onClick} {...rest}>{children??label}</button>;
@@ -57,22 +58,50 @@ export const keepSection=slug=>{kept.set('masters',slug);};
 const Dialogs=createContext(null);
 export const useDialogs=()=>useContext(Dialogs);
 
+const watch=f=>{document.addEventListener('visibilitychange',f);return()=>document.removeEventListener('visibilitychange',f);};
+export const useVisible=()=>useSyncExternalStore(watch,()=>document.visibilityState==='visible');
+// False once the page or form that asks has gone.
+export function useLive(){const live=useRef(true);useEffect(()=>{live.current=true;return()=>{live.current=false;};},[]);return live;}
+
 export function DialogProvider({children}){
  const [view,setView]=useState(null);
  const [message,setMessage]=useState('');
  const dialog=useRef();
- const serial=useRef(0);
- const close=useCallback(()=>{dialog.current?.close();setView(null);},[]);
- const modal=useCallback((title,body,footer)=>setView({title,body,footer,id:++serial.current}),[]);
+ const shown=useRef(0);
+ const close=useCallback(()=>{spot.move(0);dialog.current?.close();setView(null);},[]);
+ const modal=useCallback((title,body,footer)=>{const id=spot.next();spot.move(id);setView({title,body,footer,id});},[]);
+ // Closed with Escape a moment ago, and the browser has not said so yet.
+ const catchUp=useCallback(()=>{if(!dialog.current.open&&spot.id===shown.current)spot.move(0);},[]);
+ // The browser reports a closed dialog a moment late. By then the next one may be open, and it must stay.
+ const closed=()=>{if(dialog.current.open)return;catchUp();setView(v=>v?.id===shown.current?null:v);};
+ const start=useCallback(()=>{catchUp();const id=spot.id,here=spot.stay();return {here,close:()=>{if(spot.id===id)close();}};},[close,catchUp]);
+ const opening=useCallback(async(ask,show)=>{catchUp();const wanted=spot.ask(),here=spot.stay(),found=await ask();if(wanted()&&here())show(found);},[catchUp]);
  const isOpen=useCallback(()=>!!dialog.current?.open,[]);
- const toast=useCallback(text=>setMessage({text}),[]);
- useEffect(()=>{if(view&&!dialog.current.open)dialog.current.showModal();},[view]);
+ const toast=useCallback(text=>setMessage(text&&{text}),[]);
+ // For a save whose form has gone by the time it fails.
+ const missed=useCallback(problem=>toast(!problem.status||problem.status>=500?'Your last change may not have been saved. Check the record before entering it again.':'Your last change was not saved. '+problem.message),[toast]);
+ // A button that saves without a form: pressing it again before the answer never sends a second change.
+ const once=useCallback(async(name,work)=>{
+  if(spot.running.has(name))return toast('Still saving. Your first press counts.');
+  spot.running.add(name);
+  try{await work();}finally{spot.running.delete(name);}
+ },[toast]);
+ // A notice nobody asked for (a due reminder) waits for the answer to what the person just did, then has its full time.
+ const [notice,setNotice]=useState(null),visible=useVisible();
+ const announce=useCallback((text,seen)=>setNotice(text&&{text,seen}),[]);
+ useEffect(()=>{
+  if(!view)return;
+  shown.current=view.id;
+  if(!dialog.current.open)dialog.current.showModal();
+  else if(!dialog.current.contains(document.activeElement))dialog.current.querySelector('[data-act=close]').focus(); // one dialog replaced another
+ },[view]);
+ useEffect(()=>{if(!notice||message||!visible)return;let read=false;const seen=setTimeout(()=>{read=true;notice.seen();},2000),t=setTimeout(()=>setNotice(null),4500);return()=>{clearTimeout(seen);clearTimeout(t);if(read)setNotice(null);};},[notice,message,visible]);
  useEffect(()=>{if(!message)return;const t=setTimeout(()=>setMessage(''),4500);return()=>clearTimeout(t);},[message]);
- const value=useMemo(()=>({modal,close,toast,isOpen}),[modal,close,toast,isOpen]);
+ const value=useMemo(()=>({modal,close,toast,missed,once,announce,isOpen,start,opening}),[modal,close,toast,missed,once,announce,isOpen,start,opening]);
  // Inside an open dialog the message must be part of it, or it stays blurred and unread behind it.
- const note=<div id="toast" role="status" aria-live="polite" className={message?'show':''}>{message?.text}</div>;
+ const note=<div id="toast" role="status" aria-live="polite" className={message||notice?'show':''}>{message?message.text:notice?.text}</div>;
  return <Dialogs.Provider value={value}>{children}
-  <dialog id="modal" ref={dialog} aria-labelledby="modal-title" onClose={()=>setView(null)}>
+  <dialog id="modal" ref={dialog} aria-labelledby="modal-title" onClose={closed}>
    {view&&<div key={view.id} style={{display:'contents'}}>
     <div className="modal-head"><h2 id="modal-title">{view.title}</h2><Btn label="✕" action="close" cls="quiet" aria-label="Close" onClick={close}/></div>
     <div className="modal-body">{view.body}</div>
@@ -87,7 +116,7 @@ export function DialogProvider({children}){
 // A form inside the dialog. A refusal keeps every entry; the same key is reused so a retry
 // after a lost connection can never save twice.
 export function EditForm({save='Save',submit,children,onChange,onCancel}){
- const {close}=useDialogs();
+ const {close,missed,start}=useDialogs(),live=useLive();
  const [error,setError]=useState('');
  const [busy,setBusy]=useState(false);
  const [key]=useState(newKey);
@@ -97,8 +126,11 @@ export function EditForm({save='Save',submit,children,onChange,onCancel}){
   if(busy)return;
   const form=e.currentTarget;
   setBusy(true);setError('');
-  try{await submit(Object.fromEntries(new FormData(form)),{form,key});}
-  catch(problem){setError(problem.message);}
+  try{await submit(Object.fromEntries(new FormData(form)),{form,key,at:start()});}
+  catch(problem){
+   if(live.current)setError(problem.message);
+   else missed(problem);
+  }
   finally{setBusy(false);}
  };
  return <form id="edit-form" onSubmit={run} onChange={onChange} aria-describedby={id}>

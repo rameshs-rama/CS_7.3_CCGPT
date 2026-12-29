@@ -87,17 +87,17 @@ def intake(customer_id: str, linked: str = "", session=Session):
 
 
 @router.post("/contacts")
-def record(body: NewContact, request: Request, session=Session):
+def record(body: NewContact, request: Request, rev: int | None = None, session=Session):
     key = request.headers.get("idempotency-key")
 
     def run(ctx):
         ctx.about("customer", body.customerId)
         ticket = contacts.record_contact(ctx.ws, ctx.user, body.model_dump())
         ctx.about("ticket", ticket["id"], "Customer contact recorded")
-        drafts.discard(ctx.conn, ctx.user["id"], "contact", "new", saved_as=key)
+        drafts.discard(ctx.conn, ctx.user["id"], "contact", "new", saved_as=key, rev=rev)
         return {"id": ticket["id"], "overdue": any(q.get("recoveryDueAt") for q in ticket["questions"]), "held": bool(ticket.get("unreviewedContact")), "tasks": [q["taskId"] for q in ticket["questions"] if q["taskId"]]}
     reply = write(request, session, "contact.record", body, run)
     if reply.get("replayed"):  # a lost reply left this entry on screen, so it was stored again
         with engine().begin() as conn:
-            drafts.discard(conn, session["user_id"], "contact", "new", saved_as=key)
+            drafts.discard(conn, session["user_id"], "contact", "new", saved_as=key, rev=rev)
     return reply
