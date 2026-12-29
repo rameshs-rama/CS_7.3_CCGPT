@@ -1,5 +1,6 @@
 """Private drafts (BR-14). Only the account that typed one can read, change or discard it."""
 import json
+import uuid
 
 from sqlalchemy import text as sql
 
@@ -22,6 +23,30 @@ def discard(conn, user_id, kind, ref, saved_as=None):
     """With `saved_as`, only the entry saved under that key, or one that names none; a different entry stays."""
     conn.execute(sql("DELETE FROM private_drafts WHERE user_id=:u AND kind=:k AND ref=:r AND (CAST(:s AS text) IS NULL OR COALESCE(body->>'key',:s)=:s)"),
                  {"u": user_id, "k": kind, "r": ref, "s": saved_as})
+
+
+def _unsaved(text, saved):
+    """The words that are not in the saved entry. Only a whole, identical beginning counts as saved."""
+    rest = text[len(saved):] if text.startswith(saved) else None
+    joined = rest and rest[0].isalnum() and saved[-1:].isalnum()  # "told her" is not the start of "told herself"
+    return text if rest is None or joined else rest.strip()
+
+
+def settle(conn, user_id, kind, ref, just_saved=False):
+    """Remove what is already saved from a stored draft. A save may have worked although its answer never arrived.
+    `just_saved`: the store may still hold an earlier moment of the same typing, which is then saved as well."""
+    found = load(conn, user_id, kind, ref)
+    body = (found or {}).get("body") or {}
+    saved = conn.execute(sql("SELECT response->'entry'->>'text' FROM idempotency_keys WHERE actor_id=:u AND key=:k"), {"u": user_id, "k": str(body.get("key") or "")}).scalar()
+    if saved is None:
+        return found
+    text, saved = str(body.get("text") or "").strip(), saved.strip()
+    rest = "" if just_saved and saved.startswith(text) else _unsaved(text, saved)
+    if rest:
+        keep(conn, user_id, kind, ref, {"text": rest, "key": str(uuid.uuid4())})
+    else:
+        discard(conn, user_id, kind, ref)
+    return load(conn, user_id, kind, ref)
 
 
 def purge(conn):

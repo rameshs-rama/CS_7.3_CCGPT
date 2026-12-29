@@ -1,0 +1,143 @@
+{
+ "suite": "tickets",
+ "at": "2026-12-29T12:17:08.388Z",
+ "passed": 27,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "list searches, filters by status, pages and clears",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "slow typing in the search keeps the words and the focus; Clear and Back empty it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Clear straight after typing empties the box; odd addresses get an answer",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "each role sees only its own controls",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "start working, then record an update once",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "BR-14 an unfinished update survives reload and stays private",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a lost reply is retried without a second entry",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "words typed while a save is running become the next update",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a lost answer, then a page refresh, a reload or extra words: still one entry",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "leaving during a save and coming back early saves once; extra words survive a reload",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "after a lost answer, only the saved words leave the box: failed store, other type, shorter text, second tab",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "words added after coming back during a save survive a reload",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a page that failed recovers from the same menu item",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an earlier time asks for a reason and a reference",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "H03 request takeover, release, and the notice",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "supervisor transfer moves the work with a reason",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "someone else’s change must be read before an update is saved",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a colleague’s change is still shown after one’s own dialog action",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the customer reply needs an outcome from the current worker",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "D01 add three questions, answer two together, then the last",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "follow-up: add, change owner, remind, complete",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "H06 resolve, claim closure as someone else, then reopen",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "classification: only a manager, with the history kept",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-12 order correction is requested, not applied",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "keyboard only: open a dialog, leave it, focus returns",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "search typed at the top while the next page loads is kept; opening a page empties it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "mobile: the list and ticket page fit, and dialogs are usable",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

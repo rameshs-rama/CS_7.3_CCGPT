@@ -63,7 +63,7 @@ def command(action, session, body, fn, *, request=None):
                     if stored:
                         if stored.request_hash != request_hash(action, body):
                             raise Conflict("An earlier version of this entry was already saved. Refresh to review it before making another change.",
-                                           code="idempotency_mismatch", details={"saved": stored.response.get("id")})
+                                           code="idempotency_mismatch", details={"saved": stored.response.get("id"), "entry": stored.response.get("entry")})
                         return {**stored.response, "replayed": True}
                 ws = Workspace(PgStore(conn, changed_by=actor_id), current_time(conn))
                 user = live_user(ws, conn, session)

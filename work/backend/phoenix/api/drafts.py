@@ -6,32 +6,36 @@ from pydantic import BaseModel
 
 from .. import drafts
 from ..database import engine
+from ..domain.access import can
 from ..errors import NotFound, Refused
-from .http import Session
+from .http import Session, read
 
 router = APIRouter(tags=["Private drafts"])
-KINDS = {"contact": {"new"}}  # what may be kept, so nobody can fill the table with invented names
+KINDS = {"contact": {"new"}}  # what may be kept, so nobody can fill the table with invented names. An update belongs to a real ticket.
 
 
 class Draft(BaseModel):
     body: dict
 
 
-def _known(kind, ref):
-    if ref not in KINDS.get(kind, ()):
-        raise NotFound("Draft not found.")
+def _known(session, kind, ref):
+    if ref in KINDS.get(kind, ()):
+        return
+    if kind == "ticket" and read(session, lambda ctx: can(ctx.ws, ctx.user, "read") and ctx.ws.tickets.get(ref) is not None):
+        return
+    raise NotFound("Draft not found.")
 
 
 @router.get("/drafts/{kind}/{ref}")
 def load(kind: str, ref: str, session=Session):
-    _known(kind, ref)
-    with engine().connect() as conn:
-        return drafts.load(conn, session["user_id"], kind, ref) or {"body": None}
+    _known(session, kind, ref)
+    with engine().begin() as conn:
+        return drafts.settle(conn, session["user_id"], kind, ref) or {"body": None}
 
 
 @router.put("/drafts/{kind}/{ref}")
 def keep(kind: str, ref: str, draft: Draft, session=Session):
-    _known(kind, ref)
+    _known(session, kind, ref)
     if len(json.dumps(draft.body, ensure_ascii=False)) > drafts.LIMIT:
         raise Refused("This draft is too long to keep. Shorten the details before leaving this screen.")
     with engine().begin() as conn:
@@ -41,7 +45,7 @@ def keep(kind: str, ref: str, draft: Draft, session=Session):
 
 @router.delete("/drafts/{kind}/{ref}")
 def discard(kind: str, ref: str, saved: str | None = None, session=Session):
-    _known(kind, ref)
+    _known(session, kind, ref)
     with engine().begin() as conn:
         drafts.discard(conn, session["user_id"], kind, ref, saved_as=saved)
     return {"kept": False}

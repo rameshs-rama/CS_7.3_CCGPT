@@ -10,13 +10,15 @@ const PATHS={'category-shortcut':'masters/categories','product-shortcut':'master
 export const pathOf=page=>'/'+(PATHS[page]||page);
 
 // Customers and tickets from any screen. Results always come from the server for the signed-in account.
-function GlobalSearch({read}){
+function GlobalSearch({read,visit}){
  const navigate=useNavigate(),box=useRef();
  const [text,setText]=useState(''),[q,setQ]=useState('');
  useEffect(()=>{const t=setTimeout(()=>setQ(text.trim()),300);return()=>clearTimeout(t);},[text]);
  const ask=read&&q.length>1;
  const {data,error}=useQuery({queryKey:['search',q],queryFn:()=>get('/search',{q}),enabled:ask});
  const clear=()=>{setText('');setQ('');};
+ // Opening another page empties the search, unless the person is already typing the next one while that page loads.
+ useEffect(()=>{if(document.activeElement!==box.current)clear();},[visit]);
  const go=to=>{clear();navigate(to);};
  const shut=e=>{if(e.key==='Escape'){clear();box.current.focus();}};
  return <><div className="global-search"><span aria-hidden="true">⌕</span><input id="global-search" ref={box} aria-label="Search all records" autoComplete="off" placeholder={read?'Search email, phone, ticket, order or RMA...':'Customer search unavailable for this role'} disabled={!read} value={text} onChange={e=>setText(e.target.value)} onKeyDown={shut}/></div>
@@ -64,7 +66,7 @@ export default function Shell({children}){
    <header className="topbar">
     <img className="desk-mobile-logo" src="/assets/phoenix-gravity.png" alt="Phoenix Gravity" width="34" height="42"/>
     <button type="button" ref={toggle} data-act="menu" className="mobile-toggle" aria-label="Menu" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>☰</button>
-    <GlobalSearch key={me.id+visit} read={read}/>
+    <GlobalSearch key={me.id} visit={visit} read={read}/>
     {demo&&<><label className="demo-role-label" htmlFor="demo-user">Demo role</label>
      <select id="demo-user" className="role-control" aria-label="Demo role — switch view" value={me.id} onChange={change}>
       {(accounts.data?.accounts||[{id:me.id,name:me.name,roles:[me.roleNames],scope:me.scope}]).map(u=><option key={u.id} value={u.id}>{u.name} · {u.roles.join(' + ')} · {u.scope}</option>)}

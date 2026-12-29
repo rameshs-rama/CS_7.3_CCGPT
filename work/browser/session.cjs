@@ -107,7 +107,9 @@ suite('session',async({signIn,open,check,shot})=>{
    for(let i=0;i<8;i++){
     const p=await open(DEMO),two=await p.context().newPage();two.setDefaultTimeout(8000);await two.goto(DEMO);for(const x of [p,two])await x.waitForSelector('#demo-user option[value=U5]',{state:'attached'});
     await Promise.all([p.selectOption('#demo-user','U1'),two.selectOption('#demo-user','U5')]);await p.waitForTimeout(1500);
-    const real=await p.evaluate(async()=>(await(await fetch('/v1/session')).json()).userId);for(const x of [p,two])await x.waitForFunction(id=>document.querySelector('#demo-user')?.value===id,real);await p.context().close();
+    let seen;for(const end=Date.now()+8000;Date.now()<end;await p.waitForTimeout(200)){ // the session can still change while the machine is busy
+     const real=await p.evaluate(async()=>(await(await fetch('/v1/session')).json()).userId);seen=[real];for(const x of [p,two])seen.push(await x.evaluate(()=>document.querySelector('#demo-user')?.value).catch(()=>null));if(seen[0]&&seen[1]===seen[0]&&seen[2]===seen[0])break;}
+    assert(seen[1]===seen[0]&&seen[2]===seen[0],'Session and tabs differ: '+seen);await p.context().close();
    }
   }),
   check('demo: quick role choices end on the last one, with a working session',async()=>{

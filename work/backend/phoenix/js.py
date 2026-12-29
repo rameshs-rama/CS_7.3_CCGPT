@@ -71,6 +71,19 @@ def js_json(value) -> str:
     return json.dumps(fix(value), ensure_ascii=False, separators=(",", ":"))
 
 
+def pick(record, keys):
+    """The named fields that exist, as JSON.stringify writes them: a missing field is left out."""
+    return {k: record[k] for k in keys if k in (record or {})}
+
+
+def same_json(left, right) -> bool:
+    """Two saved scope strings describe the same thing. Field order carries no meaning and is not kept by the database."""
+    try:
+        return bool(left) and bool(right) and json.loads(left) == json.loads(right)
+    except (TypeError, ValueError):
+        return False
+
+
 # String.prototype.trim: Unicode spaces and the byte-order mark, but not other control characters.
 _BLANKS = " \t\n\r\v\f\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
 
@@ -116,3 +129,15 @@ def same_look(value):
     """One spelling for comparing names: width, case, spacing, joiners, dashes, apostrophes and keyboard variants of a letter make no difference."""
     text = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", re.sub("[\u200c\u200d]", "", trim(value))))
     return text.translate(_VARIANTS).casefold()
+
+
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec")
+
+
+def shown(value) -> str:
+    """A time as the screens print it: 29 Dec 2026, 02:30 pm IST."""
+    at = ms(stamp(value)) if value else None
+    if at is None:
+        return "Not recorded"
+    t = datetime.fromtimestamp(at / 1000, tz=timezone.utc) + IST
+    return f"{t.day:02d} {_MONTHS[t.month - 1]} {t.year}, {t.hour % 12 or 12:02d}:{t.minute:02d} {'pm' if t.hour >= 12 else 'am'} IST"

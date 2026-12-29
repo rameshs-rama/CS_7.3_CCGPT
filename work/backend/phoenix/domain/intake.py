@@ -105,7 +105,8 @@ def record_contact(ws, user, values):
     if unknown and not manager:
         raise Refused("No eligible classification manager is available. Ask Super Admin to assign one before saving.")
 
-    context = {"id": "DEMO-" + str(ws.next_id()), "customerId": customer["id"], "brand": BRAND, "country": country}
+    number = ws.next_id()
+    context = {"id": f"DEMO-{number}", "customerId": customer["id"], "brand": BRAND, "country": country}
     parent = check_link(ws, context, user, values.get("relatedId"), values.get("relatedVersion"))
     rows = [dict(r) for r in values.get("questions") or []]
     if not rows:
@@ -126,7 +127,7 @@ def record_contact(ws, user, values):
     classify_by = ticket["due"]
     ticket_log(ws, ticket, user, "Created", "Customer history checked. Issue recorded using approved selections.")
     capture_snapshot(ws, ticket)
-    ws.tickets.add(ticket)
+    ws.tickets.add(ticket, front=number)
     book = TaskBook(ws, user)
     if unknown:
         book.create(ticket_id=ticket["id"], step="classification", title="Classify customer issue", owner_id=manager["id"], due_at=classify_by)

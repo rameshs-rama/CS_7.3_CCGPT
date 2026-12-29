@@ -18,7 +18,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 6 | M21 Product Management | Built; **passed** its independent check | SKU uniqueness is checked only on screen | Baseline | masters | `portal.js`, `catalog.js`, `operations.js`, `admin.js` |
 | 7 | M04 Customers | Built; **passed** its independent check | Protected corrections need independent review at commit (MD-12) | MD-02, MD-04, MD-10, MD-11, MD-12 | read, work, correction, importPreview, importPublish, merge | `catalog.js`, `cs-records.js`, `shopify-v7.js`, `portal.js` |
 | 8 | M05 New Query | Built; **passed** its independent check | No durable drafts; duplicate submissions possible | MD-02, MD-03, MD-04, MD-06 | read, work | `portal.js`, `manual-intake.js`, `question-editor.js`, `questions.js`, `question-suggestions.js` |
-| 9 | M06 All Tickets | Not started | Claims and hand-overs are not safe between people | MD-02, MD-03, MD-04, MD-05, MD-06, MD-07, MD-10, MD-11, MD-12 | read, work, assign | `portal.js`, `workflow-access.js`, `work-handover.js`, `question-workspace.js`, `replacements.js` |
+| 9 | M06 All Tickets | Built; checked independently three times. The last five minor fixes are tested, not independently rechecked | Claims and hand-overs are not safe between people | MD-02, MD-03, MD-04, MD-05, MD-06, MD-07, MD-10, MD-11, MD-12 | read, work, assign | `portal.js`, `workflow-access.js`, `work-handover.js`, `question-workspace.js`, `replacements.js` |
 | 10 | M08 Follow-ups | Not started | Deadlines are checked only while a tab is open | MD-03, MD-04, MD-05, MD-06, MD-07 | read plus the task-specific grant | `operations.js`, `workflow-access.js`, `portal.js` |
 | 11 | M01 My work | Not started | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
 | 12 | M02 Email inbox | Not started | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
@@ -40,12 +40,13 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 327 passed, 0 failed |
+| Backend suite, all modules built so far | 390 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
 | Browser: session, focus, second tab, late replies, quick demo switching | 18 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
 | Browser: customers and corrections | 14 passed, 0 failed |
 | Browser: New Query | 20 passed, 0 failed |
+| Browser: All Tickets | 27 passed, 0 failed |
 
 Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
@@ -130,6 +131,34 @@ The agent compared 1,596 random entries with the reference and found no differen
 | After a lost reply, repeating the save brought the saved entry back as unsaved | M05.04 | It is removed; a newer entry stays |
 | A stuck store blocked saving, and a quick return opened an older entry | BR-14 | Waiting is limited to four seconds, and the newest entry opens |
 
+## Independent check of M06 All Tickets
+
+The agent compared about 9,400 steps of random ticket work with the reference, plus 3,829 correction steps and 2,378 remedy outcomes. The only difference is the order of two history entries, listed under "Differences". 312 role and market checks gave no wrong permission, and 4,021 random calls gave no server error. People acting at the same moment always gave one result.
+
+It confirmed nine defects in the first check, five in the second and five minor ones in the third. All are fixed. The last five fixes were tested with the agent's own scripts and new browser checks. A fourth independent check was not run. Two rows were found while retesting: words lost in the top search, and the refused quick second press.
+
+| Defect | Rule | Now |
+|---|---|---|
+| Slow typing in the ticket search lost letters and the cursor | M06.01 | Both stay |
+| Words typed while an update was saving disappeared | BR-14 | They stay as the next update, also after a reload |
+| A colleague's change was not announced after one's own dialog action | M06.03 | It must be reviewed before saving |
+| New tickets were listed last | M06.01 | They are first, as in the reference |
+| A deadline passing while a follow-up form was open blocked saving | MD-03 | It saves; the missed deadline stays on record |
+| Staff choices did not show roles | M06.02 | Roles are shown |
+| Add follow-up opened on resolved and closed tickets | M06.05 | Refused before opening |
+| A cleared update came back after a reload | BR-14 | It stays cleared |
+| A malformed ticket or customer address hung or gave a blank page | M06.01 | It gives a message. Any page that fails now says so and leaves the menu usable |
+| After a lost answer, a retry could save the same update twice | M06.04 | The desk recognises the saved entry; only added words remain |
+| Clear filters straight after typing left the search word showing | M06.01 | The box is emptied |
+| The notice about a colleague's change could disappear after an approved order correction | MD-12 | It counts entries by others and stays |
+| While settling a lost answer, extra words, a shorter text, a changed type or a second tab's words could be lost | BR-14 | Only identical saved words leave the box. Anything else stays, with a message |
+| Words added after returning during a save could be lost on reload | BR-14 | They stay |
+| A failed page kept its message when the same menu item was chosen | M06.01 | It opens again |
+| A quick second press after "already saved" was refused | M06.04 | The form waits for the refreshed ticket |
+| Words typed in the top search while a page was loading were lost | M06.01 | They stay |
+
+During two early comparison runs, the reference page requested its fonts from Google's font servers. The agent reported that no ticket data was sent, and it blocked outside requests afterwards. This build uses its own fonts.
+
 ## Decision for the owner
 
 An agent who guesses a customer's exact stored refund reference gets a different message from a wrong guess, so the guess is confirmed. The approved reference behaves the same way, so it is unchanged. A neutral message would close it.
@@ -144,10 +173,14 @@ An agent who guesses a customer's exact stored refund reference gets a different
 - The stored refund identity reference is visible only to correction reviewers and Finance. A requester sees only the value they proposed.
 - Unsaved New Query entries are kept on the server for 14 days, private to the person who typed them, and removed on saving.
 - "Bank  dispute" typed with two spaces is recognised. The reference misses it.
-- "Deadline missed" is recorded by a scheduled check, so its history entry names the system and not whoever opened a screen.
+- "Deadline missed" is recorded by a scheduled check, so its history entry names the system and not whoever opened a screen. When an urgent Finance check passes its deadline, "Deadline missed" is written before "Finance review escalated"; the reference timer writes them the other way round. The person who held the check at the deadline is therefore the one recorded.
+- An unfinished ticket update is kept on the server for 14 days, private to its writer. The reference keeps it only while the page is open.
+- "Remedy outcome confirmed" accepts only Return and Replacement requests. The approved form offers only those; the server now enforces it.
 
 ## Known limits
 
+- If the desk cannot be reached while an unfinished update is being kept, the words stay in the box but are lost if the page is then reloaded. The next keystroke tries again.
+- On the ticket page, Email conversation, Shopify order, Review request, AI reply draft, Call customer, Request service action, Linked service requests, Verify payment and View dispute arrive with their own modules. Export all matches arrives with M13 and M14.
 - The history import is the synthetic demonstration batch. Reading real files is not built.
 - Record search scans in memory. It suits the demo volume and has not been measured at scale.
 - Not tested yet: Redis or database outage on the full screens, backup and restore, a real screen reader, colour contrast.

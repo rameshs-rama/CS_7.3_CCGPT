@@ -55,3 +55,5 @@ export const get=(path,params,background)=>api('GET',path,undefined,{params,back
 export const post=(path,body={},key)=>api('POST',path,body,{key});
 export const put=(path,body={},key,options)=>api('PUT',path,body,{key,...options});
 export const del=path=>api('DELETE',path);
+// A record id from the address bar. A slash in it would reach a different address of the desk.
+export const idIn=id=>{if(id.includes('/'))throw new ApiError('Nothing was found at this address.',404,'not_found');return encodeURIComponent(id);};

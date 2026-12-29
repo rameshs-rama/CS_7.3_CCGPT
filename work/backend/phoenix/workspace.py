@@ -147,7 +147,8 @@ class Collection:
         return len(self.all())
 
     # Writes -----------------------------------------------------------------------
-    def add(self, record):
+    def add(self, record, front=None):
+        """New records follow the older ones. `front`, a growing number, places this one before everything stored so far."""
         for child in self.spec.children:
             record.setdefault(child.key, [])
         identity = record[self.spec.key] if self.spec.key else object()
@@ -155,6 +156,8 @@ class Collection:
             raise Conflict(f"{identity} already exists.")
         self.rows[identity] = record
         self.new.append(identity)
+        if front:
+            self.meta[identity] = {"seq": -front}
         return record
 
     def remove(self, record):
@@ -340,8 +343,12 @@ class PgStore:
             if col.section:
                 columns.append("section")
                 params["section"] = col.section
+            placed = col.meta.get(identity, {}).get("seq")
+            if placed:
+                columns.append("seq")
+                params["seq"] = placed
             values = ",".join("CAST(:data AS jsonb)" if c == "data" else ":" + c for c in columns)
-            row = self._q(f"INSERT INTO {table}({','.join(columns)}) VALUES({values}) RETURNING seq,row_version", **params).one()
+            row = self._q(f"INSERT INTO {table}({','.join(columns)}) {'OVERRIDING SYSTEM VALUE ' if placed else ''}VALUES({values}) RETURNING seq,row_version", **params).one()
             meta = {"seq": row.seq, "row_version": row.row_version, "children": {}, "links": []}
             col.meta[identity] = meta
         else:

@@ -3,7 +3,9 @@ import copy
 import re
 
 from ..errors import Refused
-from ..js import trim
+from ..js import ms, trim
+from .config import BRAND, STORE
+from .contacts import emails_of, normal_phone
 from .markets import service_log
 
 WAITING = ("Queued locally", "Paused after reopen", "Paused for customer reply")
@@ -38,3 +40,70 @@ def invalidate_link(ws, ticket, user, reason):
             review["vendorCheckRequired"] = True
     service_log(ws, ticket, user, "Shopify verification needs review", note + " Previous source evidence is retained.")
     return True
+
+
+NOT_VERIFIED = "Verify the current Shopify order, customer and affected item before continuing."
+_WITH_CODE = re.compile(r"(?:\+|00)[\d\s().-]+", re.ASCII)
+
+
+def _email(value):
+    return re.sub(r"^mailto:", "", trim(value), flags=re.I).lower()
+
+
+def store_customer_matches(ws, person):
+    """Directory records sharing the store customer's email or full international number."""
+    email, raw = _email(person.get("email")), trim(person.get("phone"))
+    phone = normal_phone(raw) if _WITH_CODE.fullmatch(raw) else ""
+    return [c for c in ws.customers if email and email in emails_of(c) or phone and _WITH_CODE.fullmatch(trim(c.get("phone"))) and normal_phone(c["phone"]) == phone]
+
+
+def history_available(order, shop):
+    """Without the wider store permission only the last 60 days can be read."""
+    return bool(shop.get("readAllOrders")) or (ms(order.get("createdAt")) or 0) >= (ms(shop.get("lastCheckedAt")) or 0) - 60 * 86400000
+
+
+def _covers(ticket, line):
+    """With no product on the ticket, any product chosen in its questions may match."""
+    if ticket.get("productId"):
+        return ticket["productId"] == line.get("portalProductId")
+    chosen = [p for q in ticket.get("questions") or [] for p in q.get("productIds") or [] if p]
+    return not chosen or line.get("portalProductId") in chosen
+
+
+def verified_context(ws, ticket):
+    """The purchase this ticket is verified against right now, or why it no longer counts.
+
+    Earlier links stay on the record for audit but never stand in for a current check.
+    """
+    ticket = ticket or {}
+    link = ticket.get("shopifyLink")
+    store = STORE.get((link or {}).get("storeId"))
+    order = ws.orders.get(link["orderId"]) if link and link.get("orderId") else None
+    if order and order.get("storeId") != link.get("storeId"):
+        order = None
+    line = next((x for x in (order or {}).get("lines") or [] if x["id"] == link.get("lineId") and x.get("productId") == link.get("productId")), None)
+    found = {"link": link, "store": store, "order": order, "line": line, "valid": False, "reason": NOT_VERIFIED}
+    if not link or not store or not order or not line or ticket.get("brand") and ticket["brand"] != BRAND:
+        return found
+    if link.get("invalidatedAt"):
+        return {**found, "reason": "The previous Shopify verification needs review after a protected correction. Re-verify the current purchase."}
+    shop = ws.shops.get(store["id"])
+    if not shop or shop.get("domain") != store["domain"] or shop.get("status") != "Ready":
+        return {**found, "reason": "Restore Shopify source access and verify the current order before continuing."}
+    buyer = order.get("customer") or {}
+    if (ms(link.get("verifiedAt")) is None or order.get("sourceDomain") != store["domain"] or link.get("sourceDomain") != store["domain"] or ticket.get("country") != store["country"]
+            or link.get("portalCustomerId") != ticket.get("customerId") or buyer.get("portalCustomerId") and buyer["portalCustomerId"] != ticket.get("customerId")
+            or link.get("sourceCustomerId") != buyer.get("id") or order.get("customerDataStatus") == "Redacted" or link.get("sourceVersion") != order.get("version")
+            or link.get("portalProductId") != line.get("portalProductId") or link.get("handle") != line.get("handle") or line.get("eligible") is not True or line.get("brand") != BRAND):
+        return found
+    customer = ws.customers.get(ticket["customerId"])
+    matches = store_customer_matches(ws, buyer) if order.get("customer") else []
+    unsure = len(matches) != 1 or not buyer.get("id")
+    if not customer or matches and customer["id"] not in [c["id"] for c in matches] or unsure and not trim(link.get("identityEvidence")):
+        return {**found, "reason": "Verify the current customer identity and record guest or ambiguous-order evidence before continuing."}
+    if ticket.get("order") and order_reference(ticket["order"]) != order_reference(order.get("name")):
+        return {**found, "reason": "The ticket order differs from its Shopify verification. Re-verify the corrected order."}
+    expected = link["caseProductId"] if "caseProductId" in link else line.get("portalProductId")
+    if ticket.get("productId") and ticket["productId"] != expected or not _covers(ticket, line):
+        return {**found, "reason": "The affected product changed after verification. Re-verify the selected Shopify item."}
+    return {**found, "valid": True, "reason": ""}

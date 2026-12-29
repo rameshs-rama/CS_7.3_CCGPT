@@ -1,6 +1,6 @@
 import {useNavigate,useParams} from 'react-router-dom';
 import {keepPreviousData,useQuery,useQueryClient} from '@tanstack/react-query';
-import {get,post} from '../lib/api.js';
+import {get,idIn,post} from '../lib/api.js';
 import {useCorrections} from '../corrections.jsx';
 import {TicketRows} from '../tickets.jsx';
 import {Badge,Btn,Card,EditForm,Field,Head,SearchBox,Select,Table,useDialogs,useKept} from '../ui.jsx';
@@ -39,7 +39,7 @@ function List(){
 
 function Detail({id}){
  const navigate=useNavigate();
- const {data:c,error}=useQuery({queryKey:['customer',id],queryFn:()=>get('/customers/'+id)});
+ const {data:c,error}=useQuery({queryKey:['customer',id],queryFn:()=>get('/customers/'+idIn(id))});
  const change=useCorrections();
  if(error)return <><Head title="Customers" sub="One shared directory · Historical tickets and new enquiries together."/><Problem error={error}/></>;
  if(!c)return <p role="status">Loading…</p>;

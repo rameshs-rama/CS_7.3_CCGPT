@@ -12,8 +12,8 @@ export function Badge({children}){
 }
 export const Field=({label,name,value='',type='text',hint,...rest})=>
  <div><label htmlFor={name}>{label}</label><input id={name} name={name} type={type} defaultValue={value} {...rest}/>{hint&&<div className="field-hint">{hint}</div>}</div>;
-export const Select=({label,name,options,value,...rest})=>
- <div><label htmlFor={name}>{label}</label><select id={name} name={name} defaultValue={value} {...rest}>{options.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return <option key={v} value={v}>{l}</option>;})}</select></div>;
+export const Select=({label,name,id=name,options,value,...rest})=>
+ <div><label htmlFor={id}>{label}</label><select id={id} name={name} defaultValue={value} {...rest}>{options.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return <option key={v} value={v}>{l}</option>;})}</select></div>;
 export const Area=({label,name,value='',...rest})=>
  <div className="wide"><label htmlFor={name}>{label}</label><textarea id={name} name={name} defaultValue={value} {...rest}/></div>;
 export const Head=({title,sub,children})=>
@@ -35,7 +35,10 @@ export const Denied=({title,sub})=>
 export function SearchBox({value,onChange,...rest}){
  const [text,setText]=useState(value);
  const timer=useRef();
- const commit=v=>{clearTimeout(timer.current);if(v!==value)onChange(v);};
+ // The box follows the search when something else changes it (Clear, Back). Its own searches never overwrite newer typing.
+ const [seen,setSeen]=useState({value,sent:[]});
+ if(value!==seen.value){const mine=seen.sent.lastIndexOf(value);setSeen({value,sent:seen.sent.slice(mine+1)});if(mine<0)setText(value);}
+ const commit=v=>{clearTimeout(timer.current);if(v!==value){setSeen(s=>({...s,sent:[...s.sent,v]}));onChange(v);}};
  useEffect(()=>()=>clearTimeout(timer.current),[]);
  return <input value={text} {...rest} onChange={e=>{const v=e.target.value;setText(v);clearTimeout(timer.current);timer.current=setTimeout(()=>commit(v),300);}} onBlur={()=>commit(text)} onKeyDown={e=>{if(e.key==='Enter')commit(text);}}/>;
 }
