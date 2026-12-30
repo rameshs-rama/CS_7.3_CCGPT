@@ -8,7 +8,7 @@ import portal
 from phoenix.domain import handover, replacements, requests, waivers
 from phoenix.domain.config import STORE_BY_COUNTRY
 from phoenix.domain.replacements import PATHS
-from phoenix.domain.reservations import NOT_COUNTED, OTHER_UNIT, REPEAT_REASONS, REPEAT_TOO_MANY, TOO_MANY
+from phoenix.domain.reservations import NOT_COUNTED, ONE_ONLY, OTHER_UNIT, REPEAT_REASONS, REPEAT_TOO_MANY, TOO_MANY
 from phoenix.domain.tasks import TaskBook
 from phoenix.domain.waivers import SECOND_PERSON
 from phoenix.errors import Refused
@@ -20,7 +20,7 @@ STAFF = ["U1", "U2", "U3", "U4", "U5", "U6", "U7"]
 
 
 # The owner tightened three rules on 30 December 2026. Only these refusals may differ from the approved code; test_owner_rules.py covers them.
-OWNER_RULES = (SECOND_PERSON, NOT_COUNTED, TOO_MANY, REPEAT_TOO_MANY, "Refund on hold. RF-")
+OWNER_RULES = (SECOND_PERSON, NOT_COUNTED, ONE_ONLY, TOO_MANY, REPEAT_TOO_MANY, "Refund on hold. RF-")
 
 
 def both(pair, js, py, input):

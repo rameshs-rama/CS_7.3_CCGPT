@@ -16,6 +16,7 @@ OTHER_UNIT = "Different purchased unit"
 LINK_EXISTING = "Duplicate contact · link existing request"
 TOO_MANY = "Replacement quantity exceeds the verified purchased quantity."
 NOT_COUNTED = "More items would go out than come back, and no verified order shows how many were bought. Verify the Shopify order on this ticket or send no more than the items expected back."
+ONE_ONLY = "No verified order shows how many were bought. Verify the Shopify order on this ticket or send one unit."
 REPEAT_TOO_MANY = "A repeat replacement may not send more units than come back with it."
 QUEUE = {"id": "system", "name": "Manager queue", "roles": []}
 
@@ -118,6 +119,11 @@ def _claims(ws, request):
     return request.get("allocation") or [{"productId": x["productId"], "units": list(range(1, x["expected"] + 1))} for x in _affected(ws.tickets.get(request["ticketId"]) or {}, request)]
 
 
+def _purchased_line(source, ticket, product_id):
+    matches = [x for x in (source["order"] or {}).get("lines") or [] if x.get("eligible") and x.get("brand") == ticket["brand"] and x.get("portalProductId") == product_id]
+    return matches[0] if len(matches) == 1 else next((x for x in matches if x["id"] == (source["link"] or {}).get("lineId")), None)
+
+
 def _source_lines(ws, ticket, request):
     source = verified_context(ws, ticket)
     if not source["valid"] and (ticket.get("shopifyLink") or _known_elsewhere(ws, ticket, order_reference(_order_of(ticket)))):
@@ -127,25 +133,31 @@ def _source_lines(ws, ticket, request):
         quantity = whole(item["expected"], 999)
         if quantity is None:
             raise Refused("Check the replacement quantity.")
-        matches = [x for x in (source["order"] or {}).get("lines") or [] if x.get("eligible") and x.get("brand") == ticket["brand"] and x.get("portalProductId") == item["productId"]]
-        line = matches[0] if len(matches) == 1 else next((x for x in matches if x["id"] == (source["link"] or {}).get("lineId")), None)
+        line = _purchased_line(source, ticket, item["productId"])
         if source["valid"] and not line:
             raise Refused("Verify the affected product against one purchased order line before continuing.")
         if line and (whole(line.get("quantity")) is None or line["quantity"] < quantity):
             raise Refused(TOO_MANY)
         rows.append({"productId": item["productId"], "lineId": line["id"] if line else "", "quantity": quantity, "purchased": line["quantity"] if line else None})
-    if request.get("itemLines"):
-        _cover_outgoing(rows, request.get("replacementLines") or [])
+    _cover_outgoing(rows, request, lambda product_id: _purchased_line(source, ticket, product_id))
     return rows
 
 
-def _cover_outgoing(rows, out):
-    """With a return expected, no more units may go out than were bought of the returned items, whichever products they are.
+def _cover_outgoing(rows, request, bought):
+    """No more units may go out than were bought, whichever products they are: of the returned items, or without a return of the affected product and of each other purchased product that is sent.
     Units sent beyond those coming back are reserved too, so a second request cannot send them again."""
-    sent = {}
-    for i in out:
+    sent, returned = {}, bool(request.get("itemLines"))
+    for i in request.get("replacementLines") or []:
         sent[i["productId"]] = sent.get(i["productId"], 0) + i["expected"]
+    if not returned and not all(x["purchased"] for x in rows) and sum(sent.values()) > 1:
+        raise Refused(ONE_ONLY)
     extra = sum(sent.values()) - sum(x["quantity"] for x in rows)
+    for product_id in sent if not returned else ():
+        line = bought(product_id) if extra > 0 and product_id not in {x["productId"] for x in rows} else None
+        more = min(extra, sent[product_id], whole(line.get("quantity")) or 0) if line else 0
+        if more:
+            rows.append({"productId": product_id, "lineId": line["id"], "quantity": more, "purchased": line["quantity"]})
+            extra -= more
     for wanted in (lambda x: sent.get(x["productId"], 0) - x["quantity"], lambda x: extra):  # first of the product that is sent, then of the others
         for row in rows:
             more = max(0, min(extra, wanted(row), (row["purchased"] or 0) - row["quantity"]))

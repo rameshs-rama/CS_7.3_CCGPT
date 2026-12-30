@@ -44,6 +44,11 @@ suite('owner-rules',async({signIn,check,shot})=>{
  await check('without a verified order no more goes out than comes back',async()=>{
   const ticket=await contact('CUS-104','UK-Q2');const r=await service(ticket,{kind:'Replacement',condition:'Replace now, return later',out:one(2)},422);assert(r.error.message.includes('no verified order shows how many were bought'),r.error.message);
  });
+ await check('without a return: all products count together, and the form keeps its entries',async()=>{
+  const ticket=await contact('CUS-104','UK-N1');await cs.goto(DESK+'/tickets/'+ticket);await cs.click('[data-act=service]');await cs.waitForSelector('#service-line-editor');await cs.selectOption('#kind','Replacement');await cs.selectOption('#condition','Replace without a return');await shows(cs,'Send no more units in total');
+  await cs.fill('#exceptionReason','Unsafe to post back');await cs.selectOption('#out-product-0','SKU-1');await cs.click('[data-add-line=out]');await cs.selectOption('#out-product-1','SKU-2');await cs.fill('#out-qty-1','50');await cs.fill('#reason','Faulty');await cs.check('[name=orderVerified]');await submit(cs);
+  await shows(cs,'No verified order shows how many were bought');assert.equal(await cs.inputValue('#out-qty-1'),'50');await shot(cs,'no-return-refused');await cs.click('[data-remove-line="out:1"]');await submit(cs);await cs.waitForURL(/requests\/services\?ticket=/);
+ });
  let first,second;
  await check('two customers on one order number: the second refund waits while the original payments differ',async()=>{
   const refund=async(customer,rma,goods,paid)=>{

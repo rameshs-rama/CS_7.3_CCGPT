@@ -1,7 +1,7 @@
 {
  "suite": "owner-rules",
- "at": "2026-12-30T09:18:00.962Z",
- "passed": 8,
+ "at": "2026-12-30T12:18:38.658Z",
+ "passed": 9,
  "failed": 0,
  "rows": [
   {
@@ -21,6 +21,11 @@
   },
   {
    "label": "without a verified order no more goes out than comes back",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "without a return: all products count together, and the form keeps its entries",
    "result": "pass",
    "seen": ""
   },

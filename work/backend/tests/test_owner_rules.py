@@ -1,13 +1,13 @@
 """Three rules the owner settled on 30 December 2026. The approved demo allowed all three.
 
 1. Waiving a whole return needs a second person.
-2. When a return is expected, no more may be sent out than was bought.
+2. No more may be sent out than was bought, with or without a return.
 3. Two refunds of one payment cannot rest on different original amounts.
 """
 import pytest
 
 from phoenix.domain.replacements import PATHS, scope_key
-from phoenix.domain.reservations import NOT_COUNTED, OTHER_UNIT, REPEAT_TOO_MANY, TOO_MANY
+from phoenix.domain.reservations import NOT_COUNTED, ONE_ONLY, OTHER_UNIT, REPEAT_TOO_MANY, TOO_MANY
 from test_m06_tickets import ist, stored
 from test_m07_requests import FREE, ask_waiver, change, decide, ready, record, request, together, waiver_body
 from test_m07_revisions import hand
@@ -240,6 +240,72 @@ def test_two_askers_at_once_cannot_both_reserve_the_extra_units(desk):
     body = lambda t: {"version": forms[t]["version"], "kind": "Replacement", "condition": PATHS[0], "ownerId": "U5", "due": ist(24), "reason": "Fault", "orderVerified": True, "items": [sku(1)], "out": [sku(1, 2)]}  # noqa: E731
     codes = together(lambda: desk.person("U3").call("POST", f"/tickets/{FREE}/requests", body(FREE)).status_code, lambda: desk.person("U2").call("POST", f"/tickets/{OTHER}/requests", body(OTHER)).status_code)
     assert codes.count(200) == 1, codes
+
+
+# ---- the same limit without a return ----
+
+def without_return(desk, *out, ticket=FREE, expect=200, **more):
+    made = replace(desk, [], list(out), PATHS[2], ticket=ticket, expect=expect, exceptionReason="Unsafe to post back", **more)
+    return made["id"] if expect == 200 else made["error"]["message"]
+
+
+def set_lines(desk, **counts):
+    """The verified order holds these products and quantities, for example S1=2."""
+    linked(desk, FREE)
+    order = desk.one("SELECT data FROM store_orders WHERE id=:i", i=stored(desk, FREE)["shopifyLink"]["orderId"])["data"]
+    first = next(x for x in order["lines"] if x.get("portalProductId") == "SKU-1")
+    lines = [{**first, "id": first["id"] if k == "S1" else f"{first['id']}-{k}", "portalProductId": "SKU-" + k[1:], "quantity": n} for k, n in counts.items()]
+    change(desk, "store_orders", order["id"], lines=lines)
+
+
+def test_without_a_return_all_products_count_together(desk):
+    set_lines(desk, S1=2)
+    before = desk.one("SELECT count(*) n FROM service_requests")["n"]
+    for out in ([sku(1), sku(2, 50)], [sku(1), sku(2, 2)], [sku(1), sku(2), sku(4)], [sku(1, 3)], [sku(2, 3)]):
+        assert without_return(desk, *out, expect=422) == TOO_MANY
+    assert desk.one("SELECT count(*) n FROM service_requests")["n"] == before
+    kept = record(desk, without_return(desk, sku(1), sku(2)))
+    assert [x["units"] for x in kept["allocation"]] == [[1, 2]]
+
+
+def test_without_a_return_two_purchased_products_each_use_their_own_purchase(desk):
+    set_lines(desk, S1=1, S4=2)
+    assert without_return(desk, sku(1), sku(4, 3), expect=422) == TOO_MANY
+    assert without_return(desk, sku(1), sku(4), sku(2, 2), expect=422) == TOO_MANY
+    kept = record(desk, without_return(desk, sku(1), sku(4, 2)))
+    assert [(x["productId"], x["units"]) for x in kept["allocation"]] == [("SKU-1", [1]), ("SKU-4", [1, 2])]
+
+
+def test_without_a_return_two_requests_cannot_send_the_same_units(desk):
+    set_lines(desk, S1=2, S4=1)
+    first = without_return(desk, sku(1), sku(4))
+    again = {"repeatReason": OTHER_UNIT, "repeatEvidence": "Photo of the second unit"}
+    assert "No further unreserved units" in without_return(desk, sku(1), sku(4), expect=422, **again)
+    assert "No further unreserved units" in replace(desk, [sku(4)], [sku(4)], expect=422, **again)["error"]["message"]
+    second = record(desk, without_return(desk, sku(1), **again))
+    assert second["allocation"][0]["units"] == [2] and second["id"] != first
+
+
+def test_without_a_return_and_without_a_verified_order_one_unit_goes_out(desk):
+    change(desk, "tickets", FREE, order=ORDER, shopifyLink=None)
+    for out in ([sku(1, 50)], [sku(1, 2)], [sku(2, 2)], [sku(1), sku(2)]):
+        assert without_return(desk, *out, expect=422) == ONE_ONLY
+    assert without_return(desk, sku(1))
+
+
+def test_without_a_return_the_limit_is_read_again_at_approval_and_dispatch(desk):
+    buy(desk, count=2)
+    q = without_return(desk, sku(1), sku(2))
+    buy(desk, count=1)
+    change(desk, "tickets", FREE, shopifyLink=stored(desk, FREE)["shopifyLink"], workerId="U3", worker="Brinda")
+    assert TOO_MANY in decide(desk.person("U4"), q, expect=422)["error"]["message"]
+    buy(desk, count=2)
+    decide(desk.person("U4"), q)
+    buy(desk, count=1)
+    send = {"reference": "TRK-1", "proof": "Slip", "due": ist(48), "destination": True}
+    assert TOO_MANY in desk.person("U6").refused(f"/requests/{q}/dispatch", send)
+    buy(desk, count=2)
+    desk.person("U6").post(f"/requests/{q}/dispatch", send)
 
 
 # ---- 3. one payment, one original amount ----
