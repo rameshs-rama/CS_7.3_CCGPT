@@ -37,7 +37,7 @@ suite('new-query',async({signIn,open,check,shot})=>{
    const o=await signIn('U1');await o.goto(DESK+'/new');await o.waitForSelector('#intake-contact');assert(!(await o.content()).includes('PRIVATE-'+stamp));
    await q.click('[data-act=intake-change]');await q.waitForSelector('#intake-contact');await q.click('[data-act=intake-proceed]');await q.waitForSelector('#new-form');assert.equal(await q.inputValue('#order'),'PRIVATE-'+stamp,'Checking the same customer again lost the entries');
   }],
-  ['a household sharing one address: choose the person; changing person clears order and questions',async()=>{
+  ['D04 a household sharing one address: choose the person; changing person clears order and questions',async()=>{
    const p=await signIn('U2');await fresh(p);await p.fill('#intake-contact','household.demo@example.com');await p.waitForSelector('text=customers share this contact');await shot(p,'shared-contact');
    await p.locator('[data-act=intake-select]').first().click();await p.click('[data-act=intake-proceed]');await p.waitForSelector('#new-form');await p.fill('#order','HART-1');await p.selectOption('#channel','Call');await quick(p,'Available sizes');
    await p.click('[data-act=intake-change]');await p.click('[data-act=intake-choose]');await p.locator('[data-act=intake-select]').nth(1).click();await toast(p,'Previous order and questions cleared');await p.click('[data-act=intake-proceed]');await p.waitForSelector('#new-form');
@@ -71,7 +71,7 @@ suite('new-query',async({signIn,open,check,shot})=>{
    await p.fill('#received','2026-01-05T10:00');await p.waitForSelector('#intake-deadline >> text=Already overdue');await shot(p,'overdue');assert((await p.locator('[data-q-field=ownerId] option').count())>=6);await save(p);await toast(p,'Already overdue. Follow-up owners alerted.');await saved(p);
    await p.waitForTimeout(100);
   }],
-  ['the past ticket opens and Back to New Query keeps the entries',async()=>{
+  ['D05 the past ticket opens and Back to New Query keeps the entries',async()=>{
    const p=await signIn('U4');await start(p);await p.fill('#order','RETURN-1');await p.click('[data-act=intake-history]');await p.waitForSelector('#modal[open]');await p.locator('#modal [data-act=intake-review]').first().click();await p.waitForURL('**/tickets/**');
    await p.click('[data-nav=new]');await p.waitForSelector('#new-form');assert.equal(await p.inputValue('#order'),'RETURN-1');
    await p.route('**/v1/drafts/**',async r=>{if(r.request().method()==='PUT')await new Promise(f=>setTimeout(f,700));await r.continue();});await p.fill('#order','RETURN-2');await p.click('[data-nav=customers]');await p.click('[data-nav=new]');await p.waitForSelector('#new-form');assert.equal(await p.inputValue('#order'),'RETURN-2','A quick return opened the older entry');await p.unroute('**/v1/drafts/**');

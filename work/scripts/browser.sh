@@ -20,4 +20,4 @@ fresh; together insights; together ai-insights
 fresh; together exports
 fresh; together developer; fresh
 LONG=420; together roles # 384 menu outcomes
-fresh; exit $bad
+fresh; together onscreen; fresh; exit $bad
