@@ -50,7 +50,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 
 | Check, all run in `work/` | Result |
 |---|---|
-| Backend suite, all modules, from a stopped machine | 2001 passed, 0 failed, 1305 s |
+| Backend suite, all modules, from a stopped machine | 2045 passed, 0 failed, 1016 s |
 | Browser: admin | 15 passed, 0 failed |
 | Browser: session | 19 passed, 0 failed |
 | Browser: masters | 14 passed, 0 failed |
@@ -74,14 +74,17 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Browser: developer | 14 passed, 0 failed |
 | Browser: roles | 17 passed, 0 failed |
 | Browser: onscreen | 9 passed, 0 failed |
-| Browser, all together | 355 passed, 0 failed |
+| Browser: owner-rules | 8 passed, 0 failed |
+| Browser, all together (24 suites) | 363 passed, 0 failed |
 | Recovery drill (`acceptance/recovery.py`) | 10 passed, 0 failed |
 | Approved browser script on this build's demo mode | 24 screens, 29 files, passed |
 | Approved file checker on those files | 29 files, 14,731 fields, passed |
 | UK and France files | Passed |
-| Clean start from a new clone | Ready in 27 s; sign-in, backup, check, restore, rollback and migrate worked |
+| Clean start from a new clone (before the rule changes, not repeated) | Ready in 27 s; sign-in, backup, check, restore, rollback and migrate worked |
 
 Two suites were corrected during the final run and then repeated: a check still looked for the old look of the refusal page, and the drill had two wrong expectations of its own. In both cases the build was right.
+
+After the rule changes the recovery drill failed once: `stack.sh start` took a process that had just been killed for a running one and did not replace it. The script is corrected, and the drill then passed three times in a row.
 
 ## Independent check of the foundation, M22, M23 and M24
 
