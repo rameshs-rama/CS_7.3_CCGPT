@@ -32,7 +32,7 @@ export const Stats=({items})=>
 export const Tabs=({items,current,action='tab',onChange})=>
  <div className="tabs">{items.map(v=><Btn key={v} label={v} action={action} arg={v} cls={'tab '+(current===v?'active':'')} aria-pressed={current===v} onClick={()=>onChange(v)}/>)}</div>;
 export const Denied=({title,sub})=>
- <><Head title={title} sub="Your current role does not have this permission."/><div className="callout warn">{sub||'This screen is not available for your current role. Ask an administrator if you need access.'}</div></>;
+ <><Head title={title} sub="Your current role does not have this permission."/><Card title="Permission needed"><p>{sub||'This screen is not available for your current role. Ask an administrator if you need access.'}</p></Card></>;
 
 // Search that waits for the person to pause, press Enter or leave the field.
 export function SearchBox({value,onChange,...rest}){

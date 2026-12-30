@@ -18,7 +18,7 @@ suite('developer',async({open,signIn,check,shot})=>{
   for(const p of [dev,cs,admin]){await p.click('[data-nav=v7-plan]');await has(p,'Version 7.4 · evaluation and delivery plan');}
   const text=await flat(dev);for(const t of ['Changes in Version 7.4','Approved controls in this demo','Recommendation','Agent journey','Production sequence','Confirmed sources and decisions still needed','API evidence and limits','Verification and limits','revision 18'])assert(text.includes(t),t);await shot(dev,'plan');
   assert(await dev.locator('#main a').evaluateAll(l=>l.length>7&&l.every(a=>a.target==='_blank'&&a.rel.includes('noopener')&&a.href.startsWith('https://'))));
-  await dev.click('[data-act=v7-go]');await has(dev,'not available for your current role');assert(!/@example/.test(await flat(dev)));await cs.click('[data-act=v7-go]');await has(cs,'Country mailboxes keep the reply address correct.');
+  await dev.click('[data-act=v7-go]');await has(dev,'Your current role does not have this permission. Permission needed');await has(dev,'not available for your current role');assert(!/@example/.test(await flat(dev)));await cs.click('[data-act=v7-go]');await has(cs,'Country mailboxes keep the reply address correct.');
   await dev.click('[data-nav=developer-tools]');await has(dev,'Aggregate demo records');await dev.click('[data-act=developer-again]');assert.equal(await total(dev,'Tickets'),69);
  });
  await check('Developer tools stays closed to other roles, in the menu and by address; Super Admin may open it',async()=>{
