@@ -35,7 +35,9 @@ C
     IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='phoenix_app') THEN CREATE ROLE phoenix_app LOGIN PASSWORD 'phoenix_app_local'; END IF; END \$\$"
   redis-cli -p $REDIS_PORT ping >/dev/null 2>&1 || redis-server --port $REDIS_PORT --bind 127.0.0.1 --save '' --appendonly no --maxmemory 128mb --maxmemory-policy allkeys-lru --daemonize yes --pidfile "$VAR/run/redis.pid" --logfile "$VAR/log/redis.log" >/dev/null
 }
-database_up(){ psql_admin -d postgres -c "SELECT 1 FROM pg_database WHERE datname='$DB'" | grep -q 1 || psql_admin -d postgres -c "CREATE DATABASE $DB OWNER phoenix_owner"
+# The Python packages are installed once, into backend/.venv.
+python_ready(){ [ -x "$PY" ] && return 0; echo "Installing the Python packages"; "${PYTHON:-python3.12}" -m venv "$WORK/backend/.venv" && "$PY" -m pip install -q -r "$WORK/backend/requirements.txt" || { rm -rf "$WORK/backend/.venv"; echo "The Python packages could not be installed." >&2; exit 1; }; }
+database_up(){ python_ready; psql_admin -d postgres -c "SELECT 1 FROM pg_database WHERE datname='$DB'" | grep -q 1 || psql_admin -d postgres -c "CREATE DATABASE $DB OWNER phoenix_owner"
   psql_admin -d "$DB" -c "REVOKE CREATE ON SCHEMA public FROM PUBLIC; GRANT ALL ON SCHEMA public TO phoenix_owner"
   (cd "$WORK/backend" && "$PY" -m alembic upgrade head 2>>"$VAR/log/migrate.log")
   [ "$(psql_admin -d "$DB" -c 'SELECT count(*) FROM users')" != 0 ] || (cd "$WORK/backend" && "$PY" -m phoenix.seed); }

@@ -29,11 +29,11 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 17 | M11 Knowledge Base | Built; checked independently, all defects found fixed and tested. The fixes were not independently rechecked | Publishing can race; no server version | MD-06 | kbRead, kbEdit, kbPublish | `knowledge-v7.js`, `ai-ui-v7.js`, `ai-assist-v7.js`, `catalog.js` |
 | 18 | M16 Automation settings | Built; checked independently together with M11, all defects found fixed and tested. The fixes were not independently rechecked | Deterministic fixtures only; must never send or approve | MD-06 | automationManage | `ai-assist-v7.js`, `ai-ui-v7.js`, `onboarding-v7.js` |
 | 19 | M10 Review requests | Built; checked independently, all defects found fixed and tested. The fixes were not independently rechecked | Suppression and consent are per tab | MD-07 | read, reviewSend | `reviews-v7.js`, `v7-ui.js`, `shopify-v7.js` |
-| 20 | M12 Insights | Not started | Reports read one tab’s state (MD-08, MD-09) | MD-03, MD-04, MD-06, MD-09, MD-10, MD-11 | read, insights with separate export permission | `category-analytics.js`, `category-analytics-ui.js`, `question-analytics.js`, `question-insights.js`, `portal.js` |
-| 21 | M13 AI insights | Not started | Metrics read one tab’s state (MD-10) | MD-08, MD-09, MD-11 | read, aiInsights and applicable export rights | `ai-assist-v7.js`, `ai-ui-v7.js`, `reply-attribution.js` |
-| 22 | M14 Exports | Not started | File links stay in browser memory; retrieval needs a server check (MD-11) | MD-03, MD-08, MD-09, MD-10, MD-11 | read, export and dataset grants | `portal.js`, `cs-records.js`, `export-access-v7.js`, `question-analytics.js` |
-| 23 | M17 Developer tools | Not started | Diagnostics must stay aggregate-only | MD-11 | developerTools | `access-v7.js`, `ai-ui-v7.js`, `portal.js` |
-| 24 | M18 Version 7.4 plan | Not started | Static plan text | Baseline | all demo profiles | `v7-ui.js`, `portal.js` |
+| 20 | M12 Insights | Built; checked independently (screens and server), confirmed defects fixed and tested. Fixes to M12 to M14 were rechecked with M17 | Reports read one tab’s state (MD-08, MD-09) | MD-03, MD-04, MD-06, MD-09, MD-10, MD-11 | read, insights with separate export permission | `category-analytics.js`, `category-analytics-ui.js`, `question-analytics.js`, `question-insights.js`, `portal.js` |
+| 21 | M13 AI insights | Built; checked independently (screens and server), confirmed defects fixed and tested. Fixes to M12 to M14 were rechecked with M17 | Metrics read one tab’s state (MD-10) | MD-08, MD-09, MD-11 | read, aiInsights and applicable export rights | `ai-assist-v7.js`, `ai-ui-v7.js`, `reply-attribution.js` |
+| 22 | M14 Exports | Built; checked independently (screens and server), confirmed defects fixed and tested. Fixes to M12 to M14 were rechecked with M17 | File links stay in browser memory; retrieval needs a server check (MD-11) | MD-03, MD-08, MD-09, MD-10, MD-11 | read, export and dataset grants | `portal.js`, `cs-records.js`, `export-access-v7.js`, `question-analytics.js` |
+| 23 | M17 Developer tools | Built; checked independently, all confirmed defects fixed and tested. The fixes were not independently rechecked | Diagnostics must stay aggregate-only | MD-11 | developerTools | `access-v7.js`, `ai-ui-v7.js`, `portal.js` |
+| 24 | M18 Version 7.4 plan | Built; checked independently, all confirmed defects fixed and tested. The fixes were not independently rechecked | Static plan text | Baseline | all demo profiles | `v7-ui.js`, `portal.js` |
 
 ## Results so far (30 December 2026, fresh runs on this build)
 
@@ -573,3 +573,92 @@ A separate agent checked permissions, races on both API processes, repeated requ
 ### Not checked for M10
 
 Every combination of open return, refund, waiver, dispute and safety state on a closed ticket, calls linked to a closed ticket, a side-by-side run of the merge cases beside the demo, a real screen reader, real phones, and browsers other than Chromium. No review provider is connected.
+
+## Independent check of M12 Insights and M13 AI insights
+
+A separate agent compared about 14,000 M12 figures with its own recalculation from the database, over 82 filter and date combinations, and found no wrong number. The faults were in how the screen handled filters, slow answers and errors.
+
+| M12 defect | Rule | Level | Now |
+|---|---|---|---|
+| After a notice that the category list had changed, clicking a ranking opened every question instead of that group (15 tickets expected, 49 shown) | M12.03, R13 | High | It opens the group that was clicked |
+| A second filter chosen before the first had loaded removed the first, and the old figures stayed without any sign | MD-09 | Medium | Both are kept. Old figures fade and cannot be used while new ones load |
+| When Questions failed to load, the Tickets tab did nothing | | Medium | It works, with a message and "Try again" |
+| The open filter panel was wider than a phone screen (the demo's is too) | | Medium | It fits |
+| A start date near the year 1000 gave a server error | | Low | Refused with a message |
+| Filters that no longer exist were applied without being shown | MD-08 | Low | They are named |
+| Returning by the menu kept the filters but not the address, so a refresh or shared link showed other dates | MD-09 | Low | The address holds every choice |
+| Keyboard focus was lost after changing report | | Low | It stays |
+| Searching "category" or "rollup" matches every question | | Low | Kept: the demo does the same |
+
+M13 and the export screens were then checked together. The results are under M14.
+
+### Differences to review
+
+- An impossible month answers "Choose valid From and To dates." Future dates are also refused by the server.
+- Deleted categories are left out of the choices.
+- "Include linked tickets" can be switched on in the exact ticket search itself.
+- Activity in AI insights is shown 50 at a time. Someone with one store sees that store's name.
+- The AI export button stays active with no activity and answers "There are no matching rows to export."
+- "Missed in period" files repeat "All owners · All sources" in their criteria, as in the demo.
+
+## Independent check of M14 Exports
+
+One agent checked the export screens together with M12 and M13, another the server: every file kind, role and market, forwarded links, removed permissions, and volume (5,069 tickets and 10,000 questions; the full review file was 57 MB in 6.6 s). Neither found a file with rows, fields or IDs outside its owner's scope.
+
+| Defect | Rule | Level | Now |
+|---|---|---|---|
+| Searching before a download could confirm payment evidence that Finance withholds, because two different "nothing found" messages were given | MD-10, MD-11 | Medium to high | The search looks only at what the person may read, and one message is used |
+| Export pressed straight after typing a search on All Tickets downloaded every ticket | M14.01 | Medium | The file follows what is typed at the moment of the press |
+| A one-market manager's AI insights was labelled "All three stores" (the rows were right) | MD-08 | Medium | Their store is named |
+| Reset did not clear typed dates or search in Questions; Clear did not remove a half-typed date in AI insights | MD-08 | Medium, two defects | Both clear everything |
+| When the browser refused the clipboard, a long file's preview held only its first part | | Medium | The whole text is shown up to 2 million characters |
+| Refused exports with unreadable characters left no audit entry | MD-11 | Medium | They are recorded |
+| A moved category widened ticket and missed-follow-up files without a word | MD-08 | Medium to low | Refused, as for questions |
+| After midnight, ranking files no longer matched the screen | MD-09 | Low | Refused until the report is updated |
+| Renaming a person could end all their earlier files | | Low | They stay valid |
+| 11 more on the screens: progress messages, loading state, remembered filters, keyboard focus and wording | | Low | Fixed |
+
+### Differences to review
+
+- A file is kept on the server for 60 minutes and then deleted. The list "Your downloads" stays.
+- A file stops as soon as a relevant role, permission or market changes, and does not come back.
+- A ranking file asked for after midnight IST from yesterday's screen is refused with "A new day has started."
+- Text starting with full-width `=`, `+`, `-` or `@` is also made safe for spreadsheets.
+- For a person with one market, a search without a match always gives the same message, so it does not reveal whether another market has one.
+- That person's follow-up file leaves out rows without a ticket or country, such as unidentified parcels, so it can hold fewer rows than the list. The demo does the same. AI setting changes without a ticket are left out of a Head of CS file for the same reason.
+- Asking for a file's headers only (`HEAD`) is recorded as a download.
+- The full CSV leaves out a few headings that are always empty: `previousId`, `proposedBalance`, `sourceOrderId`, `storeId`.
+
+## Independent check of M17 Developer tools, M18 plan, sample journeys and navigation
+
+| Defect | Level | Now |
+|---|---|---|
+| On a slow line in demo mode, one person's dialog could stay open under the next person's name. The server refused the next step | Medium | The dialog closes with the change |
+| Journey steps pressed during a change of role could open for the wrong person, or not at all | Medium | The last step pressed wins |
+| Developer tools and Exports kept an unattended desk signed in | Medium | Automatic refreshes do not count as use |
+| "Background worker: Ready" while its scheduled checks were failing | Low | It says how many are failing |
+| An untrue sentence on the plan page in demo mode | Low | Corrected |
+| Master data lost its mark in the menu | Low | Marked |
+| Choosing the page already open did not return to its top | Low | It does |
+| An unknown address blamed the person's role | Low | "Page not found" |
+| Customers and Service requests files had columns that are never filled | Low | Left out |
+| The keyboard position was lost after a journey or a page button | Low | It continues from the page |
+
+### Differences to review
+
+- "System health" is an addition: database, cache, worker and waiting jobs, without any record text.
+- Two sentences of the plan were changed because they would be untrue here.
+- There is no "Reset demo" button on screen. `work/scripts/stack.sh reset demo` does it.
+- Sample journeys exist only in demo mode.
+
+### Not checked for these modules
+
+Browsers other than Chromium, a real screen reader, real phones, custom roles on these screens, and copying in Safari.
+
+## Acceptance tests
+
+Four separate agents wrote one test per case from the approved lists, reading the requirement and not the code. The tests are in `backend/tests/test_accept_*.py`. `reports/TRACEABILITY.csv` shows each case with its result.
+
+| Found by these tests | Rule | Now |
+|---|---|---|
+| An order number made only of spaces was ignored without a word (Service S15) | M05 | Refused with "Enter an order number or clear the field." |

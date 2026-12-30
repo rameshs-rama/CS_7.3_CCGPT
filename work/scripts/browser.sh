@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 export PHOENIX_DESK=http://127.0.0.1:8482 PHOENIX_DEMO=http://127.0.0.1:8481
 fresh(){ ./scripts/stack.sh reset test >/dev/null & ./scripts/stack.sh reset demo >/dev/null & wait; }
 bad=0
-together(){ local pids=(); for s in "$@"; do { timeout 260 node "browser/$s.cjs" | grep -A6 'FAIL\|passed,'; exit "${PIPESTATUS[0]}"; } & pids+=($!); done; for p in "${pids[@]}"; do wait "$p" || bad=1; done; }
+together(){ local pids=(); for s in "$@"; do { timeout "${LONG:-260}" node "browser/$s.cjs" | grep -A6 'FAIL\|passed,'; exit "${PIPESTATUS[0]}"; } & pids+=($!); done; for p in "${pids[@]}"; do wait "$p" || bad=1; done; }
 fresh; together followups; together slow
 together session # opens many pages at once: it needs the machine to itself
 together new-query tickets
@@ -18,5 +18,6 @@ fresh; together knowledge; together automation # the last one pauses AI drafts
 fresh; together reviews
 fresh; together insights; together ai-insights
 fresh; together exports
-fresh; together developer
+fresh; together developer; fresh
+LONG=420; together roles # 384 menu outcomes
 fresh; exit $bad
