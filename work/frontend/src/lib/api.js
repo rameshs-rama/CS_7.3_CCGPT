@@ -20,7 +20,7 @@ export class ApiError extends Error{
  constructor(message,status,code,details){super(message);Object.assign(this,{status,code,details});}
 }
 
-export async function api(method,path,body,{key,params,background,owner,keepalive,signal,again}={}){
+export async function api(method,path,body,{key,params,background,owner,keepalive,signal,again,raw}={}){
  if(owner&&owner!==person)throw new ApiError('This entry belongs to someone else.',0,'other_person');
  const query=params?'?'+new URLSearchParams(Object.entries(params).filter(([,v])=>v!==undefined&&v!==null&&v!=='')):'';
  const write=method!=='GET';
@@ -33,7 +33,7 @@ export async function api(method,path,body,{key,params,background,owner,keepaliv
  try{reply=await fetch('/v1'+path+query,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'same-origin',keepalive,signal});}
  catch{throw new ApiError('The desk could not be reached. Your entries are still here. Check the connection and try again.',0,'network');}
  const type=reply.headers.get('content-type')||'';
- const data=type.includes('json')?await reply.json():null;
+ const data=raw&&reply.ok?await reply.blob():type.includes('json')?await reply.json():null; // a finished file is kept as it is
  if(who&&when!==turn){ // someone else is using this tab now; a late answer is not theirs
   if(owner)throw new ApiError('This entry belongs to someone else.',0,'other_person');
   return new Promise(()=>{});

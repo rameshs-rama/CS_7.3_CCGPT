@@ -10,6 +10,7 @@ import {useCalls} from '../calls.jsx';
 import {useAiDrafts} from '../aidraft.jsx';
 import {useCapture} from '../capture.jsx';
 import {useConversation} from '../conversation.jsx';
+import {useExport} from '../exports.jsx';
 import {useFinance} from '../finance.jsx';
 import {ProofPanel,blankProof,proofForServer} from '../questions.jsx';
 import {Referral} from '../referral.jsx';
@@ -26,21 +27,25 @@ export default function Tickets(){
  return id?<Ticket key={id} id={id}/>:<List/>;
 }
 
+const REPORT=['queryTypeId','parentId','childId','categoryId','productId','channel','country']; // set by a report's drill-down
+
 function List(){
- const [params,setParams]=useSearchParams(),navigate=useNavigate(),here=useLocation();
+ const [params,setParams]=useSearchParams(),navigate=useNavigate(),here=useLocation(),save=useExport();
  // Clear, Back or the menu start the search box afresh, whatever was half typed in it. Its own searches leave it alone.
  const [box,setBox]=useState({at:here.key,n:0});
  if(here.key!==box.at)setBox({at:here.key,n:box.n+(here.state?.typed?0:1)});
- const at=k=>params.get(k)||'',filter={q:at('q'),status:at('status'),open_only:at('open')?'true':'',owner:at('owner'),page:at('page')};
+ const chosen=from=>{const at=k=>from.get(k)||'';return {q:at('q'),status:at('status'),open_only:at('open')?'true':'',owner:at('owner'),page:at('page'),start:at('from'),end:at('to'),...Object.fromEntries(REPORT.map(k=>[k,at(k)]))};},filter=chosen(params);
  const {data,error,isPlaceholderData:changing}=useQuery({queryKey:['tickets',filter],queryFn:()=>get('/tickets',filter),placeholderData:keepPreviousData});
  const set=(v,typed)=>{const next=new URLSearchParams(window.location.search);if(v.page&&(changing||(next.get('q')||'')!==filter.q))return;next.delete('page');for(const [k,x] of Object.entries(v))if(x)next.set(k,x);else next.delete(k);setParams(next,{replace:true,state:{typed}});};
  const pick=status=>set({status,...(!status||['Resolved','Closed'].includes(status)?{open:''}:{})});
  const clear=()=>setParams({},{replace:true});
+ // The file follows the address, which already holds a search typed a moment ago, also before the list has caught up.
  return <><Head title="All Tickets" sub="Search across every team member, customer and linked reference.">{data?.mayWork&&<Btn label="+ New query" action="new" cls="primary" onClick={()=>navigate('/new?apart=1')}/>}</Head>
   <div className="toolbar"><SearchBox key={box.n} id="ticket-search" placeholder="Search any ticket attribute..." aria-label="Search tickets" style={{maxWidth:400}} value={filter.q} onChange={q=>set({q},true)}/>
    <select id="ticket-status" className="date-filter" aria-label="Filter by status" value={filter.status} onChange={e=>pick(e.target.value)}><option value="">All statuses</option>{(data?.statuses||[filter.status].filter(Boolean)).map(s=><option key={s}>{s}</option>)}</select>
-   <Btn label="Clear filters" action="clear-filters" onClick={clear}/></div>
+   <Btn label="Clear filters" action="clear-filters" onClick={clear}/>{data?.mayExport&&<Btn label="Export all matches" action="export-filter" onClick={()=>save('/exports/tickets',{params:{...chosen(new URLSearchParams(window.location.search)),page:''}})}/>}</div>
   {(filter.owner||filter.open_only)&&data&&<div className="callout spaced">Showing {filter.open_only?'open tickets':'tickets'}{filter.owner&&' assigned to '+data.ownerName}. <Btn label="Show all tickets" action="clear-filters" onClick={clear}/></div>}
+  {data?.report&&<div className="callout spaced">{data.report} · Ticket creation date</div>}
   {error&&<div className="callout error" role="alert">{error.message}</div>}
   {data?<section className="card spaced"><TicketRows rows={data.rows}/><div className="table-footer"><span role="status">{data.total} matching tickets · Page {data.page} of {data.pages}</span>
    <div className="actions"><button type="button" data-act="prev-page" disabled={data.page===1} onClick={()=>set({page:data.page-1})}>Previous</button><button type="button" data-act="next-page" disabled={data.page>=data.pages} onClick={()=>set({page:data.page+1})}>Next</button></div></div></section>:!error&&<p role="status">Loading…</p>}</>;

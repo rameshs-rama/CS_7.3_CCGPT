@@ -19,12 +19,9 @@ def last_month(ws):
     return ist_date(from_ms(ms(ws.now) - 30 * DAY)), ist_date(from_ms(ms(ws.now) - DAY))
 
 
-def missed_tasks(ws, start, end, owner="", source=""):
-    """Counted by the first missed deadline and whoever owned it then. Later changes never move it."""
-    def counts(task):
-        ticket = ws.tickets.get(task["ticketId"]) if task.get("ticketId") else None
-        return not (ticket or {}).get("test") and (not owner or (task.get("ownerAtFirstMiss") or task["ownerId"]) == owner) and (not source or task["sourceType"] == source)
-    return [t for t in TaskBook(ws).missed(start, end) if counts(t)]
+def missed_tasks(ws, start, end, scoped=lambda task: True):
+    """Counted by the first missed deadline. Later changes to the task never move it."""
+    return [t for t in TaskBook(ws).missed(start, end) if scoped(t)]
 
 
 def matching_tasks(ws, user, *, view="Open", q="", owner="", source="", missed=None, show_financial=True):

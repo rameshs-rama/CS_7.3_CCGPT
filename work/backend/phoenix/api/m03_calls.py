@@ -9,6 +9,7 @@ from .. import drafts
 from ..database import engine
 from ..domain import calls
 from ..domain.access import can, eligible_user
+from ..domain.downloads import allowed
 from ..domain.config import STORE
 from ..errors import Denied
 from ..settings import get_settings
@@ -98,7 +99,7 @@ def call_list(page: int = 1, session=Session):
     def build(ctx):
         ws, user = ctx.ws, calls.reader(ctx.ws, ctx.user)
         rows, at, pages, total = ws.calls.latest(page, PAGE)
-        return {"mapped": calls.is_mapped(ws, user), "mayConnect": eligible_user(ws, user, "integrationsManage"), "total": total, "page": at, "pages": pages,
+        return {"mapped": calls.is_mapped(ws, user), "mayConnect": eligible_user(ws, user, "integrationsManage"), "mayExport": allowed(ws, user, "Call logs"), "total": total, "page": at, "pages": pages,
                 "rows": [{**{k: c.get(k) for k in ("id", "direction", "phone", "createdAt", "ticketId", "status", "disposition")}, "market": _market(c), "agent": _name(ws, c["agentUserId"]),
                           "caller": (ws.customers.get(c["customerId"]) or {}).get("name") if c.get("customerId") else c["identityState"],
                           "followup": "Follow-up outstanding" if c["followupRequired"] and not c["followupCompletedAt"] else "Follow-up accounted for" if c["followupCompletedAt"] else ""} for c in rows]}

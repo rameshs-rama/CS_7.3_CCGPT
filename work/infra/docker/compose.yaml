@@ -1,0 +1,55 @@
+# The whole stack in containers, for a developer review on one computer. Synthetic records, published on loopback only.
+#   docker compose -f work/infra/docker/compose.yaml up --build     then open http://127.0.0.1:8490/
+# The passwords below are local placeholders. This is not a production deployment: there is no TLS, secret store or off-site backup.
+name: phoenix-local
+x-backend: &backend
+  build: {context: ../.., dockerfile: infra/docker/api.Dockerfile, args: {PYTHON_IMAGE: "${PYTHON_IMAGE:-python:3.12-slim}"}}
+  image: phoenix-local-api
+  environment: &settings
+    PHOENIX_MODE: ${PHOENIX_MODE:-desk}
+    PHOENIX_DATABASE_URL: postgresql+psycopg://phoenix_app:${PHOENIX_APP_PASSWORD:-phoenix_app_local}@db:5432/phoenix
+    PHOENIX_REDIS_URL: redis://redis:6379/0
+  volumes: [files:/var/phoenix]
+  networks: [inside]
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_local}
+      PHOENIX_OWNER_PASSWORD: ${PHOENIX_OWNER_PASSWORD:-phoenix_owner_local}
+      PHOENIX_APP_PASSWORD: ${PHOENIX_APP_PASSWORD:-phoenix_app_local}
+    volumes: ["records:/var/lib/postgresql/data", "./roles.sh:/docker-entrypoint-initdb.d/roles.sh:ro"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d phoenix"], interval: 2s, timeout: 3s, retries: 60}
+    networks: [inside]
+  redis:
+    image: ${REDIS_IMAGE:-redis:7-alpine}
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 2s, timeout: 3s, retries: 60}
+    networks: [inside]
+  prepare: # brings the schema up to date; loads the synthetic records only into an empty database
+    <<: *backend
+    environment: {<<: *settings, PHOENIX_OWNER_URL: "postgresql+psycopg://phoenix_owner:${PHOENIX_OWNER_PASSWORD:-phoenix_owner_local}@db:5432/phoenix"}
+    command: ["sh", "-c", "python -m alembic upgrade head && python -m phoenix.seed --if-empty"]
+    depends_on: {db: {condition: service_healthy}}
+  api1: &api
+    <<: *backend
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8000/v1/health',timeout=3)"], interval: 3s, timeout: 5s, retries: 40}
+    depends_on: {prepare: {condition: service_completed_successfully}, redis: {condition: service_healthy}}
+    restart: unless-stopped
+  api2: *api
+  worker:
+    <<: *backend
+    command: ["python", "-m", "phoenix.worker"]
+    depends_on: {prepare: {condition: service_completed_successfully}, redis: {condition: service_healthy}}
+    restart: unless-stopped
+  web:
+    build: {context: ../.., dockerfile: infra/docker/web.Dockerfile, args: {NODE_IMAGE: "${NODE_IMAGE:-node:22-slim}", NGINX_IMAGE: "${NGINX_IMAGE:-nginx:1.27-alpine}"}}
+    image: phoenix-local-web
+    ports: ["127.0.0.1:${PHOENIX_PORT:-8490}:80"]
+    depends_on: {api1: {condition: service_healthy}, api2: {condition: service_healthy}}
+    networks: [inside, outside]
+    restart: unless-stopped
+networks:
+  inside: {internal: true} # the records and the API cannot reach any other network
+  outside: {}
+volumes: {records: {}, files: {}}

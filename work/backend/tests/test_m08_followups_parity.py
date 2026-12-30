@@ -4,7 +4,7 @@ import random
 import pytest
 
 import portal
-from phoenix.domain import evidence, followups, reminders
+from phoenix.domain import evidence, followups, insights, reminders
 from phoenix.domain.tasks import TaskBook
 from phoenix.js import from_ms, ist_date, ms
 from test_m06_tickets_parity import PEOPLE, WORKERS, add_followup, ask, change_task, complete, find, ist, later, poke, question, set_status, start
@@ -20,7 +20,7 @@ def sweep(pair):
 def same_list(pair, view="Open", q="", owner=ALL, source=ALL, by=ALL, kind=ALL, days=(30, 1)):
     start_day, end_day = (ist_date(from_ms(ms(pair.now) - n * 86400000)) for n in days)
     chosen = lambda v: "" if v == ALL else v  # noqa: E731
-    return pair.step(portal.TASK_LIST, lambda ws, u, i: [t["id"] for t in reminders.matching_tasks(ws, u, view=view, q=q, owner=chosen(owner), source=chosen(source), missed=(i["from"], i["to"], chosen(by), chosen(kind)))],
+    return pair.step(portal.TASK_LIST, lambda ws, u, i: [t["id"] for t in reminders.matching_tasks(ws, u, view=view, q=q, owner=chosen(owner), source=chosen(source), missed=(i["from"], i["to"], insights.in_scope(ws, {}, chosen(by), chosen(kind))))],
                      input={"view": view, "q": q, "owner": owner, "source": source, "by": by, "kind": kind, "from": start_day, "to": end_day}, state=False)
 
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Local Phoenix stack on loopback only: PostgreSQL 16, Redis, two API processes, worker, Nginx.
 #   stack.sh start [desk|demo|test]   stop | status | restart [mode] | reset [mode] | migrate [mode]
+#   stack.sh backup [mode] | check-backup FILE | restore FILE [mode] | rollback [mode]
 # desk = real sign-in (http://127.0.0.1:8480)   demo = approved role selector (:8481)   test = clock control (:8482)
 # Each mode has its own database, Redis database, API ports and Nginx port.
 set -euo pipefail
@@ -55,7 +56,29 @@ apps_up(){ for port in $A $B; do service "api$port" "$PY" -m uvicorn phoenix.mai
   service worker "$PY" -m phoenix.worker
   for port in $A $B; do wait_for curl -fsS "http://127.0.0.1:$port/v1/health"; done; web_up; wait_for curl -fsS "http://127.0.0.1:$WEB/v1/health"; }
 apps_down(){ stop_service "nginx-$MODE"; stop_service "worker-$MODE"; stop_service "api$A-$MODE"; stop_service "api$B-$MODE"; }
+# ---- backup, restore, rollback. Files stay in var/backup; the previous database is kept until it is removed by hand. ----
+fail(){ echo "$1" >&2; exit 1; }
+row_counts(){ psql_admin -d "$1" -c "SELECT format('SELECT %L||'' ''||count(*) FROM %I;',tablename,tablename) FROM pg_tables WHERE schemaname='public' ORDER BY 1" | psql_admin -d "$1"; }
+backup(){ local out="$VAR/backup/$DB-$(date -u +%Y%m%dT%H%M%SZ).dump"; [ ! -e "$out" ] || fail "$out already exists."
+  pg "$PGBIN/pg_dump" -h "$VAR/run" -p $PGPORT_LOCAL -U postgres -Fc -d "$DB" | pg tee "$out" >/dev/null
+  (cd "$VAR/backup" && sha256sum "$(basename "$out")" >"$out.sha256"); echo "$out"; }
+loaded(){ # loaded FILE NEWDB: checks the file, then restores it into an empty database
+  [ -s "$1" ] || fail "No backup at $1"; [ -s "$1.sha256" ] || fail "The checksum file $1.sha256 is missing."
+  (cd "$(dirname "$1")" && sha256sum --status -c "$(basename "$1").sha256") || fail "The backup does not match its checksum. Nothing was changed."
+  psql_admin -d postgres -c "CREATE DATABASE $2 OWNER phoenix_owner"
+  pg "$PGBIN/pg_restore" -h "$VAR/run" -p $PGPORT_LOCAL -U postgres --exit-on-error --single-transaction -d "$2" <"$1" || { psql_admin -d postgres -c "DROP DATABASE $2"; fail "The backup could not be read. Nothing was changed."; }; }
+# People sign in again, and old links and files stop: someone may have lost access since the backup was made.
+closed(){ psql_admin -d "$1" -c "UPDATE sessions SET revoked_at=now(),revoked_reason='Records restored' WHERE revoked_at IS NULL; UPDATE reset_tokens SET revoked_at=now() WHERE used_at IS NULL AND revoked_at IS NULL; DELETE FROM export_files"; }
+swap(){ # swap NEWDB: the running database steps aside under a dated name
+  OLD="${DB}_before_$(date -u +%Y%m%d%H%M%S)"; apps_down
+  psql_admin -d postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN('$DB','$1')" >/dev/null
+  psql_admin -d postgres -c "BEGIN; ALTER DATABASE $DB RENAME TO $OLD; ALTER DATABASE $1 RENAME TO $DB; COMMIT"
+  redis-cli -p $REDIS_PORT -n $RDB flushdb >/dev/null; database_up; apps_up; }
 case "${1:-status}" in
+ backup) mode_env "${2:-desk}"; data_up; backup;;
+ check-backup) mode_env desk; data_up; t="restore_check_$$"; loaded "${2:?Name the backup file}" $t; row_counts $t; psql_admin -d postgres -c "DROP DATABASE $t"; echo "The backup is complete and can be restored.";;
+ restore) mode_env "${3:-desk}"; data_up; n="${DB}_restored_$$"; loaded "${2:?Name the backup file}" $n; closed $n; swap $n; echo "Phoenix $MODE restored from $2. The records it replaced are kept as $OLD. Undo with: stack.sh rollback $MODE";;
+ rollback) mode_env "${2:-desk}"; data_up; b="$(psql_admin -d postgres -c "SELECT datname FROM pg_database WHERE datname LIKE '$DB\_before\_%' ORDER BY 1 DESC LIMIT 1")"; [ -n "$b" ] || fail "There is no earlier set of $MODE records."; closed "$b"; swap "$b"; echo "Phoenix $MODE is back on $b. The records it replaced are kept as $OLD.";;
  data) data_up;;
  start) mode_env "${2:-desk}"; data_up; database_up; apps_up; echo "Phoenix $MODE is ready at http://127.0.0.1:$WEB/";;
  stop) for m in desk demo test; do mode_env $m; apps_down; done; redis-cli -p $REDIS_PORT shutdown nosave >/dev/null 2>&1 || true; pg "$PGBIN/pg_ctl" -D "$VAR/pg" -m fast stop >/dev/null 2>&1 || true; echo Stopped;;
@@ -63,5 +86,5 @@ case "${1:-status}" in
  reset) mode_env "${2:-desk}"; apps_down; data_up; psql_admin -d postgres -c "DROP DATABASE IF EXISTS $DB WITH (FORCE)"; redis-cli -p $REDIS_PORT -n $RDB flushdb >/dev/null; database_up; apps_up; echo "Phoenix $MODE reset to synthetic records at http://127.0.0.1:$WEB/";;
  migrate) mode_env "${2:-desk}"; data_up; database_up;;
  status) pg "$PGBIN/pg_ctl" -D "$VAR/pg" status 2>/dev/null | head -1 || echo "PostgreSQL stopped"; for f in "$VAR"/run/*.pid; do [ -e "$f" ] || continue; n=$(basename "$f" .pid); alive "$n" && echo "$n running" || echo "$n stopped"; done;;
- *) sed -n 2,6p "$0";;
+ *) sed -n 2,7p "$0";;
 esac

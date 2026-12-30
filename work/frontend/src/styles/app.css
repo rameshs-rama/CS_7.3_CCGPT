@@ -25,3 +25,10 @@ li>.sub{display:block} /* the customer's words start on their own line */
 
 /* A title without spaces wraps inside the list instead of stretching it. */
 [data-article] td:first-child .link{white-space:normal;overflow-wrap:anywhere}
+
+/* Figures of an earlier choice fade and cannot be opened while the new ones are read. Quick answers never flicker. */
+.report-figures:focus{outline:none}
+.report-figures[aria-busy=true]{opacity:.55;transition:opacity .2s .15s}
+@media(prefers-reduced-motion:reduce){.report-figures[aria-busy=true]{transition:none}}
+#category-report-filters .form-grid>*{min-width:0} /* a long category name stays inside a phone screen */
+#category-report-filters select{width:100%;min-width:0;max-width:100%}

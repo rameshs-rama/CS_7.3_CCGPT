@@ -20,8 +20,9 @@ from ..domain.revisions import same_service
 from ..domain.tasks import TaskBook
 from ..domain.tickets import current_requests, staff_label
 from ..domain.triage import may_verify, open_payment_reviews
+from ..domain.withheld import WITHHELD, shown_dispute, shown_refund, works_with_payment
 from ..errors import Denied, NotFound, Refused
-from ..js import future, ist_local, ms, pick
+from ..js import future, ist_local, ms
 from .http import Session, read, write
 from .m06_tickets import _people, _ticket
 from .m07_requests import PAGE, _paged
@@ -30,7 +31,6 @@ router = APIRouter(tags=["M09 Logistics: refunds and disputes"])
 TEXT, CHOICES = 4000, 50
 CURRENCY = {"United Kingdom": "GBP", "France": "EUR"}
 CURRENCIES = ["GBP", "USD", "EUR", "CAD", "INR"]
-WITHHELD = "Kept with Finance"
 
 
 class Allocation(BaseModel):
@@ -148,42 +148,6 @@ class Verification(BaseModel):
     nextCheck: str = Field("", max_length=30)
 
 
-# ---- who sees which evidence ----------------------------------------------------------------
-
-def _money(ws, user, ticket):
-    """Works with this payment: Finance, dispute staff, or a manager who decides for this market."""
-    return bool(ticket) and (can(ws, user, "finance") or can(ws, user, "dispute") or manager_may_decide(user, ticket))
-
-
-_SOURCE = ("proposedBalance", "authorization")
-
-
-def _shown_refund(ws, user, r):
-    """The record as this person may read it. Finance's receipt evidence can name the payment itself."""
-    if _money(ws, user, ws.tickets.get(r["ticketId"])):
-        return r
-    bare = lambda x: {k: v for k, v in x.items() if k not in _SOURCE} if isinstance(x, dict) else x  # noqa: E731
-    before = lambda x: {**bare(x), **({"before": bare(x["before"])} if "before" in x else {})}  # noqa: E731
-    out = bare(r)
-    if r.get("amendment"):
-        out["amendment"] = before(r["amendment"])
-    out["history"] = [{**{k: v for k, v in h.items() if k != "balance"}, "evidence": WITHHELD} if h.get("balance") else {**before(h), **({"proposal": pick(h["proposal"], ("revision", "reason", "evidence"))} if h.get("proposal") else {})}
-                      for h in r.get("history") or []]
-    return out
-
-
-def _shown_dispute(ws, user, d):
-    if _money(ws, user, ws.tickets.get(d["ticketId"])):
-        return d
-    words = disputes.private_words(ws, d)
-    # Notes and proof that name the payment are withheld wherever they were repeated. Every entry also holds copies of the evidence before and after it.
-    clean = lambda x: {**{k: v for k, v in x.items() if k not in ("before", "after")}, **{k: WITHHELD for k in ("notes", "proof", "eventId") if disputes.repeats_private(x.get(k), words)}}  # noqa: E731
-    out = {k: v for k, v in clean(d).items() if k not in ("paymentReference", "providerPaymentId")}
-    if any(disputes.repeats_private(x, words) for x in d.get("submissionIds") or []):
-        out["submissionIds"] = []
-    return {**out, "history": [clean(h) for h in d.get("history") or []]}
-
-
 def _listing(ctx, collection, q, page, shown, row):
     """Newest first. The search looks only at what this person may read."""
     ws, user = ctx.ws, ctx.user
@@ -233,7 +197,7 @@ def _refund_row(ws, r):
 
 @router.get("/refunds")
 def refund_list(q: str = "", page: int = 1, session=Session):
-    return read(session, lambda ctx: _listing(ctx, ctx.ws.refunds, q, page, _shown_refund, _refund_row))
+    return read(session, lambda ctx: _listing(ctx, ctx.ws.refunds, q, page, shown_refund, _refund_row))
 
 
 def _panel(ws, r, money, limit):
@@ -283,12 +247,12 @@ def refund_detail(refund_id: str, session=Session):
         ws, user = ctx.ws, ctx.user
         require_read(ws, user)
         r = _find(ws, refund_id)
-        t, seen, issue, limit = ws.tickets.get(r["ticketId"]), _shown_refund(ws, user, r), refund_scope_issue(ws, r), refunds.refund_limit(ws, r)
+        t, seen, issue, limit = ws.tickets.get(r["ticketId"]), shown_refund(ws, user, r), refund_scope_issue(ws, r), refunds.refund_limit(ws, r)
         ledger, decided = ws.refund_ledgers.get(r["ledgerId"]) or {}, r.get("authorization") or {}
         balance = refund_balance(r)
         members = ws.refunds.where(ledgerId=r["ledgerId"])
         return {**{k: r.get(k) for k in ("id", "ticketId", "order", "brand", "currency", "goods", "shipping", "status", "requestId", "requestRevision", "ledgerId")}, "revision": r.get("revision") or 1, "balance": balance,
-                "ledger": refund_order_balance(ws, r), "panel": _panel(ws, r, _money(ws, user, t), limit), "reason": r.get("reason") or decided.get("note") or "Imported sample", "evidence": r.get("evidence") or "",
+                "ledger": refund_order_balance(ws, r), "panel": _panel(ws, r, works_with_payment(ws, user, t), limit), "reason": r.get("reason") or decided.get("note") or "Imported sample", "evidence": r.get("evidence") or "",
                 "decision": "Awaiting manager decision" if r["status"] == "Pending decision" else r.get("decisionNote") or decided.get("note") or "Awaiting manager decision", "issue": issue, "closed": terminal(t),
                 "allocations": [{**{k: x.get(k) for k in ("id", "ticketId", "requestId", "requestRevision", "status", "currency")}, **refund_balance(x)} for x in members],
                 "attempts": [_attempt_row(a) for a in r.get("attempts") or []], "history": [_trail(h) for h in [*(seen.get("history") or []), *(ledger.get("history") or [])]],
@@ -450,7 +414,7 @@ def _dispute_row(ws, d):
 
 @router.get("/disputes")
 def dispute_list(q: str = "", page: int = 1, session=Session):
-    return read(session, lambda ctx: _listing(ctx, ctx.ws.disputes, q, page, _shown_dispute, _dispute_row))
+    return read(session, lambda ctx: _listing(ctx, ctx.ws.disputes, q, page, shown_dispute, _dispute_row))
 
 
 @router.get("/dispute-tickets")
@@ -498,7 +462,7 @@ def dispute_detail(dispute_id: str, session=Session):
     def build(ctx):
         ws, user = ctx.ws, ctx.user
         require_read(ws, user)
-        d = _shown_dispute(ws, user, _find_dispute(ws, dispute_id))
+        d = shown_dispute(ws, user, _find_dispute(ws, dispute_id))
         t, closed = ws.tickets.get(d["ticketId"]), d["status"] == disputes.CLOSED
         out = {**{k: d.get(k) for k in ("id", "ticketId", "status", "provider", "externalReference", "providerDeadline", "kind", "paymentReference", "currency", "amount", "settlement", "bankCredit", "orderReference", "submittedAt", "lastProviderUpdate",
                                         "nextCheck")}, "submitted": bool(d.get("submitted")), "owner": staff_label(ws, d.get("ownerId"), d.get("owner") or ""), "closed": closed, "notice": (d.get("customerNotice") or {}).get("evidence"),

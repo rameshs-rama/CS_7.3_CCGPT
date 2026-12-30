@@ -16,4 +16,7 @@ fresh; together my-work; together inbox calls
 fresh; together connections
 fresh; together knowledge; together automation # the last one pauses AI drafts
 fresh; together reviews
+fresh; together insights; together ai-insights
+fresh; together exports
+fresh; together developer
 fresh; exit $bad

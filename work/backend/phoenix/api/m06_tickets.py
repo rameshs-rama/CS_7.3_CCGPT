@@ -1,7 +1,7 @@
 """M06 All Tickets: the shared ticket list, the ticket page and every change made on it."""
 from typing import Literal
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
 
 from .. import drafts
@@ -12,6 +12,8 @@ from ..domain.catalog import usable_category
 from ..domain.config import STORE, STORE_BY_COUNTRY
 from ..domain.contacts import RecordSearch
 from ..domain.customers import require_read
+from ..domain.downloads import allowed
+from ..domain.insights import Filters as TicketFilter
 from ..domain.markets import acknowledge_market, market_paused, monitor_ok, pending_market
 from ..domain.orders import history_available, verified_context
 from ..domain.replacements import scope_confirmed
@@ -23,6 +25,7 @@ from ..domain.timing import HISTORY_REASONS, case_timing
 from ..domain.triage import may_verify
 from ..errors import Denied, NotFound
 from ..js import future, ist_local, ms
+from .filters import Filters, created_within, described, period_words
 from .http import Session, read, write
 from .m05_new_query import Proof, Question, choices
 
@@ -171,17 +174,28 @@ def _workers(ws, ticket):
     return [u for u in ws.users if eligible_user(ws, u, "work", ticket)]
 
 
+class TicketList:
+    """The list as filtered on screen. The download of the list uses the same choices."""
+
+    def __init__(self, q: str = Query("", max_length=2000), status: str = Query("", max_length=60), open_only: bool = False, owner: str = Query("", max_length=60), start: str = Query("", max_length=10), end: str = Query("", max_length=10), filters: dict = Filters):
+        self.q, self.status, self.open_only, self.owner, self.start, self.end, self.filters = q, status, open_only, owner, start, end, filters
+
+    def find(self, ws, user):
+        require_read(ws, user)
+        look, made, keep = RecordSearch(ws, self.q, show_financial=can(ws, user, "finance")), created_within(self.start, self.end), TicketFilter(ws, self.filters)
+        return [t for t in (ws.tickets.where(status=self.status) if self.status else ws.tickets) if not t.get("test") and keep.match(t) and made(t) and (not self.open_only or not terminal(t)) and (not self.owner or t.get("ownerId") == self.owner) and look.ticket(t)]
+
+
 @router.get("/tickets")
-def tickets(q: str = "", status: str = "", open_only: bool = False, owner: str = "", page: int = 1, session=Session):
+def tickets(page: int = 1, chosen: TicketList = Depends(), session=Session):
     def build(ctx):
         ws, user = ctx.ws, ctx.user
-        require_read(ws, user)
-        look = RecordSearch(ws, q, show_financial=can(ws, user, "finance"))
-        found = [t for t in (ws.tickets.where(status=status) if status else ws.tickets) if not t.get("test") and (not open_only or not terminal(t)) and (not owner or t.get("ownerId") == owner) and look.ticket(t)]
+        found = chosen.find(ws, user)
         pages = max(1, -(-len(found) // PAGE))
         at = min(max(1, page), pages)
+        narrowed = chosen.filters or chosen.start or chosen.end
         return {"rows": [ticket_row(ws, t) for t in found[(at - 1) * PAGE:at * PAGE]], "total": len(found), "page": at, "pages": pages, "statuses": [s["name"] for s in ws.master("Query Statuses")],
-                "ownerName": TaskBook(ws).owner(owner) if owner else "", "mayWork": can(ws, user, "work"), "mayExport": can(ws, user, "export")}
+                "ownerName": TaskBook(ws).owner(chosen.owner) if chosen.owner else "", "report": described(ws, chosen.filters, period_words(chosen.start, chosen.end)) if narrowed else "", "mayWork": can(ws, user, "work"), "mayExport": allowed(ws, user, "filtered-tickets")}
     return read(session, build)
 
 

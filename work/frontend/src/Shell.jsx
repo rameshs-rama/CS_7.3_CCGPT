@@ -1,12 +1,13 @@
-import {useEffect,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {useQuery} from '@tanstack/react-query';
 import {get} from './lib/api.js';
 import {MarketAlert} from './referral.jsx';
 import {Reminders} from './reminders.jsx';
 import {useSession} from './session.jsx';
-import {Btn,useDialogs} from './ui.jsx';
+import {Btn,keepPlace,useDialogs} from './ui.jsx';
 
+const Journeys=lazy(()=>import('./journeys.jsx').then(m=>({default:m.Journeys}))),SampleStop=lazy(()=>import('./journeys.jsx').then(m=>({default:m.SampleStop})));
 // Category and Product Management are shortcuts into the Master data screen.
 const PATHS={'category-shortcut':'masters/categories','product-shortcut':'masters/products'};
 export const pathOf=page=>'/'+(PATHS[page]||page);
@@ -40,17 +41,20 @@ export default function Shell({children}){
  const demo=mode==='demo';
  const accounts=useQuery({queryKey:['demo-accounts'],queryFn:()=>get('/demo/accounts'),enabled:demo});
  const read=me.grants.includes('read');
- useEffect(()=>{window.scrollTo(0,0);},[pathname]);
+ const first=useRef(true);
+ useEffect(()=>{window.scrollTo(0,0);if(first.current)first.current=false;else keepPlace();},[pathname]);
  useEffect(()=>{document.body.classList.toggle('menu-open',menu);return()=>document.body.classList.remove('menu-open');},[menu]);
  useEffect(()=>{if(!menu)return;const esc=e=>{if(e.key==='Escape'){setMenu(false);toggle.current.focus();}};addEventListener('keydown',esc);return()=>removeEventListener('keydown',esc);},[menu]);
- const go=page=>{if(menu)main.current.focus();setMenu(false);navigate(pathOf(page));};
+ const go=page=>{if(menu)main.current.focus({preventScroll:true});setMenu(false);navigate(pathOf(page));window.scrollTo(0,0);};
  const change=async e=>{
   const row=accounts.data.accounts.find(a=>a.id===e.target.value);
   close();
   try{if(!await switchTo(row.id))return;navigate('/');toast('Demo view: '+row.name+'. Your records are kept. Reopen the request to continue.');}
   catch(error){toast(error.message);}
  };
- const active=page=>pathname===pathOf(page)||page!=='masters'&&pathname.startsWith('/'+page+'/')||page==='masters'&&pathname.startsWith('/masters/')&&!['/masters/categories','/masters/products'].includes(pathname);
+ // The two shortcuts lead into Master data. Whoever has them sees the shortcut marked, everyone else Master data itself.
+ const shortcut=me.navigation.some(n=>PATHS[n.page])&&{'/masters':'category-shortcut','/masters/categories':'category-shortcut','/masters/products':'product-shortcut'}[pathname];
+ const active=page=>shortcut?page===shortcut:pathname===pathOf(page)||pathname.startsWith('/'+page+'/');
  return <>
   <aside className={'sidebar'+(menu?' open':'')}>
    <div className="brand"><img width="52" height="64" src="/assets/phoenix-gravity-white.png" alt="Phoenix Gravity"/><div>Support<br/>Desk</div></div>
@@ -75,6 +79,7 @@ export default function Shell({children}){
      </select></>}
     <span className={demo?'demo-role-summary':'account-summary'}>{me.name} · {me.roleNames} · {me.scope}</span>
     {read&&<Reminders key={me.id} me={me}/>}
+    {demo&&read&&<Suspense fallback={null}><Journeys key={me.id}/><SampleStop/></Suspense>}
     {!demo&&<Btn label="Sign out" action="sign-out" onClick={signOut}/>}
    </header>
    <div className="demo-strip"><span><strong>Version 7.4 · {demo?'Demo':'Local desk'}</strong> <span className="long">· Synthetic data · No live email, AI, reviews or calls · Changes are saved on this computer</span></span></div>

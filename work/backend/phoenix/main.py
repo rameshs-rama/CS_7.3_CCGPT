@@ -78,6 +78,6 @@ def health():
 
 # Every module router in phoenix/api named m*.py or listed here is mounted under /v1.
 for path in sorted(Path(__file__).parent.joinpath("api").glob("*.py")):
-    if path.stem in ("__init__", "http") or path.stem == "test_control" and not settings.test or path.stem == "demo" and not settings.demo:
+    if path.stem in ("__init__", "http", "filters") or path.stem == "test_control" and not settings.test or path.stem == "demo" and not settings.demo:
         continue
     app.include_router(import_module(f"phoenix.api.{path.stem}").router, prefix="/v1")

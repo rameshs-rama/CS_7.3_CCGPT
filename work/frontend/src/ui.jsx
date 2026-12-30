@@ -32,7 +32,7 @@ export const Stats=({items})=>
 export const Tabs=({items,current,action='tab',onChange})=>
  <div className="tabs">{items.map(v=><Btn key={v} label={v} action={action} arg={v} cls={'tab '+(current===v?'active':'')} aria-pressed={current===v} onClick={()=>onChange(v)}/>)}</div>;
 export const Denied=({title,sub})=>
- <><Head title={title} sub="Access follows the current role selection."/><div className="callout warn">{sub||'This screen is not available for your current role. Ask an administrator if you need access.'}</div></>;
+ <><Head title={title} sub="Your current role does not have this permission."/><div className="callout warn">{sub||'This screen is not available for your current role. Ask an administrator if you need access.'}</div></>;
 
 // Search that waits for the person to pause, press Enter or leave the field.
 export function SearchBox({value,onChange,...rest}){
@@ -44,6 +44,17 @@ export function SearchBox({value,onChange,...rest}){
  const commit=v=>{clearTimeout(timer.current);if(v!==value){setSeen(s=>({...s,sent:[...s.sent,v]}));onChange(v);}};
  useEffect(()=>()=>clearTimeout(timer.current),[]);
  return <input value={text} {...rest} onChange={e=>{const v=e.target.value;setText(v);clearTimeout(timer.current);timer.current=setTimeout(()=>commit(v),300);}} onBlur={()=>commit(text)} onKeyDown={e=>{if(e.key==='Enter')commit(text);}}/>;
+}
+
+// Figures on their way out cannot be pressed. The control that was pressed gets the keyboard back when the new ones are here.
+export function Figures({changing,own,children}){
+ const box=useRef(),last=useRef(null),ref=own||box;
+ useLayoutEffect(()=>{
+  if(changing||!last.current||document.activeElement!==document.body)return;
+  const back=last.current;last.current=null;
+  (back.isConnected&&!back.disabled?back:ref.current).focus({preventScroll:true});
+ });
+ return <div className="report-figures" ref={ref} tabIndex={-1} aria-busy={changing} inert={changing} onFocus={e=>{last.current=e.target;}} onBlur={e=>{if(!ref.current?.inert&&e.target.isConnected)last.current=null;}}>{children}</div>;
 }
 
 export const DraftUnread=()=><p className="callout warn" role="status" data-draft="unread">Your saved draft could not be read yet. Writing opens again as soon as it is available.</p>;
@@ -67,6 +78,9 @@ export const useVisible=()=>useSyncExternalStore(watch,()=>document.visibilitySt
 // False once the page or form that asks has gone.
 export function useLive(){const live=useRef(true);useEffect(()=>{live.current=true;return()=>{live.current=false;};},[]);return live;}
 
+// When the control in use has gone, the keyboard carries on from the page and not from the top of the window.
+export const keepPlace=()=>{if(document.activeElement===document.body)document.getElementById('main')?.focus({preventScroll:true});};
+
 export function DialogProvider({children}){
  const [view,setView]=useState(null);
  const [message,setMessage]=useState('');
@@ -77,18 +91,18 @@ export function DialogProvider({children}){
  // Closed with Escape a moment ago, and the browser has not said so yet.
  const catchUp=useCallback(()=>{if(!dialog.current.open&&spot.id===shown.current)spot.move(0);},[]);
  // The browser reports a closed dialog a moment late. By then the next one may be open, and it must stay.
- const closed=()=>{if(dialog.current.open)return;catchUp();setView(v=>v?.id===shown.current?null:v);};
+ const closed=()=>{if(dialog.current.open)return;keepPlace();catchUp();setView(v=>v?.id===shown.current?null:v);};
  const start=useCallback(()=>{catchUp();const id=spot.id,here=spot.stay();return {here,close:()=>{if(spot.id===id)close();}};},[close,catchUp]);
- const opening=useCallback(async(ask,show)=>{catchUp();const wanted=spot.ask(),here=spot.stay(),found=await ask();if(wanted()&&here())show(found);},[catchUp]);
+ const opening=useCallback(async(ask,show)=>{catchUp();const wanted=spot.ask(),here=spot.stay(),found=await ask();if(wanted()&&here())show(found);return found;},[catchUp]);
  const isOpen=useCallback(()=>!!dialog.current?.open,[]);
- const toast=useCallback(text=>setMessage(text&&{text}),[]);
+ const toast=useCallback((text,stay)=>setMessage(text&&{text,stay}),[]); // `stay`: until the next message
  // The browser's Back shows another page. A dialog about the earlier one must not stay on top of it.
  useEffect(()=>{addEventListener('popstate',close);return()=>removeEventListener('popstate',close);},[close]);
  // For a save whose form has gone by the time it fails.
  const missed=useCallback(problem=>toast(!problem.status||problem.status>=500?'Your last change may not have been saved. Check the record before entering it again.':'Your last change was not saved. '+problem.message),[toast]);
  // A button that saves without a form: pressing it again before the answer never sends a second change.
- const once=useCallback(async(name,work)=>{
-  if(spot.running.has(name))return toast('Still saving. Your first press counts.');
+ const once=useCallback(async(name,work,still='Still saving. Your first press counts.')=>{
+  if(spot.running.has(name))return toast(still);
   spot.running.add(name);
   try{await work();}finally{spot.running.delete(name);}
  },[toast]);
@@ -103,7 +117,7 @@ export function DialogProvider({children}){
   else if(!dialog.current.contains(document.activeElement)){const title=dialog.current.querySelector('#modal-title');title.tabIndex=-1;title.focus();} // one dialog replaced another: not on Close, where a second Enter would lose the work
  },[view]);
  useEffect(()=>{if(!notice||message||!visible)return;let read=false;const seen=setTimeout(()=>{read=true;notice.seen();},2000),t=setTimeout(()=>setNotice(null),4500);return()=>{clearTimeout(seen);clearTimeout(t);if(read)setNotice(null);};},[notice,message,visible]);
- useEffect(()=>{if(!message)return;const t=setTimeout(()=>setMessage(''),4500);return()=>clearTimeout(t);},[message]);
+ useEffect(()=>{if(!message||message.stay)return;const t=setTimeout(()=>setMessage(''),4500);return()=>clearTimeout(t);},[message]);
  const value=useMemo(()=>({modal,close,toast,missed,once,announce,isOpen,start,opening}),[modal,close,toast,missed,once,announce,isOpen,start,opening]);
  // Inside an open dialog the message must be part of it, or it stays blurred and unread behind it.
  const note=<div id="toast" role="status" aria-live="polite" className={message||notice?'show':''}>{message?message.text:notice?.text}</div>;

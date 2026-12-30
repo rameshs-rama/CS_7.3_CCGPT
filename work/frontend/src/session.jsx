@@ -9,7 +9,7 @@ const others=typeof BroadcastChannel==='undefined'?null:new BroadcastChannel('ph
 const announce=()=>others?.postMessage('changed');
 // Nothing read by one person may stay on screen or in memory for the next.
 const home=()=>{history.replaceState(null,'','/');dispatchEvent(new PopStateEvent('popstate'));};
-const forget=client=>{forgetKept();client.removeQueries({type:'inactive'});return client.resetQueries();};
+const forget=(client,keep)=>{if(!keep)forgetKept();client.removeQueries({type:'inactive'});return client.resetQueries();};
 export const useSession=()=>useContext(Session);
 // Dialog bodies are drawn outside this provider: pass what they need in from the page.
 export const useMe=()=>useContext(Session).me;
@@ -20,20 +20,23 @@ export function SessionProvider({children,signedOut}){
  const [notice,setNotice]=useState('');
  const [mode,setMode]=useState('desk');
  const [holder,setHolder]=useState(null); // whose work this tab is showing
- const enter=useCallback(s=>{spot.cancel();sessionStorage.setItem('phoenix-last',s.userId);setCsrf(s.csrfToken);setPerson(s.userId);setHolder(s.userId);setNotice('');setPhase('in');},[]);
- // Quick choices take turns and only the last one counts. False means a later choice replaced this one.
- const wanted=useRef(''),line=useRef(Promise.resolve()),switching=useRef(false);
+ const wanted=useRef(''),line=useRef(Promise.resolve()),switching=useRef(false),here=useRef(''),turns=useRef(0);
+ const enter=useCallback(s=>{spot.cancel();here.current=s.userId;sessionStorage.setItem('phoenix-last',s.userId);setCsrf(s.csrfToken);setPerson(s.userId);setHolder(s.userId);setNotice('');setPhase('in');},[]);
+ // Quick choices take turns and only the last one counts. False means a later choice replaced this one, 'same' that this person was already here.
+ const moving=useCallback(()=>turns.current>0,[]);
  const switchTo=useCallback(userId=>{
   wanted.current=userId;
   const go=async()=>{
    if(wanted.current!==userId)return false;
+   if(here.current===userId)return 'same';
    await beforeLeaving();switching.current=true;
-   try{const s=await post('/demo/session',{userId});enter(s);announce();forget(client);return true;}finally{switching.current=false;}
+   try{const s=await post('/demo/session',{userId});close();toast('');enter(s);announce();forget(client);return true;}finally{switching.current=false;}
   };
-  return line.current=line.current.then(go,go);
- },[client,enter]);
+  turns.current++;const mine=line.current.then(go,go).finally(()=>{turns.current--;});
+  return line.current=mine;
+ },[client,enter,close,toast]);
  useEffect(()=>{
-  setSignedOut(message=>{if(switching.current)return;setCsrf('');spot.cancel();setPhase(p=>{if(p==='in')setNotice(message);return p==='locked'||p==='in'&&isOpen()?'locked':'out';});});
+  setSignedOut(message=>{if(switching.current)return;here.current='';setCsrf('');spot.cancel();setPhase(p=>{if(p==='in')setNotice(message);return p==='locked'||p==='in'&&isOpen()?'locked':'out';});});
   (async()=>{
    const health=await get('/health').catch(()=>null);
    setMode(health?.mode||'desk');
@@ -64,16 +67,16 @@ export function SessionProvider({children,signedOut}){
   follow();
   return()=>{done=true;};
  },[changed,close,toast,enter,client]);
- const signOut=useCallback(async()=>{await beforeLeaving();await del('/session').catch(()=>{});setCsrf('');setPerson('');spot.cancel();close();toast('');setPhase('out');announce();forget(client);},[client,close,toast]);
+ const signOut=useCallback(async()=>{await beforeLeaving();await del('/session').catch(()=>{});here.current='';setCsrf('');setPerson('');spot.cancel();close();toast('');setPhase('out');announce();forget(client);},[client,close,toast]);
  // Signing in again as the same person returns to the open form. Anyone else starts clean.
  const signedIn=async session=>{
   const same=phase==='locked'&&session.userId===holder;
   const last=holder||sessionStorage.getItem('phoenix-last'); // also after a reload
   if(!same){close();toast('');if(last&&session.userId!==last)home();} // the next person does not open the last one's page
   enter(session);announce();
-  if(same)client.invalidateQueries();else await forget(client);
+  if(same)client.invalidateQueries();else await forget(client,session.userId===last); // the same person finds their own search again
  };
- const value={me:me.data,mode,enter:signedIn,signOut,switchTo,notice,locked:phase==='locked'};
+ const value={me:me.data,mode,enter:signedIn,signOut,switchTo,moving,notice,locked:phase==='locked'};
  if(phase==='starting')return <p className="empty" role="status">Opening the support desk…</p>;
  return <Session.Provider value={value}>{phase==='in'&&!changed&&<PasswordCheck key={holder}/>}
   {phase==='locked'&&<Locked>{signedOut}</Locked>}

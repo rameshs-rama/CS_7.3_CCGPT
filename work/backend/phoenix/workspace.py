@@ -108,7 +108,7 @@ SPECS = {
     "disputes": Spec("disputes", "disputes", columns={"ticketId": "ticket_id"}, derived={"orderRef": ("order_ref", lambda d: reference_key(d.get("orderReference"))), "externalRef": ("external_ref", lambda d: reference_key(d.get("externalReference")))}),
     "corrections": Spec("protected_changes", "corrections", columns={"customerId": "customer_id", "status": "status"}),
     "import_batches": Spec("import_batches", "importBatches"),
-    "exports": Spec("exports", "exportHistory", newest_first=True),
+    "exports": Spec("exports", "exportHistory", columns={"actorId": "actor_id"}, newest_first=True),
     "mailboxes": Spec("mailboxes", "v7.mailboxes"),
     "gmail_setups": Spec("mailbox_connections", "v7.onboarding.gmail"),
     "messages": Spec("email_messages", "v7.messages", key="key", columns={"ticketId": "ticket_id", "id": "message_id", "mailboxId": "mailbox_id", "threadId": "thread_id"}),
@@ -131,7 +131,7 @@ MASTER_SECTIONS = ("Query Channels", "Query Types", "Query Filters", "Customer O
                    "Purchase Stores", "Countries", "Query Statuses")
 SETTINGS = {  # single-record configuration documents
     "ai": "v7.ai.settings", "ai_provider": "v7.onboarding.ai", "calls": "v7.cloudtalk.config",
-    "reviews": "v7.reviewSettings", "shopify": "v7.shopifyClock",
+    "reviews": "v7.reviewSettings", "shopify": "v7.shopifyClock", "reporting": "reportingTaxonomy",
 }
 SEQUENCES = {"record": "next", "task": "taskNext", "email": "v7.emailNext", "call": "v7.cloudtalk.next", "ai_event": "v7.ai.eventNext", "ai_draft": "v7.ai.draftNext", "knowledge": "v7.knowledgeNext", "review": "v7.reviewNext"}
 MISSING = object()
@@ -300,8 +300,9 @@ KEEP_VALUES = {"masters", "categories", "products"}
 
 
 class PgStore:
-    def __init__(self, conn, changed_by=None):
+    def __init__(self, conn, changed_by=None, repair=None):
         self.conn, self.changed_by = conn, changed_by
+        self.json = (lambda v: json.dumps(repair(v))) if repair else json.dumps
 
     def _q(self, statement, **params):
         return self.conn.execute(sql(statement), params)
@@ -382,7 +383,7 @@ class PgStore:
             after = canonical(held["value"])
             if after != held["before"]:
                 done = self._q("UPDATE settings_docs SET data=CAST(:d AS jsonb),row_version=row_version+1,stored_at=now() WHERE key=:k AND row_version=:v RETURNING row_version",
-                               d=json.dumps({"value": held["value"]}), k=name, v=held["version"]).first()
+                               d=self.json({"value": held["value"]}), k=name, v=held["version"]).first()
                 if not done:
                     raise Conflict(STALE)
                 summary.append({"table": "settings_docs", "id": name, "change": "update", "rowVersion": done.row_version})
@@ -404,7 +405,7 @@ class PgStore:
         if links:
             body.pop(links, None)
         if kind == "insert":
-            columns, params = ["data"], {"data": json.dumps(body)}
+            columns, params = ["data"], {"data": self.json(body)}
             if spec.key:
                 columns.append(spec.key)
                 params[spec.key] = identity
@@ -422,7 +423,7 @@ class PgStore:
         else:
             where, params = self._key(col, identity)
             row = self._q(f"UPDATE {table} SET data=CAST(:data AS jsonb),row_version=row_version+1,stored_at=now() WHERE {where} AND row_version=:v RETURNING row_version",
-                          **params, data=json.dumps(body), v=meta["row_version"]).first()
+                          **params, data=self.json(body), v=meta["row_version"]).first()
             if not row:
                 raise Conflict(STALE)
             meta["row_version"] = row.row_version
@@ -458,7 +459,7 @@ class PgStore:
                     if known[position][1] != now:
                         raise RuntimeError(f"{child.table} is append-only; entry {position} of {parent} was edited")
                     continue
-                self._q(f"INSERT INTO {child.table}({child.parent},position,data) VALUES(:p,:n,CAST(:d AS jsonb))", p=parent, n=position, d=json.dumps(record))
+                self._q(f"INSERT INTO {child.table}({child.parent},position,data) VALUES(:p,:n,CAST(:d AS jsonb))", p=parent, n=position, d=self.json(record))
                 known[position] = (1, now)
             if len(rows) < len(known):
                 raise RuntimeError(f"{child.table} is append-only; entries of {parent} were removed")
@@ -468,11 +469,11 @@ class PgStore:
             identity, now = record["id"], canonical(record)
             seen.add(identity)
             if identity not in known:
-                self._q(f"INSERT INTO {child.table}(id,{child.parent},data) VALUES(:k,:p,CAST(:d AS jsonb))", k=identity, p=parent, d=json.dumps(record))
+                self._q(f"INSERT INTO {child.table}(id,{child.parent},data) VALUES(:k,:p,CAST(:d AS jsonb))", k=identity, p=parent, d=self.json(record))
                 known[identity] = (1, now)
             elif known[identity][1] != now:
                 row = self._q(f"UPDATE {child.table} SET data=CAST(:d AS jsonb),row_version=row_version+1,stored_at=now() WHERE id=:k AND row_version=:v RETURNING row_version",
-                              k=identity, d=json.dumps(record), v=known[identity][0]).first()
+                              k=identity, d=self.json(record), v=known[identity][0]).first()
                 if not row:
                     raise Conflict(STALE)
                 known[identity] = (row.row_version, now)

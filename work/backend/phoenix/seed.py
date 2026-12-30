@@ -75,6 +75,10 @@ def load(conn, at=None, password=LOCAL_PASSWORD):
 
 
 if __name__ == "__main__":
-    when = sys.argv[1] if len(sys.argv) > 1 else None
+    args = [a for a in sys.argv[1:] if a != "--if-empty"]
+    when = args[0] if args else None
     with create_engine(get_settings().owner_url).begin() as connection:
+        if "--if-empty" in sys.argv and connection.execute(sql("SELECT 1 FROM users LIMIT 1")).first():
+            print("Records are already there. Nothing was loaded.")
+            sys.exit(0)
         print("Loaded", load(connection, when), "synthetic tickets")

@@ -1,5 +1,5 @@
-"""Checks that run by themselves: passed deadlines, overdue referrals, urgent Finance checks, old drafts."""
-from .. import drafts
+"""Checks that run by themselves: passed deadlines, overdue referrals, urgent Finance checks, old drafts and downloads."""
+from .. import drafts, export_files
 from ..commands import command
 from ..database import current_time, engine
 from ..domain.invitations import check_waiting
@@ -64,3 +64,4 @@ def hold_waiting_invitations():
 def remove_old_drafts():
     with engine().begin() as conn:
         drafts.purge(conn)
+        export_files.purge(conn)

@@ -300,4 +300,3 @@ def release(ws, ticket_id, user):
     """A queued reply empties the reply box."""
     if composer(ws, ticket_id, user["id"]):
         _bind(ws, ticket_id, user, None, "")
-

@@ -19,6 +19,7 @@ log = logging.getLogger("phoenix.worker")
 HANDLERS = {}
 TICKS = []          # functions run on every clock tick
 TICK_SECONDS = 20
+FAILING = set()     # checks that failed the last time they ran
 LEASE_SECONDS = 60
 MINE = "id=:i AND status='running' AND attempts=:a"  # the attempt number shows who still holds the lease
 REPLACED = "EXISTS(SELECT 1 FROM jobs n WHERE n.kind=jobs.kind AND n.dedupe_key=jobs.dedupe_key AND n.status='queued')"
@@ -71,7 +72,9 @@ def run_ticks():
     for fn in TICKS:
         try:
             fn()
+            FAILING.discard(fn.__name__)
         except Exception:
+            FAILING.add(fn.__name__)
             log.exception("Scheduled check %s failed; it runs again on the next tick", fn.__name__)
 
 

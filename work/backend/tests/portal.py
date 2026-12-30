@@ -180,3 +180,10 @@ KNOWLEDGE = page("", "MODE='save';const v=input.values;({save:()=>saveKnowledgeD
 REVIEWS = page("", "MODE='save';const v=input.values;({queue:()=>queueReview(db,input.id,user(),v,now()),result:()=>simulateReviewResult(db,input.id,user(),{...v,invitationId:input.id},now()),cancel:()=>cancelLocalReview(db,input.id,user(),now()),"
                "skip:()=>skipHeldReview(db,input.id,user(),now()),prefer:()=>recordReviewPreference(db,input.id,user(),v,now()),stop:()=>recordStopCheck(db,input.id,user(),v,now()),store:()=>refreshShopify(db,user(),input.id,v.outcome,now()),"
                "invalidate:()=>invalidateShopifyLink(db,ticket(input.id),user(),v.reason,now()),nothing:()=>{},task:()=>flow.revise(flow.get(input.id),v)})[input.call]();")
+
+# ---- exports (M14). The page's own form and file functions run; only the file link and the dialog are replaced.
+_FILES = ("let said='',page='exports';const esc=x=>String(x??''),blank=()=>'',btn=blank,modal=blank,render=()=>{},toast=m=>{said=m;},denied=m=>{said='Denied '+m;},fileLink=blank,exportFilters=new Map(),can=g=>user().status==='Active'&&userHas(user(),g),ticket=id=>db.tickets.find(t=>t.id===id);"
+          + cut("function matches(t,q)", "\n") + "\n" + cut("function flatTickets(rows)", "\n") + "\n" + cut("function downloadRows(", "\nfunction releaseFile") + "\n" + cut("function taskExport(rows)", "\n") + "\n"
+          + "const done=()=>{const e=db.exportHistory.shift(),log=db.adminLog.shift();return {said,log:log&&{action:log.action,text:log.text},file:e?{name:e.name,rows:e.rows,criteria:e.criteria,scopeLabel:e.scopeLabel,text:e.payload}:null};};db.adminLog=[];db.exportHistory=[];")
+EXPORT = handler(_FILES, "const e={target:{values:{dataset:input.dataset,q:input.q,...(input.linked?{includeLinked:'on'}:{})}}};" + cut("let v=Object.fromEntries(new FormData(e.target)),rows=v.dataset==='Tickets'", "render();};}") + "return done();")
+SAVE_ROWS = handler(_FILES, "downloadRows(input.name,input.rows,input.criteria,input.inFile,input.meta||{});return done();")

@@ -3,17 +3,11 @@ import {Navigate,Route,Routes,useLocation} from 'react-router-dom';
 import Shell from './Shell.jsx';
 import {SessionProvider,useMe} from './session.jsx';
 import SignIn,{SetPassword} from './pages/SignIn.jsx';
-import {Denied,Head} from './ui.jsx';
+import {Head} from './ui.jsx';
 
-const screens={dashboard:lazy(()=>import('./pages/MyWork.jsx')),inbox:lazy(()=>import('./pages/Inbox.jsx')),calls:lazy(()=>import('./pages/Calls.jsx')),reviews:lazy(()=>import('./pages/Reviews.jsx')),knowledge:lazy(()=>import('./pages/Knowledge.jsx')),automation:lazy(()=>import('./pages/Automation.jsx')),connections:lazy(()=>import('./pages/Connections.jsx')),new:lazy(()=>import('./pages/NewQuery.jsx')),profile:lazy(()=>import('./pages/Profile.jsx')),users:lazy(()=>import('./pages/Users.jsx')),resets:lazy(()=>import('./pages/Resets.jsx')),'customers/:id?':lazy(()=>import('./pages/Customers.jsx')),'requests/:tab?':lazy(()=>import('./pages/Requests.jsx')),'logistics/:tab?':lazy(()=>import('./pages/Logistics.jsx')),'tickets/:id?':lazy(()=>import('./pages/Tickets.jsx')),tasks:lazy(()=>import('./pages/Followups.jsx')),'masters/:section?':lazy(()=>import('./pages/Masters.jsx'))};
+const screens={'developer-tools':lazy(()=>import('./pages/DeveloperTools.jsx')),'v7-plan':lazy(()=>import('./pages/Plan.jsx')),exports:lazy(()=>import('./pages/Exports.jsx')),'ai-insights':lazy(()=>import('./pages/AiInsights.jsx')),insights:lazy(()=>import('./pages/Insights.jsx')),dashboard:lazy(()=>import('./pages/MyWork.jsx')),inbox:lazy(()=>import('./pages/Inbox.jsx')),calls:lazy(()=>import('./pages/Calls.jsx')),reviews:lazy(()=>import('./pages/Reviews.jsx')),knowledge:lazy(()=>import('./pages/Knowledge.jsx')),automation:lazy(()=>import('./pages/Automation.jsx')),connections:lazy(()=>import('./pages/Connections.jsx')),new:lazy(()=>import('./pages/NewQuery.jsx')),profile:lazy(()=>import('./pages/Profile.jsx')),users:lazy(()=>import('./pages/Users.jsx')),resets:lazy(()=>import('./pages/Resets.jsx')),'customers/:id?':lazy(()=>import('./pages/Customers.jsx')),'requests/:tab?':lazy(()=>import('./pages/Requests.jsx')),'logistics/:tab?':lazy(()=>import('./pages/Logistics.jsx')),'tickets/:id?':lazy(()=>import('./pages/Tickets.jsx')),tasks:lazy(()=>import('./pages/Followups.jsx')),'masters/:section?':lazy(()=>import('./pages/Masters.jsx'))};
 
-function Pending(){
- const me=useMe();
- const page=useLocation().pathname.split('/')[1];
- const row=me.navigation.find(n=>n.page===page);
- if(!row)return <Denied title="Support desk"/>;
- return <><Head title={row.label} sub="This screen is not in the local build yet."/><div className="callout">Its approved behaviour is available in the reference demo. Progress is recorded in work/reports/PROGRESS.md.</div></>;
-}
+const Unknown=()=><><Head title="Page not found" sub="There is no page at this address."/><div className="callout warn">Check the address, or choose a page from the menu.</div></>;
 // A page that fails says so and leaves the menu usable.
 class Guard extends Component{
  state={failed:false,visit:this.props.visit};
@@ -29,6 +23,6 @@ export default function App(){
  return <SessionProvider signedOut={<SignIn/>}><Shell><Page><Suspense fallback={<p role="status">Loading…</p>}><Routes>
   <Route path="/" element={<Home/>}/>
   {Object.entries(screens).map(([path,Screen])=><Route key={path} path={'/'+path} element={<Screen/>}/>)}
-  <Route path="*" element={<Pending/>}/>
+  <Route path="*" element={<Unknown/>}/>
  </Routes></Suspense></Page></Shell></SessionProvider>;
 }

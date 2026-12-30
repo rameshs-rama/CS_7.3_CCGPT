@@ -99,7 +99,7 @@ class RecordSearch:
         plain = bool(_SEARCH_PHONE.fullmatch(self.raw))
         self.phone = normal_phone(self.raw) if plain else ""
         self.impossible = "+" in self.raw and "@" not in self.raw and plain and not self.phone
-        self._returns = {}
+        self._returns, self._around = {}, {}
         if self.raw:
             for each in ws.returns:
                 self._returns.setdefault(each["ticketId"], []).append(each)
@@ -149,6 +149,21 @@ class RecordSearch:
             record = {k: v for k, v in record.items() if k not in ("outcome", "history")}
             record["paymentReview"] = {k: review[k] for k in _SHARED_REVIEW if k in review}
         return self._found(record, ticket, self.ws.customers.get(ticket["customerId"]) if ticket else None, shown)
+
+    def row(self, row):
+        """One line of a file. Whatever it is linked to is looked at once, however many lines share it."""
+        if not self.raw:
+            return True
+        ticket_id, task = row.get("ticketId") or row.get("ticket_id"), row.get("task_id")
+        if task:
+            return self.task(self.ws.tasks.get(task), row["owner"])
+        if ticket_id not in self._around:
+            ticket = self.ws.tickets.get(ticket_id) if ticket_id else None
+            self._around[ticket_id] = bool(ticket) and self.ticket(ticket)
+        if self._around[ticket_id]:
+            return True
+        customer_id = row.get("customerId") or row.get("customer_id")
+        return self._found(row, None, self.ws.customers.get(customer_id) if customer_id else None, None)
 
     def _found(self, record, ticket, customer, shown):
         if not self.raw:

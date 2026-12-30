@@ -20,6 +20,15 @@ def size(text):
     return len((text or "").encode("utf-16-le", "surrogatepass")) // 2
 
 
+def storable(value):
+    """A copy that PostgreSQL can keep: a NUL or half an emoji becomes the replacement character. For the record of a refusal, which must never be lost."""
+    if isinstance(value, dict):
+        return {storable(k): storable(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [storable(v) for v in value]
+    return re.sub("[\x00\ud800-\udfff]", "\ufffd", value) if isinstance(value, str) else value
+
+
 def stamp(value: str) -> str:
     """Form times without a zone are IST."""
     return value if _ZONED.search(value or "") else (value or "") + "+05:30"

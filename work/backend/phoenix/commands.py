@@ -16,7 +16,7 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 from .database import current_time, engine, saving
 from .domain.invitations import follow_changes
 from .errors import STALE, Conflict, Refused
-from .js import canonical
+from .js import canonical, storable
 from .workspace import PgStore, Workspace
 
 log = logging.getLogger("phoenix")
@@ -139,11 +139,11 @@ def _record_refusal(action, session, ctx, refusal, request, keep_history, alone)
         user = ctx.user if ctx else None
         changes = []
         if refusal.record and keep_history:
-            ws = Workspace(PgStore(conn, changed_by=user and user["id"]), current_time(conn), user)
+            ws = Workspace(PgStore(conn, changed_by=user and user["id"], repair=storable), current_time(conn), user)
             refusal.record(ws)
             changes = ws.flush()
         _audit(conn, user or ({"id": session["user_id"]} if session else None), session, action, "refused",
-               ctx.entity if ctx else (None, None), refusal.message, request, changes)
+               storable(ctx.entity) if ctx else (None, None), storable(refusal.message), request, storable(changes))
 
 
 def query(session, fn):

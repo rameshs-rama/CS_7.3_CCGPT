@@ -6,7 +6,7 @@ A serious report in the details or notes is held for a manager whatever topic wa
 import re
 
 from ..errors import Refused
-from ..js import from_ms, future, ist_local, ms, trim, written
+from ..js import from_ms, future, ist_local, ms, written
 from .access import has_grant, manager_may_decide, require_action
 from .calls import call_channel, check_intake
 from .catalog import capacity_choices, capture_snapshot, category_path, usable_category
@@ -73,7 +73,7 @@ def record_contact(ws, user, values):
     if call and (call_channel(ws) or {"id": None})["id"] != values.get("channelId"):
         raise Refused("Use the active call channel for an incoming call. Review the call before starting a separate enquiry.")
     order = clean_order(values.get("order"))
-    if trim(values.get("order")) and not order:
+    if values.get("order") and not order:  # spaces alone are an entry too: the agent is told
         raise Refused("Enter an order number or clear the field.")
     if not market or not (market["active"] or market.get("routing")):
         raise Refused("This customer country is archived. Ask an administrator to restore it before creating a new query.")
