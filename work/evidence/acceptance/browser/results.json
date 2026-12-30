@@ -1,0 +1,289 @@
+{
+  "url": "http://127.0.0.1:8481/",
+  "files": [
+    {
+      "file": "AI-activity.csv",
+      "suggested": "ai-demo-activity.csv",
+      "bytes": 417,
+      "repeat": false
+    },
+    {
+      "file": "exact.csv",
+      "suggested": "support-questions.csv",
+      "bytes": 4321,
+      "repeat": false
+    },
+    {
+      "file": "linked.csv",
+      "suggested": "support-questions.csv",
+      "bytes": 5959,
+      "repeat": false
+    },
+    {
+      "file": "filtered.csv",
+      "suggested": "filtered-tickets.csv",
+      "bytes": 4975,
+      "repeat": false
+    },
+    {
+      "file": "tasks.csv",
+      "suggested": "follow-ups.csv",
+      "bytes": 19546,
+      "repeat": false
+    },
+    {
+      "file": "cohort.csv",
+      "suggested": "insights-created-cohort.csv",
+      "bytes": 59089,
+      "repeat": false
+    },
+    {
+      "file": "missed.csv",
+      "suggested": "missed-follow-ups.csv",
+      "bytes": 1217,
+      "repeat": false
+    },
+    {
+      "file": "voc-questions.csv",
+      "suggested": "voc-questions-2026-12-01-2026-12-30.csv",
+      "bytes": 9516,
+      "repeat": false
+    },
+    {
+      "file": "voc-summary.csv",
+      "suggested": "voc-summary-2026-12-01-2026-12-30.csv",
+      "bytes": 3153,
+      "repeat": false
+    },
+    {
+      "file": "selection.csv",
+      "suggested": "voc-selection-2026-12-01-2026-12-30.csv",
+      "bytes": 7957,
+      "repeat": false
+    },
+    {
+      "file": "rank-enquiries.csv",
+      "suggested": "voc-top-enquiries-through-2026-12-30.csv",
+      "bytes": 2668,
+      "repeat": false
+    },
+    {
+      "file": "rank-complaints.csv",
+      "suggested": "voc-top-complaints-through-2026-12-30.csv",
+      "bytes": 1047,
+      "repeat": false
+    },
+    {
+      "file": "call-logs.csv",
+      "suggested": "Call logs.csv",
+      "bytes": 2317,
+      "repeat": false
+    },
+    {
+      "file": "support-tickets.csv",
+      "suggested": "support-tickets.csv",
+      "bytes": 121646,
+      "repeat": false
+    },
+    {
+      "file": "support-questions.csv",
+      "suggested": "support-questions.csv",
+      "bytes": 9088,
+      "repeat": false
+    },
+    {
+      "file": "support-customers.csv",
+      "suggested": "support-customers.csv",
+      "bytes": 1051,
+      "repeat": false
+    },
+    {
+      "file": "support-activities.csv",
+      "suggested": "support-activities.csv",
+      "bytes": 7495,
+      "repeat": false
+    },
+    {
+      "file": "support-communications.csv",
+      "suggested": "support-communications.csv",
+      "bytes": 9551,
+      "repeat": false
+    },
+    {
+      "file": "support-service-requests.csv",
+      "suggested": "support-service-requests.csv",
+      "bytes": 10000,
+      "repeat": false
+    },
+    {
+      "file": "support-returns.csv",
+      "suggested": "support-returns.csv",
+      "bytes": 5814,
+      "repeat": false
+    },
+    {
+      "file": "support-return-waivers.csv",
+      "suggested": "support-return-waivers.csv",
+      "bytes": 1556,
+      "repeat": false
+    },
+    {
+      "file": "support-refunds.csv",
+      "suggested": "support-refunds.csv",
+      "bytes": 2171,
+      "repeat": false
+    },
+    {
+      "file": "support-disputes.csv",
+      "suggested": "support-disputes.csv",
+      "bytes": 878,
+      "repeat": false
+    },
+    {
+      "file": "support-follow-ups.csv",
+      "suggested": "support-follow-ups.csv",
+      "bytes": 22598,
+      "repeat": false
+    },
+    {
+      "file": "support-calls.csv",
+      "suggested": "support-calls.csv",
+      "bytes": 2317,
+      "repeat": false
+    },
+    {
+      "file": "support-v7-complete-demo-data.json",
+      "suggested": "support-v7-complete-demo-data.json",
+      "bytes": 555142,
+      "repeat": false
+    },
+    {
+      "file": "repeat.json",
+      "suggested": "support-v7-complete-demo-data.json",
+      "bytes": 555142,
+      "repeat": true
+    },
+    {
+      "file": "manager-uk.csv",
+      "suggested": "support-tickets.csv",
+      "bytes": 19610,
+      "repeat": false
+    },
+    {
+      "file": "manager-extended.csv",
+      "suggested": "support-tickets.csv",
+      "bytes": 756,
+      "repeat": false
+    }
+  ],
+  "steps": [
+    [
+      "dashboard",
+      "My work today"
+    ],
+    [
+      "inbox",
+      "Email inbox"
+    ],
+    [
+      "calls",
+      "Calls"
+    ],
+    [
+      "customers",
+      "Customers"
+    ],
+    [
+      "new",
+      "New Query"
+    ],
+    [
+      "tickets",
+      "All Tickets"
+    ],
+    [
+      "requests",
+      "Ticket Requests"
+    ],
+    [
+      "tasks",
+      "Follow-ups"
+    ],
+    [
+      "logistics",
+      "Logistics"
+    ],
+    [
+      "reviews",
+      "Review requests"
+    ],
+    [
+      "knowledge",
+      "Knowledge Base"
+    ],
+    [
+      "insights",
+      "Voice of the Customer"
+    ],
+    [
+      "ai-insights",
+      "AI insights"
+    ],
+    [
+      "exports",
+      "Exports"
+    ],
+    [
+      "connections",
+      "Connections"
+    ],
+    [
+      "automation",
+      "Automation settings"
+    ],
+    [
+      "developer-tools",
+      "Developer tools"
+    ],
+    [
+      "v7-plan",
+      "Version 7.4 · evaluation and delivery plan"
+    ],
+    [
+      "masters",
+      "Category Management"
+    ],
+    [
+      "category-shortcut",
+      "Category Management"
+    ],
+    [
+      "product-shortcut",
+      "Product Management"
+    ],
+    [
+      "users",
+      "User Management"
+    ],
+    [
+      "resets",
+      "User Profile Requests"
+    ],
+    [
+      "profile",
+      "Profile & Security"
+    ]
+  ],
+  "errors": [],
+  "exact": "DEMO-1001",
+  "linked": "DEMO-1002",
+  "draft": "EMAIL-9",
+  "ticket": "DEMO-1003",
+  "req": "AR-1005",
+  "ret": "RET-1006",
+  "waiver": "WV-1007",
+  "range": [
+    "2026-12-23",
+    "2026-12-29"
+  ]
+}

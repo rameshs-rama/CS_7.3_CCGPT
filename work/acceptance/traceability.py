@@ -88,7 +88,7 @@ def main():
         states = [outcome(by_case[c]) for c in cases]
         said, fine = module_tests(module)
         rows.append(["Requirement", r["ID"], module, r["Section"], r["Requirement"], r["Approved controls"], " | ".join(cases), files(module), "The cases named here, plus the module's own suites: " + said,
-                     "Pass" if fine and all(s == "Pass" for s in states) else "FAIL" if "FAIL" in states or not fine else "Not run", "", ""])
+                     "Pass" if fine and all(s == "Pass" for s in states) else "FAIL" if "FAIL" in states or not fine else "Not run", "Drawn from the named cases and the module's suites. There is no separate test for this section.", ""])
     for r in scenarios:
         tests = by_case[r["Case ID"]]
         rows.append(["Scenario", r["Case ID"], r["Module ID"], r["Module"], r["Scenario"], r["Other applicable module checks"], r["Case ID"], files(r["Module ID"]), " | ".join(t for t, *_ in tests), outcome(tests), next((n for *_, n in tests if n), "Checked on screen"), ""])

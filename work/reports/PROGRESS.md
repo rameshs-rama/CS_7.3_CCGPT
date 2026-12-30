@@ -4,6 +4,17 @@ Reference: V7.4 revision 18 (`307d0c5d423a`). Release status: **NO-GO for produc
 
 Stack: React 19 · FastAPI · PostgreSQL 16 · Redis · Nginx (two API processes behind one address, plus a worker).
 
+## Where this stands
+
+| | |
+|---|---|
+| Last completed step | All 24 modules built, checked and tested; acceptance, recovery and clean-start runs finished; reports written |
+| Changed files | Everything is in `work/`. `Phoenix-V74-Approved/` is unchanged. See the commits on `claude/upbeat-bohr-3k1geq` |
+| Commands used | `scripts/browser.sh`; `pytest tests -n 3 --junitxml=../evidence/backend/junit.xml`; `acceptance/recovery.py`; `acceptance/run.cjs`; `qa/check_files.py`; `acceptance/traceability.py` |
+| Outcome | See "Results on this build" and [`UAT.md`](UAT.md) |
+| Blockers | None for developer review. Production needs everything listed in [`RELEASE.md`](RELEASE.md) |
+| Next action | The owner answers three business questions; a developer reviews the code; named staff test |
+
 ## Module status and gaps found in the read-only review
 
 Every module works in the reference as a single-tab simulation. "Gap" is what the reference lacks for a persistent, multi-person desk. Built in this order, because each group depends on the one before it.
@@ -35,31 +46,42 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 23 | M17 Developer tools | Built; checked independently, all confirmed defects fixed and tested. The fixes were not independently rechecked | Diagnostics must stay aggregate-only | MD-11 | developerTools | `access-v7.js`, `ai-ui-v7.js`, `portal.js` |
 | 24 | M18 Version 7.4 plan | Built; checked independently, all confirmed defects fixed and tested. The fixes were not independently rechecked | Static plan text | Baseline | all demo profiles | `v7-ui.js`, `portal.js` |
 
-## Results so far (30 December 2026, fresh runs on this build)
+## Results on this build (30 December 2026)
 
 | Check, all run in `work/` | Result |
 |---|---|
-| Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 1433 tests: 1432 passed in the full run of 1156 s. The one failure was an out-of-date test (it did not know the two record types M11 adds); it was corrected and its file rerun alone: 25 passed |
-| Browser: administration | 15 passed, 0 failed |
-| Browser: session, focus, second tab, late replies, quick demo switching | 19 passed, 0 failed |
-| Browser: master data, categories, products | 14 passed, 0 failed |
-| Browser: customers and corrections | 14 passed, 0 failed |
-| Browser: New Query | 20 passed, 0 failed |
-| Browser: All Tickets | 28 passed, 0 failed |
-| Browser: Follow-ups | 21 passed, 0 failed |
-| Browser: slow or failing line, all screens | 12 passed, 0 failed |
-| Browser: My work | 7 passed, 0 failed |
-| Browser: Email inbox | 19 passed, 0 failed |
-| Browser: Calls | 13 passed, 0 failed |
-| Browser: Ticket Requests and return waivers | 21 passed, 0 failed |
-| Browser: Logistics, refunds and disputes | 21 passed, 0 failed |
-| Browser: Connections and store orders | 15 passed, 0 failed |
-| Browser: Knowledge Base and AI drafts | 16 passed, 0 failed |
-| Browser: Automation settings | 6 passed, 0 failed |
-| Browser: Review requests | 12 passed, 0 failed |
+| Backend suite, all modules, from a stopped machine | 2001 passed, 0 failed, 1305 s |
+| Browser: admin | 15 passed, 0 failed |
+| Browser: session | 19 passed, 0 failed |
+| Browser: masters | 14 passed, 0 failed |
+| Browser: customers | 14 passed, 0 failed |
+| Browser: new-query | 20 passed, 0 failed |
+| Browser: tickets | 28 passed, 0 failed |
+| Browser: followups | 21 passed, 0 failed |
+| Browser: slow | 12 passed, 0 failed |
+| Browser: my-work | 7 passed, 0 failed |
+| Browser: inbox | 19 passed, 0 failed |
+| Browser: calls | 13 passed, 0 failed |
+| Browser: requests | 21 passed, 0 failed |
+| Browser: logistics | 21 passed, 0 failed |
+| Browser: connections | 15 passed, 0 failed |
+| Browser: knowledge | 16 passed, 0 failed |
+| Browser: automation | 6 passed, 0 failed |
+| Browser: reviews | 12 passed, 0 failed |
+| Browser: insights | 20 passed, 0 failed |
+| Browser: ai-insights | 9 passed, 0 failed |
+| Browser: exports | 13 passed, 0 failed |
+| Browser: developer | 14 passed, 0 failed |
+| Browser: roles | 17 passed, 0 failed |
+| Browser: onscreen | 9 passed, 0 failed |
+| Browser, all together | 355 passed, 0 failed |
+| Recovery drill (`acceptance/recovery.py`) | 10 passed, 0 failed |
+| Approved browser script on this build's demo mode | 24 screens, 29 files, passed |
+| Approved file checker on those files | 29 files, 14,731 fields, passed |
+| UK and France files | Passed |
+| Clean start from a new clone | Ready in 27 s; sign-in, backup, check, restore, rollback and migrate worked |
 
-`work/scripts/browser.sh` runs every browser check in order on freshly reset records. Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
+Two suites were corrected during the final run and then repeated: a check still looked for the old look of the refusal page, and the drill had two wrong expectations of its own. In both cases the build was right.
 
 ## Independent check of the foundation, M22, M23 and M24
 

@@ -1,0 +1,7 @@
+401 http://127.0.0.1:8481/v1/session
+Started Support Desk Version 7.4 · Phoenix Gravity Water Filters
+422 http://127.0.0.1:8481/v1/exports/ai-activity
+AI filter and stale control passed
+403 http://127.0.0.1:8481/v1/ai-insights
+PASS positive France and UK EMAIL-10 EMAIL-9
+markets exit 0

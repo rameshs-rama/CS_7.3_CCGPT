@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:8481/",
+  "files": [
+    {
+      "file": "AI-activity.csv",
+      "suggested": "ai-demo-activity.csv",
+      "bytes": 417,
+      "repeat": false
+    },
+    {
+      "file": "France-activity.csv",
+      "suggested": "ai-demo-activity.csv",
+      "bytes": 422,
+      "repeat": false
+    }
+  ],
+  "draft": "EMAIL-9",
+  "french": "EMAIL-10",
+  "errors": []
+}
