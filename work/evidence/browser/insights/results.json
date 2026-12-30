@@ -1,0 +1,108 @@
+{
+ "suite": "insights",
+ "at": "2026-12-30T07:00:41.379Z",
+ "passed": 20,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "tickets: opens on the thirty days that ended yesterday with every figure labelled",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a figure in a ranking opens exactly those tickets, and Back returns to the same report",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a main category narrows every ranking to its children and survives a refresh",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Compare dates refuses a wrong or future period in the form, then compares the period before",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-09 exact dates and shared filters move to Questions and back; Reset restores each default",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "before any question is recorded the page says so and never invents one",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "three questions, two answered at once: 66.7% immediate and 33.3% pending",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "groups open their questions, focus moves to them, and unapplied edits are asked about first",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "products compared, topics asked together, and rolling windows each explain their unit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-10 a ticket number returns that ticket; linked tickets are offered and never widen another search",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "wrong dates stay in the form with a reason; a status filter counts only those answers",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "missed follow-ups open the same list with the same filters, and managers see the safety summary",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a second choice made before the first has loaded keeps both, and old figures cannot be opened meanwhile",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a category that moved leaves the filter with a notice, and the next ranking still opens exactly its own questions",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Reset also drops what was typed but never applied, and the keyboard stays on the pressed control",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a report that could not be read never traps the person: the other report opens and Try again works",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the menu returns to the same address, and focus stays on the chosen report and its figures",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a choice that no longer exists is named instead of hidden, and the earliest years are answered",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Logistics and Finance keep their permitted view; a person without the grant is told why",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "both reports fit 390 and 320 pixels, and every control has a name",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

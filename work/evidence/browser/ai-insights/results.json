@@ -1,0 +1,53 @@
+{
+ "suite": "ai-insights",
+ "at": "2026-12-30T07:01:01.467Z",
+ "passed": 9,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "before any action every figure is zero, and a download says there is nothing to export",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "drafts are counted per store, and a store applies at once",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-08 a late answer for an earlier store is never shown, and downloading waits",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "dates wait for Apply; reversed dates keep the last results and explain",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a date typed halfway blocks the download, and Clear empties it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the menu returns to the chosen store and dates; a store seen before waits for its fresh figures",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the file holds the rows on screen; activity recorded since asks for a second look first",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a failed refresh shows no old figures, blocks the download and can be tried again",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a one-market manager sees only their store; others are told why; it fits small screens",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "suite": "onscreen",
+ "at": "2026-12-30T07:09:06.994Z",
+ "passed": 9,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "MD-04-T01 H06 a reply dated 1999 is stopped beside its date, with Correct date and Record earlier contact",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-03-T01 a case entered late says at once that it is overdue, by how long and for whom",
+   "result": "pass",
+   "seen": "Overdue · owner alerted Recovery · 31 Dec 2026, 12:38 pm IST TASK-3"
+  },
+  {
+   "label": "MD-05-T01 Cancel leaves a wrong-number form without stopping the callback",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C07 changing one word of a reply removes the final tick, and it cannot be queued without a new one",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Service S18 an agent opens a waiting request and reads Awaiting decision, with nothing to decide it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-09-T03 opened directly and after Reset: thirty complete days of tickets, thirty days of questions that say today is partial",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "R03 a typed search is applied by opening the rankings; until then nothing can be downloaded",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "R15 a start date typed before changing the chart is the date the chart uses",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "A16 with 8 litres archived, choosing the 8-litre product still fills in its capacity and locks the box",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

@@ -18,7 +18,9 @@ pg(){ if [ "$(id -u)" = 0 ]; then (cd /; runuser -u postgres -- "$@"); else "$@"
 psql_admin(){ pg "$PGBIN/psql" -h "$VAR/run" -p $PGPORT_LOCAL -U postgres -v ON_ERROR_STOP=1 -qAt "$@"; }
 alive(){ [ -f "$VAR/run/$1.pid" ] && kill -0 "$(cat "$VAR/run/$1.pid" 2>/dev/null)" 2>/dev/null; }
 wait_for(){ for _ in $(seq 100); do "$@" >/dev/null 2>&1 && return 0; sleep .1; done; echo "Timed out: $*" >&2; return 1; }
-data_up(){
+# Two callers at once, such as parallel test workers, take turns. The servers do not inherit the lock.
+data_up(){ exec 9>"$VAR/run/data.lock"; flock 9; data_start 9>&-; exec 9>&-; }
+data_start(){
   if [ ! -s "$VAR/pg/PG_VERSION" ]; then
     mkdir -p "$VAR/pg"; [ "$(id -u)" = 0 ] && chown postgres "$VAR/pg" "$VAR/run" "$VAR/backup"
     pg "$PGBIN/initdb" -D "$VAR/pg" -U postgres --auth-local=trust --auth-host=scram-sha-256 -E UTF8 --locale=C.UTF-8 >"$VAR/log/initdb.log"

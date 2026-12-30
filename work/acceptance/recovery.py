@@ -68,6 +68,11 @@ def until(test, seconds=40):
     raise AssertionError("not back within the time allowed")
 
 
+def sql(text):
+    psql = ["/usr/lib/postgresql/16/bin/psql", "-h", str(VAR / "run"), "-p", "55432", "-U", "postgres", "-d", "phoenix_test", "-v", "ON_ERROR_STOP=1", "-qAt", "-c", text]
+    return subprocess.run((["runuser", "-u", "postgres", "--"] if os.getuid() == 0 else []) + psql, check=True, cwd="/", capture_output=True, text=True).stdout.strip()
+
+
 def pid(name):
     return int((VAR / "run" / f"{name}.pid").read_text())
 
@@ -143,7 +148,9 @@ def _():
     files["backup"] = stack("backup", "test").stdout.strip().splitlines()[-1]
     seen = stack("check-backup", files["backup"]).stdout
     counts = dict(line.rsplit(" ", 1) for line in seen.splitlines() if re.fullmatch(r"\w+ \d+", line))
-    assert int(counts["customers"]) > 60 and int(counts["audit_log"]) > 0, counts
+    live = {t: sql(f'SELECT count(*) FROM "{t}"') for t in counts}
+    changing = {"jobs", "job_runs", "worker_heartbeats", "idempotency_keys", "sessions"}  # the running desk goes on writing these
+    assert len(counts) > 30 and {t: n for t, n in counts.items() if t not in changing} == {t: n for t, n in live.items() if t not in changing}, (counts, live)
     return f"{os.path.basename(files['backup'])}, {os.path.getsize(files['backup']) // 1024} KB, {len(counts)} tables, {sum(map(int, counts.values()))} rows"
 
 
@@ -164,7 +171,7 @@ def _():
 @check("Restore brings back the records as they were, and ends every earlier session and file")
 def _():
     agent.add("After The Backup")
-    made = boss.call("POST", "/exports/datasets", {"dataset": "tickets"})
+    made = boss.call("POST", "/exports/datasets", {"dataset": "Tickets"})
     link = f"/v1/exports/{made['id']}/file"
     assert boss.raw("GET", link)[0] == 200
     name["restored"] = stack("restore", files["backup"], "test").stdout.strip()
@@ -186,11 +193,9 @@ def _():
 
 @check("A large download arrives whole through Nginx")
 def _():
-    sql = """INSERT INTO tickets(id,data) SELECT 'BULK-'||g, t.data || jsonb_build_object('id','BULK-'||g,'subject',repeat('Long subject ',60)||g) FROM tickets t, generate_series(1,9000) g WHERE t.id='DEMO-800'"""
-    psql = ["/usr/lib/postgresql/16/bin/psql", "-h", str(VAR / "run"), "-p", "55432", "-U", "postgres", "-d", "phoenix_test", "-qAt", "-c", sql]
-    subprocess.run((["runuser", "-u", "postgres", "--"] if os.getuid() == 0 else []) + psql, check=True, cwd="/", capture_output=True)
+    sql("""INSERT INTO tickets(id,data) SELECT 'BULK-'||g, t.data || jsonb_build_object('id','BULK-'||g,'subject',repeat('Long subject ',60)||g) FROM tickets t, generate_series(1,9000) g WHERE t.id='DEMO-800'""")
     chief = Person("U1")
-    made = chief.call("POST", "/exports/datasets", {"dataset": "tickets"})
+    made = chief.call("POST", "/exports/datasets", {"dataset": "Tickets"})
     status, data, headers = chief.raw("GET", f"/v1/exports/{made['id']}/file")
     assert status == 200 and len(data) == int(headers.get("content-length") or len(data)), (status, len(data), headers.get("content-length"))
     got = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))

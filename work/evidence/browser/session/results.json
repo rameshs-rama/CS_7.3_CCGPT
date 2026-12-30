@@ -1,6 +1,6 @@
 {
  "suite": "session",
- "at": "2026-12-30T04:49:49.264Z",
+ "at": "2026-12-30T06:47:38.348Z",
  "passed": 19,
  "failed": 0,
  "rows": [
@@ -35,12 +35,12 @@
    "seen": ""
   },
   {
-   "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
+   "label": "the password prompt survives the same person signing in again elsewhere; one save",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "the password prompt survives the same person signing in again elsewhere; one save",
+   "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
    "result": "pass",
    "seen": ""
   },
@@ -80,12 +80,12 @@
    "seen": ""
   },
   {
-   "label": "demo: quick role choices end on the last one, with a working session",
+   "label": "late answers from the last person’s session do not touch the next person’s work",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "late answers from the last person’s session do not touch the next person’s work",
+   "label": "demo: quick role choices end on the last one, with a working session",
    "result": "pass",
    "seen": ""
   },

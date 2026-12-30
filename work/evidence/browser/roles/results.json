@@ -1,0 +1,93 @@
+{
+ "suite": "roles",
+ "at": "2026-12-30T07:05:32.938Z",
+ "passed": 17,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "A10 profile U1 (super): menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 27 permissions"
+  },
+  {
+   "label": "A10 profile U2 (cs): menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 10 permissions"
+  },
+  {
+   "label": "A10 profile U3 (cs): menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 10 permissions"
+  },
+  {
+   "label": "A10 profile U4 (cm + cs): menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 12 permissions"
+  },
+  {
+   "label": "A10 profile U5 (head + cs): menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 13 permissions"
+  },
+  {
+   "label": "A10 profile U6 (logistics): menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 5 permissions"
+  },
+  {
+   "label": "A10 profile U7 (finance): menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 7 permissions"
+  },
+  {
+   "label": "A10 profile U-DEVELOPER (developer): menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 2 permissions"
+  },
+  {
+   "label": "A10 super alone, a new account through its own invitation: menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 27 permissions"
+  },
+  {
+   "label": "A10 cs alone, a new account through its own invitation: menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 10 permissions"
+  },
+  {
+   "label": "A10 cm alone, a new account through its own invitation: menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 12 permissions"
+  },
+  {
+   "label": "A10 head alone, a new account through its own invitation: menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 13 permissions"
+  },
+  {
+   "label": "A10 logistics alone, a new account through its own invitation: menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 5 permissions"
+  },
+  {
+   "label": "A10 finance alone, a new account through its own invitation: menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 7 permissions"
+  },
+  {
+   "label": "A10 steward alone, a new account through its own invitation: menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 7 permissions"
+  },
+  {
+   "label": "A10 developer alone, a new account through its own invitation: menu, pages, addresses, server and permissions",
+   "result": "pass",
+   "seen": "24 modules, 2 permissions"
+  },
+  {
+   "label": "384 menu outcomes were taken and 27 permissions exist",
+   "result": "pass",
+   "seen": "240 open, 12 refused, 132 hidden"
+  }
+ ]
+}

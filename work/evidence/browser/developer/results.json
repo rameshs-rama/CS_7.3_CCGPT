@@ -1,0 +1,78 @@
+{
+ "suite": "developer",
+ "at": "2026-12-30T07:03:30.574Z",
+ "passed": 14,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "a developer starts on Developer tools with four screens and no customer search",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "QA17: a new sample email raises the total to 69 while nothing of it is shown",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "A02, QA18: the plan opens for everyone, changes nothing, and its inbox button respects each role",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Developer tools stays closed to other roles, in the menu and by address; Super Admin may open it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a developer who types a customer address sees the restriction, never a record",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a check that fails says so and keeps the last figures",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "both screens fit 390 and 320 pixels",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Sample journeys: the signed-in desk has none; in the demonstration each shortcut opens its named sample in its role",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an unknown address says so to everyone, and does not blame the role",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an open Developer tools or Exports page does not keep an unattended desk signed in; opening it or pressing Check again does",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the menu marks Master data for people without its shortcuts, and the shortcut for those with them",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "choosing the page already open returns to its top, also from the menu on a phone",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "after a button leads to another page or a dialog closes without its opener, the keyboard carries on from the page",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "on a slow line the last demo choice wins, and no dialog stays open under the next person",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

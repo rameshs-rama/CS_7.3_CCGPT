@@ -1,0 +1,73 @@
+{
+ "suite": "exports",
+ "at": "2026-12-30T07:02:14.417Z",
+ "passed": 13,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "Super Admin downloads each dataset that has records and reads it back as a spreadsheet",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a search narrows the file, the choice stays, and a search without a match says so",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-10 linked tickets are offered only for one exact ticket under Questions",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Copy CSV copies the whole file, and a second press never makes a second file",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the complete review file lists 33 datasets and 21 relations; only Super Admin is offered it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Finance is offered finance files only, with no personal details; staff without the grant see why",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "All Tickets, Follow-ups and Calls download exactly the list on screen",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a search typed a moment before Export is in the file, by mouse, keyboard and touch",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a slow file says so until it is ready, also after leaving the page; a refused copy marks the link",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-09, MD-11 report files follow the applied dates and filters; unapplied edits are asked about first",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-11 a manager’s waiting link stops as soon as their download markets change",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a lost connection leaves the form as it was, and the next press works",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Exports fits 390 and 320 pixels and works by keyboard alone",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}
