@@ -16,7 +16,8 @@ mode_env(){ MODE="${1:-desk}"; case "$MODE" in
    PHOENIX_OWNER_URL="postgresql+psycopg://phoenix_owner:phoenix_owner_local@127.0.0.1:$PGPORT_LOCAL/$DB" PHOENIX_REDIS_URL="redis://127.0.0.1:$REDIS_PORT/$RDB" PHOENIX_VAR_DIR="$VAR"; }
 pg(){ if [ "$(id -u)" = 0 ]; then (cd /; runuser -u postgres -- "$@"); else "$@"; fi; }
 psql_admin(){ pg "$PGBIN/psql" -h "$VAR/run" -p $PGPORT_LOCAL -U postgres -v ON_ERROR_STOP=1 -qAt "$@"; }
-alive(){ [ -f "$VAR/run/$1.pid" ] && kill -0 "$(cat "$VAR/run/$1.pid" 2>/dev/null)" 2>/dev/null; }
+# A process that was killed a moment ago can still be listed until the system clears it. It is not running.
+alive(){ local id; [ -f "$VAR/run/$1.pid" ] && id="$(cat "$VAR/run/$1.pid" 2>/dev/null)" && kill -0 "$id" 2>/dev/null && [[ "$(ps -o stat= -p "$id" 2>/dev/null)" != Z* ]]; }
 wait_for(){ for _ in $(seq 100); do "$@" >/dev/null 2>&1 && return 0; sleep .1; done; echo "Timed out: $*" >&2; return 1; }
 # Two callers at once, such as parallel test workers, take turns. The servers do not inherit the lock.
 data_up(){ exec 9>"$VAR/run/data.lock"; flock 9; data_start 9>&-; exec 9>&-; }

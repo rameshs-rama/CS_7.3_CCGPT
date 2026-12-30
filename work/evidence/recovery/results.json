@@ -1,6 +1,6 @@
 {
  "suite": "recovery",
- "at": "2026-12-30T07:33:31Z",
+ "at": "2026-12-30T09:38:18Z",
  "passed": 10,
  "failed": 0,
  "rows": [
@@ -8,19 +8,19 @@
    "check": "Work, the signed-in session and a retried press survive a restart of every process",
    "result": "pass",
    "seen": "CUS-1001",
-   "seconds": 8.4
+   "seconds": 2.7
   },
   {
    "check": "One of the two API processes is killed: requests go to the other",
    "result": "pass",
    "seen": "30 of 30 requests answered, a new record saved",
-   "seconds": 3.0
+   "seconds": 2.5
   },
   {
    "check": "The worker is killed: queued work is done by the next one, once",
    "result": "pass",
    "seen": "worker running again",
-   "seconds": 2.0
+   "seconds": 1.9
   },
   {
    "check": "Redis is lost: people keep working, and it is used again when it returns",
@@ -32,13 +32,13 @@
    "check": "PostgreSQL is lost: a plain message, nothing half saved, normal again when it returns",
    "result": "pass",
    "seen": "503 “The desk cannot reach its database. Your work was not saved. Try again shortly.” The same press then saved it once",
-   "seconds": 0.6
+   "seconds": 0.5
   },
   {
    "check": "A backup is made, and checked by restoring it into a separate database",
    "result": "pass",
-   "seen": "phoenix_test-20261230T073254Z.dump, 211 KB, 54 tables, 389 rows",
-   "seconds": 1.7
+   "seen": "phoenix_test-20261230T093800Z.dump, 211 KB, 54 tables, 389 rows",
+   "seconds": 1.3
   },
   {
    "check": "A damaged backup is refused and the running records are untouched",
@@ -49,20 +49,20 @@
   {
    "check": "Restore brings back the records as they were, and ends every earlier session and file",
    "result": "pass",
-   "seen": "Phoenix test restored from /home/user/CS_7.3_CCGPT/work/var/backup/phoenix_test-20261230T073254Z.dump. The records it replaced are kept as phoenix_test_before_20261230073257. Undo with: stack.sh rollback test",
-   "seconds": 10.0
+   "seen": "Phoenix test restored from /home/user/CS_7.3_CCGPT/work/var/backup/phoenix_test-20261230T093800Z.dump. The records it replaced are kept as phoenix_test_before_20261230093802. Undo with: stack.sh rollback test",
+   "seconds": 3.4
   },
   {
    "check": "Rollback returns to the records that the restore replaced",
    "result": "pass",
-   "seen": "Phoenix test is back on phoenix_test_before_20261230073257. The records it replaced are kept as phoenix_test_before_20261230073306.",
-   "seconds": 8.8
+   "seen": "Phoenix test is back on phoenix_test_before_20261230093802. The records it replaced are kept as phoenix_test_before_20261230093804.",
+   "seconds": 3.1
   },
   {
    "check": "A large download arrives whole through Nginx",
    "result": "pass",
    "seen": "21.0 MB, 9067 rows, each ticket once",
-   "seconds": 6.1
+   "seconds": 5.6
   }
  ]
 }
