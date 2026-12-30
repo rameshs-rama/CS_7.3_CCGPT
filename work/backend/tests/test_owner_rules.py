@@ -7,7 +7,7 @@
 import pytest
 
 from phoenix.domain.replacements import PATHS, scope_key
-from phoenix.domain.reservations import NOT_COUNTED, ONE_ONLY, OTHER_UNIT, REPEAT_TOO_MANY, TOO_MANY
+from phoenix.domain.reservations import NOT_COUNTED, ONE_ONLY, OTHER_UNIT, REPEAT_TOO_MANY, TOO_MANY, USED_BEFORE
 from test_m06_tickets import ist, stored
 from test_m07_requests import FREE, ask_waiver, change, decide, ready, record, request, together, waiver_body
 from test_m07_revisions import hand
@@ -308,13 +308,70 @@ def test_without_a_return_the_limit_is_read_again_at_approval_and_dispatch(desk)
     desk.person("U6").post(f"/requests/{q}/dispatch", send)
 
 
+def unverified(desk, *tickets):
+    same = {k: stored(desk, FREE)[k] for k in ("customerId", "country", "brand")}
+    for ticket in tickets:
+        change(desk, "tickets", ticket, order=ORDER, shopifyLink=None, productId=None, **same)
+
+
+def sent_out(desk, request_id, reference="TRK-1"):
+    decide(desk.person("U4"), request_id, repeatConfirmed=True)
+    desk.person("U6").post(f"/requests/{request_id}/dispatch", {"reference": reference, "proof": "Slip", "due": ist(48), "destination": True})
+
+
+def test_without_a_verified_order_an_exchange_does_not_use_the_unit_that_goes_without_a_return(desk):
+    unverified(desk, FREE)
+    replace(desk, [sku(1)], [sku(1)])
+    assert without_return(desk, sku(4))
+
+
+def test_without_a_verified_order_a_wrongly_sent_product_can_be_put_right_once(desk):
+    unverified(desk, FREE)
+    first = without_return(desk, sku(1))
+    sent_out(desk, first)
+    wrong = {"repeatReason": "Incorrect product", "repeatEvidence": "Photo of the label", "priorRequestId": first}
+    second = without_return(desk, sku(2), **wrong)
+    assert record(desk, second)["repeat"]["priorRequestId"] == first
+    sent_out(desk, second, "TRK-2")
+    assert "A repeat already exists" in without_return(desk, sku(4), expect=409, **wrong)
+
+
+@pytest.mark.parametrize("bought", [1, 2])
+def test_a_unit_sent_before_the_order_was_verified_still_counts(desk, bought):
+    """It went out as a product that is not on the order."""
+    set_lines(desk, S1=bought)
+    verified = {k: stored(desk, FREE).get(k) for k in ("order", "shopifyLink", "productId")}
+    change(desk, "tickets", FREE, shopifyLink=None, productId=None)
+    sent_out(desk, without_return(desk, sku(2)))
+    change(desk, "tickets", FREE, **verified)
+    if bought == 1:
+        assert without_return(desk, sku(1), expect=422) == USED_BEFORE
+        assert replace(desk, [sku(1)], [sku(1)], expect=422)["error"]["message"] == USED_BEFORE
+    else:
+        without_return(desk, sku(1))
+        assert without_return(desk, sku(1), expect=422, repeatReason=OTHER_UNIT, repeatEvidence="Photo") == USED_BEFORE
+
+
+def test_a_repeat_is_not_dispatched_when_the_order_no_longer_covers_its_units(desk):
+    set_lines(desk, S1=2, S4=2)
+    without_return(desk, sku(1), sku(4))
+    second = without_return(desk, sku(1), sku(4), repeatReason=OTHER_UNIT, repeatEvidence="Photo")
+    sent_out(desk, second)
+    again = without_return(desk, sku(1), sku(4), repeatReason="Lost shipment", repeatEvidence="Carrier claim", priorRequestId=second)
+    decide(desk.person("U4"), again, repeatConfirmed=True)
+    set_lines(desk, S1=2, S4=1)
+    assert "The reserved units changed" in desk.person("U6").refused(f"/requests/{again}/dispatch", {"reference": "TRK-2", "proof": "Slip", "due": ist(48), "destination": True})
+
+
 def test_without_a_verified_order_one_unit_goes_out_over_all_requests(desk):
     """Neither another product nor another ticket on the same typed order gives a second unit."""
-    for ticket in (FREE, OTHER):
-        change(desk, "tickets", ticket, order=ORDER, shopifyLink=None, productId=None, customerId=stored(desk, FREE)["customerId"], country=stored(desk, FREE)["country"], brand=stored(desk, FREE)["brand"])
+    unverified(desk, FREE, OTHER)
     first = without_return(desk, sku(1))
-    assert without_return(desk, sku(2), expect=422) == ONE_ONLY
-    assert without_return(desk, sku(4), ticket=OTHER, expect=422) == ONE_ONLY
+    assert "Existing replacement found" in without_return(desk, sku(2), expect=409)
+    assert "Existing replacement found" in without_return(desk, sku(4), ticket=OTHER, expect=409)
+    assert "Verify the Shopify purchase quantity" in without_return(desk, sku(2), expect=422, repeatReason=OTHER_UNIT, repeatEvidence="Photo")
+    change(desk, "tickets", OTHER, customerId="CUS-208")
+    assert "Another customer record has this order" in without_return(desk, sku(4), ticket=OTHER, expect=422)
     decide(desk.person("U4"), first, "Reject")
     assert without_return(desk, sku(2))
 

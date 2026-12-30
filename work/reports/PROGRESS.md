@@ -699,7 +699,7 @@ The approved demo allows all three. The comparison tests with the approved code 
 | Module | Rule | Roles affected | Allowed | Refused |
 |---|---|---|---|---|
 | M07, M09 | A second person decides a waiver of a whole return | Managers; CS and Logistics who ask | A colleague decides; a part may still be self-decided | The asker, their second account, two halves asked for apart, a task or answer sent back to the asker |
-| M07, M09 | With a return expected, no more units go out than were bought | CS, managers, Logistics | Up to the quantity bought, also as another product; a repeat of what comes back | More in one request, more across several requests or products, more after the order changed. Checked at submission, approval and dispatch |
+| M07, M09 | No more units go out than were bought, with or without a return | CS, managers, Logistics | Up to the quantity bought, also as another product; a repeat of what comes back; one unit without a return on an unverified order | More in one request, more across several requests or products, more after the order changed. Checked at submission, approval and dispatch |
 | M09 | A refund waits while another customer's refund on the same order records a different original payment | Finance, managers, CS | Either amount can be corrected by Finance and approved by a different manager, also after the first refund was paid | Approval, payment and bank credit of the later refund until the accepted amounts agree |
 
 Tests: `backend/tests/test_owner_rules.py` (positive, negative and simultaneous cases) and `browser/owner-rules.cjs`.
@@ -719,3 +719,18 @@ An independent agent attacked the changes twice, with random chains, races and d
 | When every manager of a market asked for a part, nobody there can decide the last part | Low | Left. It follows from the rule; see `RELEASE.md` |
 
 The fixes to the recheck findings were tested by the builder and with the agent's scripts, but not independently attacked again.
+
+The owner then extended the second rule to replacements **without** a return. The same agent attacked that change. On a verified order it never got more first-time units out than were bought: 59 random chains, races, odd order lines, revisions and repeats.
+
+| Found | Level | Now |
+|---|---|---|
+| On an unverified order each product still got its own unit, so four products gave four units | Medium | One unit over all requests without a return on that order |
+| A product bought on two order lines was refused as if it was not bought | Medium to low | All its order lines count |
+| A changed quantity of another product stopped an approved shipment although its units were still covered | Low | The shipment goes out. If they are no longer covered it is refused, repeats included |
+| Recheck: on an unverified order an exchange blocked the one unit without a return, and a wrongly sent product could not be put right | Medium | Both work. The second needs evidence and the manager's acknowledgement, once per shipment |
+| Recheck: a unit sent before the order was verified was forgotten when its product was not on the order, so two went out for one bought | Medium to low | It counts against the purchase |
+| Units can be looked for on a used-up order line and refused although another line has some | Low | Left. It refuses too much, never too little. Asking from a ticket for the other line works |
+| An order edit that moves the units to another line of the same product, or changes the ticket product's own quantity, asks for a fresh request | Low | Left. It refuses too much, never too little |
+| Sending only another product is limited by the ticket product's quantity; the second unit of a shipment cannot be replaced again on its own | Low | Left, as in the approved demo; see `RELEASE.md` |
+
+The recheck fixes were tested by the builder and with the agent's scripts and 25 of its random chains with order edits, but not independently attacked again.

@@ -17,6 +17,7 @@ LINK_EXISTING = "Duplicate contact · link existing request"
 TOO_MANY = "Replacement quantity exceeds the verified purchased quantity."
 NOT_COUNTED = "More items would go out than come back, and no verified order shows how many were bought. Verify the Shopify order on this ticket or send no more than the items expected back."
 ONE_ONLY = "No verified order shows how many were bought. Verify the Shopify order on this ticket or send one unit."
+USED_BEFORE = "Units sent on this order before it was verified use up the verified purchase. Check the earlier replacement."
 REPEAT_TOO_MANY = "A repeat replacement may not send more units than come back with it."
 QUEUE = {"id": "system", "name": "Manager queue", "roles": []}
 
@@ -193,22 +194,40 @@ def replacement_plan(ws, ticket, request, reason="", evidence="", prior_request_
             for claim in _claims(ws, q):
                 # Later shipments on a verified, different purchased unit can complete first.
                 apart = reserved and line["lineId"] and line["purchased"] and claim.get("lineId") == line["lineId"] and later(q) and not set(claim["units"]) & set(reserved["units"])
-                if _same_line(line, claim) and not apart:
+                shared = not line["purchased"] and not request.get("itemLines") and not q.get("itemLines")  # without a verified order all requests share one unit
+                if (_same_line(line, claim) or shared) and not apart:
                     held.append({"units": claim["units"], "request": q})
-        if not held and prior and not line["purchased"] and not request.get("itemLines"):
-            raise Refused(ONE_ONLY)  # another product already went out, or is about to, on this unverified order
         if not held and not (reserved and reason == OTHER_UNIT):
             allocation.append({**line, "units": list(range(1, line["quantity"] + 1))})
             continue
         matched = True
         allocation.append({**line, "units": _repeat_units(ws, ticket, line, reserved, held, reason, proof, prior_request_id)})
     repeat = {"reason": reason, "proof": proof} if matched else None
+    if not repeat or reason == OTHER_UNIT:
+        _count_unplaced(ws, ticket, prior, allocation)
     if repeat and reason != OTHER_UNIT and request.get("itemLines") and sum(x["quantity"] for x in lines) > sum(x["expected"] for x in request["itemLines"]):
         raise Refused(REPEAT_TOO_MANY)
     if repeat and reason != OTHER_UNIT:
         first = next(q for q in prior if q["id"] == prior_request_id)
         repeat.update(priorRequestId=first["id"], priorShipment=first["shipment"]["reference"])
     return {"allocation": allocation, "repeat": repeat}
+
+
+def _count_unplaced(ws, ticket, prior, allocation):
+    """A unit sent without a return before the order was verified, as a product that is not on it, still counts against the purchase."""
+    bought = {x["id"]: x for x in (verified_context(ws, ticket)["order"] or {}).get("lines") or [] if x.get("eligible") and x.get("brand") == ticket["brand"] and x.get("portalProductId") and whole(x.get("quantity"))}
+    line_of = {x["portalProductId"]: x["id"] for x in reversed(list(bought.values()))}
+    unplaced, taken = 0, {(x["lineId"], n) for x in allocation for n in x["units"]}
+    for q in prior:
+        again = (q.get("repeat") or {}).get("reason") not in (None, OTHER_UNIT)
+        for claim in _claims(ws, q):
+            line_id = claim.get("lineId") or line_of.get(claim["productId"])
+            if line_id:
+                taken |= {(line_id, n) for n in claim["units"]}
+            elif not again and not q.get("itemLines"):
+                unplaced += len(claim["units"])
+    if bought and unplaced and len(taken) + unplaced > sum(x["quantity"] for x in bought.values()):
+        raise Refused(USED_BEFORE)
 
 
 def _repeat_units(ws, ticket, line, reserved, held, reason, proof, prior_request_id):
@@ -242,9 +261,11 @@ def _repeat_units(ws, ticket, line, reserved, held, reason, proof, prior_request
     return units
 
 
-def _reserved(request, rows):
-    """What has to stay the same. Without a return, another product's purchased quantity may change while its units are still covered."""
-    return rows if request.get("itemLines") else [*rows[:1], *({k: v for k, v in x.items() if k != "purchased"} for x in rows[1:])]
+def _still_covered(request, kept, now):
+    """Without a return, another product's purchased quantity may change while the units reserved from it are still covered."""
+    if kept == now or request.get("itemLines") or len(kept) != len(now) or kept[0] != now[0]:
+        return kept == now
+    return all({**a, "purchased": b["purchased"]} == b and max(b["units"]) <= b["purchased"] for a, b in zip(kept[1:], now[1:]))
 
 
 def reservation_issue(ws, request):
@@ -258,7 +279,7 @@ def reservation_issue(ws, request):
         plan = replacement_plan(ws, ticket, request, repeat.get("reason"), repeat.get("proof"), repeat.get("priorRequestId"))
     except Refused as error:
         return error.message
-    if request.get("allocation") and _reserved(request, request["allocation"]) != _reserved(request, plan["allocation"]):
+    if request.get("allocation") and not _still_covered(request, request["allocation"], plan["allocation"]):
         return "The reserved units changed. Review the current purchase and submit a fresh request."
     if plan["repeat"] != request.get("repeat"):
         return "The prior shipment changed. Check the latest replacement history."

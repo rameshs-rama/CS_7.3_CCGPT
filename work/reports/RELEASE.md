@@ -18,19 +18,21 @@ The owner decided these on 30 December 2026. The approved demo allows all three,
 | No. | Rule now | What staff see |
 |---|---|---|
 | 1 | Nobody decides a waiver of a whole return that they asked for, under any account. Two halves asked for apart count as a whole | The form offers only other managers. A refused attempt is kept in the waiver's history |
-| 2 | When a return is expected, no more units go out than were bought of the returned items. All products and all requests on the order count together | A larger quantity is refused with the reason, at submission, approval and dispatch |
+| 2 | No more units go out than were bought, with or without a return. All products and all requests on the order count together | A larger quantity is refused with the reason, at submission, approval and dispatch |
 | 3 | When two customers' refunds on one order number record different original payments, the later one is held: no approval, no payment, no bank credit | Finance gets the follow-up, sees both refunds, and corrects the wrong amount. A different manager approves the correction |
 
 How the details were settled. Please say if any should be different:
 
 - **Rule 1.** Part of a return can still be waived and decided by the same manager, if something has arrived or is still due. If every manager of a market has asked for a part, nobody there can decide the last part until another manager is available or the item arrives. A manager whose own request was rejected may still decide a colleague's new request.
-- **Rule 2.** Without a verified order, no more goes out than comes back. A repeat, such as a lost or defective replacement, sends no more than comes back with it. Several parts for one returned unit count as several units, so they are refused unless as many units were bought.
+- **Rule 2, without a return.** The ticket's product and every other purchased product in the request count, each with its own quantity bought. A product that is not on the order uses their spare units. Without a verified order, one unit goes out over all requests without a return on that order; staff verify the Shopify order to send more. A lost, defective or wrong item can still be sent again with evidence. If another customer used the same order number, a manager must check whose order it is. A unit sent before the order was verified counts against the purchase.
+- **Rule 2, with a return expected.** Without a verified order, no more goes out than comes back. A repeat, such as a lost or defective replacement, sends no more than comes back with it. Several parts for one returned unit count as several units, so they are refused unless as many units were bought.
 - **Rule 3.** Only the amounts are compared, not the currency. If a bank credit was already recorded against the wrong amount, that amount cannot be corrected here, as before.
 - Approvals stored before the rules are checked again at dispatch and payment. One of them can then need a fresh request. This build holds no real records, so none exist today.
 
 Smaller points kept as in the demo, to confirm or change:
 
-- A replacement **without** a return limits only the faulty product to the quantity bought. Another product added to the same request has no limit: 1 faulty filter and 50 of another product were accepted. A second person must still approve it.
+- A replacement without a return that sends only a product other than the ticket's own is limited by the quantity bought of the ticket's product, even when more of the other was bought. Asking from a ticket for that product works.
+- When two units went out in one shipment and one of them was replaced again, the other cannot be replaced again on its own.
 - A manager who answers "Need information" may then approve the same request.
 - The person who first asked for a refund may approve a colleague's revision of it.
 - "No. 1001", "Order 1001" and "1001." count as different from order 1001.
