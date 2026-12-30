@@ -30,9 +30,13 @@ suite('roles',async({signIn,open,check,shot,out})=>{
  const rows=[['Test class','Identity','Role IDs','Module ID','Route','Expected','Observed','Heading','Server answer','Address tried directly','Evidence type']],grants=[],labels={};
  const stamp=Date.now().toString(36),boss=await signIn('U1');
  const api=(p,method,url,body)=>p.evaluate(async([method,url,body])=>{const s=await(await fetch('/v1/session')).json(),r=await fetch('/v1'+url,{method,headers:{'content-type':'application/json','x-csrf-token':s.csrfToken,'idempotency-key':crypto.randomUUID()},body:body&&JSON.stringify(body)});return {...await r.json().catch(()=>({})),status:r.status};},[method,url,body]);
- const settled=p=>p.waitForFunction(()=>document.querySelector('#main h1')&&!/^Loading/.test(document.querySelector('#main').innerText.trim()));
+ // A page shows its heading before the server's answer. Read it only after every question to the server has been answered and drawn.
+ const asked=new WeakMap(),watch=p=>{if(asked.has(p))return;const going=new Set(),x={going,last:Date.now()},done=r=>{if(going.delete(r))x.last=Date.now();};asked.set(p,x);
+  p.on('request',r=>{if(r.url().includes('/v1/')){going.add(r);x.last=Date.now();}});p.on('requestfinished',done);p.on('requestfailed',done);};
+ const settled=async p=>{watch(p);await p.waitForFunction(()=>document.querySelector('#main h1')&&!/^Loading/.test(document.querySelector('#main').innerText.trim()));
+  const x=asked.get(p);for(const end=Date.now()+8000;x.going.size||Date.now()-x.last<120;){if(Date.now()>end)throw Error('The page is still waiting for the server.');await p.waitForTimeout(20);}};
  const exercise=async(p,kind,id,roles)=>{
-  const set=new Set(roles.flatMap(r=>ROLES[r])),menu=await p.$$eval('[data-nav]',x=>x.map(e=>e.dataset.nav)),wrong=[];
+  watch(p);const set=new Set(roles.flatMap(r=>ROLES[r])),menu=await p.$$eval('[data-nav]',x=>x.map(e=>e.dataset.nav)),wrong=[];
   assert.deepEqual([...menu].sort(),MODULES.map(m=>m[1]).filter(r=>rule(set,r)!=='Hidden').sort(),'menu');
   for(const [module,page,data] of MODULES){
    const expected=rule(set,page);let seen='Hidden',heading='',direct='';

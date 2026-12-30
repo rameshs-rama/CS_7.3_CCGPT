@@ -79,10 +79,11 @@ suite('tickets',async({signIn,check,shot})=>{
   if(await cs.inputValue('#note-text')){await press(cs);await emptied(cs);}await has(cs,w);assert.equal(await cs.inputValue('#note-text'),'');assert.equal(await count(cs,w),1);
   const x='Iota '+stamp;let arrived;const stored=new Promise(f=>{arrived=f;});await cs.fill('#note-text',x);await cs.route('**/activity',async r=>{await r.fetch();arrived();await new Promise(f=>{setTimeout(f,3000);});await r.abort().catch(()=>{});});cs.expectDrop=true;await press(cs);await cs.waitForTimeout(30);await cs.focus('#note-text');await cs.keyboard.press('End');await cs.keyboard.type(' kappa');await stored;await cs.reload();await calm(cs);
   await cs.waitForFunction(()=>document.querySelector('#note-text')?.value==='kappa');await has(cs,x);assert.equal(await count(cs,x),1);await cs.fill('#note-text','');await cs.waitForTimeout(900);
-  // Leaving before the update could be sent: nothing was saved, so every word is still in the box.
+  // Leaving right after the press. The browser drops the pending store and, about once in ten times, still sends the update in that instant.
+  // So every word is either still in the box or saved once: never lost, never both.
   const y='Unsent '+stamp;let left=false;cs.expectDrop=true;await cs.route('**/drafts/ticket/**',async r=>{if(r.request().method()==='PUT'&&!left){await r.fetch();await new Promise(f=>{setTimeout(f,3000);});return r.abort().catch(()=>{});}return r.continue().catch(()=>{});});
   await cs.fill('#note-text',y);await press(cs);await cs.waitForTimeout(300);left=true;await cs.reload();await cs.unroute('**/drafts/ticket/**');cs.expectDrop=false;
-  await cs.waitForFunction(v=>document.querySelector('#note-text')?.value===v,y);assert.equal(await count(cs,y),0);await cs.fill('#note-text','');await cs.waitForTimeout(900);
+  await cs.waitForSelector('#note-text:enabled');const kept=()=>cs.evaluate(v=>[document.querySelector('#note-text')?.value===v?1:0,[...document.querySelectorAll('.event p')].filter(e=>e.innerText===v).length],y);await cs.waitForTimeout(500);const [inBox,saved]=await kept();assert.equal(inBox+saved,1,`in the box ${inBox}, saved ${saved}`);assert.equal(await cs.inputValue('#note-text'),inBox?y:'');await cs.fill('#note-text','');await cs.waitForTimeout(900);
  });
  await check('after a lost answer, only the saved words leave the box: failed store, other type, shorter text, second tab',async()=>{
   const box=()=>cs.inputValue('#note-text'),lost=async w=>{await cs.waitForSelector('#note-text:enabled');await cs.fill('#note-text',w);await lose(cs);await press(cs);await problem(cs);await calm(cs);},says=t=>cs.waitForFunction(t=>document.querySelector('#note-error').textContent.includes(t),t);

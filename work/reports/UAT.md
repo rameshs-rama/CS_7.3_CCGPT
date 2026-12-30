@@ -18,15 +18,15 @@ These are the builder's own test results on synthetic records. They are not staf
 
 | Check | Result | Evidence |
 |---|---|---|
-| Server, database, simultaneous changes, comparison with the approved code | **2045 passed, 0 failed** | `evidence/backend/junit.xml` |
+| Server, database, simultaneous changes, comparison with the approved code | **2058 passed, 0 failed** | `evidence/backend/junit.xml` |
 | 60 decision checks | **60 passed** | `reports/TRACEABILITY.csv` |
 | 147 scenarios | **147 passed** | same |
 | 120 requirement sections | **120 pass, drawn from their cases and module suites** | same |
 | 210 approval combinations | **210 passed** | `backend/tests/test_approval_matrix.py` |
 | 384 menu outcomes (8 roles and 8 people, 24 screens) | **384 as expected**: 240 open, 12 refused, 132 hidden. Every hidden screen was also opened by its address | `evidence/browser/roles/menu.csv` |
 | 27 permissions, each given alone to a real account | **27 as expected** | `evidence/browser/roles/permissions.csv` |
-| The three rules the owner changed (part of the server and browser totals) | **44 server tests and 8 browser checks passed** | `backend/tests/test_owner_rules.py`, `evidence/browser/owner-rules/` |
-| Browser, 24 suites | **363 passed, 0 failed** | `evidence/browser/*/results.json` with pictures |
+| The three rules the owner changed (part of the server and browser totals) | **57 server tests and 9 browser checks passed** | `backend/tests/test_owner_rules.py`, `evidence/browser/owner-rules/` |
+| Browser, 24 suites | **364 passed, 0 failed** | `evidence/browser/*/results.json` with pictures |
 | Approved package's own browser script, unchanged, on this build's demo mode | **Passed: 24 screens, 29 files, withdrawn link refused** | `evidence/acceptance/` |
 | Approved package's file checker on those downloads | **29 files passed** | `evidence/acceptance/` |
 | UK and France files | **Passed** | `evidence/acceptance/` |
@@ -131,17 +131,17 @@ Also checked: every filtered row is in the file, not only the page shown; accent
 | The worker is killed: queued work is done by the next one, once | worker running again |
 | Redis is lost: people keep working, and it is used again when it returns | CUS-1003 saved while the cache was 'degraded' |
 | PostgreSQL is lost: a plain message, nothing half saved, normal again when it returns | 503 “The desk cannot reach its database. Your work was not saved. Try again shortly.” The same press then saved it once |
-| A backup is made, and checked by restoring it into a separate database | phoenix_test-20261230T093800Z.dump, 211 KB, 54 tables, 389 rows |
+| A backup is made, and checked by restoring it into a separate database | phoenix_test-20261230T132654Z.dump, 211 KB, 54 tables, 389 rows |
 | A damaged backup is refused and the running records are untouched | The backup does not match its checksum. Nothing was changed. |
-| Restore brings back the records as they were, and ends every earlier session and file | Phoenix test restored from work/var/backup/phoenix_test-20261230T093800Z.dump. The records it replaced are kept as phoenix_test_before_20261230093802. Undo with: stack.sh rollback test |
-| Rollback returns to the records that the restore replaced | Phoenix test is back on phoenix_test_before_20261230093802. The records it replaced are kept as phoenix_test_before_20261230093804. |
+| Restore brings back the records as they were, and ends every earlier session and file | Phoenix test restored from work/var/backup/phoenix_test-20261230T132654Z.dump. The records it replaced are kept as phoenix_test_before_20261230132655. Undo with: stack.sh rollback test |
+| Rollback returns to the records that the restore replaced | Phoenix test is back on phoenix_test_before_20261230132655. The records it replaced are kept as phoenix_test_before_20261230132659. |
 | A large download arrives whole through Nginx | 21.0 MB, 9067 rows, each ticket once |
 
 Before the rule changes, a new clone was started from nothing with the README's commands: ready in 27 seconds, and sign-in, backup, check, restore, rollback and migrate worked.
 
 ## Defects
 
-Independent agents checked every module before the next one was built. `PROGRESS.md` lists each confirmed defect, its level and its fix. Two low ones from the rule changes are left on purpose and listed there. No other confirmed defect is open. Differences kept because the approved demo behaves the same way are listed there and, where they need a decision, in `RELEASE.md`.
+Independent agents checked every module before the next one was built. `PROGRESS.md` lists each confirmed defect, its level and its fix. The low ones from the rule changes that are left on purpose are listed there. No other confirmed defect is open. Differences kept because the approved demo behaves the same way are listed there and, where they need a decision, in `RELEASE.md`.
 
 Found in the final round:
 
