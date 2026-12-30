@@ -2,9 +2,10 @@
 import unicodedata
 
 from ..errors import Conflict, Denied, Refused
-from ..js import pick, trim
+from ..js import can_be_seen, pick, trim
 from .access import require_action
 from .orders import order_reference, requests_on_order, tickets_verified_on, verified_context
+from .revisions import replaced
 
 
 def assert_service_worker(ws, ticket, user, version):
@@ -23,7 +24,8 @@ def assert_service_worker(ws, ticket, user, version):
 
 def service_text(value):
     """Text without characters nobody can see. A reason of spaces or joiners only becomes empty."""
-    return trim("".join(" " if unicodedata.category(c) in ("Cf", "Cc") else c for c in str(value or "")))
+    text = trim("".join(" " if unicodedata.category(c) in ("Cf", "Cc") else c for c in str(value or "")))
+    return text if can_be_seen(text) else ""
 
 
 def service_identity(ws, ticket):
@@ -76,7 +78,7 @@ def return_quantity_issue(ws, request):
         parent = (ws.requests.get(parent) or {}).get("previousId")
 
     def counts(q):
-        if q["id"] in lineage or q["status"] != "Approved" or q["kind"] not in ("Return", "Replacement") or (ws.requests.get(q.get("supersededBy")) or {}).get("status") == "Approved":
+        if q["id"] in lineage or q["status"] != "Approved" or q["kind"] not in ("Return", "Replacement") or replaced(ws, q):
             return False
         other = q.get("orderSnapshot") or ws.tickets.get(q["ticketId"])
         if not other or other.get("country") != t["country"] or other.get("brand") != t["brand"]:

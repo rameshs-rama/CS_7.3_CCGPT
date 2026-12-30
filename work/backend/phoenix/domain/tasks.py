@@ -5,7 +5,7 @@ recovery time; it never becomes a new first deadline. Every change refreshes the
 owner and due time shown on the ticket and its linked records.
 """
 from ..errors import Refused
-from ..js import from_ms, future, ist_date, ms, stamp, trim
+from ..js import from_ms, future, ist_date, ms, stamp, written
 from .access import assert_commitment_editor, manager_may_decide
 from .questions import question_answered, question_revised
 
@@ -112,7 +112,7 @@ class TaskBook:
             raise Refused("The escalation stays on its original deadline. An eligible manager can record a decision directly in Email conversation.")
         if task["status"] != "open":
             raise Refused("This task is already completed.")
-        if not trim(reason):
+        if not written(reason):
             raise Refused("Record why ownership or the deadline changed.")
         if task["sourceType"] == "ticket" and task.get("ticketId"):
             assert_commitment_editor(ws.tickets.get(task["ticketId"]), self.actor)

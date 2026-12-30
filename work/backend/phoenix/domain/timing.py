@@ -6,7 +6,7 @@ reason and evidence, and can never complete later work or move a case deadline.
 import re
 
 from ..errors import Refused
-from ..js import from_ms, ms, size, trim
+from ..js import from_ms, ms, size, written
 
 HISTORY_REASONS = ("Earlier email", "Earlier phone call", "Migration", "Delayed evidence", "Other verified history")
 ANSWER_CHANNELS = ("Email", "Phone", "Chat", "In person")
@@ -61,7 +61,7 @@ def manual_activity(ticket, *, at, recorded_at, kind, reason=None, reference=Non
         return detail
     if not allow_history or reason not in HISTORY_REASONS:
         raise Refused("This activity predates the ticket. Correct the date or choose Record earlier contact and select a reason.")
-    evidence = trim(reference)
+    evidence = written(reference)
     if not 3 <= size(evidence) <= 250:
         raise Refused("Enter an email, call or evidence reference (3 to 250 characters).")
     if task_id or kind == "Remedy outcome confirmed":
@@ -73,7 +73,7 @@ def manual_activity(ticket, *, at, recorded_at, kind, reason=None, reference=Non
 
 def outside_proof(values, since, now):
     """Evidence of a reply given outside the desk: channel, real time and an identifiable reference."""
-    reference, at = trim(values.get("reference")), ist_input(values.get("contactAt"))
+    reference, at = written(values.get("reference")), ist_input(values.get("contactAt"))
     earliest, latest = ms(since), ms(now)
     if at is None or latest is None or at > latest or earliest is None or earliest > latest or at // 60000 < earliest // 60000:
         raise Refused("Choose an actual contact time from receipt or escalation review up to now (IST).")

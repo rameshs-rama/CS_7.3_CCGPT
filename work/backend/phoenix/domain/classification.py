@@ -2,7 +2,7 @@
 import copy
 
 from ..errors import Conflict, Denied, Refused
-from ..js import future, trim
+from ..js import future, written
 from .access import eligible_user, has_grant, manager_may_decide, terminal
 from .catalog import capture_snapshot, category_path, usable_category
 from .orders import invalidate_link
@@ -38,7 +38,7 @@ def classify(ws, ticket, user, *, version, reason, query_type_id, main_category_
         raise Refused("Use Review email questions before correcting this ticket’s classification.")
     if ticket["version"] != version:
         raise Conflict("The ticket changed. Reopen classification and review the latest values.")
-    reason = trim(reason)
+    reason = written(reason)
     if not reason:
         raise Refused("Record why the classification is changing.")
     query = ws.master("Query Types").get(query_type_id)

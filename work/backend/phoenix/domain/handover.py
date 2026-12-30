@@ -3,7 +3,7 @@
 The assigned owner and every deadline stay as they are, whoever is working.
 """
 from ..errors import Conflict, Denied, Refused
-from ..js import trim
+from ..js import written
 from .access import eligible_user, manager_may_decide, require_action
 from .tickets import ticket_log
 
@@ -40,7 +40,7 @@ def transfer_worker(ws, ticket, user, *, action, version, successor_id=None, rea
         target, note = user["id"], "Requested by the next available agent"
         ticket["handover"] = {"fromId": before, "toId": target, "at": ws.now, "reason": note}
     elif action == "Supervisor transfer":
-        note = trim(reason)
+        note = written(reason)
         if not manager_may_decide(user, ticket) or not note:
             raise Denied("An in-scope manager and a transfer reason are required.")
         if successor_id == before or not eligible_user(ws, ws.users.get(successor_id), "work", ticket):

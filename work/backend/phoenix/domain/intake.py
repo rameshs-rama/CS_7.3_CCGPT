@@ -6,7 +6,7 @@ A serious report in the details or notes is held for a manager whatever topic wa
 import re
 
 from ..errors import Refused
-from ..js import from_ms, future, ist_local, ms, trim
+from ..js import from_ms, future, ist_local, ms, trim, written
 from .access import has_grant, manager_may_decide, require_action
 from .calls import call_channel, check_intake
 from .catalog import capacity_choices, capture_snapshot, category_path, usable_category
@@ -35,7 +35,7 @@ def attach_proof(ticket, prepared, proof, user, now):
     if not answered or not email_intake(ticket):
         return
     proof = proof or {}
-    if not trim(proof.get("reference")):
+    if not written(proof.get("reference")):
         raise Refused("Enter the reply reference for the answered questions or select Follow-up.")
     at = ist_local(now) if proof.get("at") is None else proof["at"]  # an untouched time means now
     checked = historical_proof(ticket, proof.get("historicalReason"), outside_proof({"reference": proof["reference"], "contactAt": at, "channel": proof.get("channel"), "confirmed": True}, ticket["received"], now), "Immediate reply recorded")

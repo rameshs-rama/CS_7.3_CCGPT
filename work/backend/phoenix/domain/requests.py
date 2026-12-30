@@ -11,6 +11,7 @@ from .replacements import (PATHS, approve_scope, assert_service_decision, no_ret
                            validate_replacement_scope, waiver_approved)
 from .reservations import QUEUE, independent_managers, link_duplicate, replacement_event, replacement_plan, route_no_return
 from .returns import return_outstanding
+from .revisions import family
 from .service import assert_service_worker, return_quantity_issue, service_identity, service_text, whole
 from .tasks import TaskBook
 from .tickets import ticket_log
@@ -86,7 +87,7 @@ def validate_revision(ws, previous, lines):
 
 
 def next_revision(ws, previous):
-    return 1 + max([previous["revision"], *(r["revision"] for r in ws.requests.where(previousId=previous["id"]))]) if previous else 1
+    return 1 + max(r["revision"] for r in family(ws, previous)) if previous else 1
 
 
 def _hold_text(request):

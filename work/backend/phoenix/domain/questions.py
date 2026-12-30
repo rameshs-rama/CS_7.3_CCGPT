@@ -6,7 +6,7 @@ is held by one follow-up, due at the earlier of the case deadline and the promis
 import json
 
 from ..errors import Conflict, Denied, Refused
-from ..js import ms, size, trim
+from ..js import ms, size, written
 from .access import eligible_user, require_action
 from .catalog import capture_snapshot, category_path, usable_category
 from .timing import future_time
@@ -49,7 +49,7 @@ def _prepare(ws, ticket, actor, row, *, first, number, allow_review, initial, ca
     products = [ws.products.get(i) for i in ids]
     if any(not p or not p["active"] or p.get("deleted") or p["brand"] not in (ticket["brand"], "Both brands") for p in products):
         raise Refused("Choose active products for this brand.")
-    text = trim(row.get("text"))
+    text = written(row.get("text"))
     if size(text) > 500:
         raise Refused("Keep the optional question under 501 characters.")
     if row.get("status") not in ("Follow-up", "Answered"):
@@ -182,7 +182,7 @@ def question_answered(ws, task, actor, reason, status, at):
     check_question_access(ws, ticket, actor, ticket["version"])
     if question["categoryId"] == "CAT-15":
         raise Refused("Ask a manager to classify this question first.")
-    if status != "completed" or not trim(reason):
+    if status != "completed" or not written(reason):
         raise Refused("Record the answer before finishing this question.")
     question.update(status="Answered", answeredAt=at, answeredById=actor["id"])
     question["history"].append({"at": at, "actorId": actor["id"], "action": "Answered", "reason": reason})

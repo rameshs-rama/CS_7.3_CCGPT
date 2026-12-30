@@ -8,7 +8,7 @@ from ..domain.access import can
 from ..domain.admin import admin_log
 from ..domain.contacts import RecordSearch, contact_matches
 from ..domain.service import assert_service_worker
-from ..domain.tickets import staff_label, ticket_row
+from ..domain.tickets import ticket_row
 from ..errors import Denied, NotFound, Refused
 from ..js import trim
 from .http import Session, read, write

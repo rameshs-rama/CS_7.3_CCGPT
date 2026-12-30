@@ -5,7 +5,7 @@ import {SessionProvider,useMe} from './session.jsx';
 import SignIn,{SetPassword} from './pages/SignIn.jsx';
 import {Denied,Head} from './ui.jsx';
 
-const screens={dashboard:lazy(()=>import('./pages/MyWork.jsx')),inbox:lazy(()=>import('./pages/Inbox.jsx')),calls:lazy(()=>import('./pages/Calls.jsx')),new:lazy(()=>import('./pages/NewQuery.jsx')),profile:lazy(()=>import('./pages/Profile.jsx')),users:lazy(()=>import('./pages/Users.jsx')),resets:lazy(()=>import('./pages/Resets.jsx')),'customers/:id?':lazy(()=>import('./pages/Customers.jsx')),'requests/:tab?':lazy(()=>import('./pages/Requests.jsx')),'tickets/:id?':lazy(()=>import('./pages/Tickets.jsx')),tasks:lazy(()=>import('./pages/Followups.jsx')),'masters/:section?':lazy(()=>import('./pages/Masters.jsx'))};
+const screens={dashboard:lazy(()=>import('./pages/MyWork.jsx')),inbox:lazy(()=>import('./pages/Inbox.jsx')),calls:lazy(()=>import('./pages/Calls.jsx')),new:lazy(()=>import('./pages/NewQuery.jsx')),profile:lazy(()=>import('./pages/Profile.jsx')),users:lazy(()=>import('./pages/Users.jsx')),resets:lazy(()=>import('./pages/Resets.jsx')),'customers/:id?':lazy(()=>import('./pages/Customers.jsx')),'requests/:tab?':lazy(()=>import('./pages/Requests.jsx')),'logistics/:tab?':lazy(()=>import('./pages/Logistics.jsx')),'tickets/:id?':lazy(()=>import('./pages/Tickets.jsx')),tasks:lazy(()=>import('./pages/Followups.jsx')),'masters/:section?':lazy(()=>import('./pages/Masters.jsx'))};
 
 function Pending(){
  const me=useMe();

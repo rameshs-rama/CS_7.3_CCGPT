@@ -1,16 +1,16 @@
 {
  "suite": "new-query",
- "at": "2026-12-29T23:35:53.990Z",
+ "at": "2026-12-30T01:26:05.858Z",
  "passed": 20,
  "failed": 0,
  "rows": [
   {
-   "label": "unsure of the topic, overdue contact and owner choice",
+   "label": "narrow 390px: lookup, form, topics and evidence fit",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "narrow 390px: lookup, form, topics and evidence fit",
+   "label": "unsure of the topic, overdue contact and owner choice",
    "result": "pass",
    "seen": ""
   },
@@ -25,17 +25,17 @@
    "seen": ""
   },
   {
+   "label": "narrow 320px: lookup, form, topics and evidence fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "a repeated question asks first: keep one, or keep it as a separate question",
    "result": "pass",
    "seen": ""
   },
   {
    "label": "one contact, four questions: three answered now, one follow-up, saved as one ticket",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "narrow 320px: lookup, form, topics and evidence fit",
    "result": "pass",
    "seen": ""
   },

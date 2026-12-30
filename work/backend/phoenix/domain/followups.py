@@ -1,6 +1,6 @@
 """Promises to a customer, managed by hand (reference: portal.js follow-ups, question-workspace.js, MD-03)."""
 from ..errors import Conflict, Denied, Refused
-from ..js import ist_local, ms, stamp, trim
+from ..js import ist_local, ms, stamp, trim, written
 from .access import assert_commitment_editor, can, eligible_user, has_grant, require_action, task_owner_eligible, user_in_scope
 from .classification import completion_issue
 from .concerns import hold_safety, incoming
@@ -113,7 +113,7 @@ def complete_task(ws, task, user, *, version, outcome, note, confirmed, contact_
         raise Denied("Open the ticket and Start working before completing a CS action.")
     if outcome not in (ANSWERS if question else OUTCOMES):
         raise Refused("Choose the completed outcome.")
-    note = trim(note)
+    note = written(note)
     if not note:
         raise Refused("Record meaningful evidence of the completed action.")
     if confirmed is not True:
@@ -148,7 +148,7 @@ def answer_several(ws, ticket, user, *, version, question_ids, note, confirmed, 
     checked, detail = None, note
     if email_intake(ticket) and not ticket.get("email"):
         proof = proof or {}
-        if not trim(proof.get("reference")):
+        if not written(proof.get("reference")):
             raise Refused("Enter the reply reference for the answered questions or select Follow-up.")
         at = ist_local(ws.now) if proof.get("at") is None else proof["at"]
         given = outside_proof({"reference": proof["reference"], "contactAt": at, "channel": proof.get("channel"), "confirmed": True}, ticket["received"], ws.now)

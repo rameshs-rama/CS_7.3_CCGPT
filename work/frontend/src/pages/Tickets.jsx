@@ -9,6 +9,7 @@ import {EarlierTime,Note,TaskRows,people,useFollowups} from '../followups.jsx';
 import {useCalls} from '../calls.jsx';
 import {useCapture} from '../capture.jsx';
 import {useConversation} from '../conversation.jsx';
+import {useFinance} from '../finance.jsx';
 import {ProofPanel,blankProof,proofForServer} from '../questions.jsx';
 import {Referral} from '../referral.jsx';
 import {useService} from '../requests.jsx';
@@ -97,10 +98,12 @@ function Page({t}){
 }
 
 function Triage({t,follow}){
+ const money=useFinance();
  if(!t.triage.length)return null;
  return <div className={'callout spaced '+(t.triage.some(x=>x.pending)?'warn':'')}>{t.triage.map(x=><div key={x.taskId}><strong>{x.kind} · {x.status}</strong> · {x.kind==='Safety'
    ?<>{x.signal} · {x.language} · {x.owner}{x.backup?' · Backup '+x.backup:' · Backup unavailable. Ask Super Admin to restore coverage.'}{x.updatedAt&&' · Customer updated '+fmt(x.updatedAt)} <Btn label="View review" action="task-open" arg={x.taskId} cls="small" onClick={()=>follow.open(x.taskId)}/></>
-   :<>{x.owner} · {x.taskId}{x.pending?' · Hold related refunds. Check by '+fmt(x.dueAt)+' · Provider deadline unverified'+(x.escalated?' · Escalated':''):[' · '+fmt(x.checkedAt),...x.progress].join(' · ')} <Btn label={x.pending?'View task':'Review history'} action="task-open" arg={x.taskId} cls="small" onClick={()=>follow.open(x.taskId)}/></>}</div>)}</div>;
+   :<>{x.owner} · {x.taskId}{x.pending?' · Hold related refunds. Check by '+fmt(x.dueAt)+' · Provider deadline unverified'+(x.escalated?' · Escalated':''):[' · '+fmt(x.checkedAt),...x.progress].join(' · ')} {x.mayVerify?<Btn label="Verify payment" action="verify-payment" arg={x.taskId} cls="small primary" onClick={()=>money.verify(x.taskId)}/>:x.disputeId?<Btn label="View dispute" action="dispute" arg={x.disputeId} cls="small" onClick={()=>money.dispute(x.disputeId)}/>
+     :<Btn label={x.pending?'View task':'Review history'} action="task-open" arg={x.taskId} cls="small" onClick={()=>follow.open(x.taskId)}/>}</>}</div>)}</div>;
 }
 
 // Someone else is working: ask them to release it, or let a manager move the work.

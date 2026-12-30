@@ -8,6 +8,7 @@ import re
 from ..errors import Refused
 from ..js import js_json, pick, same_json
 from .orders import order_reference, verified_context
+from .revisions import alternatives
 
 _AMOUNT = re.compile(r"\d+(?:\.\d{1,2})?", re.ASCII)
 MAX_CENTS = 10000000000
@@ -19,10 +20,9 @@ def cents(value):
     text = "" if value is None else str(value).strip()
     if not _AMOUNT.fullmatch(text):
         raise Refused("Use a non-negative amount with no more than two decimal places.")
-    amount = math.floor(float(text) * 100 + 0.5)
-    if amount > MAX_CENTS:
+    if float(text) > MAX_CENTS / 100:  # before rounding: a number of 300 digits has no whole cents
         raise Refused("Enter a valid amount.")
-    return amount
+    return math.floor(float(text) * 100 + 0.5)
 
 
 def _ledger(ws, r):
@@ -127,12 +127,8 @@ def refund_requirement_issue(ws, request, treatment=None):
     if treatment == "No refund due":
         return ""
     ticket = ws.tickets.get(request["ticketId"])
-    accepted = [request]
-    # A cancellation that came too late can point to its one selected return.
-    other = (request.get("execution") or {}).get("alternativeRequestId") if request["kind"] == "Cancellation" else None
-    q = ws.requests.get(other) if other else None
-    if q and q["ticketId"] == request["ticketId"] and q["kind"] == "Return" and q["status"] == "Approved" and q.get("final") and not q.get("supersededBy"):
-        accepted.append(q)
+    # A cancellation that came too late can point to the return that took its place.
+    accepted = [request, *(q for q in alternatives(ws, request) if q["ticketId"] == request["ticketId"] and q["kind"] == "Return" and q["status"] == "Approved" and q.get("final") and not q.get("supersededBy"))]
     for f in ws.refunds.where(ticketId=ticket["id"]) if ticket else ():
         if f["status"] == "Rejected" or not any(f.get("requestId") == x["id"] and f.get("requestRevision") == x["revision"] for x in accepted):
             continue

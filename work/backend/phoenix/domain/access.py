@@ -4,6 +4,7 @@ Capability, authority, market scope and record state are separate checks. `roles
 administration checks evaluate a proposed role definition before it is saved.
 """
 from ..errors import Denied, Refused
+from .revisions import up_to
 
 GLOBAL_SCOPES = ("All markets", "All warehouses")
 GLOBAL_ROLES = ("super", "head")
@@ -104,14 +105,8 @@ def person_id(user):
 
 
 def exception_askers(ws, request):
-    """Everyone who asked for this no-return exception, in this revision or an earlier one. None of them may decide it."""
-    found, seen = [], set()
-    while request and request.get("id") not in seen:
-        seen.add(request.get("id"))
-        if request.get("kind") == "Replacement" and request.get("condition") == NO_RETURN:
-            found.append(request.get("requesterId"))
-        request = ws.requests.get(request.get("previousId"))
-    return found
+    """Everyone who asked for this no-return exception, in this revision or an earlier one, also one that was rejected. None of them may decide it."""
+    return [q.get("requesterId") for q in up_to(ws, request) if q.get("kind") == "Replacement" and q.get("condition") == NO_RETURN]
 
 
 def same_person(ws, left_id, right_id):

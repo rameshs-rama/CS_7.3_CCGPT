@@ -1,0 +1,113 @@
+{
+ "suite": "logistics",
+ "at": "2026-12-30T01:30:53.601Z",
+ "passed": 21,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "five lists open for every reader, with the approved headings",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "approved return → RMA → partial evidence refused → receipt kept in history",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "early arrival: another supervisor matches it, quantities wait until then",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "follow-up on a return: tracking and next owner",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "unmatched parcel: recorded, listed, matched to an RMA without a receipt",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "replacement dispatch: blocked until received, then recorded once",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "cancellation checks: too late, then stopped; a treatment must be chosen",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a second replacement needs the earlier shipment, new evidence and the manager’s tick",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the answer to a saved receipt is lost: pressing again records nothing twice",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "refund: asked by CS, Finance proves the payment, £399 refused, another manager approves £125",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "external attempt: unknown keeps the money reserved, then paid once",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a reported chargeback waits for Finance, who registers it from the ticket",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "dispute evidence: submitted once, a close needs its bank outcome",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "finance owners that cannot be loaded are named and can be asked for again",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a return revised while the warehouse counts: the count for the old item is refused",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a long RMA reference wraps, wide and narrow",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Finance registers a dispute found with the provider; the list opens it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Open related action leads to the refund from a follow-up",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "keyboard: open a return, move through it and close; focus comes back",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "390 px: lists, refund and receipt fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "320 px: lists, refund and receipt fit",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

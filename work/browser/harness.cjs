@@ -1,7 +1,7 @@
 // Shared helpers for browser checks against the running local stack.
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path');
-const DESK=process.env.PHOENIX_DESK||'http://127.0.0.1:8480',DEMO=process.env.PHOENIX_DEMO||'http://127.0.0.1:8481';
+const DESK=process.env.PHOENIX_DESK||'http://127.0.0.1:8482',DEMO=process.env.PHOENIX_DEMO||'http://127.0.0.1:8481';
 const PASSWORD='phoenix-local-only';
 const EMAIL={U1:'ramesh.demo@example.com',U2:'rithika.demo@example.com',U3:'brinda.demo@example.com',U4:'naveen.demo@example.com',U5:'divya.demo@example.com',U6:'logistics.demo@example.com',U7:'finance.demo@example.com','U-DEVELOPER':'developer.demo@example.com'};
 async function suite(name,run){

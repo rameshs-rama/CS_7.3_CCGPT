@@ -4,10 +4,11 @@ Reservations live on the requests themselves. Every submission, approval and dis
 again inside a serialisable transaction, so two people can never take the same unit.
 """
 from ..errors import Conflict, Refused
-from ..js import trim
+from ..js import written
 from .access import eligible_user, exception_askers, manager_may_decide, same_person
 from .config import STORE_BY_COUNTRY
 from .orders import order_reference, requests_on_order, verified_context
+from .revisions import under_review
 from .service import _known_elsewhere, service_text, whole
 
 REPEAT_REASONS = ("Defective replacement", "Lost shipment", "Incorrect product", "Other verified exception")
@@ -55,22 +56,13 @@ def _order_of(record):
     return record.get("order") or (record.get("shopifyLink") or {}).get("orderName")
 
 
-def _under_review(ws, q):
-    """An approved request whose change is still undecided. It returns to force if the change is rejected, so it keeps its units."""
-    seen = set()
-    while q and q.get("supersededBy") and q["id"] not in seen:
-        seen.add(q["id"])
-        q = ws.requests.get(q["supersededBy"])
-    return bool(q) and not q.get("final") and q["status"] != "Rejected"
-
-
 def _active(ws, q):
     if q["kind"] != "Replacement":
         return False
     if q.get("shipment"):
         return True
     if q.get("supersededBy"):
-        return q["status"] == "Approved" and _under_review(ws, q)
+        return q["status"] == "Approved" and under_review(ws, q)  # it returns to force if the change is rejected, so it keeps its units
     return q["status"] == "Approved" or not q.get("final") and q["status"] != "Rejected"
 
 
@@ -155,7 +147,7 @@ def replacement_plan(ws, ticket, request, reason="", evidence="", prior_request_
     later = lambda q: place is not None and (ws.requests.place(q) or float("inf")) > place  # noqa: E731
     # A later request that has not shipped cannot take an earlier reservation away.
     prior = [q for q in prior_replacements(ws, ticket, request) if q.get("shipment") or not later(q)]
-    reason, proof, matched, allocation = trim(reason), service_text(evidence), False, []
+    reason, proof, matched, allocation = written(reason), service_text(evidence), False, []
     for line in lines:
         reserved = next((c for c in request.get("allocation") or [] if _same_line(line, c)), None)
         held = []

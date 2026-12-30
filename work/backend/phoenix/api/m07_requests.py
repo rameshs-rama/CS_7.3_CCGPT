@@ -8,9 +8,10 @@ from ..domain.access import approvers, can, eligible_user, eligible_users, excep
 from ..domain.contacts import RecordSearch
 from ..domain.customers import require_read
 from ..domain.orders import verified_context
-from ..domain.replacements import decision_token, no_return, path_of, scope_confirmed, self_review, submission_issue, waiver_approved
+from ..domain.replacements import decision_token, no_return, path_of, self_review, submission_issue, waiver_approved
 from ..domain.reservations import OTHER_UNIT, REPEAT_REASONS, independent_managers, own_priors, prior_replacements
-from ..domain.returns import inspection_satisfied, pending_receipt_check, return_balance, waiver_pending
+from ..domain.revisions import family
+from ..domain.returns import return_balance, waiver_pending
 from ..domain.tasks import TaskBook
 from ..domain.tickets import current_requests, staff_label
 from ..errors import Denied, NotFound, Refused
@@ -34,7 +35,7 @@ class NewRequest(BaseModel):
     condition: str = Field(max_length=60)
     ownerId: str = Field("", max_length=60)
     due: str = Field(max_length=30)
-    reason: str = Field("", max_length=20000)  # a revision starts from the earlier reason and every answer added to it
+    reason: str = Field("", max_length=100000)  # a revision starts from the earlier reason and every answer added to it
     exceptionReason: str = Field("", max_length=4000)
     orderVerified: bool = False
     items: list[Line] = Field([], max_length=50)
@@ -161,25 +162,27 @@ def _history(ws, r, ticket):
     others = [q for q in prior_replacements(ws, ticket, r) if (q.get("orderSnapshot") or {}).get("customerId") == order.get("customerId")]
     return {"requestedBy": staff_label(ws, r.get("requesterId"), "Original agent"), "allocation": [{k: a.get(k) for k in ("productId", "units", "purchased")} for a in r.get("allocation") or []],
             "others": [{"id": q["id"], "status": q["status"], "reference": (q.get("shipment") or {}).get("reference") or "Not dispatched"} for q in others], "repeat": r.get("repeat"),
-            "linked": [x["ticketId"] for x in r.get("linkedContacts") or []], "escalated": bool(r.get("escalatedAt")),
+            "linked": list(dict.fromkeys(x["ticketId"] for q in family(ws, r) for x in q.get("linkedContacts") or [])), "escalated": bool(r.get("escalatedAt")),
             "trail": [{k: h.get(k) for k in ("action", "actor", "at", "detail")} for h in r.get("history") or []]}
+
+
+def request_view(ws, user, r):
+    ticket, waiver, state = ws.tickets.get(r["ticketId"]), r.get("waiver") or {}, None
+    state = _state(ws, user, r, ticket)
+    returned = next(iter(ws.returns.where(requestId=r["id"])), None)
+    order = (r.get("orderSnapshot") or {}).get("order") or ticket.get("order") or ""
+    return {**_row(ws, r), "state": state, "token": decision_token(r), "order": order, "currentOrder": ticket.get("order") or (ticket.get("shopifyLink") or {}).get("orderName") or "Not linked", "country": ticket["country"], "reason": r["reason"],
+            "issue": submission_issue(ws, r) if state == "changed" else "", "itemLines": _lines(r.get("itemLines")), "replacementLines": _lines(r.get("replacementLines")), "exceptionReason": r.get("exceptionReason") or "",
+            "exempted": {"by": waiver["actor"], "at": waiver["at"]} if waiver_approved(r) else None, "history": _history(ws, r, ticket), "supersededBy": r.get("supersededBy"), "restoredRequestId": r.get("restoredRequestId"),
+            "decision": {"by": r.get("actor") or "Naveen", "role": r.get("actorRole") or "Country Manager", "reason": r.get("decisionReason") or r["reason"]} if r.get("final") or state == "information" else None,
+            "fixed": requests.fixed_obligation(r), "returnId": (returned or {}).get("id"), "shipped": bool(r.get("shipment")), "may": {"work": can(ws, user, "work"), "logistics": eligible_user(ws, user, "logistics", ticket)}}
 
 
 @router.get("/requests/{request_id}")
 def request_detail(request_id: str, session=Session):
     def build(ctx):
-        ws, user = ctx.ws, ctx.user
-        require_read(ws, user)
-        r = requests.find_request(ws, request_id)
-        ticket, waiver, state = ws.tickets.get(r["ticketId"]), r.get("waiver") or {}, None
-        state = _state(ws, user, r, ticket)
-        returned = next(iter(ws.returns.where(requestId=r["id"])), None)
-        order = (r.get("orderSnapshot") or {}).get("order") or ticket.get("order") or ""
-        return {**_row(ws, r), "state": state, "token": decision_token(r), "order": order, "currentOrder": ticket.get("order") or (ticket.get("shopifyLink") or {}).get("orderName") or "Not linked", "country": ticket["country"], "reason": r["reason"],
-                "issue": submission_issue(ws, r) if state == "changed" else "", "itemLines": _lines(r.get("itemLines")), "replacementLines": _lines(r.get("replacementLines")), "exceptionReason": r.get("exceptionReason") or "",
-                "exempted": {"by": waiver["actor"], "at": waiver["at"]} if waiver_approved(r) else None, "history": _history(ws, r, ticket), "supersededBy": r.get("supersededBy"), "restoredRequestId": r.get("restoredRequestId"),
-                "decision": {"by": r.get("actor") or "Naveen", "role": r.get("actorRole") or "Country Manager", "reason": r.get("decisionReason") or r["reason"]} if r.get("final") or state == "information" else None,
-                "fixed": requests.fixed_obligation(r), "returnId": (returned or {}).get("id"), "shipped": bool(r.get("shipment")), "may": {"work": can(ws, user, "work"), "logistics": can(ws, user, "logistics")}}
+        require_read(ctx.ws, ctx.user)
+        return request_view(ctx.ws, ctx.user, requests.find_request(ctx.ws, request_id))
     return read(session, build)
 
 
@@ -222,7 +225,7 @@ def service_form(ticket_id: str, previous: str = "", session=Session):
         issue = requests.revision_issue(old) if old else ""
         if issue:
             raise Refused(issue)
-        managers, own = approvers(ws, t), independent_managers(ws, t, [user["id"], *exception_askers(ws, old)])
+        managers, own = approvers(ws, t), independent_managers(ws, t, [user["id"], *(exception_askers(ws, {"previousId": old["id"]}) if old else [])])
         first = lambda pool: next((u["id"] for u in pool if "cm" in u["roles"]), pool[0]["id"] if pool else "")  # noqa: E731
         source, prior = verified_context(ws, t), own_priors(ws, t, {"ticketId": t["id"], "previousId": previous or None})
         initial = t.get("productId") or (source["line"]["portalProductId"] if source["valid"] else "")
@@ -338,29 +341,6 @@ def waiver_detail(waiver_id: str, session=Session):
                            "workOwner": waivers.cs_owner(ws, source, t), "anyOwner": w["requesterId"]}
         if out["may"]["answer"]:
             out["form"] = {"due": ist_local(future(24, ws.now)), "owners": _people(ws, approvers(ws, t)), "ownerId": w["ownerId"]}
-        return out
-    return read(session, build)
-
-
-@router.get("/returns/{return_id}")
-def return_detail(return_id: str, session=Session):
-    def build(ctx):
-        ws, user = ctx.ws, ctx.user
-        require_read(ws, user)
-        r = waivers.find_return(ws, return_id)
-        t, q = ws.tickets.get(r["ticketId"]), ws.requests.get(r["requestId"])
-        balance, check, asks = _balance(r), pending_receipt_check(r), waivers.may_ask(ws, user, t)
-        task = next((x for x in TaskBook(ws).open(t["id"]) if x["sourceType"] == "return" and x["sourceId"] == r["id"]), None)
-        out = {**{k: r.get(k) for k in ("id", "ticketId", "requestId", "rma", "stage", "warehouse", "tracking", "hold", "condition", "dispatch")}, "sent": bool(r.get("sent")), "balance": balance,
-               "task": {"owner": TaskBook(ws).owner(task["ownerId"]), "due": task["dueAt"]} if task else None, "inspected": inspection_satisfied(r), "received": any(i["received"] for i in r["items"]),
-               "release": path_of(q) if q["kind"] == "Replacement" else q["condition"], "outgoing": _lines(q["replacementLines"]) if q["kind"] == "Replacement" else [], "confirmed": scope_confirmed(q),
-               "waivers": [{"id": w["id"], "status": w["status"], "items": " + ".join(f"{i['quantity']} × {i['name']}" for i in w["lines"])} for w in r.get("waivers") or []],
-               "receipts": [{"type": h["type"], "at": h.get("at"), "receivedAt": h.get("receivedAt"), "actor": h.get("actor"), "note": h.get("note") or "", "proof": h.get("proof") or "", "condition": h.get("condition") or "",
-                             "items": [{**{k: i.get(k) for k in ("name", "sku", "expected", "received")}, "before": next((b.get("received") or 0 for b in h["before"] if b["lineId"] == i["lineId"]), 0) if h.get("before") else None} for i in h["items"]]} for h in r.get("receiptHistory") or []],
-               "may": {"waive": asks and not check and any(i["remaining"] for i in balance) and not any(waiver_pending(w) for w in r.get("waivers") or [])}}
-        if out["may"]["waive"]:
-            managers = approvers(ws, t)
-            out["form"] = {"version": t["version"], "due": ist_local(future(24, ws.now)), "owners": _people(ws, managers), "ownerId": managers[0]["id"] if managers else ""}
         return out
     return read(session, build)
 

@@ -265,7 +265,7 @@ def test_a_revision_accepts_the_long_reason_it_was_given(desk):
 def test_the_order_lookup_in_the_database_matches_the_application(desk):
     rng, spaces = random.Random(4), " \t\n\u00a0\ufeff\u2003\u3000"
     for n in range(150):
-        value = "".join(rng.choice(spaces) for _ in range(rng.randint(0, 2))) + rng.choice(["#", "", "##", "# ", "\uff03"]) + "".join(rng.choice("aZ09-\u212a \u200b\u2011\uff11\uff23\u00ad") for _ in range(rng.randint(0, 5))) + rng.choice(["", " ", "\u00a0"])
+        value = "".join(rng.choice(spaces) for _ in range(rng.randint(0, 2))) + rng.choice(["#", "", "##", "# ", "\uff03"]) + "".join(rng.choice("aZ09-\u212a \u200b\u2011\uff11\uff23\u00ad\u3164\u2800\ufe0f\u2043\u034f\u2066\U000e0041") for _ in range(rng.randint(0, 5))) + rng.choice(["", " ", "\u00a0"])
         change(desk, "service_requests", "AR-104", orderSnapshot={"order": value, "orderId": ""})
         change(desk, "tickets", "DEMO-104", shopifyLink={"orderName": value, **({"invalidatedAt": "2026-01-01"} if n % 5 == 0 else {})})
         found, linked = desk.one("SELECT order_ref FROM service_requests WHERE id='AR-104'")["order_ref"], desk.one("SELECT linked_order FROM tickets WHERE id='DEMO-104'")["linked_order"]

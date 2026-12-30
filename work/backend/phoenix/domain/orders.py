@@ -3,7 +3,7 @@ import copy
 import re
 
 from ..errors import Refused
-from ..js import ms, trim
+from ..js import ms, trim, written
 from ..workspace import reference_key
 from .config import BRAND, STORE
 from .contacts import emails_of, normal_phone
@@ -37,7 +37,7 @@ def invalidate_link(ws, ticket, user, reason):
     link = (ticket or {}).get("shopifyLink")
     if not link:
         return False
-    note = trim(reason)
+    note = written(reason)
     if not note:
         raise Refused("Record why the purchase verification needs review.")
     actor = (user or {}).get("id") or "system"
@@ -114,7 +114,7 @@ def verified_context(ws, ticket):
     customer = ws.customers.get(ticket["customerId"])
     matches = store_customer_matches(ws, buyer) if order.get("customer") else []
     unsure = len(matches) != 1 or not buyer.get("id")
-    if not customer or matches and customer["id"] not in [c["id"] for c in matches] or unsure and not trim(link.get("identityEvidence")):
+    if not customer or matches and customer["id"] not in [c["id"] for c in matches] or unsure and not written(link.get("identityEvidence")):
         return {**found, "reason": "Verify the current customer identity and record guest or ambiguous-order evidence before continuing."}
     if ticket.get("order") and order_reference(ticket["order"]) != order_reference(order.get("name")):
         return {**found, "reason": "The ticket order differs from its Shopify verification. Re-verify the corrected order."}

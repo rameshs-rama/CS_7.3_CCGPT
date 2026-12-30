@@ -1,34 +1,15 @@
 // Service requests and return waivers: asking, deciding in three steps, answering, and the return they concern.
 import {useEffect,useState} from 'react';
-import {useNavigate} from 'react-router-dom';
-import {useQueryClient} from '@tanstack/react-query';
-import {ApiError,get,idIn,newKey,post,reload} from './lib/api.js';
+import {idIn,newKey,post} from './lib/api.js';
 import {fmt} from './lib/format.js';
+import {DateChecks,clock,logistics} from './logistics.jsx';
+import {Balance,Scope,Summary,useDesk} from './scope.jsx';
 import {Area,Badge,Btn,EditForm,Field,Note,Select,Table,people,useDialogs,useLive} from './ui.jsx';
 
 const NO_RETURN='Replace without a return',ADVANCE='Replace now, return later',OTHER_UNIT='Different purchased unit';
 // The form opened with a deadline a day ahead of the desk's own clock, so "now" was a day earlier.
 const inFuture=(due,offered)=>Date.parse(due+'+05:30')>Date.parse(offered+'+05:30')-864e5;
 const PAST='Choose a future deadline in IST.';
-export const quantities=lines=>lines.map(i=>`${i.expected} × ${i.name} (${i.sku})`).join(' + ');
-const Lines=({title,rows})=><><h3 className="spaced">{title}</h3><Table headers={['Product','SKU','Quantity']}>{rows.map(i=><tr key={i.lineId}><td>{i.name}</td><td>{i.sku||'Unmapped legacy item'}</td><td>{i.expected}</td></tr>)}</Table></>;
-const Balance=({rows})=><Table headers={['Product / SKU','Expected','Received','Waived now','Still due back']}>{rows.map(i=><tr key={i.lineId}><td>{i.name}<span className="sub">{i.sku}</span></td><td>{i.expected}</td><td>{i.received}</td><td>{i.waived}</td><td><strong>{i.remaining}</strong></td></tr>)}</Table>;
-
-function Replacement({r,openTicket}){
- const h=r.history;
- return <div className="callout spaced"><strong>Requested by {h.requestedBy}</strong>
-  {h.allocation.map(x=><div key={x.productId}>{x.productId} · unit {x.units.join(', ')}{x.purchased&&' of '+x.purchased}</div>)}
-  {h.others.length>0&&<div>Other work on this order{h.others.map(q=><div key={q.id}>{q.id} · {q.status} · {q.reference}</div>)}</div>}
-  {h.repeat&&<div><strong>{h.repeat.reason}</strong> · {h.repeat.priorShipment||'Separate unit'}<br/>{h.repeat.proof}</div>}
-  {h.linked.length>0&&<div>Linked contacts · {h.linked.map(id=><Btn key={id} label={id} action="ticket" arg={id} cls="link" onClick={()=>openTicket(id)}/>)}</div>}
-  {h.escalated&&<div>Escalated · independent manager required. Original deadline kept.</div>}
-  {h.trail.length>0&&<details><summary>Review and dispatch history</summary>{h.trail.map((x,i)=><div key={i}>{x.action} · {x.actor} · {fmt(x.at)} · {x.detail}</div>)}</details>}</div>;
-}
-const Scope=({r,openTicket})=><>
- {r.noReturn?<div className={'callout spaced '+(r.exempted?'good':'warn')}><strong>{r.exempted?'No-return exception approved':'No-return exception requested'}</strong><br/>No items expected back for this request. Other return obligations stay open.<br/>Reason: {r.exceptionReason}
-   {r.exempted&&<><br/>Approved by {r.exempted.by} · {fmt(r.exempted.at)} · {r.id} revision {r.revision}</>}</div>:<Lines title={r.kind==='Cancellation'?'Items to cancel':'Items expected back'} rows={r.itemLines}/>}
- {r.kind==='Replacement'&&<><Lines title="Replacement items to send" rows={r.replacementLines}/><Replacement r={r} openTicket={openTicket}/></>}</>;
-const Summary=({r,openTicket})=><><dl className="fact-list"><dt>Approval request / ticket</dt><dd>{r.id} · Revision {r.revision} · {r.ticketId} · {r.order}</dd><dt>Requested action</dt><dd>{r.kind} · {r.path}</dd><dt>Reason</dt><dd>{r.reason}</dd><dt>Next owner / deadline</dt><dd>{r.owner} · {fmt(r.due)}</dd></dl><Scope r={r} openTicket={openTicket}/></>;
 const Steps=({at})=><div className="stepper">{['Review','Decision','Confirm'].map((x,i)=><div key={x} className={'step '+(at===i+1?'active':'')}><b>{i+1}</b>{x}</div>)}</div>;
 
 function DecisionForm({r,f,draft,back,next}){
@@ -92,7 +73,7 @@ function RequestForm({id,f,submit,join}){
    {repeat&&<div id="repeat-details">{repeat!==OTHER_UNIT&&shipped.length>0&&<div id="earlier-shipment"><label htmlFor="priorRequestId">Earlier shipment</label><select id="priorRequestId" name="priorRequestId" value={before} onChange={e=>setEarlier(e.target.value)}>{shipped.map(x=><option key={x.id} value={x.id}>{x.reference+' · '+x.id}</option>)}</select></div>}<label htmlFor="repeatEvidence">Evidence reference or unit identifier</label><input id="repeatEvidence" name="repeatEvidence" value={proof} onChange={e=>setProof(e.target.value)} required maxLength={1000}/></div>}</Note>}
   <div className="wide" id="service-line-editor">{exempt?<div className="callout"><strong>No items expected back</strong><br/>Affected ticket product: {f.product} · {f.sku}. Ticket history is retained.</div>:<LineGroup name="items" title={kind==='Cancellation'?'Items to cancel':'Items expected back'} rows={items} products={f.products} change={setItems}/>}
    {replace&&<LineGroup name="out" title="Replacement items to send" rows={out} products={f.products} change={setOut}/>}</div>
-  <Field label="Decision due (IST)" name="due" type="datetime-local" value={f.due} required/><Area label="Reason for this request" name="reason" value={old?.reason} required maxLength={20000}/>
+  <Field label="Decision due (IST)" name="due" type="datetime-local" value={f.due} required/><Area label="Reason for this request" name="reason" value={old?.reason} required maxLength={100000}/>
   <label className="wide check"><input type="checkbox" name="orderVerified" required/>I checked the latest instructions, existing requests and order quantities</label>
   <Note warn>Verified demo Shopify context is shown where available. Confirm the items and quantities; no live order data is accessed. One eligible Country Manager, Head of CS or Super Admin decides.</Note></EditForm>;
 }
@@ -116,20 +97,16 @@ function WaiverForm({w,draft,next,withdraw}){
 }
 
 export function useService(){
- const {modal,close,toast,start,opening}=useDialogs(),client=useQueryClient(),navigate=useNavigate();
- const load=async(path,show)=>{try{await opening(()=>get(path),show);}catch(e){toast(e.message);if(e instanceof ApiError&&[409,422].includes(e.status))reload(client);}};
- const save=async(path,body,key)=>{try{return await post(path,body,key);}catch(e){if(e.status===409)reload(client);throw e;}};
- const ticket=(id,open)=>{close();navigate('/tickets/'+id,open?{state:{open}}:{});};
- const toTicket=id=><Btn label="Open ticket" action="ticket" arg={id} onClick={()=>ticket(id)}/>;
+ const desk=useDesk(),{modal,toast,start,load,save,refresh,navigate,ticket,toTicket}=desk;
 
  const ask=(id,previous)=>load(`/tickets/${idIn(id)}/service-form${previous?'?previous='+encodeURIComponent(previous):''}`,f=>{
   if(!f.mine)return ticket(id,'takeover');
   const submit=async(body,{key,at})=>{
-   const done=await save(`/tickets/${id}/requests`,body,key),here=at.here();at.close();const still=start();await reload(client);
+   const done=await save(`/tickets/${id}/requests`,body,key),here=at.here();at.close();const still=start();await refresh();
    if(here&&still.here())navigate('/requests/services?ticket='+id);
    toast(done.escalated?'Pending and escalated. No independent manager is currently available.':'Request submitted with selected SKUs. No external action performed.');
   };
-  const join=async requestId=>{const at=start();await save(`/tickets/${id}/linked-requests`,{version:f.version,requestId});await reload(client);if(at.here())await open(requestId);toast('Linked to the existing replacement. No extra shipment requested.');};
+  const join=async requestId=>{const at=start();await save(`/tickets/${id}/linked-requests`,{version:f.version,requestId});await refresh();if(at.here())await open(requestId);toast('Linked to the existing replacement. No extra shipment requested.');};
   modal(f.previous?`Revise ${f.previous.kind.toLowerCase()} approval · Revision ${f.previous.revision}`:'Request cancellation, return or replacement',<RequestForm id={id} f={f} submit={submit} join={join}/>);
  });
 
@@ -139,7 +116,11 @@ export function useService(){
   if(r.state==='superseded')return modal('Previous approval revision',<>{summary}<div className="callout warn spaced">Replaced by {r.supersededBy}. This scope cannot be executed.</div></>,to('Open current revision',r.supersededBy));
   if(r.state==='changed')return modal('Review changed order',<>{summary}<div className="callout warn spaced">{r.issue}<br/>Current order: {r.currentOrder}</div></>,r.may.work?<Btn label="Verify and revise" action="revise" arg={id} cls="primary" onClick={()=>ask(r.ticketId,id)}/>:toTicket(r.ticketId));
   if(r.state==='final')return modal(r.kind+' approval · Revision '+r.revision,<><Badge>{r.status}</Badge>{summary}<div className="callout spaced">Decision by {r.decision.by} · {r.decision.role}<br/>{r.decision.reason}<br/>Approval and actual fulfilment are recorded separately.</div></>,
-   <>{r.may.work&&(r.fixed?<Btn label="Request additional items" action="service" arg={r.ticketId} onClick={()=>ask(r.ticketId)}/>:<Btn label="Revise scope" action="revise" arg={id} onClick={()=>ask(r.ticketId,id)}/>)}{r.returnId&&<Btn label="Open return" action="return" arg={r.returnId} onClick={()=>openReturn(r.returnId)}/>}</>);
+   <>{r.may.work&&(r.fixed?<Btn label="Request additional items" action="service" arg={r.ticketId} onClick={()=>ask(r.ticketId)}/>:<Btn label="Revise scope" action="revise" arg={id} onClick={()=>ask(r.ticketId,id)}/>)}
+    {r.returnId&&!r.may.logistics&&<Btn label="Open return" action="return" arg={r.returnId} onClick={()=>openReturn(r.returnId)}/>}
+    {r.status==='Approved'&&r.may.logistics&&(r.kind==='Cancellation'?<Btn label="Cancellation checks" action="cancellation" arg={id} cls="primary" onClick={()=>goods.cancellation(id)}/>
+     :r.noReturn?<Btn label={r.shipped?'Review replacement shipment':'Record replacement shipment'} action="dispatch" arg={id} cls="primary" onClick={()=>goods.dispatch(id)}/>
+     :<Btn label="Register RMA / review return" action="rma" arg={id} cls="primary" onClick={()=>goods.rma(id)}/>)}</>);
   if(r.state==='information')return modal(r.kind+' approval · Information needed',<>{summary}<div className="callout warn spaced">{r.decision.reason}<br/>This request stays at revision {r.revision}.</div></>,r.may.work&&<Btn label="Provide information" action="answer-request" arg={id} cls="primary" onClick={()=>answer(id)}/>);
   if(r.state==='own'){
    post(`/requests/${id}/self-review`).catch(()=>{}); // always refused; the attempt is kept on the request
@@ -158,40 +139,40 @@ export function useService(){
   const first=()=>modal(`Review ${r.kind.toLowerCase()} approval`,<><Steps at={1}/>{summary}</>,<Btn label="Continue to decision" action="approval-next" arg={r.id} cls="primary" onClick={()=>load(`/requests/${r.id}/forms/decision`,x=>{if(x.token!==r.token){toast(CHANGED);return again();}f=x;second();})}/>);
   const second=()=>modal('Choose the next step',<><Steps at={2}/><DecisionForm r={r} f={f} draft={draft} back={again} next={v=>{draft=v;third();}}/></>);
   const third=()=>modal('Confirm '+draft.result.toLowerCase(),<Confirm label="Confirm decision" action="decision-save" arg={r.id} back={{action:'approval-back',go:()=>stale?again():second()}} save={async key=>{
-    const at=start();try{await save(`/requests/${r.id}/decision`,{...draft,token:r.token},key);}catch(e){stale=e.status===409;throw e;}at.close();await reload(client);toast('Decision and next action recorded together.');}}>
+    const at=start();try{await save(`/requests/${r.id}/decision`,{...draft,token:r.token},key);}catch(e){stale=!!e.status;throw e;}at.close();await refresh();toast('Decision and next action recorded together.');}}>
    <Steps at={3}/><div className="callout">{draft.result==='Need information'?'The request stays pending at the same revision.':'This records the decision for this scope only.'}</div><Scope r={r} openTicket={ticket}/>
    {r.noReturn&&draft.result==='Approve'&&<div className="callout warn spaced"><strong>You are approving a no-return exception for this exact revision.</strong> Dispatch and customer delivery confirmation are still required.</div>}
    <p><strong>{draft.reason}</strong></p><p>Next owner: {[...f.logistics,...f.work].find(u=>u.id===draft.ownerId)?.name}<br/>Due: {fmt(draft.due)}</p></Confirm>);
   first();
  };
 
- const answer=id=>load(`/requests/${id}/forms/answer`,f=>modal('Provide information · Revision '+f.revision,<EditForm save="Resubmit same revision" submit={async(v,{key,at})=>{await save(`/requests/${id}/answer`,{version:f.version,answer:v.answer,ownerId:v.ownerId||'',due:v.due},key);at.close();await reload(client);toast('Information recorded. The request is waiting for a decision again.');}}>
+ const answer=id=>load(`/requests/${id}/forms/answer`,f=>modal('Provide information · Revision '+f.revision,<EditForm save="Resubmit same revision" submit={async(v,{key,at})=>{await save(`/requests/${id}/answer`,{version:f.version,answer:v.answer,ownerId:v.ownerId||'',due:v.due},key);at.close();await refresh();toast('Information recorded. The request is waiting for a decision again.');}}>
   <Area label="Answer and evidence" name="answer" required maxLength={4000}/><Select label="Return to decision owner" name="ownerId" id="review-owner" options={f.owners.length?people(f.owners):[['','Escalate to independent manager queue']]} value={f.ownerId}/><Field label="Decision due (IST)" name="due" type="datetime-local" value={f.due} required/></EditForm>));
 
  const waiver=(id,earlier)=>load('/waivers/'+idIn(id),w=>{
-  const withdraw=()=>modal('Withdraw undecided waiver',<EditForm save="Withdraw request" submit={async(v,{key,at})=>{const done=await save(`/waivers/${id}/withdrawal`,{token:w.token,note:v.note},key);await reload(client);if(at.here())openReturn(done.returnId);}}><Area label="Reason for withdrawal" name="note" required maxLength={4000}/></EditForm>);
+  const withdraw=()=>modal('Withdraw undecided waiver',<EditForm save="Withdraw request" submit={async(v,{key,at})=>{const done=await save(`/waivers/${id}/withdrawal`,{token:w.token,note:v.note},key);await refresh();if(at.here())openReturn(done.returnId);}}><Area label="Reason for withdrawal" name="note" required maxLength={4000}/></EditForm>);
   if(w.may.decide){
    let draft=earlier?.token===w.token?earlier.draft:{};
    const first=()=>modal('Decide return waiver · '+id,<WaiverForm w={w} draft={draft} withdraw={withdraw} next={v=>{draft=v;second();}}/>);
-   const second=()=>modal('Confirm return waiver decision',<Confirm label="Confirm waiver decision" action="waiver-save" arg={id} id="waiver-save" back={{action:'waiver',go:()=>waiver(id,{token:w.token,draft})}} save={async key=>{const at=start();await save(`/waivers/${id}/decision`,{...draft,token:w.token},key);await reload(client);if(at.here())waiver(id);toast('Waiver decision and next action recorded together.');}}>
+   const second=()=>modal('Confirm return waiver decision',<Confirm label="Confirm waiver decision" action="waiver-save" arg={id} id="waiver-save" back={{action:'waiver',go:()=>waiver(id,{token:w.token,draft})}} save={async key=>{const at=start();await save(`/waivers/${id}/decision`,{...draft,token:w.token},key);await refresh();if(at.here())waiver(id);toast('Waiver decision and next action recorded together.');}}>
     <WaiverSummary w={w}/><p><strong>{draft.result}: {draft.note}</strong></p><p>Next owner: {[...w.form.any,...w.form.work].find(u=>u.id===draft.ownerId)?.name} · {fmt(draft.due)}</p></Confirm>);
    return first();
   }
   modal('Return waiver · '+id,<><WaiverSummary w={w}/>{w.status==='Approved'&&<div className="callout good spaced">Approved by {w.actor} · {fmt(w.decidedAt)}<br/>{w.decisionNote}<br/>{w.notified?'Customer update recorded.':'Customer update still required. Open the ticket and record Customer update sent against this waiver follow-up.'}</div>}<WaiverHistory w={w}/></>,
    <><Btn label="Open return" action="return" arg={w.returnId} onClick={()=>openReturn(w.returnId)}/>{toTicket(w.ticketId)}
-    {w.may.answer&&<Btn label="Provide waiver information" action="waiver-answer" arg={id} cls="primary" onClick={()=>modal('Provide waiver information',<EditForm save="Return to manager" submit={async(v,{key,at})=>{await save(`/waivers/${id}/answer`,{token:w.token,...v},key);await reload(client);if(at.here())waiver(id);}}>
+    {w.may.answer&&<Btn label="Provide waiver information" action="waiver-answer" arg={id} cls="primary" onClick={()=>modal('Provide waiver information',<EditForm save="Return to manager" submit={async(v,{key,at})=>{await save(`/waivers/${id}/answer`,{token:w.token,...v},key);await refresh();if(at.here())waiver(id);}}>
      <Area label="Requested information / evidence" name="note" required maxLength={4000}/><Select label="Decision owner" name="ownerId" id="waiver-answer-owner" options={people(w.form.owners)} value={w.form.ownerId}/><Field label="Decision due (IST)" name="due" type="datetime-local" value={w.form.due} required/></EditForm>)}/>}
     {w.may.withdraw&&<Btn label="Withdraw undecided waiver" action="waiver-withdraw" arg={id} onClick={withdraw}/>}</>);
  });
 
  const askWaiver=r=>modal('Request remaining return waiver',<EditForm save="Submit waiver request" submit={async(v,{key,at})=>{
-   const done=await save(`/returns/${r.id}/waivers`,{version:r.form.version,lines:r.balance.map((i,n)=>({lineId:i.lineId,quantity:Number(v['waive'+n])})),reason:v.reason,evidence:v.evidence,ownerId:v.ownerId||'',due:v.due},key);await reload(client);if(at.here())waiver(done.id);}}>
+   const done=await save(`/returns/${r.id}/waivers`,{version:r.form.version,lines:r.balance.map((i,n)=>({lineId:i.lineId,quantity:Number(v['waive'+n])})),reason:v.reason,evidence:v.evidence,ownerId:v.ownerId||'',due:v.due},key);await refresh();if(at.here())waiver(done.id);}}>
   <div className="wide"><strong>{r.rma} · {r.ticketId}</strong><Balance rows={r.balance}/><div className="callout warn spaced">This requests permission to stop collecting the selected quantities. It does not mark them received, approve a refund, or confirm replacement delivery.</div></div>
   {r.balance.map((i,n)=><Field key={i.lineId} label={`Waive ${i.name} · ${i.sku} (up to ${i.remaining})`} name={'waive'+n} type="number" min="0" max={i.remaining} step="1" required readOnly={!i.remaining} value={i.remaining}/>)}
   <Area label="Reason for waiving collection" name="reason" required maxLength={4000}/><Area label="Supporting evidence" name="evidence" required maxLength={4000}/>
   <Select label="Decision owner" name="ownerId" id="waiver-owner" options={people(r.form.owners)} value={r.form.ownerId}/><Field label="Decision due (IST)" name="due" type="datetime-local" value={r.form.due} required/></EditForm>);
 
- const openReturn=id=>load('/returns/'+idIn(id),r=>modal(r.rma+' · '+r.stage,<>{r.hold&&<div className="callout error">{r.hold}</div>}<h3>Return balance · {r.ticketId}</h3><Balance rows={r.balance}/>
+ const openReturn=id=>load('/returns/'+idIn(id),r=>modal(r.rma+' · '+r.stage,<>{r.hold&&<div className="callout error">{r.hold}</div>}<DateChecks r={r} review={()=>goods.reviewDate(id)}/><h3>Return balance · {r.ticketId}</h3><Balance rows={r.balance}/>
   <div className="callout spaced">{!r.received?'No physical items received. Inspection is not required for waived items.':r.inspected?'Received items have an acceptable inspection.':'The physically received items still need an acceptable inspection.'}</div>
   <details className="spaced"><summary>RMA details, owner and tracking</summary><dl className="fact-list spaced"><dt>Ticket / warehouse</dt><dd>{r.ticketId} · {r.warehouse}</dd><dt>Tracking</dt><dd>{r.tracking||'No first scan'}</dd><dt>Instructions</dt><dd>{r.sent?'Confirmed sent outside portal':'Not confirmed sent'}</dd>
    <dt>Owner / next check</dt><dd>{r.task?r.task.owner+' · '+fmt(r.task.due):'No open return task — see the ticket for other actions'}</dd><dt>Release condition</dt><dd>{r.release}</dd><dt>Physical inspection</dt><dd>{!r.received?'No physical items received':r.condition||'Not recorded — inspection required'}</dd></dl></details>
@@ -200,7 +181,9 @@ export function useService(){
   {r.dispatch&&<p>Shipment recorded: {r.dispatch}. {r.confirmed?'Customer delivery is confirmed for this request.':'Customer delivery still needs confirmation.'}</p>}
   <h3 className="spaced">Collection waiver history</h3>{r.waivers.length?<Table headers={['Waiver','Requested quantities','Decision','Action']}>{r.waivers.map(w=><tr key={w.id}><td>{w.id}</td><td>{w.items}</td><td><Badge>{w.status}</Badge></td><td><Btn label="Review waiver" action="waiver" arg={w.id} cls="small" onClick={()=>waiver(w.id)}/></td></tr>)}</Table>:<p>No collection waivers requested.</p>}
   <details className="spaced"><summary>Receipt history · {r.receipts.length} records</summary><div className="timeline spaced">{[...r.receipts].reverse().map((h,i)=><div key={i} className="event"><strong>{h.type}</strong><p>{h.items.map((x,n)=><span key={n}>{x.sku}: {x.before!==null&&x.before+' → '}{x.received} received of {x.expected}<br/></span>)}{h.condition}<br/>Evidence: {h.proof||'Not recorded'}</p>
-   <span className="meta">{h.actor||'Original actor unavailable'} · Recorded: {fmt(h.at)}{h.receivedAt&&' · Occurred: '+fmt(h.receivedAt)}{h.note&&' · '+h.note}</span></div>)}</div></details></>,
-  r.may.waive&&<Btn label="Request remaining return waiver" action="waiver-request" arg={id} onClick={()=>askWaiver(r)}/>));
- return {ask,open,waiver,openReturn};
+   <span className="meta">{h.actor||'Original actor unavailable'} · Recorded: {fmt(h.at)}{h.receivedAt&&' · Occurred: '+fmt(h.receivedAt)+' · '+clock(h.receivedAt,r.zone)}{h.note&&' · '+h.note}</span></div>)}</div></details></>,
+  <>{r.may.follow&&<Btn label="Follow-up / tracking" action="return-follow" arg={id} onClick={()=>goods.follow(id)}/>}{r.may.waive&&<Btn label="Request remaining return waiver" action="waiver-request" arg={id} onClick={()=>askWaiver(r)}/>}
+   {r.may.receive&&<Btn label="Record warehouse receipt" action="receipt" arg={id} cls="primary" onClick={()=>goods.receipt(id)}/>}{r.may.dispatch&&<Btn label="Replacement dispatch" action="dispatch" arg={id} onClick={()=>goods.dispatch(r.requestId)}/>}</>));
+ const goods=logistics(desk,openReturn);
+ return {ask,open,waiver,openReturn,...goods};
 }

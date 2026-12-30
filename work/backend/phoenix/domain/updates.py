@@ -4,7 +4,7 @@ Notes, customer replies, sent updates and verified remedies are separate kinds o
 desk sends nothing: a sent update is a person's statement that the customer was told elsewhere.
 """
 from ..errors import Conflict, Refused
-from ..js import ist_local, ms, shown, size, stamp, trim
+from ..js import ist_local, ms, shown, size, stamp, trim, written
 from .access import require_action
 from .classification import classification_task, completion_issue
 from .concerns import add_contact, hold_safety
@@ -64,7 +64,7 @@ def record_update(ws, ticket, user, values):
     user = require_action(ws, user, "work", ticket)
     if ticket["version"] != values["version"]:
         raise Conflict(OUTDATED)
-    kind, text, at = values.get("kind"), trim(values.get("text")), stamp(values.get("at"))
+    kind, text, at = values.get("kind"), written(values.get("text")), stamp(values.get("at"))
     if kind not in KINDS:
         raise Refused("Choose an update type.")
     if not text:

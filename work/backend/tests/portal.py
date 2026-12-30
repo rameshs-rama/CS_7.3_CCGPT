@@ -137,3 +137,31 @@ DECIDE_WAIVER = opened(_WAIVER + "" + cut("function reviewWaiver(id){", "\nfunct
 ANSWER_WAIVER = opened(_WAIVER + cut("function answerWaiver(id){", "\nfunction withdrawWaiver").replace("reviewWaiver(id);", ""), "answerWaiver(input.id)")
 WITHDRAW_WAIVER = opened(_WAIVER + cut("function withdrawWaiver(id){", "\nfunction syncReturnWork"), "withdrawWaiver(input.id)")
 LINK_DUPLICATE = page("", "MODE='save';const t=ticket(input.id);assertServiceWorker(db,t,user(),t.version);const q=linkDuplicate(db,t,input.requestId,user(),now());log(t,'Linked replacement',q.id+' on '+q.ticketId+'. Existing decision and quantity retained.');")
+
+# ---- returns, receipts, parcels, shipments and cancellations (M09)
+_LOGISTICS = (_SERVICE + "const returnBalanceTable=blank,waiverSummary=blank,openReturn=()=>stop('OPEN');" + cut("function warehouseClock(", "\nfunction dateChecksPanel") + "\n"
+              + cut("function finishReceipt(", "\nfunction reviewReceiptDate") + "\n" + cut("function reviewReceiptDate(", "\nfunction receipt(id){") + "\n" + cut("function receipt(id){", "\nfunction dispatch(id){") + "\n"
+              + cut("function dispatch(id){", "\nfunction refundTask") + "\n" + cut("function registerRma(id){", "\n") + "\n" + cut("function followReturn(id){", "\nfunction help") + "\n" + cut("function cancellation(id){", "\nfunction logisticsPage") + "\n")
+REGISTER_RMA = opened(_LOGISTICS, "registerRma(input.id)")
+RECEIPT = opened(_LOGISTICS, "receipt(input.id)")
+REVIEW_DATE = opened(_LOGISTICS, "reviewReceiptDate(input.id)")
+FOLLOW_RETURN = opened(_LOGISTICS, "followReturn(input.id)")
+CANCELLATION = opened(_LOGISTICS, "cancellation(input.id)")
+DISPATCH = handler(STUBS + _LOGISTICS, "dispatch(input.id);if(!FORM)stop('No form');SAVE(structuredClone(input.values));render();return null;")
+_PARCELS = "function act(a,arg){switch(a){" + cut("case 'parcel-match':{", "\n case 'unmatched':") + "\n" + cut("case 'unmatched':return", "\n case 'intake-select'").replace("unshift({at:now(),actor:person()", "unshift({at:now(),actorId:actor,actor:person()") + "}}"
+MATCH_PARCEL = opened(_LOGISTICS + _PARCELS, "act('parcel-match',input.id)")
+RECORD_PARCEL = opened(_LOGISTICS + _PARCELS, "act('unmatched')")
+
+# ---- refunds and disputes (M09)
+_FINANCE = (_SERVICE + "const financePanel=blank,stats=blank,refund=()=>{},dispute=()=>{};let tab='',page='';" + cut("function refundTask(r,reason){", "\nfunction financePanel") + "\n" + cut("function financeCredit(id){", "\nfunction financeRouteFields") + "\nconst financeRouteFields=()=>{};\n"
+            + cut("function newRefund(", "\nfunction refund(id){") + "\n" + cut("function refundDecision(id){", "\nfunction newDispute") + "\n" + cut("function newDispute(", "\nlet insights=").replace("function dispute(id){", "function openDispute(id){") + "\n")
+REFUND_REQUEST = opened(_FINANCE, "newRefund(input.id)")
+REFUND_REVISE = opened(_FINANCE, "newRefund(db.refunds.find(x=>x.id===input.id).ticketId,input.id)")
+REFUND_DECIDE = opened(_FINANCE, "refundDecision(input.id)")
+REFUND_ANSWER = opened(_FINANCE, "refundAnswer(input.id)")
+REFUND_SOURCE = opened(_FINANCE, "financeSource(input.id)")
+REFUND_CREDIT = opened(_FINANCE, "financeCredit(input.id)")
+REFUND_ATTEMPT = opened(_FINANCE, "refundAttempt(input.id,input.attempt||'')")
+NEW_DISPUTE = opened(_FINANCE, "newDispute(input.id)")
+UPDATE_DISPUTE = opened(_FINANCE, "openDispute(input.id)")
+VERIFY_PAYMENT = page(_FINANCE, "const T=db.tasks.find(x=>x.id===input.id),K=ticket(T.ticketId);MODE='save';verifyPayment(db,input.id,user(),{...input.values,version:T.paymentReview.version,ticketVersion:K.version,confirmed:input.values.confirmed==='on'},now());")

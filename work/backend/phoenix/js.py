@@ -113,6 +113,12 @@ def can_be_seen(value):
     return any(unicodedata.category(c)[0] not in "CZM" and not _UNSEEN.match(c) for c in value)
 
 
+def written(value) -> str:
+    """The trimmed text, or nothing when no character of it can be seen."""
+    text = trim(value)
+    return text if can_be_seen(text) else ""
+
+
 def has_hidden(value):
     """Characters nobody can see. Joiners count unless the script needs them, as in Hindi or Persian."""
     for n, c in enumerate(value):

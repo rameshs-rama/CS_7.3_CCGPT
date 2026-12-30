@@ -3,7 +3,7 @@ import re
 import unicodedata
 
 from ..errors import STALE, Conflict, Denied, NotFound, Refused
-from ..js import has_hidden, same_look, squash, trim
+from ..js import has_hidden, same_look, squash, trim, written
 from .access import GLOBAL_ROLES, GLOBAL_SCOPES, eligible_user, grants_of, has_grant, same_person, task_owner_eligible, terminal
 from .config import COUNTRIES, GRANTS
 from .markets import check_market_staff
@@ -294,7 +294,7 @@ def record_reset_review(ws, actor, request_id, evidence=""):
     identity = reset_identity(ws, request)
     if request["status"] != identity["state"] or (request.get("accountId") or None) != identity["accountId"]:
         entry = {"at": ws.now, "actorId": actor["id"], "previousStatus": request["status"], "status": identity["state"], "accountId": identity["accountId"]}
-        if trim(evidence):
+        if written(evidence):
             entry["evidence"] = trim(evidence)
         request["reviewHistory"] = [*(request.get("reviewHistory") or []), entry]
     request.update(status=identity["state"], accountId=identity["accountId"])

@@ -3,7 +3,7 @@ import hashlib
 import json
 
 from ..errors import Conflict, Denied, Refused
-from ..js import canonical, js_json, pick, same_json, trim
+from ..js import canonical, js_json, pick, same_json, written
 from .access import NO_RETURN, exception_askers, manager_may_decide, require_action, same_person
 from .reservations import replacement_event, reservation_issue
 from .returns import inspection_satisfied, return_outstanding
@@ -77,7 +77,7 @@ def validate_replacement_scope(ws, *, kind, condition, inbound, outbound, except
         if not inbound:
             raise Refused("Select the products and quantities expected back.")
         return
-    if not trim(exception):
+    if not written(exception):
         raise Refused("Explain why the customer does not need to return the faulty item.")
     if inbound:
         raise Refused("A no-return request must not include items expected back.")

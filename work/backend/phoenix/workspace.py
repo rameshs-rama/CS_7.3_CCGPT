@@ -9,13 +9,14 @@ Stores: PgStore for the application, MemoryStore for domain and parity tests.
 """
 import copy
 import json
+import re
 import unicodedata
 from dataclasses import dataclass, field
 
 from sqlalchemy import text as sql
 
 from .errors import STALE, Conflict
-from .js import canonical, trim
+from .js import canonical
 
 
 @dataclass(frozen=True)
@@ -36,6 +37,10 @@ class Spec:
     children: tuple = ()
     newest_first: bool = False
     derived: dict = field(default_factory=dict)   # name -> (generated column, function(record)) for values found inside the record
+    among: dict = field(default_factory=dict)     # name -> (SQL condition on {p}, function(record)) for one value among several in the record
+
+    def indexed(self, name):
+        return name in self.columns or name in self.derived or name in self.among
 
     def column(self, name):
         return self.derived[name][0] if name in self.derived else self.columns[name]
@@ -43,20 +48,34 @@ class Spec:
     def value(self, record, name):
         return self.derived[name][1](record) if name in self.derived else record.get(name)
 
+    def matches(self, record, name, value):
+        return value in self.among[name][1](record) if name in self.among else (self.value(record, name) or "") == (value or "")
 
-DASHES = "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58"
-BLANK = "\t\n\v\f\r \u1680\u2028\u2029\u00ad\u200b\u200c\u200d\u2060\ufeff"
-_SPELLING = {**dict.fromkeys(map(ord, DASHES), "-"), **dict.fromkeys(map(ord, BLANK))}
+
+# One order, however it was typed. Migration 0008 holds the same two lists for the database.
+_DASH = re.compile("[\u02d7\u058a\u05be\u1400\u1806\u2010-\u2015\u2043\u2212\u2e3a\u2e3b\ufe58]")
+_NOT_SEEN = re.compile("[\x01-\x20\x7f-\xa0\xad\u034f\u061c\u115f\u1160\u1680\u17b4\u17b5\u180b-\u180f\u2000-\u200f\u2028-\u202f\u205f-\u206f\u2800\u3000\u3164\ufe00-\ufe0f\ufeff\uffa0\ufff0-\ufffb\U0001d159\U0001d173-\U0001d17a\U000e0000-\U000e0fff]")
 
 
 def reference_key(value):
-    """One order, however it was typed: #1001, # 1001 and 1001. Migration 0007 computes the same key in the database."""
-    return unicodedata.normalize("NFKC", trim(value)).translate(_SPELLING).lstrip("#").lower()
+    """The spelling two references are compared by: #1001, # 1001 and 1001 are one order. Characters nobody can see do not count."""
+    text = _NOT_SEEN.sub("", _DASH.sub("-", unicodedata.normalize("NFKC", str(value or "")))).lstrip("#")
+    return text.lower() if text.isascii() else "".join(c.lower()[0] for c in text)  # letter by letter, as the database does
 
 
 def _on_link(ticket):
     link = ticket.get("shopifyLink") or {}
     return None if link.get("invalidatedAt") else reference_key(link.get("orderName"))
+
+
+def _purchase_refs(ticket):
+    """Every order this ticket names or was ever linked to. An ended link still tells which purchase a payment belongs to."""
+    links = [ticket.get("shopifyLink"), *(e.get(k) for e in ticket.get("shopifyHistory") or [] for k in ("before", "after"))]
+    return {reference_key(v) for v in (ticket.get("order"), *((x or {}).get("orderName") for x in links)) if reference_key(v)}
+
+
+def _attempt_refs(refund):
+    return {reference_key(a.get("reference")) for a in refund.get("attempts") or [] if reference_key(a.get("reference"))}
 
 
 SPECS = {
@@ -69,21 +88,24 @@ SPECS = {
     "tickets": Spec("tickets", "tickets",
                     columns={"customerId": "customer_id", "status": "status", "ownerId": "owner_id", "workerId": "worker_id",
                              "contactId": "contact_id", "productId": "product_id", "categoryId": "category_id", "country": "country", "pendingCallId": "pending_call_id"},
-                    derived={"linkedOrder": ("linked_order", _on_link)},
+                    derived={"linkedOrder": ("linked_order", _on_link)}, among={"purchaseRefs": ("purchase_refs @> ARRAY[{p}]", _purchase_refs)},
                     children=(Child("questions", "questions", "ticket_id"),
                               Child("events", "ticket_events", "ticket_id", append_only=True))),
     "tasks": Spec("tasks", "tasks", columns={"ticketId": "ticket_id", "status": "status", "sourceType": "source_type",
                                               "sourceId": "source_id", "step": "step", "ownerId": "owner_id"}),
     "requests": Spec("service_requests", "requests", columns={"ticketId": "ticket_id", "kind": "kind", "previousId": "previous_id"},
                      derived={"orderRef": ("order_ref", lambda r: reference_key((r.get("orderSnapshot") or {}).get("order"))), "storeOrder": ("store_order", lambda r: (r.get("orderSnapshot") or {}).get("orderId")),
-                              "escalated": ("escalated", lambda r: "yes" if r.get("escalatedAt") else None)}),
+                              "shipmentRef": ("shipment_ref", lambda r: reference_key((r.get("shipment") or {}).get("reference"))), "escalated": ("escalated", lambda r: "yes" if r.get("escalatedAt") else None)}),
     "returns": Spec("returns", "returns", columns={"ticketId": "ticket_id", "requestId": "request_id"},
+                    derived={"rmaRef": ("rma_ref", lambda r: reference_key(r.get("rma"))), "dispatchRef": ("dispatch_ref", lambda r: reference_key(r.get("dispatch")))},
                     children=(Child("waivers", "return_waivers", "return_id"),)),
     "unmatched": Spec("unmatched_parcels", "unmatched", columns={"status": "status"}),
     "refund_ledgers": Spec("refund_ledgers", "refundLedgers"),
     "refunds": Spec("refunds", "refunds", columns={"ticketId": "ticket_id", "ledgerId": "ledger_id", "requestId": "request_id"},
+                    derived={"orderRef": ("order_ref", lambda r: reference_key(r.get("order")))}, among={"attemptRefs": ("id IN (SELECT refund_id FROM payment_attempts WHERE reference_key={p})", _attempt_refs),
+                                                                                                     "creditRefs": ("id IN (SELECT refund_id FROM payment_attempts WHERE credit_dispute_id={p})", lambda r: {a.get("creditDisputeId") for a in r.get("attempts") or []})},
                     children=(Child("attempts", "payment_attempts", "refund_id"),)),
-    "disputes": Spec("disputes", "disputes", columns={"ticketId": "ticket_id"}),
+    "disputes": Spec("disputes", "disputes", columns={"ticketId": "ticket_id"}, derived={"orderRef": ("order_ref", lambda d: reference_key(d.get("orderReference"))), "externalRef": ("external_ref", lambda d: reference_key(d.get("externalReference")))}),
     "corrections": Spec("protected_changes", "corrections", columns={"customerId": "customer_id", "status": "status"}),
     "import_batches": Spec("import_batches", "importBatches"),
     "exports": Spec("exports", "exportHistory", newest_first=True),
@@ -141,7 +163,7 @@ class Collection:
 
     def where(self, **match):
         """Records matching every field. Uses an index when the field has a column."""
-        indexed = {k: v for k, v in match.items() if k in self.spec.columns or k in self.spec.derived}
+        indexed = {k: v for k, v in match.items() if self.spec.indexed(k)}
         if indexed and not self.complete:
             question = canonical(indexed)
             if question not in self.asked:
@@ -149,7 +171,7 @@ class Collection:
                 self.asked.add(question)
         elif not self.complete:
             self.all()
-        return self._ordered(r for r in self.rows.values() if all((self.spec.value(r, k) or "") == (v or "") for k, v in match.items()))
+        return self._ordered(r for r in self.rows.values() if all(self.spec.matches(r, k, v) for k, v in match.items()))
 
     def latest(self, page, size):
         """One page, newest first: (records, page shown, pages, total). For lists that only grow."""
@@ -295,6 +317,10 @@ class PgStore:
             params["section"] = col.section
         key_column = spec.key or "id"
         for n, (name, value) in enumerate(match.items()):
+            if name in spec.among:
+                where.append(spec.among[name][0].format(p=f"CAST(:p{n} AS text)"))
+                params[f"p{n}"] = value
+                continue
             column = key_column if name == spec.key else spec.column(name)
             if value in (None, ""):
                 where.append(f"{column} IS NULL")
@@ -481,7 +507,7 @@ class MemoryStore:
             rows = rows[::-1]
         found = []
         for n, r in enumerate(rows):
-            if all((col.spec.value(r, k) or "") == (v or "") for k, v in match.items()):
+            if all(col.spec.matches(r, k, v) for k, v in match.items()):
                 r = copy.deepcopy(r)
                 for child in col.spec.children:
                     r.setdefault(child.key, [])

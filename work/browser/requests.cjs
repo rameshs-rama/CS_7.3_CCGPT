@@ -75,7 +75,7 @@ suite('requests',async({signIn,check,shot})=>{
   assert(await count()>0);await naveen.locator('[data-act=task-view][data-arg=Rejected]').first().click();await naveen.waitForSelector('tr:has-text("DEMO-104") [data-act=task-open]');
  });
  await check('return waiver: asked by logistics, questioned, answered, approved; receipts unchanged',async()=>{
-  await ravi.goto(DESK+'/requests/services?ticket=DEMO-611');await ravi.click('[data-act=approval][data-arg="AR-611"]');await ravi.click('#modal [data-act=return]');await title(ravi,'RMA-7003');const before=await ravi.locator('#modal table').first().innerText();
+  await ravi.goto(DESK+'/requests/services?ticket=DEMO-611');await ravi.click('[data-act=approval][data-arg="AR-611"]');await ravi.click('#modal [data-act=rma]');await title(ravi,'RMA-7003');const before=await ravi.locator('#modal table').first().innerText();
   await ravi.click('[data-act=waiver-request]');await ravi.fill('#reason','Lost by carrier');await ravi.fill('#evidence','Claim C-1');await shot(ravi,'waiver-request');await submit(ravi);await title(ravi,'Return waiver · WV-');const id=(await ravi.locator('#modal-title').innerText()).split(' ').at(-1);await ravi.keyboard.press('Escape');
   const find=async p=>{await p.goto(DESK+'/requests/waivers');await p.click(`[data-act=waiver][data-arg="${id}"]`);await p.waitForSelector('#modal[open]');};
   await find(naveen);await naveen.selectOption('#result','Need information');assert.equal(await naveen.locator('#collection-confirmed').count(),0);await naveen.fill('#note','Send the claim letter');await submit(naveen);await naveen.click('#waiver-save');await title(naveen,'Return waiver');await naveen.keyboard.press('Escape');

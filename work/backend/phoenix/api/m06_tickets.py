@@ -16,6 +16,7 @@ from ..domain.markets import acknowledge_market, market_paused, monitor_ok, pend
 from ..domain.orders import history_available, verified_context
 from ..domain.replacements import scope_confirmed
 from ..domain.questions import check_call
+from ..domain.revisions import current as current_revision
 from ..domain.tasks import TaskBook
 from ..domain.tickets import current_requests, question_summary, staff_label, ticket_row
 from ..domain.timing import HISTORY_REASONS, case_timing
@@ -150,13 +151,15 @@ def _people(ws, users):
     return [{"id": u["id"], "name": u["name"], "label": " · ".join([u["name"], *([u.get("email") or u["id"]] if names.count(u["name"]) > 1 else []), role_names(ws, u)])} for u in users]
 
 
-def _opens(task, ticket):
+def _opens(ws, task, ticket, user):
     """What "Open related action" leads to. None is the ticket itself."""
+    if task["step"] == "verify-payment":
+        return "payment" if may_verify(ws, task, user) else None
     if task["step"] == "email-escalation":
         return None if any((m.get("escalation") or {}).get("taskId") == task["id"] for m in concerns.notes(ticket or {})) else "conversation"
     if task["step"] == "customer-update" or task["sourceType"] == "request" and task["step"] in ("rejection", "remedy"):
         return None
-    return task["sourceType"] if task["sourceType"] in ("call", "request", "waiver", "return") else None
+    return task["sourceType"] if task["sourceType"] in ("call", "request", "waiver", "return", "refund", "dispute", "parcel") else None
 
 
 def _others_changes(ticket, user):
@@ -301,7 +304,7 @@ def ticket_page(ticket_id: str, session=Session):
                 "may": {"work": work and inside, "record": work, "assign": can(ws, user, "assign") and inside, "supervise": work and inside and manager_may_decide(user, t),
                         "classify": classification.may_classify(ws, user, t) and not initial, "ask": active and mine and work and inside and (not initial or can(ws, user, "emailSend")), "capture": active and mine and work and inside and can(ws, user, "emailSend")},
                 "mine": mine, "othersChanges": _others_changes(t, user), "context": _context_cells(ws, t), "referral": _referral(ws, t, user), "triage": _triage(ws, t, user),
-                "linkedServices": [{"id": r["id"], "status": r["status"], "reference": (r.get("shipment") or {}).get("reference") or "Not dispatched"} for r in ws.requests if any(x["ticketId"] == t["id"] for x in r.get("linkedContacts") or [])],
+                "linkedServices": [{"id": r["id"], "status": r["status"], "reference": (r.get("shipment") or {}).get("reference") or "Not dispatched"} for r in {q["id"]: q for q in (current_revision(ws, r) for r in ws.requests if any(x["ticketId"] == t["id"] for x in r.get("linkedContacts") or []))}.values()],
                 "handover": {"to": book.owner(current["toId"]), "own": current["toId"] == user["id"]} if current else None,
                 "notice": t["workNotice"]["text"] if user["id"] in (t.get("workNotice") or {}).get("recipients", []) else None,
                 "contacts": _contacts(ws, t, user), "call": call["id"] if call and not call.get("ticketId") and call.get("agentUserId") == user["id"] else None,
@@ -477,7 +480,7 @@ def task_detail(task_id: str, session=Session):
         may_edit, may_finish = followups.may_manage_task(ws, user, task), followups.may_complete_task(ws, user, task)
         out = {**task_row(ws, task, ws.now), **{k: task.get(k) for k in ("originalDueAt", "caseDueAt", "questionDueAt", "questionId", "remindAt", "completedAt", "outcome", "coverage", "ownerId")}, "history": history, "version": followups.task_version(task),
                "mayEdit": may_edit, "mayComplete": may_finish, "maySnooze": task["step"] not in followups.FIXED and task["ownerId"] == user["id"] and task["status"] == "open", "remindDefault": ist_local(future(.5, ws.now)), "now": ist_local(ws.now),
-               "opens": _opens(task, ticket),
+               "opens": _opens(ws, task, ticket, user),
                "needsClassification": bool(ticket) and bool(classification.completion_issue(task, ticket))}
         if may_edit:
             out["people"] = _people(ws, [u for u in ws.users if task_owner_eligible(ws, u, task)])

@@ -23,8 +23,8 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 11 | M01 My work | Built; checked independently, one defect fixed and tested | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
 | 12 | M02 Email inbox | Built; checked independently, five defects fixed and tested, not independently rechecked | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
 | 13 | M03 Calls | Built; checked independently by two agents, all confirmed defects fixed and tested, not independently rechecked | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
-| 14 | M07 Ticket Requests | Built; checked independently by two agents, all confirmed defects fixed and tested, not independently rechecked. Two rules need an owner decision | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
-| 15 | M09 Logistics | Not started | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
+| 14 | M07 Ticket Requests | Built; checked and rechecked independently. All confirmed defects fixed and tested. Two rules need an owner decision | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
+| 15 | M09 Logistics | Built; checked by two agents and the fixes by a third. All confirmed defects fixed and tested except one visibility question kept for review; the last six fixes were tested but not independently rechecked. Two rules need an owner decision | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
 | 16 | M15 Connections | Not started | Connections are browser-local; no secret storage | MD-12 | integrationsManage | `v7-ui.js`, `onboarding-v7.js`, `onboarding-ui-v7.js`, `v7-config.js`, `shopify-v7.js`, `cloudtalk-v7.js` |
 | 17 | M11 Knowledge Base | Not started | Publishing can race; no server version | MD-06 | kbRead, kbEdit, kbPublish | `knowledge-v7.js`, `ai-ui-v7.js`, `ai-assist-v7.js`, `catalog.js` |
 | 18 | M16 Automation settings | Not started | Deterministic fixtures only; must never send or approve | MD-06 | automationManage | `ai-assist-v7.js`, `ai-ui-v7.js`, `onboarding-v7.js` |
@@ -35,12 +35,12 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 23 | M17 Developer tools | Not started | Diagnostics must stay aggregate-only | MD-11 | developerTools | `access-v7.js`, `ai-ui-v7.js`, `portal.js` |
 | 24 | M18 Version 7.4 plan | Not started | Static plan text | Baseline | all demo profiles | `v7-ui.js`, `portal.js` |
 
-## Results so far (29 December 2026, fresh runs on this build)
+## Results so far (30 December 2026, fresh runs on this build)
 
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 763 passed, 0 failed |
+| Backend suite, all modules built so far | 957 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
 | Browser: session, focus, second tab, late replies, quick demo switching | 19 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
@@ -53,6 +53,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Browser: Email inbox | 19 passed, 0 failed |
 | Browser: Calls | 13 passed, 0 failed |
 | Browser: Ticket Requests and return waivers | 21 passed, 0 failed |
+| Browser: Logistics, refunds and disputes | 21 passed, 0 failed |
 
 `work/scripts/browser.sh` runs every browser check in order on freshly reset records. Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
@@ -397,10 +398,87 @@ The first six also exist in the approved demo code. The desk follows the approve
 - If a colleague is working on the ticket, the request form offers a takeover first.
 - If the ticket changes while a request form is open, the form cannot be saved and must be opened again. The reference has the same rule.
 
-### Not in M07 yet
+### Recheck of M07, 30 December 2026
 
-Registering an RMA, receipts, dispatch, carrying out a cancellation, refunds, disputes and unmatched parcels arrive with M09. Reasons for a second replacement that need an earlier shipment are tested with prepared records until then.
+A separate agent rechecked every fix with M09 built on top. The 13 screen fixes hold (read in the code, one small gap closed). Of the 9 rule fixes, 4 held fully and 5 failed for a close variant. It found nine defects. All are fixed, with tests in `backend/tests/test_m07_revisions.py`.
+
+| Defect | Decision | Level | Now |
+|---|---|---|---|
+| A manager's rejected no-return request did not count when a colleague asked again, so that manager could approve it | MD-01 | High | Everyone who asked in any earlier revision, rejected ones included, is excluded, at the decision and at dispatch |
+| After two or more changes to a return its refund could never be released | MD-02 | High | Only the scope in force and the newest change can hold money |
+| A replaced scope took its units back when a later change was opened | MD-02 | Medium | Once replaced, it never comes back |
+| Characters nobody can see could make one order look like two, so two parcels could leave | MD-02 | Medium | One order, in the desk and in the database |
+| A parcel could not be received while two changes were open | MD-02 | Medium | Received against the approved scope |
+| A linked duplicate contact kept showing the old revision | MD-02 | Medium | It follows the current one and its shipment |
+| Blank-looking characters were accepted as evidence | MD-02 | Low | Refused |
+| A reason that had grown past 20,000 characters could not be revised | | Low | Up to 100,000 |
+| Two changes could carry the same revision number | | Low | Every revision has its own |
+
+Several of these, the blocked refund among them, are also in the approved demo code. The desk follows the approved decision text.
+
+`1001.`, `No. 1001` and `Order 1001` still count as different orders from `1001`. A verified Shopify link removes that risk.
 
 ### Not checked for M07
 
 The "Review changed order" dialog and more than 25 requests in the browser, a real screen reader, real phones, and browsers other than Chromium.
+
+## Independent check of M09 Logistics
+
+M09 covers returns, receipts, unmatched parcels, replacement shipments, cancellation checks, refunds, disputes and Finance's check of a reported payment dispute. It records what happened elsewhere. It sends no money, parcel or message.
+
+Two separate agents checked it, one on the server rules and money and one on the screens.
+
+**What held:** no way to pay more than an order's recorded balance; 252 write attempts by role and market without a wrong permission; 2,425 hostile inputs; 13 races repeated 3 to 6 times each; closed tickets; dates out of order; about 390 random runs beside the approved code, where the only differences were four runs in which the desk also closes a replaced scope's leftover task. On screen: wording, field order, choices and endings match the approved demo except as listed; no entry was lost on a refusal; nothing was saved twice.
+
+### Defects found and fixed
+
+| Defect | Decision | Level | Now |
+|---|---|---|---|
+| A receipt form opened before the return was changed to another product was saved as receipt of the new product, and its refund could be paid | MD-02 | High | Refused. The count must be made against the current items |
+| Payment evidence kept with Finance became readable once it was repeated in a dispute update | MD-07 | Medium | Withheld wherever it is repeated, in the ticket history too |
+| After a refund revision, search confirmed that Finance's payment proof existed | MD-07 | Medium | Not found by people who may not read it |
+| An impossible amount caused a server error | | Medium | Refused |
+| Receipt history did not show the warehouse's own time | | Low | Shown |
+| Registering an RMA from Replacements stayed on Replacements | | Low | Opens Returns |
+| Finance checks offered "Open ticket" instead of the approved "View task" | | Low | View task |
+| Register dispute gave no reason when the finance owners could not be loaded | | Low | Says so, with Try again |
+| A parcel reference was lost when the arrival date was changed and changed back | | Low | Kept |
+| Paging a list lost the keyboard position | | Low | Kept |
+| A long RMA reference pushed the dialog sideways (also in the approved demo) | | Low | Wraps |
+
+### Needs an owner decision
+
+**May two customers' tickets for one order number hold different original payments?** The approved demo allows it and so does this build. In the check, one ticket was verified at 162 and paid, the other at 500 and 300 of it was paid. Recommended: hold the second refund until Finance has settled which amount is right.
+
+### Recheck of the M07 and M09 fixes, 30 December 2026
+
+A third agent attacked the fixes. It ran 78 random chains of 150 to 250 steps over up to three tickets on one order. No return went above the quantity bought, no unit was sent twice, and nothing was paid above the captured total. It still found two ways to refund the same unit twice within that total, and four smaller faults. All are handled, with tests in `backend/tests/test_m09_same_goods.py`.
+
+| Defect | Decision | Level | Now |
+|---|---|---|---|
+| A return was refunded, then revised, and the revision could be refunded again (also in the approved demo code) | MD-02 | High | One refund covers every revision. It can be moved to the new revision with what was already paid |
+| A cancellation that came too late was refunded through its return, then recorded as stopped after all and refunded again (also in the approved demo code) | MD-02 | High | A late cancellation and its return share one refund. Once goods came back or a refund exists, "stopped before dispatch" is refused |
+| An approved cancellation stopped holding other refunds while a change to it was undecided (also in the approved demo code) | MD-02 | Medium | It holds until the change is approved |
+| An invisible customer update completed a dispute | | Medium | Refused, for every reason, note and evidence field |
+| Two references that differ only in Greek or Turkish capitals were treated differently by the desk and its database | | Low | Alike |
+| Ordinary notes were hidden when a word contained a payment word | | Low | Plain words count only as whole words |
+
+One report is kept as it is, for review: text a person writes for colleagues or the customer is shown as written, even when it quotes Finance's evidence. This covers the customer update, a manager's decision note, the reason for moving a task and the evidence of a payment attempt.
+
+**Should payment evidence stay hidden when a person quotes it in their own text?** See the last paragraph above. Recommended: keep it as written.
+
+### M09 differences to review
+
+- Lists show the newest first, 25 to a page. The reference shows the oldest first on one page. Each tab keeps its own search.
+- Choosing a ticket for a refund or a dispute is a searchable list of up to 50.
+- The payment reference, Finance's receipt proof and the notes of its dispute check read "Kept with Finance" for people without finance or dispute access or manager authority, and searches do not find them.
+- People without dispute access see a dispute as text instead of a form that would be refused.
+- Money and goods buttons follow the person's market and are hidden on resolved and closed tickets.
+- A waiver cannot be asked for while an early arrival waits for its supervisor.
+- A follow-up on a return confirms with a short message.
+- The database refuses a second use of the same RMA, shipment or payment reference, also when it is typed with other spacing, dashes or hidden characters.
+
+### Not checked for M09
+
+Two people at once in the date-check, cancellation and waiver dialogs on screen, a real screen reader, real phones, and browsers other than Chromium. No payment provider, carrier or warehouse is connected.
+

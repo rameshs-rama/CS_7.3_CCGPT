@@ -6,7 +6,7 @@ that market, then the actual reply to the customer is recorded. Nothing here ans
 import re
 
 from ..errors import Conflict, Refused
-from ..js import ms, size, trim
+from ..js import ms, size, trim, written
 from .access import current_user, eligible_user, manager_may_decide, terminal
 from .markets import market_row, service_log
 from .signals import dispute_signal, review_flags
@@ -164,7 +164,7 @@ def flag_concern(ws, ticket_id, user, values):
 
 def record_courtesy(ws, ticket_id, user, values):
     ticket, message, user = _current(ws, ticket_id, user, values)
-    reason = trim(values.get("reason"))
+    reason = written(values.get("reason"))
     if not message.get("courtesyOnly") or message.get("escalation") or message.get("unread") or ticket.get("workerId") != user["id"] or not 5 <= size(reason) <= 250:
         raise Refused("Review this message and confirm a courtesy-only reason before continuing.")
     message["outcome"] = {"kind": "Courtesy only", "actorId": user["id"], "channel": "Email", "at": ws.now, "recordedAt": ws.now, "reference": reason}
@@ -184,7 +184,7 @@ def review_concern(ws, ticket_id, user, values):
     initial = message.get("escalation")
     if not initial or initial.get("reviewedBy"):
         raise Refused("Select an open escalation.")
-    note, decision = trim(values.get("reason")), values.get("decision")
+    note, decision = written(values.get("reason")), values.get("decision")
     if decision not in DECISIONS or not 5 <= size(note) <= 2000 or values.get("confirmed") is not True:
         raise Refused("Confirm the decision and record the action or a clear reason for clearance.")
     book = TaskBook(ws, user)

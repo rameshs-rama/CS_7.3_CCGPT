@@ -4,7 +4,7 @@ Closing looks at Finance, disputes, returns, cancellations, calls and email toge
 runs again when the change is saved, so an old screen can never close a ticket.
 """
 from ..errors import Conflict, Denied, Refused
-from ..js import future, trim
+from ..js import future, written
 from .access import TERMINAL, assert_commitment_editor, eligible_user, has_grant, terminal
 from .cancellations import cancellation_executed, cancellation_resolution_issue
 from .classification import needs_classification
@@ -104,7 +104,7 @@ def prior_resolution(ticket):
 def change_status(ws, ticket, user, *, version, status, note, confirmed=False, take_closure=False):
     if ticket["version"] != version:
         raise Conflict("The ticket changed. Reopen the status dialog and review the latest information.")
-    note, another = trim(note), new_closer(ticket, user)
+    note, another = written(note), new_closer(ticket, user)
     _validate(ws, user, ticket, status, note)
     if status in TERMINAL:
         issue = resolution_issue(ws, ticket)

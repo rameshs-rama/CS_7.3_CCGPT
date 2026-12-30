@@ -70,7 +70,7 @@ def cs_owner(ws, request, ticket):
 
 
 def initialise_history(r):
-    if not r.get("receiptHistory"):
+    if r.get("receiptHistory") is None:
         r["receiptHistory"] = [{"type": "Imported snapshot", "at": None, "actor": None, "note": "Earlier receipt event history is unavailable.", "items": [dict(i) for i in r["items"]],
                                 "proof": r.get("proof") or "", "condition": r.get("condition") or "Not recorded", "receivedAt": r.get("receivedAt")}]
     r["receiptVersion"] = r.get("receiptVersion") or 0
