@@ -3,7 +3,8 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import {del,get,leaving,newKey,put} from './api.js';
 
 let sent=Promise.resolve(); // stores in order; it outlives the page so a quick return reads the newest
-const settled=()=>Promise.race([sent,new Promise(go=>{setTimeout(go,4000);})]);
+// True once every word has arrived, false when that takes too long.
+export const settled=()=>Promise.race([sent.then(()=>true),new Promise(go=>{setTimeout(()=>go(false),4000);})]);
 
 // The server settles what is unsaved: an entry whose save worked but whose answer was lost is recognised by its key.
 const word=c=>/[\p{L}\p{N}]/u.test(c||'');
@@ -19,12 +20,12 @@ export function unsaved(text,saved){
 const holds=({text,key,...choices})=>!!text||Object.values(choices).some(Boolean); // eslint-disable-line no-unused-vars
 
 export function useDraft(path,owner){
- const [draft,setDraft]=useState(null),[unread,setUnread]=useState(false),latest=useRef(null),timer=useRef(null),here=useRef(false);
+ const [draft,setDraft]=useState(null),[unread,setUnread]=useState(false),[replaced,setReplaced]=useState(''),latest=useRef(null),timer=useRef(null),here=useRef(false);
  const show=useCallback(body=>{latest.current={...body,text:body?.text||'',key:body?.key||newKey()};setDraft(latest.current);return latest.current.text;},[]);
  const store=useCallback(()=>{
   clearTimeout(timer.current);timer.current=null;
   const body=latest.current;
-  if(body)sent=sent.then(()=>holds(body)?put(path,{body},undefined,{owner,signal:AbortSignal.timeout(15000)}):del(path)).catch(()=>{});
+  if(body)sent=sent.then(()=>holds(body)?put(path,{body},undefined,{owner,signal:AbortSignal.timeout(15000)}):del(path)).catch(e=>{if(e.status===409&&here.current)setReplaced(e.message);}); // this box became another one elsewhere
   return sent;
  },[path,owner]);
  const edit=useCallback((text,more)=>{ // `more`: choices kept with the words, such as the language
@@ -52,11 +53,14 @@ export function useDraft(path,owner){
   const more=unsaved(latest.current.text,saved);
   clearTimeout(timer.current);timer.current=null;
   if(!here.current)return more;
-  show(more?{...latest.current,text:more,key:''}:null); // what is left keeps its choices, such as acknowledgement only
+  show(more?{...latest.current,text:more,key:'',origin:''}:null); // what is left keeps its choices, such as acknowledgement only. It is the person's own
   if(more)store();else sent=sent.then(()=>get(path)).catch(()=>{}); // a slow store may still land behind the save; reading settles it
   return more;
  },[path,store,show]);
  // The same words are wanted once more, as an entry of their own.
  const again=useCallback(()=>{show({...latest.current,key:''});store();},[store,show]);
- return {draft,unread,edit,clear,again};
+ // Before a save: the server compares what is saved with the stored copy, so that copy must be the newest words.
+ // An older one, already replaced here, would come back later as if it had never been sent.
+ const ready=useCallback(()=>{if(timer.current)store();return settled();},[store]);
+ return {draft,unread,replaced,edit,clear,again,ready};
 }

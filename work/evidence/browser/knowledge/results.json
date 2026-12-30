@@ -1,0 +1,88 @@
+{
+ "suite": "knowledge",
+ "at": "2026-12-30T05:00:41.157Z",
+ "passed": 16,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "the list says what is published, what is only a draft, and what has expired",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the guide starts from a sample email",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C22 an edit waits as a draft beside the published answer until a publisher releases it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C22 a second editor with an old form is told to open the latest version",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "removing a category or product asks before guidance reaches more customers",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C37 a French article is invisible to a UK manager and found with its accents",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "M02.03 an email proposes its questions; staff can change or remove each one",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C21 a draft goes from question to queued reply, and every step waits for a person",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C21 guidance changed after approval stops the reply; a new human reply goes on",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "two windows on one reply: words typed in the other one are never stored under the AI label",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an unsaved article text survives Escape and is given up only on purpose",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "words already in the reply box are announced before a draft replaces them",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-06 a report of harm becomes a handoff that nobody can approve as a reply",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "archiving an article needs a reason and keeps its history",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a developer reads guidance and finds no way to change it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the pages fit a phone, and the keyboard reaches a draft",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

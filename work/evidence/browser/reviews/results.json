@@ -1,0 +1,68 @@
+{
+ "suite": "reviews",
+ "at": "2026-12-30T05:01:38.700Z",
+ "passed": 12,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "the page explains that asking is optional, and the sample ticket is one press away",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "target and language change the wording and the eligibility, with the keyboard, and a refused target cannot be queued",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "one press queues one local invitation; nothing is sent and the ticket says so",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the same customer and store are not asked twice, and the earlier request is one press away",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a screen opened earlier cannot change a result it has not seen",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C29 C30 an opt-out after an unknown result opens a provider check that Follow-ups leads to",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "only the assigned reviewer or a manager checks it; an unsure answer goes to the lead with the same deadline",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C36 a later acceptance without a time asks for a fresh check and keeps the earlier evidence",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C31 an opt-out stops a waiting invitation; a new permission does not revive it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "reopening the ticket pauses what has not gone out, without anyone opening the request",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "people without the permission can read, but find nothing to press",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "mobile: list, form and record fit",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

@@ -5,17 +5,20 @@ import {useQueryClient} from '@tanstack/react-query';
 import {get,idIn,post,reload} from './lib/api.js';
 import {useDraft} from './lib/draft.js';
 import {fmt} from './lib/format.js';
+import {useAiDrafts} from './aidraft.jsx';
 import {useCapture} from './capture.jsx';
 import {EarlierTime,Note,useFollowups} from './followups.jsx';
+import {QuestionReview} from './questions.jsx';
 import {useMe} from './session.jsx';
 import {useShopify} from './shopify.jsx';
-import {Area,Badge,Btn,DraftUnread,EditForm,Field,Select,useDialogs,useLive} from './ui.jsx';
+import {Area,Badge,Btn,DraftUnread,EditForm,Field,Saving,Select,useDialogs,useLive} from './ui.jsx';
 
 export const ARCHIVED='Archived market - review';
 
 export function useConversation(){
  const {modal,close,toast,start,once,opening}=useDialogs(),client=useQueryClient(),navigate=useNavigate(),me=useMe(),follow=useFollowups();
- const open=async id=>{try{await opening(()=>get(`/tickets/${idIn(id)}/conversation`),c=>modal('Email conversation · '+id,<Conversation c={c} me={me.id} open={open} result={result} follow={follow}/>,<Actions c={c} go={go} review={review} close={close}/>));}catch(e){toast(e.message);}};
+ const open=async id=>{try{await opening(()=>get(`/tickets/${idIn(id)}/conversation`),c=>modal('Email conversation · '+id,<Conversation c={c} me={me.id} open={open} result={result} follow={follow} ai={ai}/>,<Actions c={c} go={go} review={review} close={close}/>));}catch(e){toast(e.message);}};
+ const ai=useAiDrafts(open);
  const go=id=>{close();navigate('/tickets/'+id);};
  const review=c=>once('mail-review-'+c.id,async()=>{
   const at=start();
@@ -45,7 +48,7 @@ export function useConversation(){
 const Actions=({c,go,review,close})=><><Btn label="Open ticket workspace" action="ticket" arg={c.id} cls="primary" onClick={()=>go(c.id)}/>
  {c.may.read&&c.messages.length>0&&<Btn label="Mark conversation reviewed" action="v7-email-reviewed" arg={c.id+'|'+c.version} onClick={()=>review(c)}/>}<Btn label="Close" action="close" onClick={close}/></>;
 
-function Conversation({c,me,open,result,follow}){
+function Conversation({c,me,open,result,follow,ai}){
  const navigate=useNavigate(),{close}=useDialogs(),history=()=>{close();navigate('/customers/'+c.customer.id);};
  const forms=useForms(c,open),capture=useCapture(),shop=useShopify(),{may}=c;
  return <><div className="v7-modal-context"><Badge>{c.status}</Badge> <Badge>{c.inbox||'No country mailbox'}</Badge><p><strong>{c.subject}</strong></p><p>Assigned to {c.owner} · Working now: {c.worker||'Nobody'}</p></div>
@@ -56,12 +59,13 @@ function Conversation({c,me,open,result,follow}){
   <QuestionReview rows={c.questions}/>
   {c.attempt&&<div className="callout warn spaced">{c.attempt.issue} {may.capture&&<Btn label="Record alternative contact" action="v7-alternative" arg={c.id+'|'+c.attempt.id+'|'+c.version} cls="small" onClick={forms.alternative}/>}</div>}
   {may.capture&&<div className="actions spaced"><Btn label={c.type==='Unclassified'?'Classify and capture questions':'Add questions'} action="v7-classify" arg={c.id} cls="small" onClick={()=>capture(c.id)}/><span className="field-hint">Include any new questions from the latest email.</span></div>}
-  {may.send?<Composer c={c} me={me} open={open} result={result}/>:c.messages.length>0&&<p className="field-hint">This role can read the shared conversation. Sending needs the separate email permission.</p>}</>;
+  {may.send?<Composer c={c} me={me} open={open} result={result} ai={ai}/>:c.messages.length>0&&<p className="field-hint">This role can read the shared conversation. Sending needs the separate email permission.</p>}</>;
 }
 
 function Message({m,forms,follow,capture}){
  const {risk,topic,outcome,needs}=m,act=(label,action,run)=><Btn label={label} action={action} arg={m.id} cls="small" onClick={run}/>;
  return <article className="v7-message" data-message={m.id}><Badge>{m.label}</Badge>{m.direction==='outbound'&&<> <Badge>{m.state||'Stored outbound'}</Badge><span className="sub">{m.sentBy?'Queued by '+m.sentBy:'Staff author not verified'}{m.checkedBy&&' · Reviewed by '+m.checkedBy}</span></>}
+  {m.ai&&<details><summary>AI draft and human review evidence</summary><p>{m.ai.draftId} · version {m.ai.draftVersion}<br/>Requested by {m.ai.generatedBy} · reviewed by {m.ai.reviewedBy} · placed in reply by {m.ai.usedBy}<br/>{m.ai.providerPreference} preference · {m.ai.sourceLabel}<br/>{m.ai.editedBeforeApproval?'Human edited before approval. ':'Approved text matched the original demo draft. '}{m.ai.editedAfterApproval?'Final reply was edited after approval and confirmed by the sender.':'Final reply matched the approved draft.'}</p><p>Knowledge versions: {m.ai.sources.join(', ')||'None'}</p></details>}
   {m.firstRead&&<span className="sub">First reviewed by {m.firstRead.by} · {fmt(m.firstRead.at)}</span>}
   <strong>{m.fromName||m.from}</strong><span className="sub">{m.from} · {fmt(m.at)}</span><p className="q-email">{m.text}</p>{m.attachments.map((f,i)=><span key={i} className="badge amber">{f.name} · {f.status}</span>)}
   {risk&&(risk.reviewedBy?<div className="callout spaced"><strong>{risk.kind} reviewed · {risk.reviewedBy}</strong><br/>{risk.decision} · {risk.reason}</div>
@@ -69,13 +73,6 @@ function Message({m,forms,follow,capture}){
   {topic?<div className="actions spaced"><Badge>Check topic</Badge>{topic.mayAdd&&act('New question','v7-email-topic',capture)}{topic.mayLink&&act('Existing question','v7-continue-topic',()=>forms.topic(m))}</div>:m.continues&&<span className="sub">Continues {m.continues}</span>}
   {outcome&&<span className="sub">{outcome.kind} · {outcome.channel} · {outcome.reference} · {fmt(outcome.at)} · {outcome.by}</span>}
   {needs&&<div className="actions spaced"><Badge>{needs.label}</Badge>{needs.mayFlag&&act('Flag concern','v7-flag-concern',()=>forms.flag(m))}{needs.mayRecord&&act('Record outside reply','v7-outside-answer',()=>forms.outside(m))}{needs.mayAcknowledge&&act('Courtesy only','v7-courtesy',()=>forms.courtesy(m))}</div>}</article>;
-}
-
-function QuestionReview({rows}){
- if(!rows.length)return null;
- const waiting=rows.filter(q=>q.status!=='Answered').length;
- return <div className="callout spaced wide"><strong>Questions in this ticket · {waiting} pending · {rows.length-waiting} answered</strong><ol>{rows.map(q=><li key={q.id}><strong>{q.status}</strong> · {q.topic}{q.products.length>0&&' · '+q.products.join(', ')}{q.text&&<span className="sub">{q.text}</span>}</li>)}</ol>
-  <p className="field-hint">Check each open point in your reply. A queued email leaves question statuses unchanged.</p></div>;
 }
 
 // Each form returns to the conversation, so the next step is already on screen.
@@ -106,8 +103,8 @@ function useForms(c,open){
 const compact=v=>String(v||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const isHolding=(text,phrases)=>phrases.some(p=>compact(text).includes(compact(p)));
 
-function Composer({c,me,open,result}){
- const {toast,missed,start}=useDialogs(),client=useQueryClient(),live=useLive(),{draft,unread,edit,clear}=useDraft('/drafts/reply/'+c.id,me);
+function Composer({c,me,open,result,ai}){
+ const {toast,missed,start}=useDialogs(),client=useQueryClient(),live=useLive(),{draft,unread,replaced,edit,clear,ready}=useDraft('/drafts/reply/'+c.id,me);
  const [cc,setCc]=useState(''),[answers,setAnswers]=useState([]),[sure,setSure]=useState(false),[checked,setChecked]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  const mine=c.may.write,text=mine?draft?.text||'':'',language=mine&&draft?.language||c.language,locked=isHolding(text,c.holding),only=locked||!!draft?.ack,several=c.waiting.length>1;
  // Any change to the words, the recipients or what they answer needs a fresh confirmation.
@@ -119,26 +116,37 @@ function Composer({c,me,open,result}){
   setBusy(true);setError('');
   const at=start();
   try{
-   const saved=await post(`/tickets/${c.id}/replies`,{version:c.version,text,cc,language,respondsTo:several&&!only?answers:null,acknowledgement:only,finalConfirmed:sure,escalationReview:checked?c.review:''},draft.key);
+   await ready();
+   const saved=await post(`/tickets/${c.id}/replies`,{version:c.version,text,cc,language,respondsTo:several&&!only?answers:null,acknowledgement:only,finalConfirmed:sure,escalationReview:checked?c.review:'',composer:c.composer},draft.key);
    clear(text);const here=at.here();at.close();const still=start();await reload(client);
    if(here&&still.here())await result(saved.replyId);
   }catch(problem){
    if(!live.current)return missed(problem);
    if(problem.code==='idempotency_mismatch'&&problem.details?.entry){clear(problem.details.entry.text);await reload(client);await open(c.id);return toast('Your earlier reply was already queued. Check the outbox before writing another.');}
-   setError(problem.message+(problem.status===409?' Your words are kept. Open the conversation again to continue.':''));
+   setError(problem.message+(problem.status===409&&!replaced?' Your words are kept. Open the conversation again to continue.':''));
   }finally{setBusy(false);}
+ };
+ // An empty reply of one's own. The draft that was here, and any words added to it, stay on file.
+ const human=async()=>{
+  if(busy||!draft)return;
+  setBusy(true);setError('');
+  const at=start();
+  try{await ready();await post(`/tickets/${c.id}/human-reply`,{version:c.version,text},draft.key);clear(text);const here=at.here();at.close();const still=start();await reload(client);if(here&&still.here())await open(c.id);toast('Started an empty human reply. Earlier draft evidence is retained.');}
+  catch(problem){if(live.current)setError(problem.message);else missed(problem);}
+  finally{setBusy(false);}
  };
  return <form id="v7-reply-form" className="spaced" onSubmit={submit}><div className="form-grid"><Field label="From · country mailbox" name="v7-from" value={c.from} type="email" readOnly/><Field label="To · original customer" name="v7-to" value={c.to} type="email" readOnly/>
    <div><label htmlFor="v7-cc">CC (optional)</label><input id="v7-cc" name="v7-cc" type="email" multiple placeholder="first@example.com, second@example.com" value={cc} onChange={e=>{setCc(e.target.value);again();}}/></div>
    <div><label htmlFor="v7-language">Reply language</label><select id="v7-language" value={language} disabled={!mine||!draft} onChange={e=>words(text,{language:e.target.value})}>{c.languages.map(x=><option key={x}>{x}</option>)}</select></div></div>
-  <p className="spaced"><Badge>Human-composed reply</Badge></p><label className="spaced" htmlFor="v7-reply">Reply to customer</label><textarea id="v7-reply" readOnly={!mine||!draft} required maxLength={20000} placeholder="Write the customer reply. Internal notes remain in the ticket workspace." value={text} onChange={e=>words(e.target.value)}/>
-  {mine&&unread&&<DraftUnread/>}
+  <p className="spaced"><Badge>{c.composer?'AI-assisted demo · linked draft '+c.composer.draftId:'Human-composed reply'}</Badge></p><label className="spaced" htmlFor="v7-reply">Reply to customer</label><textarea id="v7-reply" readOnly={!mine||!draft} required maxLength={20000} placeholder="Write the customer reply. Internal notes remain in the ticket workspace." value={text} onChange={e=>words(e.target.value)}/>
+  {mine&&unread&&<DraftUnread/>}{mine&&replaced&&<p className="callout warn" role="status" data-draft="replaced">{replaced}</p>}
   {!mine?<div className="callout spaced">{c.active?'Start working on this ticket to prepare a private reply.':'Reopen this ticket before preparing a reply.'}</div>:c.waiting.length>0&&<>
    {several&&!only&&<><p className="field-hint">Select only the messages answered in this reply.</p>{c.waiting.map(m=><label key={m.id} className="check"><input type="checkbox" name="respondsTo" value={m.id} checked={answers.includes(m.id)} onChange={e=>{setAnswers(a=>e.target.checked?[...a,m.id]:a.filter(x=>x!==m.id));again();}}/>{m.text.slice(0,90)} · {fmt(m.at)}</label>)}</>}
    <label className="check"><input type="checkbox" id="v7-ack-only" checked={only} disabled={locked||!draft} onChange={e=>words(text,{ack:e.target.checked})}/>Acknowledgement only · still needs an answer</label><p className="field-hint">A holding message, even with a signature, leaves the question open. To answer it, replace the holding text with the solution.</p></>}
   {c.review&&<div className="callout warn spaced"><label className="check"><input id="v7-escalation-reviewed" type="checkbox" required checked={checked} onChange={e=>setChecked(e.target.checked)}/>{c.review} · I have checked the latest message and followed the escalation process.</label></div>}
   <label className="check spaced"><input id="v7-final-confirm" type="checkbox" required checked={sure} onChange={e=>setSure(e.target.checked)}/>I reviewed this final reply{c.questions.length?', the questions above and its recipients':' and its recipients'}. Queue this exact text.</label>
   <div className="actions spaced"><Btn label="Insert acknowledgement" action="v7-reply-template" arg={c.id} cls="small" onClick={()=>mine&&draft?words(c.templates[language]||c.templates.English):toast(c.active?'Start work before editing this reply.':'Reopen this ticket before preparing a reply.')}/>
-   <button type="submit" className="primary" disabled={!mine} aria-disabled={busy}>{busy?'Saving…':'Queue reply (demo)'}</button></div>
-  <p className="field-hint">Claim this ticket first. Editing the reply or recipients clears the confirmation. Nothing leaves this prototype.</p><div id="v7-reply-error" role="alert" className="form-error">{error}</div></form>;
+   {c.aiDraft&&<Btn label="AI reply draft" action="ai-draft" arg={c.id} onClick={()=>ai.list(c.id)}/>}{c.composer&&<Btn label="Start new human reply" action="v7-human-reply" arg={c.id+'|'+c.version} cls="small" aria-disabled={busy} onClick={human}/>}
+   <Saving type="submit" disabled={!mine} busy={busy} label="Queue reply (demo)"/></div>
+  <p className="field-hint">Claim this ticket first. Editing the reply or recipients clears the confirmation. AI drafts and their sources are checked again when queued. Nothing leaves this prototype.</p><div id="v7-reply-error" role="alert" className="form-error">{error}</div></form>;
 }

@@ -34,6 +34,24 @@ def _unsaved(text, saved):
     return text if rest is None or joined else rest.strip()
 
 
+def origin(conn, user_id, ticket_id):
+    """The AI draft this person's reply box belongs to right now, or nothing for a reply of their own."""
+    return conn.execute(sql("SELECT data->>'draftId' FROM composer_links WHERE id=:i"), {"i": f"{ticket_id}|{user_id}"}).scalar() or ""
+
+
+def leftover(conn, user_id, kind, ref, body):
+    """Words from a box that has since become another one. Only what was added to an entry already saved is still wanted."""
+    saved = conn.execute(sql("SELECT response->'entry'->>'text' FROM idempotency_keys WHERE actor_id=:u AND key=:k"), {"u": user_id, "k": str(body.get("key") or "")}).scalar()
+    text = str(body.get("text") or "").strip()
+    if saved is None or origin(conn, user_id, ref) or (rest := _unsaved(text, saved.strip())) == text:
+        return False
+    if rest:
+        keep(conn, user_id, kind, ref, {**body, "text": rest, "key": str(uuid.uuid4()), "origin": ""})
+    else:
+        discard(conn, user_id, kind, ref)
+    return True
+
+
 def settle(conn, user_id, kind, ref, just_saved=False):
     """Remove what is already saved from a stored draft. A save may have worked although its answer never arrived.
     `just_saved`: the store may still hold an earlier moment of the same typing, which is then saved as well."""

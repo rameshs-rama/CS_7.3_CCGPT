@@ -1,0 +1,38 @@
+{
+ "suite": "automation",
+ "at": "2026-12-30T05:00:55.678Z",
+ "passed": 6,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "the page says what stays with people, offers no key and no automatic switch",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "people without the permission find neither the menu item nor the page",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a changed provider needs its demo setup again, and the history says what changed",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a screen opened before someone else saved shows the newer settings instead of replacing them",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "MD-06 a pause stops generating, approving and using drafts; staff still write replies",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the page fits a phone and works from the keyboard",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

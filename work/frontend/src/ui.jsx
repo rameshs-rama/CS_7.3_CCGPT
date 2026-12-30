@@ -120,9 +120,15 @@ export function DialogProvider({children}){
  </Dialogs.Provider>;
 }
 
+// Keeps its width while it says "Saving…". A shorter button would pull its neighbour under the pointer, and a double click would press Cancel.
+export function Saving({label,busy,cls='primary',onClick,...rest}){
+ const [width,setWidth]=useState(0);
+ return <button className={cls} style={busy?{minWidth:width}:undefined} aria-disabled={busy} {...rest} onClick={e=>{setWidth(e.currentTarget.offsetWidth);onClick?.(e);}}>{busy?'Saving…':label}</button>;
+}
+
 // A form inside the dialog. A refusal keeps every entry; the same key is reused so a retry
 // after a lost connection can never save twice.
-export function EditForm({save='Save',submit,children,onChange,onCancel}){
+export function EditForm({save='Save',submit,children,onChange,onCancel,blocked}){
  const {close,missed,start}=useDialogs(),live=useLive();
  const [error,setError]=useState('');
  const [busy,setBusy]=useState(false);
@@ -130,7 +136,7 @@ export function EditForm({save='Save',submit,children,onChange,onCancel}){
  const id=useId();
  const run=async e=>{
   e.preventDefault();
-  if(busy)return;
+  if(busy||blocked)return;
   const form=e.currentTarget;
   setBusy(true);setError('');
   try{await submit(Object.fromEntries(new FormData(form)),{form,key,at:start()});}
@@ -143,6 +149,6 @@ export function EditForm({save='Save',submit,children,onChange,onCancel}){
  return <form id="edit-form" onSubmit={run} onChange={onChange} aria-describedby={id}>
   <div className="form-grid">{children}</div>
   <div className="form-error" id="form-error" role="alert"><span id={id}>{error}</span></div>
-  <div className="form-footer"><Btn label="Cancel" action="close" onClick={onCancel||close}/><button className="primary" type="submit" aria-disabled={busy}>{busy?'Saving…':save}</button></div>
+  <div className="form-footer"><Btn label="Cancel" action="close" onClick={onCancel||close}/><Saving type="submit" disabled={blocked} busy={busy} label={save}/></div>
  </form>;
 }

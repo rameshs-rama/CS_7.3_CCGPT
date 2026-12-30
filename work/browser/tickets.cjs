@@ -45,6 +45,10 @@ suite('tickets',async({signIn,check,shot})=>{
   await cs.fill('#note-text','Half written '+stamp);await cs.waitForTimeout(1200);await cs.reload();await cs.waitForFunction(s=>document.querySelector('#note-text')?.value===s,'Half written '+stamp);
   await go(peer,T);await peer.waitForSelector('#note-text:enabled');assert.equal(await peer.inputValue('#note-text'),'');
  });
+ await check('BR-14 an update rewritten just before saving does not leave its older wording behind',async()=>{
+  await go(cs,T);await cs.waitForSelector('#note-text:enabled');await cs.fill('#note-text','Older wording '+stamp);await cs.waitForTimeout(1200);await cs.fill('#note-text','Final wording '+stamp);await cs.click('#note-form [type=submit]');await toast(cs,'No message was sent');
+  await cs.reload();await cs.waitForSelector('#note-text:enabled');assert.equal(await cs.inputValue('#note-text'),'');
+ });
  await check('a lost reply is retried without a second entry',async()=>{
   const words='Dropped '+stamp;await cs.fill('#note-text',words);cs.expectDrop=true;let first=true;
   await cs.route('**/activity',async r=>{if(!first)return r.continue();first=false;await r.fetch();await r.abort();});
@@ -73,8 +77,12 @@ suite('tickets',async({signIn,check,shot})=>{
   const slow=p=>p.route('**/activity',async r=>{await new Promise(f=>{setTimeout(f,1500);});await r.continue().catch(()=>{});}),w='Early '+stamp;
   await slow(cs);await cs.fill('#note-text',w);await cs.waitForTimeout(900);await press(cs);await cs.click('[data-nav=customers]');await cs.waitForSelector('#customer-search');await cs.goBack();await cs.waitForSelector('#note-text:enabled');await cs.waitForTimeout(2500);await cs.unroute('**/activity');
   if(await cs.inputValue('#note-text')){await press(cs);await emptied(cs);}await has(cs,w);assert.equal(await cs.inputValue('#note-text'),'');assert.equal(await count(cs,w),1);
-  const x='Iota '+stamp;await cs.fill('#note-text',x);await cs.route('**/activity',async r=>{await r.fetch();await new Promise(f=>{setTimeout(f,3000);});await r.abort().catch(()=>{});});cs.expectDrop=true;await press(cs);await cs.focus('#note-text');await cs.keyboard.press('End');await cs.keyboard.type(' kappa');await cs.reload();await calm(cs);
+  const x='Iota '+stamp;let arrived;const stored=new Promise(f=>{arrived=f;});await cs.fill('#note-text',x);await cs.route('**/activity',async r=>{await r.fetch();arrived();await new Promise(f=>{setTimeout(f,3000);});await r.abort().catch(()=>{});});cs.expectDrop=true;await press(cs);await cs.waitForTimeout(30);await cs.focus('#note-text');await cs.keyboard.press('End');await cs.keyboard.type(' kappa');await stored;await cs.reload();await calm(cs);
   await cs.waitForFunction(()=>document.querySelector('#note-text')?.value==='kappa');await has(cs,x);assert.equal(await count(cs,x),1);await cs.fill('#note-text','');await cs.waitForTimeout(900);
+  // Leaving before the update could be sent: nothing was saved, so every word is still in the box.
+  const y='Unsent '+stamp;let left=false;cs.expectDrop=true;await cs.route('**/drafts/ticket/**',async r=>{if(r.request().method()==='PUT'&&!left){await r.fetch();await new Promise(f=>{setTimeout(f,3000);});return r.abort().catch(()=>{});}return r.continue().catch(()=>{});});
+  await cs.fill('#note-text',y);await press(cs);await cs.waitForTimeout(300);left=true;await cs.reload();await cs.unroute('**/drafts/ticket/**');cs.expectDrop=false;
+  await cs.waitForFunction(v=>document.querySelector('#note-text')?.value===v,y);assert.equal(await count(cs,y),0);await cs.fill('#note-text','');await cs.waitForTimeout(900);
  });
  await check('after a lost answer, only the saved words leave the box: failed store, other type, shorter text, second tab',async()=>{
   const box=()=>cs.inputValue('#note-text'),lost=async w=>{await cs.waitForSelector('#note-text:enabled');await cs.fill('#note-text',w);await lose(cs);await press(cs);await problem(cs);await calm(cs);},says=t=>cs.waitForFunction(t=>document.querySelector('#note-error').textContent.includes(t),t);

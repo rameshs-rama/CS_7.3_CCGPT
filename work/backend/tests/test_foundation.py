@@ -13,7 +13,7 @@ from phoenix.commands import command, query
 from phoenix.database import enqueue
 from phoenix.errors import Conflict, Refused
 from phoenix.seed import LOCAL_PASSWORD, reference
-from phoenix.workspace import MASTER_SECTIONS, SPECS, dig
+from phoenix.workspace import MASTER_SECTIONS, MISSING, SPECS, dig
 
 
 def session_of(person):
@@ -28,8 +28,13 @@ def test_seed_round_trips_every_reference_record(desk):
         found.update({"masters." + s: ctx.ws.master(s).all() for s in MASTER_SECTIONS})
         return found
     stored = query(None, collect)
+    # Two records only the desk keeps: each version ever published, and the AI draft in a person's reply box (nobody has one yet).
+    published = [a["publishedSnapshot"] | {"articleId": a["id"], "id": f"{a['id']}@{a['publishedSnapshot']['version']}"} for a in state["v7"]["knowledge"] if a.get("publishedSnapshot")]
+    own = {"knowledge_versions": published, "composer_links": []}
+    assert published and all(dig(state, SPECS[name].path) is MISSING for name in own)
     for name, spec in SPECS.items():
-        assert not list(differences(tidy(dig(state, spec.path)), tidy(stored[name]))), name
+        expected = own[name] if name in own else dig(state, spec.path)
+        assert not list(differences(tidy(expected), tidy(stored[name]))), name
     for section in MASTER_SECTIONS:
         assert stored["masters." + section] == state["masters"][section]
     assert len(stored["tickets"]) == len(state["tickets"]) > 60

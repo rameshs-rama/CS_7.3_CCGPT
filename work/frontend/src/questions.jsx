@@ -177,3 +177,11 @@ export function ProofPanel({proof,onChange,choices,created,note='immediate'}){
 }
 export const blankProof={channel:'Email',at:null,reference:'',historicalReason:'',keep:false};
 export const proofForServer=({channel,at,reference,historicalReason})=>({channel,at,reference,historicalReason:historicalReason||''});
+
+// What a reply has to cover, shown beside every way of writing one.
+export function QuestionReview({rows}){
+ if(!rows.length)return null;
+ const waiting=rows.filter(q=>q.status!=='Answered').length;
+ return <div className="callout spaced wide"><strong>Questions in this ticket · {waiting} pending · {rows.length-waiting} answered</strong><ol>{rows.map(q=><li key={q.id}><strong>{q.status}</strong> · {q.topic}{q.products.length>0&&' · '+q.products.join(', ')}{q.text&&<span className="sub">{q.text}</span>}</li>)}</ol>
+  <p className="field-hint">Check each open point in your reply. A queued email leaves question statuses unchanged.</p></div>;
+}

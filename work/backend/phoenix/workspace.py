@@ -116,11 +116,13 @@ SPECS = {
     "shops": Spec("shops", "v7.shops"),
     "orders": Spec("store_orders", "v7.orders", columns={"storeId": "store_id", "name": "name"}),
     "knowledge": Spec("knowledge_articles", "v7.knowledge"),
+    "knowledge_versions": Spec("knowledge_versions", "v7.knowledgeVersions", columns={"articleId": "article_id"}),
     "ai_drafts": Spec("ai_drafts", "v7.ai.drafts", columns={"ticketId": "ticket_id"}),
-    "ai_events": Spec("ai_events", "v7.ai.events", columns={"ticketId": "ticket_id"}),
+    "composer_links": Spec("composer_links", "v7.composerLinks", columns={"ticketId": "ticket_id"}),
+    "ai_events": Spec("ai_events", "v7.ai.events", columns={"ticketId": "ticket_id", "type": "type"}),
     "calls": Spec("calls", "v7.cloudtalk.calls", columns={"ticketId": "ticket_id", "phone": "phone", "agentUserId": "agent_id", "callUuid": "call_uuid", "requestId": "request_id", "settled": "settled"}),
     "call_events": Spec("call_events", "v7.cloudtalk.events", key="", columns={"eventId": "event_id"}),
-    "reviews": Spec("reviews", "v7.reviews", columns={"ticketId": "ticket_id"}),
+    "reviews": Spec("reviews", "v7.reviews", columns={"ticketId": "ticket_id", "customerId": "customer_id"}),
     "review_suppressions": Spec("review_suppressions", "v7.reviewSuppressions", key=""),
     "service_audit": Spec("service_audit", "v7.audit", key=""),
     "admin_log": Spec("admin_log", "adminLog", key="", newest_first=True),
@@ -131,7 +133,7 @@ SETTINGS = {  # single-record configuration documents
     "ai": "v7.ai.settings", "ai_provider": "v7.onboarding.ai", "calls": "v7.cloudtalk.config",
     "reviews": "v7.reviewSettings", "shopify": "v7.shopifyClock",
 }
-SEQUENCES = {"record": "next", "task": "taskNext", "email": "v7.emailNext", "call": "v7.cloudtalk.next", "ai_event": "v7.ai.eventNext", "ai_draft": "v7.ai.draftNext"}
+SEQUENCES = {"record": "next", "task": "taskNext", "email": "v7.emailNext", "call": "v7.cloudtalk.next", "ai_event": "v7.ai.eventNext", "ai_draft": "v7.ai.draftNext", "knowledge": "v7.knowledgeNext", "review": "v7.reviewNext"}
 MISSING = object()
 
 

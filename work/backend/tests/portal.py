@@ -170,3 +170,13 @@ VERIFY_PAYMENT = page(_FINANCE, "const T=db.tasks.find(x=>x.id===input.id),K=tic
 CONNECT = page("", "MODE='save';const v=input.values;({link:()=>linkShopifyOrder(db,input.id,user(),v,now()),store:()=>refreshShopify(db,user(),input.id,v.outcome,now()),mailbox:()=>gmailSetupAction(db,user(),input.id,v,now()),"
                "provider:()=>configureAIProvider(db,user(),v,now()),check:()=>testAIProvider(db,user(),v,now()),settings:()=>saveAutomationSettings(db,user(),v,now()),receive:()=>receiveEmail(db,v,user(),now()),"
                "invalidate:()=>invalidateShopifyLink(db,ticket(input.id),user(),v.reason,now())})[input.call]();")
+
+# ---- knowledge, reply drafts and suggested questions (M11)
+KNOWLEDGE = page("", "MODE='save';const v=input.values;({save:()=>saveKnowledgeDraft(db,user(),v,now()),publish:()=>publishKnowledge(db,user(),input.id,v.baseVersion,now()),archive:()=>archiveKnowledge(db,user(),input.id,v.baseVersion,v.reason,now()),"
+                 "draft:()=>generateAIDraft(db,input.id,user(),v,now()),review:()=>reviewAIDraft(db,input.id,user(),v,now()),use:()=>useAIDraft(db,input.id,user(),v,now()),human:()=>startHumanReply(db,input.id,user(),v,now()),"
+                 "queue:()=>queueReply(db,input.id,user(),v,now()),settings:()=>saveAutomationSettings(db,user(),v,now())})[input.call]();")
+
+# ---- review requests (M10)
+REVIEWS = page("", "MODE='save';const v=input.values;({queue:()=>queueReview(db,input.id,user(),v,now()),result:()=>simulateReviewResult(db,input.id,user(),{...v,invitationId:input.id},now()),cancel:()=>cancelLocalReview(db,input.id,user(),now()),"
+               "skip:()=>skipHeldReview(db,input.id,user(),now()),prefer:()=>recordReviewPreference(db,input.id,user(),v,now()),stop:()=>recordStopCheck(db,input.id,user(),v,now()),store:()=>refreshShopify(db,user(),input.id,v.outcome,now()),"
+               "invalidate:()=>invalidateShopifyLink(db,ticket(input.id),user(),v.reason,now()),nothing:()=>{},task:()=>flow.revise(flow.get(input.id),v)})[input.call]();")

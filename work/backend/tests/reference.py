@@ -65,6 +65,22 @@ def differences(expected, actual, path=""):
         yield f"{path}: reference {json.dumps(expected, ensure_ascii=False)[:300]} · port {json.dumps(actual, ensure_ascii=False)[:300]}"
 
 
+def _composer(state):
+    """The approved page keeps unsent words and their AI draft in memory. The port keeps the words privately and the link in a table (BR-14)."""
+    v7 = {k: v for k, v in state["v7"].items() if k not in ("replyDrafts", "replyLanguage", "replyAcknowledgements", "replyComposerHistory", "knowledgeVersions", "composerLinks")}
+    links = {json.dumps([x["ticketId"], x["staffId"]], separators=(",", ":")): {"draftId": x["draftId"], "draftVersion": x["draftVersion"]} for x in state["v7"].get("composerLinks", []) if x["draftId"]}
+    v7["replyProvenance"] = v7.get("replyProvenance") or links
+    v7["ai"] = {**v7["ai"], "drafts": [{**d, "contextSnapshot": _known(json.loads(d["contextSnapshot"]))} for d in v7["ai"]["drafts"]]}
+    return {**state, "v7": v7}
+
+
+def _known(value):
+    """JSON without the fields that say nothing: the reference omits a missing field, the port writes null."""
+    if isinstance(value, dict):
+        return {k: _known(v) for k, v in value.items() if v is not None and v != []}
+    return [_known(v) for v in value] if isinstance(value, list) else value
+
+
 class Pair:
     """One scenario executed on both sides, step by step."""
 
@@ -111,8 +127,9 @@ class Pair:
         theirs = self.ref.ask(state=True)["value"]
         # The reference stores a copy of the category list; the port derives it from the tree.
         self.state["masters"]["Categories"] = category_choices(Workspace(MemoryStore(copy.deepcopy(self.state)), self.now))
+        theirs, ours = _composer(theirs), _composer(self.state)
         keep = lambda d: {k: v for k, v in d.items() if k not in ignore}
-        found = list(differences(tidy(keep(theirs), by_desk=True), tidy(keep(self.state), by_desk=True)))
+        found = list(differences(tidy(keep(theirs), by_desk=True), tidy(keep(ours), by_desk=True)))
         found = [f for f in found if not re.match(r"^\.(v7\.(ai|cloudtalk|knowledge|review|email)\w*(\.\w*Next)?|v7\.\w*Next)\b.*Next", f)]
         assert not found, f"{len(found)} differences from the reference:\n" + "\n".join(found[:25])
 

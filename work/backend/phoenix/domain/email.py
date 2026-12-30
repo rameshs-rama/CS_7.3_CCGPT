@@ -340,8 +340,9 @@ def attribution_of(message):
             "sourceLabel": "Incoming customer message" if kind == "customer-inbound" else "No portal draft or staff authorship evidence is attached. Do not infer AI or human origin from the sender address."}
 
 
-def queue_reply(ws, ticket_id, user, *, version, text, cc=(), final_confirmed=False, escalation_review="", responds_to=None, language=None, acknowledgement=False):
-    """Reserve one attempt. Until its result is known no second reply can be queued."""
+def queue_reply(ws, ticket_id, user, *, version, text, cc=(), final_confirmed=False, escalation_review="", responds_to=None, language=None, acknowledgement=False, composer=None):
+    """Reserve one attempt. Until its result is known no second reply can be queued. `composer` names the AI draft the sender saw, if any."""
+    from . import ai_drafts  # it builds on this module
     user, ticket = _writer(ws, ticket_id, user)
     if terminal(ticket):
         raise Refused("Reopen this ticket explicitly before sending a new reply.")
@@ -363,6 +364,7 @@ def queue_reply(ws, ticket_id, user, *, version, text, cc=(), final_confirmed=Fa
         raise Refused("Each CC must be a valid email address.")
     if final_confirmed is not True:
         raise Refused("Confirm that you reviewed the final reply and recipients before queueing.")
+    attribution = ai_drafts.provenance(ws, user, ticket_id, version=version, text=text, shown=composer) or human_attribution(user, text, ws.now)
     review = reply_review(ws, ticket)
     if review and escalation_review != review:
         raise Refused("Confirm human review of this escalation before queueing a reply.")
@@ -372,7 +374,7 @@ def queue_reply(ws, ticket_id, user, *, version, text, cc=(), final_confirmed=Fa
     if language not in LANGUAGES:
         raise Refused("Choose the language of the current reply.")
     waiting = unanswered_mail(ws, ticket_id)
-    holding = acknowledgement is True or is_holding(text)
+    holding = acknowledgement is True or is_holding(text, attribution.get("originalText") or "")
     chosen = [] if holding else [m["id"] for m in waiting] if responds_to is None else list(dict.fromkeys(responds_to))
     if any(i not in {m["id"] for m in waiting} for i in chosen):
         raise Refused("The selected customer messages changed. Review the conversation.")
@@ -382,10 +384,11 @@ def queue_reply(ws, ticket_id, user, *, version, text, cc=(), final_confirmed=Fa
     item = {"language": language, "acknowledgementOnly": holding, "respondsTo": chosen, "reviewedTaskIds": [m["escalation"]["taskId"] for m in waiting if m.get("escalation")], "id": _next(ws, "OUT-EMAIL-"),
             "ticketId": ticket_id, "mailboxId": mailbox["id"], "threadId": latest["threadId"], "inReplyTo": latest["id"], "from": mailbox["email"], "to": latest["from"], "cc": copies, "text": text,
             "subject": latest["subject"], "status": "Queued", "actorId": user["id"], "actor": user["name"], "baseVersion": version, "queuedAt": ws.now, "createdAt": ws.now, "updatedAt": ws.now,
-            "history": [first], "simulated": True, "attribution": human_attribution(user, text, ws.now)}
+            "history": [first], "simulated": True, "attribution": attribution}
     if review:
         reviewed = ", ".join(f"{m['id']} · {m['escalation']['reviewedBy']}" for m in waiting if m.get("escalation")) or latest["id"]
         item["history"].append({"at": ws.now, "actorId": user["id"], "actor": user["name"], "status": "Queued", "action": review, "text": "Human review confirmed for " + reviewed})
+    ai_drafts.release(ws, ticket_id, user)
     ws.outbox.add(item)
     service_log(ws, ticket, user, "Email queued (simulated)", f"Reply queued from {item['from']} to {item['to']}. No real message has been sent.")
     return item

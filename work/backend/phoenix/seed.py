@@ -6,6 +6,7 @@ import sys
 from sqlalchemy import create_engine, text as sql
 
 from .auth import hash_password
+from .domain.knowledge import keep_version
 from .js import from_ms, iso, ms
 from .settings import get_settings
 from .workspace import MASTER_SECTIONS, MISSING, SETTINGS, SPECS, PgStore, Workspace, dig
@@ -54,13 +55,16 @@ def load(conn, at=None, password=LOCAL_PASSWORD):
         collection.complete = True
         for record in state["masters"][section]:
             collection.add(record)
+    for article in ws.knowledge:
+        if article.get("publishedSnapshot"):
+            keep_version(ws, article)
     ws.flush()
     for name, path in SETTINGS.items():
         conn.execute(sql("INSERT INTO settings_docs(key,data) VALUES(:k,CAST(:d AS jsonb))"), {"k": name, "d": json.dumps({"value": dig(state, path)})})
     conn.execute(sql("SELECT setval('record_ids',:n)"), {"n": state["next"]})
     conn.execute(sql("SELECT setval('task_ids',:n)"), {"n": state["taskNext"]})
     conn.execute(sql("SELECT setval('email_ids',:n)"), {"n": state["v7"]["emailNext"]})
-    for name, used in (("call", state["v7"]["cloudtalk"]["next"]), ("ai_event", state["v7"]["ai"]["eventNext"]), ("ai_draft", state["v7"]["ai"]["draftNext"])):
+    for name, used in (("call", state["v7"]["cloudtalk"]["next"]), ("ai_event", state["v7"]["ai"]["eventNext"]), ("ai_draft", state["v7"]["ai"]["draftNext"]), ("knowledge", state["v7"]["knowledgeNext"]), ("review", state["v7"]["reviewNext"])):
         conn.execute(sql(f"SELECT setval('{name}_ids',:n,:used)"), {"n": max(1, used), "used": used > 0})
     hashed = hash_password(password)
     for user in state["users"]:

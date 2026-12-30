@@ -29,6 +29,7 @@ class Question(BaseModel):
     ownerId: str = Field("", max_length=60)
     dueAt: str = Field("", max_length=30)
     separate: bool = False
+    origin: str = Field("", max_length=30)  # "Email suggestion" when the row began as one; only believed for an email
 
 
 class Proof(BaseModel):

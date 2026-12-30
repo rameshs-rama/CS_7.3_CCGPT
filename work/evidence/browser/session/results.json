@@ -1,6 +1,6 @@
 {
  "suite": "session",
- "at": "2026-12-30T04:20:01.105Z",
+ "at": "2026-12-30T04:49:49.264Z",
  "passed": 19,
  "failed": 0,
  "rows": [
@@ -20,11 +20,6 @@
    "seen": ""
   },
   {
-   "label": "the password prompt survives the same person signing in again elsewhere; one save",
-   "result": "pass",
-   "seen": ""
-  },
-  {
    "label": "a dropped connection while the person changes does not leave the tab stuck",
    "result": "pass",
    "seen": ""
@@ -35,7 +30,17 @@
    "seen": ""
   },
   {
+   "label": "the same person signs in again in another tab: the open form keeps working",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the password prompt survives the same person signing in again elsewhere; one save",
    "result": "pass",
    "seen": ""
   },
@@ -45,17 +50,7 @@
    "seen": ""
   },
   {
-   "label": "the same person signs in again in another tab: the open form keeps working",
-   "result": "pass",
-   "seen": ""
-  },
-  {
    "label": "answers meant for someone who signed in from another tab never show under the first name",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "session ends at the password check: the waiting change is dropped with it, for anyone who signs in next",
    "result": "pass",
    "seen": ""
   },
@@ -65,7 +60,17 @@
    "seen": ""
   },
   {
+   "label": "session ends at the password check: the waiting change is dropped with it, for anyone who signs in next",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "the next person starts on their own first page, and text typed just before signing out is kept for its writer",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "demo: two tabs choosing a role at the same instant both keep working",
    "result": "pass",
    "seen": ""
   },
@@ -81,11 +86,6 @@
   },
   {
    "label": "late answers from the last person’s session do not touch the next person’s work",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "demo: two tabs choosing a role at the same instant both keep working",
    "result": "pass",
    "seen": ""
   },

@@ -26,9 +26,9 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 14 | M07 Ticket Requests | Built; checked and rechecked independently. All confirmed defects fixed and tested. Two rules need an owner decision | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
 | 15 | M09 Logistics | Built; checked by two agents and the fixes by a third. All confirmed defects fixed and tested except one visibility question, which the owner decided to keep as it is; the last six fixes were tested but not independently rechecked. Two rules need an owner decision | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
 | 16 | M15 Connections | Built; checked independently, four defects found: three fixed and tested, one is a deliberate difference. The fixes were not independently rechecked | Connections are browser-local; no secret storage | MD-12 | integrationsManage | `v7-ui.js`, `onboarding-v7.js`, `onboarding-ui-v7.js`, `v7-config.js`, `shopify-v7.js`, `cloudtalk-v7.js` |
-| 17 | M11 Knowledge Base | Not started | Publishing can race; no server version | MD-06 | kbRead, kbEdit, kbPublish | `knowledge-v7.js`, `ai-ui-v7.js`, `ai-assist-v7.js`, `catalog.js` |
-| 18 | M16 Automation settings | Not started | Deterministic fixtures only; must never send or approve | MD-06 | automationManage | `ai-assist-v7.js`, `ai-ui-v7.js`, `onboarding-v7.js` |
-| 19 | M10 Review requests | Not started | Suppression and consent are per tab | MD-07 | read, reviewSend | `reviews-v7.js`, `v7-ui.js`, `shopify-v7.js` |
+| 17 | M11 Knowledge Base | Built; checked independently, all defects found fixed and tested. The fixes were not independently rechecked | Publishing can race; no server version | MD-06 | kbRead, kbEdit, kbPublish | `knowledge-v7.js`, `ai-ui-v7.js`, `ai-assist-v7.js`, `catalog.js` |
+| 18 | M16 Automation settings | Built; checked independently together with M11, all defects found fixed and tested. The fixes were not independently rechecked | Deterministic fixtures only; must never send or approve | MD-06 | automationManage | `ai-assist-v7.js`, `ai-ui-v7.js`, `onboarding-v7.js` |
+| 19 | M10 Review requests | Built; checked independently, all defects found fixed and tested. The fixes were not independently rechecked | Suppression and consent are per tab | MD-07 | read, reviewSend | `reviews-v7.js`, `v7-ui.js`, `shopify-v7.js` |
 | 20 | M12 Insights | Not started | Reports read one tab’s state (MD-08, MD-09) | MD-03, MD-04, MD-06, MD-09, MD-10, MD-11 | read, insights with separate export permission | `category-analytics.js`, `category-analytics-ui.js`, `question-analytics.js`, `question-insights.js`, `portal.js` |
 | 21 | M13 AI insights | Not started | Metrics read one tab’s state (MD-10) | MD-08, MD-09, MD-11 | read, aiInsights and applicable export rights | `ai-assist-v7.js`, `ai-ui-v7.js`, `reply-attribution.js` |
 | 22 | M14 Exports | Not started | File links stay in browser memory; retrieval needs a server check (MD-11) | MD-03, MD-08, MD-09, MD-10, MD-11 | read, export and dataset grants | `portal.js`, `cs-records.js`, `export-access-v7.js`, `question-analytics.js` |
@@ -40,13 +40,13 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 1037 passed, 0 failed |
+| Backend suite, all modules built so far | 1433 tests: 1432 passed in the full run of 1156 s. The one failure was an out-of-date test (it did not know the two record types M11 adds); it was corrected and its file rerun alone: 25 passed |
 | Browser: administration | 15 passed, 0 failed |
 | Browser: session, focus, second tab, late replies, quick demo switching | 19 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
 | Browser: customers and corrections | 14 passed, 0 failed |
 | Browser: New Query | 20 passed, 0 failed |
-| Browser: All Tickets | 27 passed, 0 failed |
+| Browser: All Tickets | 28 passed, 0 failed |
 | Browser: Follow-ups | 21 passed, 0 failed |
 | Browser: slow or failing line, all screens | 12 passed, 0 failed |
 | Browser: My work | 7 passed, 0 failed |
@@ -55,6 +55,9 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Browser: Ticket Requests and return waivers | 21 passed, 0 failed |
 | Browser: Logistics, refunds and disputes | 21 passed, 0 failed |
 | Browser: Connections and store orders | 15 passed, 0 failed |
+| Browser: Knowledge Base and AI drafts | 16 passed, 0 failed |
+| Browser: Automation settings | 6 passed, 0 failed |
+| Browser: Review requests | 12 passed, 0 failed |
 
 `work/scripts/browser.sh` runs every browser check in order on freshly reset records. Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
@@ -510,3 +513,63 @@ These approved behaviours were kept and may deserve a look: a reply already queu
 ### Not checked for M15
 
 A change of market or a deactivation during an open session on these screens, linking on a ticket whose market was archived, the order of keyboard focus inside the dialogs beside the approved page, a real screen reader, real phones, and browsers other than Chromium. No Google, Shopify, OpenAI or Anthropic account is connected.
+
+## Independent check of M11 Knowledge Base and M16 Automation settings
+
+M11 keeps guidance articles, their approved versions, question suggestions and AI drafts. M16 holds the rules for those drafts and the pause. Drafts come from the synthetic articles. No AI model is called, and nothing is sent, approved, paid or closed automatically.
+
+One agent checked both. It tried all 17 server routes as 8 people, access lost during a session, four rounds each of competing publishes and of a pause against "Use in reply", hostile text, the screens at 1440 and 390 pixels, and 600 extra articles.
+
+| Defect | Decision | Level | Now |
+|---|---|---|---|
+| A ticked "Pause all AI draft generation and use" could untick itself when other settings changed, and the next save left AI running | MD-06 | Medium | Unsaved choices stay beside the newest settings, with a notice |
+| A person's own words could end up in the reply box labelled "AI-assisted", from a second window or a late autosave | MD-06 | Medium | Late text from another version of the box is refused, with a visible notice |
+| Plain injury reports such as "cut herself on the tap" and "got an electric shock" were offered a routine draft (also in the approved demo code) | MD-06 | Medium | Routed to a person, as are double charges and legal threats in plain words |
+| Starting a revision for one store hid guidance still in force for the others (also in the approved demo code) | Baseline | Medium | The version in force stays readable; the revision stays hidden |
+| Unsaved article text was lost on Escape or Back | | Low | Kept in the same window, not after a refresh |
+| Keyboard focus was lost after saving the settings | | Low | Kept |
+| Widening an article to all stores was not confirmed | | Low | Asks first |
+| Questions without a suggestion were left out silently | | Low | Listed in the dialog |
+| Search ignored topic, product, store, language and accents | | Low | Covers them |
+| A long title without spaces stretched the table | | Low | Wraps |
+
+### M11 and M16 differences to review
+
+- The added injury, double-charge and legal phrases go beyond the demo's word list. They can only send more cases to a person.
+- An article in a market the person may not read answers "not found".
+- Published versions, and the text and sources of a generated draft, cannot be changed afterwards. The database refuses it.
+- "Use in reply" replaces the words in the box after a warning. The replaced words stay on file and are not shown.
+- Unclear or risky messages get no question suggestions; a person records them.
+- Limits: title 300 characters, article 50,000, reply 20,000.
+
+### Not checked for M11 and M16
+
+Suggestions inside New Query were not covered by the independent agent. A real screen reader, real phones, and browsers other than Chromium were not used. The demo's phrase recogniser is not a trained model, so its accuracy on real messages is unknown.
+
+## Independent check of M10 Review requests
+
+M10 records review preferences and simulated invitations, and keeps a task open until a provider confirms that an unwanted invitation was stopped. It sends no invitation.
+
+A separate agent checked permissions, races on both API processes, repeated requests, exact deadlines, archived countries, hostile text and the screens at 1440 and 390 pixels.
+
+| Defect | Decision | Level | Now |
+|---|---|---|---|
+| After two customer records were merged, tickets of the merged-away record did not know what the customer had asked. An opted-out customer could be invited, and undoing the merge lost the opt-out | MD-07 | High | Wishes, invitations and provider blocks count for all linked records. Undoing a merge restores each record's earlier answer |
+| A provider acceptance in the same minute as the confirmed stop was treated as older, so no new check opened (same comparison in the approved demo) | MD-07 | Medium | Counts as a tie and opens a new check |
+| A true provider time in the minute of the request was refused | | Low | Accepted |
+| A half-typed acceptance time was saved as "left blank" | | Low | Must be completed or cleared |
+| A refused acceptance time was erased | | Low | Stays in the form |
+| "Prepare request" kept showing old facts after a refusal | | Low | Reads them again |
+| An expired product request was not shown as held until the clock ran | | Low | Shown from the exact cutoff |
+| Provider blocks did not follow a merge | | Low | They do |
+
+### M10 differences to review
+
+- Giving permission again needs access to every market whose opt-out it lifts.
+- A merge stops waiting invitations if either record opted out. Undoing the merge does not start them again.
+- Recording a result, cancelling or skipping is refused if a colleague changed the invitation first.
+- As in the approved page, the list of resolved and closed tickets stops at 25 rows without saying so.
+
+### Not checked for M10
+
+Every combination of open return, refund, waiver, dispute and safety state on a closed ticket, calls linked to a closed ticket, a side-by-side run of the merge cases beside the demo, a real screen reader, real phones, and browsers other than Chromium. No review provider is connected.

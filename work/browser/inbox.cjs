@@ -11,7 +11,7 @@ suite('inbox',async({signIn,check,shot})=>{
  const arrives=async(p,scenario,market)=>{await sample(p,scenario,market);await p.waitForURL('**/tickets/*');await p.waitForSelector('.v7-context');return p.url().split('/').pop();};
  const talk=async(p,id)=>{await ticket(p,id);await p.click('.page-head [data-act=v7-conversation]');await p.waitForSelector('#modal .v7-thread');};
  const read=async(p,id)=>{await talk(p,id);await p.click('[data-act=v7-email-reviewed]');await toast(p,'Conversation marked reviewed');};
- const capture=async(p,quick)=>{await p.waitForSelector('#modal .qe');await p.click(`#modal [data-topic-index="${quick}"]`);await p.click('#edit-form [type=submit]');await toast(p,'Ticket status unchanged');};
+ const capture=async(p,quick)=>{await p.waitForSelector('#modal .qe');if(!(await p.innerText('#modal')).includes('Suggested from this email'))await p.click(`#modal [data-topic-index="${quick}"]`);await p.click('#edit-form [type=submit]');await toast(p,'Ticket status unchanged');};
  const queue=async(p,words)=>{if(words!==undefined)await p.fill('#v7-reply',words);if(await p.locator('#v7-escalation-reviewed').count())await p.check('#v7-escalation-reviewed');await p.check('#v7-final-confirm');await p.click('#v7-reply-form [type=submit]');await has(p,'Simulate email provider outcome','#modal');};
  const result=async(p,r='accepted')=>{await p.click(`[data-act=v7-reply-outcome][data-arg$="|${r}"]`);await toast(p,'Demo provider outcome recorded');};
  const opened=async(p,scenario='8 L filter dimensions',market='uk')=>{const id=await arrives(p,scenario,market);await p.click('[data-act=claim]');await has(p,'Working now: Rithika');await p.click('.callout [data-act=v7-classify]');await capture(p,0);await read(p,id);return id;};

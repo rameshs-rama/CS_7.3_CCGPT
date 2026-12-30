@@ -2,6 +2,7 @@
 from .. import drafts
 from ..commands import command
 from ..database import current_time, engine
+from ..domain.invitations import check_waiting
 from ..domain.markets import check_routes
 from ..domain.requests import release_escalated
 from ..domain.tasks import TaskBook
@@ -52,6 +53,11 @@ def route_escalated_requests():
 @tick
 def route_finance_checks():
     _when_needed("payment-check.route", check_payment_reviews)
+
+
+@tick
+def hold_waiting_invitations():
+    _when_needed("review.check", check_waiting)
 
 
 @tick

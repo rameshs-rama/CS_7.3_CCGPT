@@ -1,7 +1,7 @@
 {
  "suite": "tickets",
- "at": "2026-12-30T04:21:50.754Z",
- "passed": 27,
+ "at": "2026-12-30T04:51:39.291Z",
+ "passed": 28,
  "failed": 0,
  "rows": [
   {
@@ -31,6 +31,11 @@
   },
   {
    "label": "BR-14 an unfinished update survives reload and stays private",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "BR-14 an update rewritten just before saving does not leave its older wording behind",
    "result": "pass",
    "seen": ""
   },

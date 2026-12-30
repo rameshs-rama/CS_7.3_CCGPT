@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 from .. import drafts
 from ..database import engine
-from ..domain import classification, concerns, followups, handover, status, updates
+from ..domain import ai_drafts, classification, concerns, followups, handover, status, suggestions, updates
 from ..domain.access import assert_active_work, can, eligible_user, manager_may_decide, role_names, task_owner_eligible, terminal, user_in_scope
 from ..domain.catalog import usable_category
 from ..domain.config import STORE, STORE_BY_COUNTRY
@@ -159,7 +159,7 @@ def _opens(ws, task, ticket, user):
         return None if any((m.get("escalation") or {}).get("taskId") == task["id"] for m in concerns.notes(ticket or {})) else "conversation"
     if task["step"] == "customer-update" or task["sourceType"] == "request" and task["step"] in ("rejection", "remedy"):
         return None
-    return task["sourceType"] if task["sourceType"] in ("call", "request", "waiver", "return", "refund", "dispute", "parcel") else None
+    return task["sourceType"] if task["sourceType"] in ("call", "request", "waiver", "return", "refund", "dispute", "parcel", "review") else None
 
 
 def _others_changes(ticket, user):
@@ -301,7 +301,7 @@ def ticket_page(ticket_id: str, session=Session):
                 "product": t.get("product") or ((link.get("snapshot") or {}).get("line") or {}).get("title") or "", "sku": t.get("sku") or "", "evidence": t.get("evidence") or [], "slaBasis": t.get("slaBasis") or "", "lag": lag,
                 "worker": staff_label(ws, t.get("workerId"), t.get("worker") or ""), "owner": staff_label(ws, t.get("ownerId"), t.get("owner") or ""), "ownerId": t.get("ownerId"),
                 "active": active, "initialClassification": bool(initial), "unread": bool(email.get("unread")),
-                "may": {"work": work and inside, "record": work, "assign": can(ws, user, "assign") and inside, "supervise": work and inside and manager_may_decide(user, t),
+                "may": {"aiDraft": ai_drafts.offered(ws, user, t), "work": work and inside, "record": work, "assign": can(ws, user, "assign") and inside, "supervise": work and inside and manager_may_decide(user, t),
                         "classify": classification.may_classify(ws, user, t) and not initial, "ask": active and mine and work and inside and (not initial or can(ws, user, "emailSend")), "capture": active and mine and work and inside and can(ws, user, "emailSend")},
                 "mine": mine, "othersChanges": _others_changes(t, user), "context": _context_cells(ws, t), "referral": _referral(ws, t, user), "triage": _triage(ws, t, user),
                 "linkedServices": [{"id": r["id"], "status": r["status"], "reference": (r.get("shipment") or {}).get("reference") or "Not dispatched"} for r in {q["id"]: q for q in (current_revision(ws, r) for r in ws.requests if any(x["ticketId"] == t["id"] for x in r.get("linkedContacts") or []))}.values()],
@@ -347,9 +347,11 @@ def form_choices(ticket_id: str, form: Literal["assign", "handover", "classifica
             source = None if call else followups.question_message(ws, t, user, message)
             first = {"id": source["id"], "at": source.get("receivedAt") or source.get("recordedAt"), "text": source.get("text") or t.get("description") or ""} if source else None
             initial = bool((t.get("email") or {}).get("initialClassification"))
+            suggest = source and can(ws, user, "aiDraft") and can(ws, user, "kbRead") and not any(q.get("sourceMessageId") == source["id"] for q in t.get("questions") or [])
             if initial and (call or not can(ws, user, "emailSend")):
                 raise Denied("Complete the incoming email classification with an authorised agent first.")
-            return {**out, "choices": choices(ws, user, t["country"]), "channel": "Call" if call else t["channel"], "existing": len(t.get("questions") or []), "created": t["created"], "manual": not source and not call and followups.email_intake(t), "message": first, "initial": initial,
+            found, unmatched = suggestions.read(ws, t, source["id"]) if suggest else ([], [])
+            return {**out, "choices": choices(ws, user, t["country"]), "channel": "Call" if call else t["channel"], "existing": len(t.get("questions") or []), "created": t["created"], "manual": not source and not call and followups.email_intake(t), "message": first, "initial": initial, "suggested": found, "unmatched": unmatched if found else [],
                     "manualAnswer": followups.email_intake(t) and not t.get("email"), "waiting": [q["id"] for q, _ in followups.waiting_questions(ws, t)]}
         if not classification.may_classify(ws, user, t):
             raise Denied("Edit classification is not allowed for your current role.")

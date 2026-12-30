@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 from .. import drafts
 from ..database import engine
-from ..domain import concerns, email, samples
+from ..domain import ai_drafts, concerns, email, samples
 from ..domain.access import can, eligible_user, terminal
 from ..domain.config import STORE, STORE_BY_COUNTRY, STORES
 from ..domain.contacts import RecordSearch
@@ -33,7 +33,13 @@ class Versioned(BaseModel):
     version: int
 
 
+class ComposerDraft(BaseModel):
+    draftId: str = Field(max_length=60)
+    draftVersion: int
+
+
 class Reply(Versioned):
+    composer: ComposerDraft | None = None  # the AI draft this reply box was opened with
     text: str = Field(max_length=20000)
     cc: str = Field("", max_length=2000)
     language: str = Field("", max_length=20)
@@ -191,6 +197,10 @@ def sample_choices(session=Session):
     return read(session, build)
 
 
+def question_rows(ticket):
+    return [{"id": q["id"], "status": q["status"], "category": q["category"], "topic": str(q["category"] or "Question").split(" > ")[-1], "products": q.get("productNames") or [], "text": q.get("text") or ""} for q in ticket.get("questions") or []]
+
+
 def _staff(ws, user_id):
     user = ws.users.get(user_id) if user_id else None
     return f"{user['name']} · {user_id}" if user else "Needs assignment"
@@ -202,6 +212,9 @@ def _message(ws, book, ticket, user, m, may):
     out = {**{k: m.get(k) for k in ("id", "direction", "state", "from", "fromName", "text", "unread")}, "at": m.get("receivedAt") or m.get("recordedAt"), "label": told["label"], "sentBy": signed(told.get("sentBy")), "checkedBy": signed(told.get("reviewedBy")),
            "firstRead": {"by": (ws.users.get(m["reviewedBy"]) or {}).get("name") or m["reviewedBy"], "at": m.get("reviewedAt")} if m["direction"] == "inbound" and m.get("reviewedBy") else None,
            "attachments": [{"name": a["name"], "status": a["status"]} for a in m.get("attachments") or []]}
+    if told["kind"] == "ai-assisted-demo":
+        out["ai"] = {**{k: told[k] for k in ("draftId", "draftVersion", "providerPreference", "sourceLabel", "editedBeforeApproval", "editedAfterApproval")}, **{k: (told.get(k) or {}).get("name") or "" for k in ("generatedBy", "reviewedBy", "usedBy")},
+                     "sources": [f"{s['id']} v{s['version']}" for s in told["sources"]]}
     if m["direction"] != "inbound" or m.get("requiresOutcome") is None:
         return out
     risk, done, open_topic = m.get("escalation"), m.get("outcome"), concerns.needs_topic(ticket, m)
@@ -237,13 +250,13 @@ def conversation(ticket_id: str, session=Session):
         sends, works = bool(messages) and eligible_user(ws, user, "emailSend", t), eligible_user(ws, user, "work", t)
         may = {"send": sends, "write": sends and mine and active, "handle": works and mine, "capture": sends and works and mine and active, "read": can(ws, user, "work")}
         rows, waiting, attempt = [_message(ws, book, t, user, m, may) for m in messages], concerns.unanswered_mail(ws, t["id"]), pending_reply(ws, t["id"])
-        latest = email.latest_inbound(ws, t["id"])
+        latest, linked = email.latest_inbound(ws, t["id"]), ai_drafts.composer(ws, t["id"], user["id"]) if may["write"] else None
         return {"id": t["id"], "version": t["version"], "status": t["status"], "subject": t["subject"], "type": t["type"], "inbox": store.get("name") or "", "from": store.get("email") or "", "to": (latest or {}).get("from") or "", "created": t["created"],
                 "customer": {"id": t["customerId"], "others": sum(x["id"] != t["id"] and not x.get("test") for x in ws.tickets.where(customerId=t["customerId"]))},
                 "owner": staff_label(ws, t.get("ownerId"), t.get("owner") or ""), "worker": staff_label(ws, t.get("workerId"), t.get("worker") or ""), "active": active, "may": may, "messages": rows, "topics": sum("topic" in m for m in rows),
                 "waiting": [{"id": m["id"], "text": m["text"], "at": m.get("receivedAt")} for m in waiting], "attempt": {"id": attempt["id"], "issue": mail_resolution_issue(ws, t["id"])} if attempt else None, "review": email.reply_review(ws, t),
-                "questions": [{"id": q["id"], "status": q["status"], "category": q["category"], "topic": str(q["category"] or "Question").split(" > ")[-1], "products": q.get("productNames") or [], "text": q.get("text") or ""} for q in t.get("questions") or []],
-                "language": store.get("language") or "English", "languages": email.LANGUAGES, "templates": email.ACKNOWLEDGEMENTS, "holding": [*email.ACKNOWLEDGEMENTS.values(), *email.HOLDING], "decisions": concerns.DECISIONS,
+                "questions": question_rows(t), "aiDraft": ai_drafts.offered(ws, user, t), "composer": linked and {"draftId": linked["draftId"], "draftVersion": linked["draftVersion"]},
+                "language": store.get("language") or "English", "languages": email.LANGUAGES, "templates": email.ACKNOWLEDGEMENTS, "holding": [*email.ACKNOWLEDGEMENTS.values(), *email.HOLDING, *([ws.ai_drafts.get(linked["draftId"])["originalText"]] if linked else [])], "decisions": concerns.DECISIONS,
                 "historyReasons": HISTORY_REASONS, "now": ist_local(ws.now)}
     return read(session, build)
 
@@ -299,7 +312,7 @@ def reviewed(ticket_id: str, body: Versioned, request: Request, session=Session)
 def send_reply(ticket_id: str, body: Reply, request: Request, session=Session):
     saved = _change(request, session, ticket_id, "email.reply", body, lambda ctx, t: email.queue_reply(
         ctx.ws, ticket_id, ctx.user, version=body.version, text=body.text, cc=body.cc, final_confirmed=body.finalConfirmed, escalation_review=body.escalationReview, responds_to=body.respondsTo, language=body.language or None,
-        acknowledgement=body.acknowledgement), lambda item: {"replyId": item["id"], "entry": {"text": body.text}})
+        acknowledgement=body.acknowledgement, composer=body.composer and body.composer.model_dump()), lambda item: {"replyId": item["id"], "entry": {"text": body.text}})
     with engine().begin() as conn:  # the queued words leave the sender's private draft
         drafts.settle(conn, session["user_id"], "reply", ticket_id, just_saved=True)
     return saved

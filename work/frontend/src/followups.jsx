@@ -7,6 +7,7 @@ import {fmt,local} from './lib/format.js';
 import {useCalls} from './calls.jsx';
 import {useFinance} from './finance.jsx';
 import {useService} from './requests.jsx';
+import {useReviews} from './reviews.jsx';
 import {Area,Badge,Btn,EditForm,Field,Note,Select,Table,people,useDialogs} from './ui.jsx';
 
 export {Note,people};
@@ -32,10 +33,10 @@ export function EarlierTime({label,name,created,reasons,initial,required=true}){
 }
 
 export function useFollowups(){
- const {modal,close,toast,start,once,opening}=useDialogs(),client=useQueryClient(),navigate=useNavigate(),calls=useCalls(),service=useService(),money=useFinance();
+ const {modal,close,toast,start,once,opening}=useDialogs(),client=useQueryClient(),navigate=useNavigate(),calls=useCalls(),service=useService(),money=useFinance(),reviews=useReviews();
  const load=async(path,show)=>{try{await opening(()=>get(path),show);}catch(e){toast(e.message);}};
  const saved=async(at,message)=>{at.close();await reload(client);if(message)toast(message);};
- const related={call:calls.open,request:service.open,waiver:service.waiver,return:service.openReturn,parcel:()=>service.parcels(),refund:money.refund,dispute:money.dispute,payment:money.verify}; // these open their own dialog; anything else is on the ticket
+ const related={call:calls.open,request:service.open,waiver:service.waiver,return:service.openReturn,parcel:()=>service.parcels(),refund:money.refund,dispute:money.dispute,payment:money.verify,review:reviews.open}; // these open their own dialog; anything else is on the ticket
  const go=(id,open)=>{close();navigate('/tickets/'+id,open?{state:{open}}:{});};
 
  const open=id=>load('/tasks/'+id,t=>modal('Follow-up · '+t.id,<>

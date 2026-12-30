@@ -1,6 +1,6 @@
 {
  "suite": "admin",
- "at": "2026-12-30T04:22:02.293Z",
+ "at": "2026-12-30T04:51:50.534Z",
  "passed": 15,
  "failed": 0,
  "rows": [
@@ -65,12 +65,12 @@
    "seen": ""
   },
   {
-   "label": "narrow screen 390px: menu, labels and forms fit",
+   "label": "narrow screen 320px: menu, labels and forms fit",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "narrow screen 320px: menu, labels and forms fit",
+   "label": "narrow screen 390px: menu, labels and forms fit",
    "result": "pass",
    "seen": ""
   },

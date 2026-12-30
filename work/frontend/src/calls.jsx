@@ -84,9 +84,9 @@ function Detail({c,go}){
 
 // The note is kept while it is typed: a safety report must first be linked to a ticket, and its words come back afterwards.
 function Disposition({c,me,save}){
- const {draft,unread,edit,clear}=useDraft('/drafts/call/'+c.id,me),[choice,setChoice]=useState(c.dispositions[0]);
+ const {draft,unread,edit,clear,ready}=useDraft('/drafts/call/'+c.id,me),[choice,setChoice]=useState(c.dispositions[0]);
  if(!draft)return unread?<DraftUnread/>:<p role="status">Loading…</p>;
- return <EditForm save="Save disposition" submit={(v,x)=>save({...v,confirmWrongNumber:!!v.confirmWrongNumber},{...x,at:{here:x.at.here,close:()=>{clear(draft.text);x.at.close();}}})}>
+ return <EditForm save="Save disposition" submit={async(v,x)=>{await ready();await save({...v,confirmWrongNumber:!!v.confirmWrongNumber},{...x,at:{here:x.at.here,close:()=>{clear(draft.text);x.at.close();}}});}}>
   <div><label htmlFor="disposition">Disposition</label><select id="disposition" name="disposition" value={choice} onChange={e=>setChoice(e.target.value)}>{c.dispositions.map(d=><option key={d}>{d}</option>)}</select></div>
   {choice===STOP&&<div className="wide callout warn" id="ct-stop-fields"><label htmlFor="wrongNumberReason">Why stop this callback?</label><select id="wrongNumberReason" name="wrongNumberReason" required><option value="">Select a verified reason</option>{c.reasons.map(r=><option key={r}>{r}</option>)}</select>
    <label className="check spaced"><input type="checkbox" name="confirmWrongNumber" required/>I verified the reason. Stop this callback and block further calls to this number.</label></div>}

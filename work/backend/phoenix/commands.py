@@ -14,6 +14,7 @@ from sqlalchemy import text as sql
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from .database import current_time, engine, saving
+from .domain.invitations import follow_changes
 from .errors import STALE, Conflict, Refused
 from .js import canonical
 from .workspace import PgStore, Workspace
@@ -71,6 +72,7 @@ def command(action, session, body, fn, *, request=None):
                 ws.actor = user
                 ctx = Context(conn, ws, user, session)
                 result = fn(ctx) or {}
+                follow_changes(ws)
                 changes = ws.flush()
                 result["auditId"] = _audit(conn, user, session, action, "committed", ctx.entity, ctx.reason, request, changes)
                 if key:

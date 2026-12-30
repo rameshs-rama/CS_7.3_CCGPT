@@ -8,6 +8,7 @@ import unicodedata
 
 from ..errors import Denied, NotFound, Refused
 from ..js import js_json, trim
+from . import invitations
 from .access import eligible_user, require_action, same_person
 from .admin import normal_email
 from .contacts import contact_matches, emails_of, normal_phone, valid_email
@@ -232,8 +233,11 @@ def _apply(ws, r, user):
     elif field in MERGES:
         if field == "merge":
             other["mergedInto"] = c["id"]
+            invitations.follow_merge(ws, c, user)
         else:
+            joined = [ws.customers.get(i) for i in invitations.same_customer(ws, c["id"])]
             other.pop("mergedInto", None)
+            invitations.follow_undo(ws, joined, user)
         other["version"] += 1
         other.setdefault("history", []).append({"at": ws.now, "actorId": user["id"], "action": note, "otherId": c["id"]})
     else:
