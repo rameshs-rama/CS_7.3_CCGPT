@@ -30,6 +30,9 @@ Smaller points kept as in the demo, to confirm or change:
 - A person who guesses a customer's exact stored refund reference gets a different message from a wrong guess.
 - The person working a ticket may add a customer question while a takeover is waiting.
 - A reply can be queued while its mailbox is paused, and an order can be linked by someone who is not working the ticket.
+- Two accounts of the same person cannot review each other's profile requests once they are marked as one person, but no screen can set that mark, as in the demo. Someone must be able to set it before this rule helps in real use.
+- Logistics and Data Steward have no export permission in the supplied roles, so they cannot download anything until it is granted.
+- When a customer has written again about safety, resolving is refused with "Review the latest customer update before resolving or closing". It does not mention that a manager must decide.
 - The list of closed tickets for review requests stops at 25 without saying so.
 
 ## What stands between this build and production

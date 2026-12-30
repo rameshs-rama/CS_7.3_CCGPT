@@ -11,7 +11,7 @@ suite('automation',async({signIn,check,shot})=>{
   assert.equal(await admin.locator('input[type=password],input[name*=key i],[name^=auto]').count(),0);assert.deepEqual(await admin.locator('#mode option').allInnerTexts(),['Drafts for review','Off']);await shot(admin,'automation');
  });
  await check('people without the permission find neither the menu item nor the page',async()=>{
-  for(const p of [cs,head]){assert.equal(await p.locator('[data-nav=automation]').count(),0);await p.goto(DESK+'/automation');await p.waitForSelector('.callout.warn');assert.equal(await p.locator('#automation-form').count(),0);}
+  for(const p of [cs,head]){assert.equal(await p.locator('[data-nav=automation]').count(),0);await p.goto(DESK+'/automation');await p.waitForSelector('h2:text-is("Permission needed")');assert.equal(await p.locator('#automation-form').count(),0);}
  });
  await check('a changed provider needs its demo setup again, and the history says what changed',async()=>{
   await admin.selectOption('#provider','Anthropic');await save(admin);await toast(admin,'No live connection or automatic action enabled');await has(admin,'Provider: OpenAI to Anthropic');await has(admin,'Provider changed');assert.equal(await admin.locator('[data-act=setup-ai-test]').count(),0);

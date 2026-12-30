@@ -118,7 +118,7 @@ suite('followups',async({signIn,check,shot,browser})=>{
   await cs.goto(DESK+'/tasks?view=Missed+in+period&from=2026-12-20&to=2026-12-01');await cs.waitForSelector('[role=alert]');assert.match(await text(cs),/valid period/);await go(cs,'?view=Open');
  });
  await check('without read access there is no list, search or reminder button',async()=>{
-  const dev=await signIn('U-DEVELOPER');assert.equal(await dev.locator('.reminder-button').count(),0);assert.equal(await dev.locator('[data-nav=tasks]').count(),0);await dev.goto(DESK+'/tasks');await dev.waitForSelector('.callout.warn');assert.match(await text(dev),/not available for your current role/);await dev.context().close();
+  const dev=await signIn('U-DEVELOPER');assert.equal(await dev.locator('.reminder-button').count(),0);assert.equal(await dev.locator('[data-nav=tasks]').count(),0);await dev.goto(DESK+'/tasks');await dev.waitForSelector('h2:text-is("Permission needed")');assert.match(await text(dev),/not available for your current role/);await dev.context().close();
  });
  await check('small screens: 390 and 320 px, list and reminder panel',async()=>{
   for(const width of [390,320]){const p=await signIn('U5',{width,height:844});await go(p);await noOverflow(p);await shot(p,'list-'+width);await p.click('.reminder-button');await p.waitForSelector('#modal[open]');await noOverflow(p);await shot(p,'reminders-'+width);await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.className.includes('reminder-button')),true);await p.context().close();}
