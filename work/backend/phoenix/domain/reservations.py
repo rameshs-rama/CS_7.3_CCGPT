@@ -119,8 +119,12 @@ def _claims(ws, request):
     return request.get("allocation") or [{"productId": x["productId"], "units": list(range(1, x["expected"] + 1))} for x in _affected(ws.tickets.get(request["ticketId"]) or {}, request)]
 
 
+def _purchased_lines(source, ticket, product_id):
+    return [x for x in (source["order"] or {}).get("lines") or [] if x.get("eligible") and x.get("brand") == ticket["brand"] and x.get("portalProductId") == product_id]
+
+
 def _purchased_line(source, ticket, product_id):
-    matches = [x for x in (source["order"] or {}).get("lines") or [] if x.get("eligible") and x.get("brand") == ticket["brand"] and x.get("portalProductId") == product_id]
+    matches = _purchased_lines(source, ticket, product_id)
     return matches[0] if len(matches) == 1 else next((x for x in matches if x["id"] == (source["link"] or {}).get("lineId")), None)
 
 
@@ -139,7 +143,7 @@ def _source_lines(ws, ticket, request):
         if line and (whole(line.get("quantity")) is None or line["quantity"] < quantity):
             raise Refused(TOO_MANY)
         rows.append({"productId": item["productId"], "lineId": line["id"] if line else "", "quantity": quantity, "purchased": line["quantity"] if line else None})
-    _cover_outgoing(rows, request, lambda product_id: _purchased_line(source, ticket, product_id))
+    _cover_outgoing(rows, request, lambda product_id: _purchased_lines(source, ticket, product_id))
     return rows
 
 
@@ -153,11 +157,12 @@ def _cover_outgoing(rows, request, bought):
         raise Refused(ONE_ONLY)
     extra = sum(sent.values()) - sum(x["quantity"] for x in rows)
     for product_id in sent if not returned else ():
-        line = bought(product_id) if extra > 0 and product_id not in {x["productId"] for x in rows} else None
-        more = min(extra, sent[product_id], whole(line.get("quantity")) or 0) if line else 0
-        if more:
-            rows.append({"productId": product_id, "lineId": line["id"], "quantity": more, "purchased": line["quantity"]})
-            extra -= more
+        wanted = sent[product_id] if product_id not in {x["productId"] for x in rows} else 0
+        for line in bought(product_id) if wanted else ():  # one product can be bought on several order lines
+            more = max(0, min(extra, wanted, whole(line.get("quantity")) or 0))
+            if more:
+                rows.append({"productId": product_id, "lineId": line["id"], "quantity": more, "purchased": line["quantity"]})
+                extra, wanted = extra - more, wanted - more
     for wanted in (lambda x: sent.get(x["productId"], 0) - x["quantity"], lambda x: extra):  # first of the product that is sent, then of the others
         for row in rows:
             more = max(0, min(extra, wanted(row), (row["purchased"] or 0) - row["quantity"]))
@@ -190,6 +195,8 @@ def replacement_plan(ws, ticket, request, reason="", evidence="", prior_request_
                 apart = reserved and line["lineId"] and line["purchased"] and claim.get("lineId") == line["lineId"] and later(q) and not set(claim["units"]) & set(reserved["units"])
                 if _same_line(line, claim) and not apart:
                     held.append({"units": claim["units"], "request": q})
+        if not held and prior and not line["purchased"] and not request.get("itemLines"):
+            raise Refused(ONE_ONLY)  # another product already went out, or is about to, on this unverified order
         if not held and not (reserved and reason == OTHER_UNIT):
             allocation.append({**line, "units": list(range(1, line["quantity"] + 1))})
             continue
@@ -235,6 +242,11 @@ def _repeat_units(ws, ticket, line, reserved, held, reason, proof, prior_request
     return units
 
 
+def _reserved(request, rows):
+    """What has to stay the same. Without a return, another product's purchased quantity may change while its units are still covered."""
+    return rows if request.get("itemLines") else [*rows[:1], *({k: v for k, v in x.items() if k != "purchased"} for x in rows[1:])]
+
+
 def reservation_issue(ws, request):
     """Why the reserved units no longer stand, or an empty text. Checked at approval and again at dispatch."""
     if request["kind"] != "Replacement":
@@ -246,7 +258,7 @@ def reservation_issue(ws, request):
         plan = replacement_plan(ws, ticket, request, repeat.get("reason"), repeat.get("proof"), repeat.get("priorRequestId"))
     except Refused as error:
         return error.message
-    if request.get("allocation") and request["allocation"] != plan["allocation"]:
+    if request.get("allocation") and _reserved(request, request["allocation"]) != _reserved(request, plan["allocation"]):
         return "The reserved units changed. Review the current purchase and submit a fresh request."
     if plan["repeat"] != request.get("repeat"):
         return "The prior shipment changed. Check the latest replacement history."

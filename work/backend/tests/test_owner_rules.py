@@ -308,6 +308,37 @@ def test_without_a_return_the_limit_is_read_again_at_approval_and_dispatch(desk)
     desk.person("U6").post(f"/requests/{q}/dispatch", send)
 
 
+def test_without_a_verified_order_one_unit_goes_out_over_all_requests(desk):
+    """Neither another product nor another ticket on the same typed order gives a second unit."""
+    for ticket in (FREE, OTHER):
+        change(desk, "tickets", ticket, order=ORDER, shopifyLink=None, productId=None, customerId=stored(desk, FREE)["customerId"], country=stored(desk, FREE)["country"], brand=stored(desk, FREE)["brand"])
+    first = without_return(desk, sku(1))
+    assert without_return(desk, sku(2), expect=422) == ONE_ONLY
+    assert without_return(desk, sku(4), ticket=OTHER, expect=422) == ONE_ONLY
+    decide(desk.person("U4"), first, "Reject")
+    assert without_return(desk, sku(2))
+
+
+def test_without_a_return_a_product_bought_on_two_lines_counts_in_full(desk):
+    set_lines(desk, S1=1, S4=1)
+    order = desk.one("SELECT data FROM store_orders WHERE id=:i", i=stored(desk, FREE)["shopifyLink"]["orderId"])["data"]
+    change(desk, "store_orders", order["id"], lines=[*order["lines"], {**order["lines"][1], "id": "LINE-AGAIN"}])
+    assert without_return(desk, sku(1), sku(4, 3), expect=422) == TOO_MANY
+    kept = record(desk, without_return(desk, sku(1), sku(4, 2)))
+    assert [(x["productId"], x["quantity"]) for x in kept["allocation"]] == [("SKU-1", 1), ("SKU-4", 1), ("SKU-4", 1)]
+
+
+def test_without_a_return_an_order_edit_that_still_covers_the_units_does_not_stop_dispatch(desk):
+    set_lines(desk, S1=2, S4=3)
+    q = without_return(desk, sku(1), sku(4, 2))
+    decide(desk.person("U4"), q)
+    send = {"reference": "TRK-1", "proof": "Slip", "due": ist(48), "destination": True}
+    set_lines(desk, S1=2, S4=1)
+    assert desk.person("U6").refused(f"/requests/{q}/dispatch", send)
+    set_lines(desk, S1=2, S4=2)
+    desk.person("U6").post(f"/requests/{q}/dispatch", send)
+
+
 # ---- 3. one payment, one original amount ----
 
 def shared(desk, second="#uk-900"):
