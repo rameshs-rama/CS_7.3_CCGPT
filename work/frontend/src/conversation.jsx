@@ -8,6 +8,7 @@ import {fmt} from './lib/format.js';
 import {useCapture} from './capture.jsx';
 import {EarlierTime,Note,useFollowups} from './followups.jsx';
 import {useMe} from './session.jsx';
+import {useShopify} from './shopify.jsx';
 import {Area,Badge,Btn,DraftUnread,EditForm,Field,Select,useDialogs,useLive} from './ui.jsx';
 
 export const ARCHIVED='Archived market - review';
@@ -46,11 +47,11 @@ const Actions=({c,go,review,close})=><><Btn label="Open ticket workspace" action
 
 function Conversation({c,me,open,result,follow}){
  const navigate=useNavigate(),{close}=useDialogs(),history=()=>{close();navigate('/customers/'+c.customer.id);};
- const forms=useForms(c,open),capture=useCapture(),{may}=c;
+ const forms=useForms(c,open),capture=useCapture(),shop=useShopify(),{may}=c;
  return <><div className="v7-modal-context"><Badge>{c.status}</Badge> <Badge>{c.inbox||'No country mailbox'}</Badge><p><strong>{c.subject}</strong></p><p>Assigned to {c.owner} · Working now: {c.worker||'Nobody'}</p></div>
   {!c.active&&c.messages.length>0&&<div className="callout warn spaced">A reply to a {c.status.toLowerCase()} ticket needs review. Reopen through the existing ticket controls before sending a response.</div>}
   <div className="v7-thread">{c.messages.length?c.messages.map(m=><Message key={m.direction+m.id} m={m} forms={forms} follow={follow} capture={()=>capture(c.id,m.id)}/>):<p>No imported email is attached to this sample ticket. Use the original ticket update controls.</p>}</div>
-  {c.messages.length>0&&<div className="callout spaced">Customer history: {c.customer.others} other tickets. <Btn label="View history" action="customer" arg={c.customer.id} cls="small" onClick={history}/></div>}
+  {c.messages.length>0&&<div className="callout spaced">Customer history: {c.customer.others} other tickets. <Btn label="View history" action="customer" arg={c.customer.id} cls="small" onClick={history}/> <Btn label="Check Shopify order" action="v7-shopify" arg={c.id} cls="small" onClick={()=>shop.open(c.id)}/></div>}
   {c.topics>0&&<div className="callout warn spaced">Check topic · {c.topics} customer message(s). Above, record each new question or link it to an existing question before closing.</div>}
   <QuestionReview rows={c.questions}/>
   {c.attempt&&<div className="callout warn spaced">{c.attempt.issue} {may.capture&&<Btn label="Record alternative contact" action="v7-alternative" arg={c.id+'|'+c.attempt.id+'|'+c.version} cls="small" onClick={forms.alternative}/>}</div>}

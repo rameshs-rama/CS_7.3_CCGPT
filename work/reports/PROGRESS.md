@@ -24,8 +24,8 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 12 | M02 Email inbox | Built; checked independently, five defects fixed and tested, not independently rechecked | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
 | 13 | M03 Calls | Built; checked independently by two agents, all confirmed defects fixed and tested, not independently rechecked | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
 | 14 | M07 Ticket Requests | Built; checked and rechecked independently. All confirmed defects fixed and tested. Two rules need an owner decision | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
-| 15 | M09 Logistics | Built; checked by two agents and the fixes by a third. All confirmed defects fixed and tested except one visibility question kept for review; the last six fixes were tested but not independently rechecked. Two rules need an owner decision | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
-| 16 | M15 Connections | Not started | Connections are browser-local; no secret storage | MD-12 | integrationsManage | `v7-ui.js`, `onboarding-v7.js`, `onboarding-ui-v7.js`, `v7-config.js`, `shopify-v7.js`, `cloudtalk-v7.js` |
+| 15 | M09 Logistics | Built; checked by two agents and the fixes by a third. All confirmed defects fixed and tested except one visibility question, which the owner decided to keep as it is; the last six fixes were tested but not independently rechecked. Two rules need an owner decision | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
+| 16 | M15 Connections | Built; checked independently, four defects found: three fixed and tested, one is a deliberate difference. The fixes were not independently rechecked | Connections are browser-local; no secret storage | MD-12 | integrationsManage | `v7-ui.js`, `onboarding-v7.js`, `onboarding-ui-v7.js`, `v7-config.js`, `shopify-v7.js`, `cloudtalk-v7.js` |
 | 17 | M11 Knowledge Base | Not started | Publishing can race; no server version | MD-06 | kbRead, kbEdit, kbPublish | `knowledge-v7.js`, `ai-ui-v7.js`, `ai-assist-v7.js`, `catalog.js` |
 | 18 | M16 Automation settings | Not started | Deterministic fixtures only; must never send or approve | MD-06 | automationManage | `ai-assist-v7.js`, `ai-ui-v7.js`, `onboarding-v7.js` |
 | 19 | M10 Review requests | Not started | Suppression and consent are per tab | MD-07 | read, reviewSend | `reviews-v7.js`, `v7-ui.js`, `shopify-v7.js` |
@@ -40,7 +40,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Check, all run in `work/` | Result |
 |---|---|
 | Reference package, `verify.mjs --tests` | 375 files match, 708 of 708 tests pass |
-| Backend suite, all modules built so far | 957 passed, 0 failed |
+| Backend suite, all modules built so far | 1037 passed, 0 failed |
 | Browser: administration | 15 passed, 0 failed |
 | Browser: session, focus, second tab, late replies, quick demo switching | 19 passed, 0 failed |
 | Browser: master data, categories, products | 14 passed, 0 failed |
@@ -54,6 +54,7 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | Browser: Calls | 13 passed, 0 failed |
 | Browser: Ticket Requests and return waivers | 21 passed, 0 failed |
 | Browser: Logistics, refunds and disputes | 21 passed, 0 failed |
+| Browser: Connections and store orders | 15 passed, 0 failed |
 
 `work/scripts/browser.sh` runs every browser check in order on freshly reset records. Browser evidence is in `work/evidence/browser/`. These runs are evidence for review. They are not staff acceptance.
 
@@ -463,9 +464,9 @@ A third agent attacked the fixes. It ran 78 random chains of 150 to 250 steps ov
 | Two references that differ only in Greek or Turkish capitals were treated differently by the desk and its database | | Low | Alike |
 | Ordinary notes were hidden when a word contained a payment word | | Low | Plain words count only as whole words |
 
-One report is kept as it is, for review: text a person writes for colleagues or the customer is shown as written, even when it quotes Finance's evidence. This covers the customer update, a manager's decision note, the reason for moving a task and the evidence of a payment attempt.
+One report is kept as it is, by the owner's decision: text a person writes for colleagues or the customer is shown as written, even when it quotes Finance's evidence. This covers the customer update, a manager's decision note, the reason for moving a task and the evidence of a payment attempt.
 
-**Should payment evidence stay hidden when a person quotes it in their own text?** See the last paragraph above. Recommended: keep it as written.
+Decided by the owner on 30 December 2026: payment evidence that a person quotes in their own text stays as written (see the last paragraph above).
 
 ### M09 differences to review
 
@@ -482,3 +483,30 @@ One report is kept as it is, for review: text a person writes for colleagues or 
 
 Two people at once in the date-check, cancellation and waiver dialogs on screen, a real screen reader, real phones, and browsers other than Chromium. No payment provider, carrier or warehouse is connected.
 
+## Independent check of M15 Connections
+
+M15 rehearses the three mailbox and store connections and the AI provider set-up, and looks up synthetic Shopify orders to link them to a ticket or start a new query. It opens no connection and takes no key.
+
+A separate agent checked it: 164 random runs beside the approved code (links, stores, corrections, requests, refunds and mailboxes, most of 80 steps), 8 mailbox runs of 110 steps, 45 odd searches, a role and address matrix, 23 cases of an order or ticket changing between review and save, races, and the screens at 1440, 768, 390 and 360 pixels. One random run differed, on the stricter no-return approval rule already recorded for M07.
+
+| Defect | Level | Now |
+|---|---|---|
+| Choosing an order for the same customer kept the size of the product chosen before, so a Replacement tap could be saved as "8 litres" | Medium | The size starts again with the new product |
+| A phone number pasted with non-breaking spaces found no orders | Medium | Found, and a local number still asks for its country code |
+| Extra fields such as an API key were ignored instead of refused on the store check and the order link, and some names were not recognised | Low | Any field a form does not have is refused, whatever its name |
+| A key typed into a web address was written to the audit | Low | Only known store names are written |
+
+### M15 differences to review
+
+- Reviewing an order **without a ticket** shows no "Identity evidence" box, because the approved page throws that text away. With no known customer it also shows no tick boxes, because there is nobody to confirm.
+- "Use for new query" keeps what was typed when the order belongs to the same customer. The approved page starts again.
+- Order numbers are compared without looking at spacing, dashes or hidden characters.
+- Connections activity leaves out ticket events for people who may not read tickets.
+- Three sentences were changed because they would be untrue here, for example "No request leaves this support desk."
+- "Shopify order" is offered to everyone, as in the approved page, and the server refuses people without the permission.
+
+These approved behaviours were kept and may deserve a look: a reply already queued can still be marked accepted while its mailbox is paused; an order can be linked by someone who is not working the ticket, also on a closed ticket; after an order correction the old link stays visible until a new one is made.
+
+### Not checked for M15
+
+A change of market or a deactivation during an open session on these screens, linking on a ticket whose market was archived, the order of keyboard focus inside the dialogs beside the approved page, a real screen reader, real phones, and browsers other than Chromium. No Google, Shopify, OpenAI or Anthropic account is connected.

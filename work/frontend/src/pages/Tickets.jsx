@@ -14,6 +14,7 @@ import {ProofPanel,blankProof,proofForServer} from '../questions.jsx';
 import {Referral} from '../referral.jsx';
 import {useService} from '../requests.jsx';
 import {useMe} from '../session.jsx';
+import {useShopify} from '../shopify.jsx';
 import {TicketRows} from '../tickets.jsx';
 import {Area,Badge,Btn,Card,Denied,DraftUnread,EditForm,Field,Head,SearchBox,Select,useDialogs,useLive} from '../ui.jsx';
 
@@ -65,7 +66,7 @@ function useActions(t){
 const HANDED='Handover recorded. Assigned owner and deadlines unchanged.';
 
 function Page({t}){
- const navigate=useNavigate(),[params]=useSearchParams(),here=useLocation(),follow=useFollowups(),mail=useConversation(),calls=useCalls(),capture=useCapture(),service=useService(),a=useActions(t),{may}=t;
+ const navigate=useNavigate(),[params]=useSearchParams(),here=useLocation(),follow=useFollowups(),mail=useConversation(),shop=useShopify(),calls=useCalls(),capture=useCapture(),service=useService(),a=useActions(t),{may}=t;
  const handover=useHandover(t,a);
  // "Open related action" on an email task, or "Capture call questions" on a call, leads straight to its dialog, once. So does a request for a ticket a colleague is working on.
  const wanted=here.state?.open,from=here.state?.call;
@@ -74,7 +75,7 @@ function Page({t}){
  const assign=()=>a.form('assign',f=>a.modal('Assign ticket '+t.id,<EditForm save="Save ticket owner" submit={(v,{key})=>a.send('/assignment',{version:f.version,ownerId:v.ownerId},'',key)}>
   <Select label="Ticket owner" name="ownerId" id="ticket-owner" options={people(f.people)} value={f.ownerId}/><Note>Each follow-up has its own responsible person. Change those in Follow-ups when a task also needs handover.</Note></EditForm>));
  return <>{params.get('from')==='new'&&<Btn label="← Back to new query" action="intake-resume" cls="back-link" onClick={()=>navigate('/new')}/>}
-  <Head title={t.id+' · '+t.subject} sub={[t.customer.name,t.brand,t.orderName||'No order linked'].join(' · ')}><Btn label="Email conversation" action="v7-conversation" arg={t.id} onClick={()=>mail.open(t.id)}/><Btn label="Call customer" action="ct-outbound" arg={t.id} onClick={()=>calls.dial(t)}/><Btn label="Customer history" action="customer" arg={t.customerId} onClick={()=>navigate('/customers/'+t.customerId)}/>{may.record&&<Btn label="Request service action" action="service" arg={t.id} cls="primary" onClick={()=>t.active&&t.worker&&!t.mine?handover.ask():service.ask(t.id)}/>}</Head>
+  <Head title={t.id+' · '+t.subject} sub={[t.customer.name,t.brand,t.orderName||'No order linked'].join(' · ')}><Btn label="Email conversation" action="v7-conversation" arg={t.id} onClick={()=>mail.open(t.id)}/><Btn label="Shopify order" action="v7-shopify" arg={t.id} onClick={()=>shop.open(t.id)}/><Btn label="Call customer" action="ct-outbound" arg={t.id} onClick={()=>calls.dial(t)}/><Btn label="Customer history" action="customer" arg={t.customerId} onClick={()=>navigate('/customers/'+t.customerId)}/>{may.record&&<Btn label="Request service action" action="service" arg={t.id} cls="primary" onClick={()=>t.active&&t.worker&&!t.mine?handover.ask():service.ask(t.id)}/>}</Head>
   {!t.active&&<div className="callout warn spaced">Reopen this ticket using Change status before adding a follow-up or requesting a service action.</div>}
   <Referral t={t}/>
   <div className="v7-context">{t.context.map(([label,strong,detail])=><div key={label}><span className="meta">{label}</span><strong>{strong}</strong><span>{detail}</span></div>)}</div>

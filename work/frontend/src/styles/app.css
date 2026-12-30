@@ -20,3 +20,4 @@ button[aria-disabled=true]{opacity:.5;cursor:progress}
 .modal-body th,.modal-body td{overflow-wrap:break-word}
 .modal-body form,.modal-body details,.search-results>*{min-width:0;max-width:100%}
 @media(max-width:700px){.modal-body .form-grid{grid-template-columns:minmax(0,1fr)}}
+.v7-connection-grid .card+.card{margin-top:0} /* the three stores start on one line */

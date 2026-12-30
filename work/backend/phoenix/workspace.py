@@ -131,7 +131,7 @@ SETTINGS = {  # single-record configuration documents
     "ai": "v7.ai.settings", "ai_provider": "v7.onboarding.ai", "calls": "v7.cloudtalk.config",
     "reviews": "v7.reviewSettings", "shopify": "v7.shopifyClock",
 }
-SEQUENCES = {"record": "next", "task": "taskNext", "email": "v7.emailNext", "call": "v7.cloudtalk.next"}
+SEQUENCES = {"record": "next", "task": "taskNext", "email": "v7.emailNext", "call": "v7.cloudtalk.next", "ai_event": "v7.ai.eventNext", "ai_draft": "v7.ai.draftNext"}
 MISSING = object()
 
 

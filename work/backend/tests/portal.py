@@ -165,3 +165,8 @@ REFUND_ATTEMPT = opened(_FINANCE, "refundAttempt(input.id,input.attempt||'')")
 NEW_DISPUTE = opened(_FINANCE, "newDispute(input.id)")
 UPDATE_DISPUTE = opened(_FINANCE, "openDispute(input.id)")
 VERIFY_PAYMENT = page(_FINANCE, "const T=db.tasks.find(x=>x.id===input.id),K=ticket(T.ticketId);MODE='save';verifyPayment(db,input.id,user(),{...input.values,version:T.paymentReview.version,ticketVersion:K.version,confirmed:input.values.confirmed==='on'},now());")
+
+# ---- connections, store lookup and links (M15)
+CONNECT = page("", "MODE='save';const v=input.values;({link:()=>linkShopifyOrder(db,input.id,user(),v,now()),store:()=>refreshShopify(db,user(),input.id,v.outcome,now()),mailbox:()=>gmailSetupAction(db,user(),input.id,v,now()),"
+               "provider:()=>configureAIProvider(db,user(),v,now()),check:()=>testAIProvider(db,user(),v,now()),settings:()=>saveAutomationSettings(db,user(),v,now()),receive:()=>receiveEmail(db,v,user(),now()),"
+               "invalidate:()=>invalidateShopifyLink(db,ticket(input.id),user(),v.reason,now())})[input.call]();")

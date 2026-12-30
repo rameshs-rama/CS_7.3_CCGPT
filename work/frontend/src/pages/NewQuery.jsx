@@ -7,6 +7,7 @@ import {fmt} from '../lib/format.js';
 import {spot} from '../lib/spot.js';
 import {ProofPanel,QuestionEditor,REVIEW,blankProof,newRow,proofForServer} from '../questions.jsx';
 import {useMe} from '../session.jsx';
+import {useShopify} from '../shopify.jsx';
 import {Badge,Btn,Card,Denied,DraftUnread,Head,Table,useDialogs,useLive} from '../ui.jsx';
 import {AddCustomer} from './Customers.jsx';
 
@@ -100,8 +101,8 @@ function Lookup({draft,edit}){
  const {modal,toast}=useDialogs();
  const [asked,setAsked]=useState([draft.lookup,draft.phoneCode]);
  useEffect(()=>{const t=setTimeout(()=>setAsked([draft.lookup,draft.phoneCode]),250);return()=>clearTimeout(t);},[draft.lookup,draft.phoneCode]);
- const {data,error}=useQuery({queryKey:['match',...asked],queryFn:()=>get('/customers/match',{value:asked[0],code:asked[1]}),placeholderData:keepPreviousData});
- const settled=data&&asked[0]===draft.lookup&&asked[1]===draft.phoneCode;
+ const {data,error,isPlaceholderData:earlier}=useQuery({queryKey:['match',...asked],queryFn:()=>get('/customers/match',{value:asked[0],code:asked[1]}),placeholderData:keepPreviousData});
+ const settled=data&&!earlier&&asked[0]===draft.lookup&&asked[1]===draft.phoneCode;
  const change=v=>edit(d=>start({...onCall(d),lookup:d.lookup,phoneCode:d.phoneCode,...v}));
  const select=id=>{if(draft.boundId&&draft.boundId!==id)toast('Different customer selected. Previous order and questions cleared.');edit(d=>forPerson(d,id));};
  const only=settled&&data.matches.length===1?data.matches[0].id:'';
@@ -109,7 +110,10 @@ function Lookup({draft,edit}){
  const chosen=data?.matches.find(c=>c.id===draft.customerId);
  const add=()=>modal('Add a customer',<AddCustomer countries={data.countries} pausedMarkets={data.pausedMarkets} prefill={{email:data.email,phone:data.phone}} after={async(id,at)=>{
   const {customer:c}=await get('/intake/'+id),here=at.here();at.close();if(here)edit(d=>start({...onCall(d),lookup:c.email||c.phone,customerId:id,boundId:id,step:2}));toast('Customer added to the shared directory.');}}/>);
- return <><Head title="New Query" sub="Check the customer’s history before recording a new issue."/><Steps step={1}/>
+ // The order's own customer is looked up first, so the past tickets are still reviewed. What was typed for someone else is let go.
+ const shop=useShopify((o,line)=>{const c=o.known;edit(d=>{const own=d.boundId===c.id?d:start(onCall(d));return {...own,lookup:c.email||c.phone,phoneCode:'auto',step:1,customerId:c.id,boundId:c.id,order:o.name,productId:line.portalProductId,capacity:own.productId===line.portalProductId?own.capacity:'',...(own.questions&&{questions:own.questions.map((r,i)=>i?r:{...r,productIds:(r.productIds||[]).filter(x=>x!==own.productId)})})};});
+  toast('Review past tickets first. Order and product are prefilled; verify the saved ticket link before a service action.');});
+ return <><Head title="New Query" sub="Check the customer’s history before recording a new issue."><Btn label="Find in Shopify" action="v7-shopify" cls="primary" onClick={()=>shop.open('',draft.lookup)}/></Head><Steps step={1}/>
   <Card title="Find the customer"><div className="form-grid"><div><label htmlFor="intake-contact">Email ID or mobile number</label><input id="intake-contact" placeholder="Paste email or mobile number..." value={draft.lookup} autoComplete="off" onChange={e=>change({lookup:e.target.value})}/><div className="field-hint">Checks automatically as you paste. Email case and phone spacing are ignored.</div></div>
    <div><label htmlFor="intake-phone-code">Country code · for a local mobile number</label><select id="intake-phone-code" value={draft.phoneCode} onChange={e=>change({phoneCode:e.target.value})}>{CODES.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div></div>
    <div id="lookup-results" className="spaced" aria-live="polite">{error?<div className="callout error" role="alert">{error.message}</div>:!data?'':!data.valid?<div className="callout">{data.message}</div>

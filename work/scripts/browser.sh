@@ -13,4 +13,5 @@ together admin masters customers
 fresh; together requests
 fresh; together logistics
 fresh; together my-work; together inbox calls
+fresh; together connections
 fresh; exit $bad

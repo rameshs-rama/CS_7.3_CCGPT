@@ -1,6 +1,6 @@
 {
  "suite": "customers",
- "at": "2026-12-30T01:27:21.510Z",
+ "at": "2026-12-30T04:22:21.068Z",
  "passed": 14,
  "failed": 0,
  "rows": [
@@ -65,12 +65,12 @@
    "seen": ""
   },
   {
-   "label": "narrow 390px: list, history, queue and form fit",
+   "label": "narrow 320px: list, history, queue and form fit",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "narrow 320px: list, history, queue and form fit",
+   "label": "narrow 390px: list, history, queue and form fit",
    "result": "pass",
    "seen": ""
   }

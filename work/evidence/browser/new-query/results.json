@@ -1,6 +1,6 @@
 {
  "suite": "new-query",
- "at": "2026-12-30T01:26:05.858Z",
+ "at": "2026-12-30T04:21:03.264Z",
  "passed": 20,
  "failed": 0,
  "rows": [
@@ -25,12 +25,12 @@
    "seen": ""
   },
   {
-   "label": "narrow 320px: lookup, form, topics and evidence fit",
+   "label": "a repeated question asks first: keep one, or keep it as a separate question",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "a repeated question asks first: keep one, or keep it as a separate question",
+   "label": "narrow 320px: lookup, form, topics and evidence fit",
    "result": "pass",
    "seen": ""
   },

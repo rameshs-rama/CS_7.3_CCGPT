@@ -1,6 +1,6 @@
 {
  "suite": "session",
- "at": "2026-12-30T01:25:05.653Z",
+ "at": "2026-12-30T04:20:01.105Z",
  "passed": 19,
  "failed": 0,
  "rows": [
@@ -20,12 +20,7 @@
    "seen": ""
   },
   {
-   "label": "after a reload too, the next person does not open the last person’s page",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "the same person signs in again in another tab: the open form keeps working",
+   "label": "the password prompt survives the same person signing in again elsewhere; one save",
    "result": "pass",
    "seen": ""
   },
@@ -35,12 +30,7 @@
    "seen": ""
   },
   {
-   "label": "an invited account shows New invitation; changing it says the link was replaced",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "the password prompt survives the same person signing in again elsewhere; one save",
+   "label": "after a reload too, the next person does not open the last person’s page",
    "result": "pass",
    "seen": ""
   },
@@ -50,22 +40,27 @@
    "seen": ""
   },
   {
+   "label": "an invited account shows New invitation; changing it says the link was replaced",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the same person signs in again in another tab: the open form keeps working",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "answers meant for someone who signed in from another tab never show under the first name",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "a reply from an earlier sign-in of the same person is dropped too",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "demo: two tabs choosing a role at the same instant both keep working",
-   "result": "pass",
-   "seen": ""
-  },
-  {
    "label": "session ends at the password check: the waiting change is dropped with it, for anyone who signs in next",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a reply from an earlier sign-in of the same person is dropped too",
    "result": "pass",
    "seen": ""
   },
@@ -80,12 +75,17 @@
    "seen": ""
   },
   {
+   "label": "demo: quick role choices end on the last one, with a working session",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "late answers from the last person’s session do not touch the next person’s work",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "demo: quick role choices end on the last one, with a working session",
+   "label": "demo: two tabs choosing a role at the same instant both keep working",
    "result": "pass",
    "seen": ""
   },

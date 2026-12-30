@@ -1,0 +1,83 @@
+{
+ "suite": "connections",
+ "at": "2026-12-30T04:29:25.503Z",
+ "passed": 15,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "the page names three separate stores, says nothing is live, and is kept to integration managers",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the setup checklist and the plan open",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C27 each mailbox is set up in four steps, and only then is it connected",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C27 a disconnected mailbox refuses new mail until its setup is finished again; the others go on",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a date ahead of today is stopped, and a setup changed elsewhere must be reopened",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "AI provider preferences and checks are a rehearsal without a key",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "C35 #1001 is a different purchase in each store, and a UK manager sees only the UK one",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an outage and a short history are said, never shown as no purchase",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an order starts a new query with its customer, history, number and product",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "a ticket links its order once, only the right market fits, and the ticket shows it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Finance may look up an order but not link it",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "an outage makes a linked order historical, and the conversation offers the lookup",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "calls can be set up from here, and every change is in the activity list",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "one double click records one store check",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "phones, tablets and the keyboard",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

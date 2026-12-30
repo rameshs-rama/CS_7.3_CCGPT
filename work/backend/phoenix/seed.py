@@ -60,8 +60,8 @@ def load(conn, at=None, password=LOCAL_PASSWORD):
     conn.execute(sql("SELECT setval('record_ids',:n)"), {"n": state["next"]})
     conn.execute(sql("SELECT setval('task_ids',:n)"), {"n": state["taskNext"]})
     conn.execute(sql("SELECT setval('email_ids',:n)"), {"n": state["v7"]["emailNext"]})
-    calls = state["v7"]["cloudtalk"]["next"]
-    conn.execute(sql("SELECT setval('call_ids',:n,:used)"), {"n": max(1, calls), "used": calls > 0})
+    for name, used in (("call", state["v7"]["cloudtalk"]["next"]), ("ai_event", state["v7"]["ai"]["eventNext"]), ("ai_draft", state["v7"]["ai"]["draftNext"])):
+        conn.execute(sql(f"SELECT setval('{name}_ids',:n,:used)"), {"n": max(1, used), "used": used > 0})
     hashed = hash_password(password)
     for user in state["users"]:
         conn.execute(sql("INSERT INTO credentials(user_id,password_hash) VALUES(:u,:h)"), {"u": user["id"], "h": hashed})
