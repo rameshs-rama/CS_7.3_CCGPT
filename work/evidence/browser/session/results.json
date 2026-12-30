@@ -1,6 +1,6 @@
 {
  "suite": "session",
- "at": "2026-12-30T06:47:38.348Z",
+ "at": "2026-12-30T09:11:41.491Z",
  "passed": 19,
  "failed": 0,
  "rows": [
@@ -20,12 +20,17 @@
    "seen": ""
   },
   {
+   "label": "after a reload too, the next person does not open the last person’s page",
+   "result": "pass",
+   "seen": ""
+  },
+  {
    "label": "a dropped connection while the person changes does not leave the tab stuck",
    "result": "pass",
    "seen": ""
   },
   {
-   "label": "after a reload too, the next person does not open the last person’s page",
+   "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
    "result": "pass",
    "seen": ""
   },
@@ -36,11 +41,6 @@
   },
   {
    "label": "the password prompt survives the same person signing in again elsewhere; one save",
-   "result": "pass",
-   "seen": ""
-  },
-  {
-   "label": "session ends mid-form: sign-in covers the desk, the same person keeps the entries and saves",
    "result": "pass",
    "seen": ""
   },

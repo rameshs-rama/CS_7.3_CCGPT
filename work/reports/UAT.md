@@ -25,7 +25,8 @@ These are the builder's own test results on synthetic records. They are not staf
 | 210 approval combinations | **210 passed** | `backend/tests/test_approval_matrix.py` |
 | 384 menu outcomes (8 roles and 8 people, 24 screens) | **384 as expected**: 240 open, 12 refused, 132 hidden. Every hidden screen was also opened by its address | `evidence/browser/roles/menu.csv` |
 | 27 permissions, each given alone to a real account | **27 as expected** | `evidence/browser/roles/permissions.csv` |
-| Browser, 23 suites | **355 passed, 0 failed** | `evidence/browser/*/results.json` with pictures |
+| The three rules the owner changed (part of the server and browser totals) | **44 server tests and 8 browser checks passed** | `backend/tests/test_owner_rules.py`, `evidence/browser/owner-rules/` |
+| Browser, 24 suites | **355 passed, 0 failed** | `evidence/browser/*/results.json` with pictures |
 | Approved package's own browser script, unchanged, on this build's demo mode | **Passed: 24 screens, 29 files, withdrawn link refused** | `evidence/acceptance/` |
 | Approved package's file checker on those downloads | **29 files passed** | `evidence/acceptance/` |
 | UK and France files | **Passed** | `evidence/acceptance/` |
@@ -43,14 +44,14 @@ Kept apart from the results above. They show that the reference is intact. They 
 | `qa/all.py` in a disposable copy | 45 batches, 0 failures. 62 CSV files compared, 147 simulated cases | `evidence/reference/qa-all.txt` |
 | Files against the supplied checksums | 375 match | `evidence/reference/baseline-verify.txt` |
 
-The 45 batches run inside the approved demo and cannot run on this build. The same rules are covered here by the comparison tests (`test_*_parity.py`), which send the same actions to the approved code and to this server and compare the outcome.
+The 45 batches run inside the approved demo and cannot run on this build. The same rules are covered here by the comparison tests (`test_*_parity.py`), which send the same actions to the approved code and to this server and compare the outcome. Since 30 December 2026 the build differs on purpose in three rules that the owner changed (`RELEASE.md`).
 
 ## Roles
 
 | Person | Seen on this build |
 |---|---|
 | Super Admin | Every screen. Only this role gets the full review file |
-| Head of CS | All markets. Decides requests, but not their own replacement without a return |
+| Head of CS | All markets. Decides requests, but not their own replacement without a return or their own waiver of a whole return |
 | Country Manager (UK) | UK decisions only. US and French records: refused by the server, also by direct address and in files |
 | CS Executive | Works tickets and asks for approval. Reads "Awaiting decision" and cannot decide |
 | Logistics | Receipts and dispatch. No approval, no money |
@@ -140,7 +141,7 @@ A new clone was then started from nothing with the README's commands: ready in 2
 
 ## Defects
 
-Independent agents checked every module before the next one was built. `PROGRESS.md` lists each confirmed defect, its level and its fix. No confirmed defect is open. Differences kept because the approved demo behaves the same way are listed there and, where they need a decision, in `RELEASE.md`.
+Independent agents checked every module before the next one was built. `PROGRESS.md` lists each confirmed defect, its level and its fix. Two low ones from the rule changes are left on purpose and listed there. No other confirmed defect is open. Differences kept because the approved demo behaves the same way are listed there and, where they need a decision, in `RELEASE.md`.
 
 Found in the final round:
 

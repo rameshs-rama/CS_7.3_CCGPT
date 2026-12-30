@@ -30,7 +30,7 @@ How the details were settled. Please say if any should be different:
 
 Smaller points kept as in the demo, to confirm or change:
 
-- A replacement **without** a return limits only the faulty product to the quantity bought. Another product added to the same request has no limit. A second manager must still approve it.
+- A replacement **without** a return limits only the faulty product to the quantity bought. Another product added to the same request has no limit: 1 faulty filter and 50 of another product were accepted. A second person must still approve it.
 - A manager who answers "Need information" may then approve the same request.
 - The person who first asked for a refund may approve a colleague's revision of it.
 - "No. 1001", "Order 1001" and "1001." count as different from order 1001.

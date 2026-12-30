@@ -8,12 +8,12 @@ Stack: React 19 · FastAPI · PostgreSQL 16 · Redis · Nginx (two API processes
 
 | | |
 |---|---|
-| Last completed step | All 24 modules built, checked and tested; acceptance, recovery and clean-start runs finished; reports written |
+| Last completed step | All 24 modules built, checked and tested; the three rules the owner changed are in place, checked by an independent agent and tested |
 | Changed files | Everything is in `work/`. `Phoenix-V74-Approved/` is unchanged. See the commits on `claude/upbeat-bohr-3k1geq` |
 | Commands used | `scripts/browser.sh`; `pytest tests -n 3 --junitxml=../evidence/backend/junit.xml`; `acceptance/recovery.py`; `acceptance/run.cjs`; `qa/check_files.py`; `acceptance/traceability.py` |
 | Outcome | See "Results on this build" and [`UAT.md`](UAT.md) |
 | Blockers | None for developer review. Production needs everything listed in [`RELEASE.md`](RELEASE.md) |
-| Next action | The owner answers three business questions; a developer reviews the code; named staff test |
+| Next action | The owner confirms the details of the three changed rules ([`RELEASE.md`](RELEASE.md)); a developer reviews the code; named staff test |
 
 ## Module status and gaps found in the read-only review
 
@@ -34,8 +34,8 @@ Every module works in the reference as a single-tab simulation. "Gap" is what th
 | 11 | M01 My work | Built; checked independently, one defect fixed and tested | Counts recomputed per tab | MD-03, MD-05, MD-06, MD-07 | read | `data.js`, `v7-bootstrap.js`, `portal.js`, `operations.js`, `work-handover.js` |
 | 12 | M02 Email inbox | Built; checked independently, five defects fixed and tested, not independently rechecked | Simulated mailbox in memory; no delivery outbox | MD-04, MD-06, MD-07 | read, work, emailSend | `email-v7.js`, `email-outcomes.js`, `email-resolution.js`, `reply-attribution.js`, `v7-ui.js`, `market-routing.js` |
 | 13 | M03 Calls | Built; checked independently by two agents, all confirmed defects fixed and tested, not independently rechecked | Simulated calls; no event de-duplication across processes | MD-05, MD-06 | read, work, configured caller | `cloudtalk-v7.js`, `cloudtalk-ui-v7.js`, `operations.js` |
-| 14 | M07 Ticket Requests | Built; checked and rechecked independently. All confirmed defects fixed and tested. Two rules need an owner decision | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
-| 15 | M09 Logistics | Built; checked by two agents and the fixes by a third. All confirmed defects fixed and tested except one visibility question, which the owner decided to keep as it is; the last six fixes were tested but not independently rechecked. Two rules need an owner decision | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
+| 14 | M07 Ticket Requests | Built; checked and rechecked independently. All confirmed defects fixed and tested. Its two open rules were changed by the owner on 30 December 2026 | Decisions are not rechecked atomically (MD-01, MD-06) | MD-01, MD-02, MD-12 | work to request | `portal.js`, `operations.js`, `replacements.js`, `cancellations.js`, `rma-waivers.js`, `service-identity.js` |
+| 15 | M09 Logistics | Built; checked by two agents and the fixes by a third. All confirmed defects fixed and tested except one visibility question, which the owner decided to keep as it is; the last six fixes were tested but not independently rechecked. Its two open rules were changed by the owner on 30 December 2026 | Receipts, dispatch and money lack transactions (MD-02, MD-07) | MD-01, MD-02, MD-07, MD-11, MD-12 | logistics, finance, dispute, work and appropriate approval authority | `portal.js`, `finance.js`, `operations.js`, `rma-waivers.js`, `replacements.js`, `cancellations.js`, `service-identity.js`, `finance-ledger.js`, `disputes.js` |
 | 16 | M15 Connections | Built; checked independently, four defects found: three fixed and tested, one is a deliberate difference. The fixes were not independently rechecked | Connections are browser-local; no secret storage | MD-12 | integrationsManage | `v7-ui.js`, `onboarding-v7.js`, `onboarding-ui-v7.js`, `v7-config.js`, `shopify-v7.js`, `cloudtalk-v7.js` |
 | 17 | M11 Knowledge Base | Built; checked independently, all defects found fixed and tested. The fixes were not independently rechecked | Publishing can race; no server version | MD-06 | kbRead, kbEdit, kbPublish | `knowledge-v7.js`, `ai-ui-v7.js`, `ai-assist-v7.js`, `catalog.js` |
 | 18 | M16 Automation settings | Built; checked independently together with M11, all defects found fixed and tested. The fixes were not independently rechecked | Deterministic fixtures only; must never send or approve | MD-06 | automationManage | `ai-assist-v7.js`, `ai-ui-v7.js`, `onboarding-v7.js` |
@@ -410,7 +410,9 @@ The first six also exist in the approved demo code. The desk follows the approve
 | A consent tick came back after changing the decision and back | Medium | Must be ticked again |
 | Past deadline refused only at the last step; second Enter closed the dialog; an old search hid a ticket's own requests; no sign while linking a duplicate; focus lost after removing a line or signing in again | Low | Fixed |
 
-### Needs an owner decision
+### Decided by the owner on 30 December 2026
+
+Both recommendations were accepted. See "Three rules the owner changed" below.
 
 1. **May a manager approve their own waiver of a whole return?** The approved demo allows it and so does this build. When the waiver covers everything on a "return first" replacement, the effect is a replacement without a return, which MD-01 says needs a second person. Recommended: require a second person in that case.
 2. **How many items may a replacement send when a return is expected?** The approved demo sets no limit: one item back and 50 out is accepted if a manager approves. MD-02 limits only replacements without a return. Recommended: limit it to the quantity bought.
@@ -472,7 +474,9 @@ Two separate agents checked it, one on the server rules and money and one on the
 | Paging a list lost the keyboard position | | Low | Kept |
 | A long RMA reference pushed the dialog sideways (also in the approved demo) | | Low | Wraps |
 
-### Needs an owner decision
+### Decided by the owner on 30 December 2026
+
+The recommendation was accepted. See "Three rules the owner changed" below.
 
 **May two customers' tickets for one order number hold different original payments?** The approved demo allows it and so does this build. In the check, one ticket was verified at 162 and paid, the other at 500 and 300 of it was paid. Recommended: hold the second refund until Finance has settled which amount is right.
 
@@ -684,3 +688,31 @@ Four separate agents wrote one test per case from the approved lists, reading th
 | Found by these tests | Rule | Now |
 |---|---|---|
 | An order number made only of spaces was ignored without a word (Service S15) | M05 | Refused with "Enter an order number or clear the field." |
+
+## Three rules the owner changed (30 December 2026)
+
+The approved demo allows all three. The comparison tests with the approved code still run, and only these refusals may differ from it (`OWNER_RULES` in `test_m07_requests_parity.py`).
+
+| Module | Rule | Roles affected | Allowed | Refused |
+|---|---|---|---|---|
+| M07, M09 | A second person decides a waiver of a whole return | Managers; CS and Logistics who ask | A colleague decides; a part may still be self-decided | The asker, their second account, two halves asked for apart, a task or answer sent back to the asker |
+| M07, M09 | With a return expected, no more units go out than were bought | CS, managers, Logistics | Up to the quantity bought, also as another product; a repeat of what comes back | More in one request, more across several requests or products, more after the order changed. Checked at submission, approval and dispatch |
+| M09 | A refund waits while another customer's refund on the same order records a different original payment | Finance, managers, CS | Either amount can be corrected by Finance and approved by a different manager, also after the first refund was paid | Approval, payment and bank credit of the later refund until the accepted amounts agree |
+
+Tests: `backend/tests/test_owner_rules.py` (positive, negative and simultaneous cases) and `browser/owner-rules.cjs`.
+
+An independent agent attacked the changes twice, with random chains, races and direct requests to the server.
+
+| Found | Level | Now |
+|---|---|---|
+| A correction that was only proposed let the other refund be approved, and a bank credit be used, while the accepted amounts differed | High | Only accepted amounts count |
+| The first amount could not be corrected while the other customer's return was still due or had been waived | High | A pure correction is allowed. Every payment still checks the return |
+| Repeats could send 16 units for 4 bought | High | A repeat sends no more than comes back with it |
+| Different products were not added together: 4 units for 1 bought | High | Counted together |
+| A refund with a wrong currency held the other one with no way out | Medium | Only the amounts are compared |
+| The follow-up stayed with the manager when Finance had to act, and the other way round | Low to medium | It moves, and the other ticket's history says why |
+| Found in the recheck: a refund without a manager could block another customer's correction; the follow-up could reach an inactive manager, change a ticket's status without a trace, or name a refund already corrected | Low to medium | Fixed and tested |
+| An approval stored before the quantity rule can need a fresh request that is itself refused | Low | Left. This build holds no real records |
+| When every manager of a market asked for a part, nobody there can decide the last part | Low | Left. It follows from the rule; see `RELEASE.md` |
+
+The fixes to the recheck findings were tested by the builder and with the agent's scripts, but not independently attacked again.
