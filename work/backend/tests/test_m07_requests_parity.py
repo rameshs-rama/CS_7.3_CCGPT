@@ -8,8 +8,9 @@ import portal
 from phoenix.domain import handover, replacements, requests, waivers
 from phoenix.domain.config import STORE_BY_COUNTRY
 from phoenix.domain.replacements import PATHS
-from phoenix.domain.reservations import OTHER_UNIT, REPEAT_REASONS
+from phoenix.domain.reservations import NOT_COUNTED, OTHER_UNIT, REPEAT_REASONS, REPEAT_TOO_MANY, TOO_MANY
 from phoenix.domain.tasks import TaskBook
+from phoenix.domain.waivers import SECOND_PERSON
 from phoenix.errors import Refused
 from phoenix.workspace import MemoryStore, Workspace
 from reference import ANCHOR
@@ -18,9 +19,13 @@ from test_m06_tickets_parity import find, ist, poke, push
 STAFF = ["U1", "U2", "U3", "U4", "U5", "U6", "U7"]
 
 
+# The owner tightened three rules on 30 December 2026. Only these refusals may differ from the approved code; test_owner_rules.py covers them.
+OWNER_RULES = (SECOND_PERSON, NOT_COUNTED, TOO_MANY, REPEAT_TOO_MANY, "Refund on hold. RF-")
+
+
 def both(pair, js, py, input):
     """As on the ticket page, and what a refusal records on the request is compared too."""
-    theirs = pair.ref.ask(at=pair.now, **{"as": pair.user_id}, run=js, input=input)
+    theirs = pair.ref.ask(at=pair.now, **{"as": pair.user_id}, run="globalThis.KEEP=structuredClone(db);" + js, input=input)
     ws = Workspace(MemoryStore(copy.deepcopy(pair.state)), pair.now)
     user = ws.actor = ws.users.get(pair.user_id)
     try:
@@ -30,6 +35,12 @@ def both(pair, js, py, input):
         ours, pair.state = None, ws.store.state
     except Refused as error:
         ours = error.message
+        if ours.startswith(OWNER_RULES) and ours != theirs.get("error"):
+            pair.owner_rules = [*getattr(pair, "owner_rules", []), ours]
+            # Nothing happened here, so the approved code starts its next step from the same records.
+            pair.ref.ask(run="for(const k of Object.keys(db))delete db[k];Object.assign(db,globalThis.KEEP);return null;", input={})
+            pair.same_state()
+            return ours
         if error.record:
             fresh = Workspace(MemoryStore(copy.deepcopy(pair.state)), pair.now, user)
             error.record(fresh)
@@ -431,7 +442,7 @@ def test_units_of_one_verified_order(pair, seed):
         except AssertionError as error:
             raise AssertionError(f"seed {seed} step {n} as {pair.user_id}: {error}") from error
         done[name, result is None] = done.get((name, result is None), 0) + 1
-    print(sorted(done.items()))
+    print(sorted(done.items()), getattr(pair, "owner_rules", []))
 
 
 RETURN_STATES = [(received, condition) for received in (0, 1, 2) for condition in ("", "Inspected — acceptable", "Damaged")]
@@ -464,4 +475,4 @@ def test_random_order_of_everything(pair, seed):
         except AssertionError as error:
             raise AssertionError(f"seed {seed} step {n} as {pair.user_id}: {error}") from error
         done[name, result is None] = done.get((name, result is None), 0) + 1
-    print(sorted(done.items()))
+    print(sorted(done.items()), getattr(pair, "owner_rules", []))

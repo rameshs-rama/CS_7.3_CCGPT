@@ -12,6 +12,7 @@ together new-query tickets
 together admin masters customers
 fresh; together requests
 fresh; together logistics
+fresh; together owner-rules
 fresh; together my-work; together inbox calls
 fresh; together connections
 fresh; together knowledge; together automation # the last one pauses AI drafts

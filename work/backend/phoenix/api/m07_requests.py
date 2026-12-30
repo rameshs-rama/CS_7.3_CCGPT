@@ -4,7 +4,7 @@ from fastapi import APIRouter, Request
 from pydantic import BaseModel, Field
 
 from ..domain import requests, waivers
-from ..domain.access import approvers, can, eligible_user, eligible_users, exception_askers, require_action
+from ..domain.access import approvers, can, eligible_user, eligible_users, exception_askers, own_whole_waiver, require_action
 from ..domain.contacts import RecordSearch
 from ..domain.customers import require_read
 from ..domain.orders import verified_context
@@ -330,17 +330,18 @@ def waiver_detail(waiver_id: str, session=Session):
         ws, user = ctx.ws, ctx.user
         require_read(ws, user)
         w, r, t = waivers.waiver_context(ws, waiver_id)
+        own = own_whole_waiver(ws, r, w, user)
         decides, asks = requests.may_decide(ws, user, t) and eligible_user(ws, user, "read", t), waivers.may_ask(ws, user, t)
         source = ws.requests.get(r["requestId"])
         out = {**_waiver_row(ws, w), **{k: w.get(k) for k in ("requestId", "revision", "requestedBy", "requestedAt", "reason", "evidence", "returnId", "actor", "decidedAt", "decisionNote")}, "token": waivers.waiver_token(w),
                "lines": [{k: i.get(k) for k in ("lineId", "name", "sku", "expected", "received", "quantity")} for i in w["lines"]], "balance": _balance(r),
                "history": [{"action": h["action"], "actor": h["actor"], "at": h.get("at") or h.get("recordedAt"), "text": h.get("note") or h.get("reason") or h.get("evidence") or "", "note": h.get("note") or ""} for h in w.get("history") or []],
-               "may": {"decide": decides and w["status"] == "Pending decision", "answer": asks and w["status"] == "Need information", "withdraw": waiver_pending(w) and (asks or decides)}}
+               "own": decides and own and waiver_pending(w), "may": {"decide": decides and not own and w["status"] == "Pending decision", "answer": asks and w["status"] == "Need information", "withdraw": waiver_pending(w) and (asks or decides)}}
         if out["may"]["decide"]:
             out["form"] = {"due": ist_local(future(24, ws.now)), "work": _people(ws, waivers.next_owners(ws, "Approve", t)), "any": _people(ws, waivers.next_owners(ws, "Need information", t)),
                            "workOwner": waivers.cs_owner(ws, source, t), "anyOwner": w["requesterId"]}
         if out["may"]["answer"]:
-            out["form"] = {"due": ist_local(future(24, ws.now)), "owners": _people(ws, approvers(ws, t)), "ownerId": w["ownerId"]}
+            out["form"] = {"due": ist_local(future(24, ws.now)), "owners": _people(ws, waivers.decision_owners(ws, r, w, t)), "ownerId": w["ownerId"]}
         return out
     return read(session, build)
 

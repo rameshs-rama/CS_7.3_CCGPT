@@ -6,7 +6,7 @@ import hashlib
 
 from ..errors import Conflict, Denied, NotFound, Refused
 from ..js import js_json, ms, pick, same_json, stamp
-from .access import approvers, current_user, eligible_user, eligible_users, manager_may_decide, preferred_owner
+from .access import approvers, current_user, eligible_user, eligible_users, manager_may_decide, own_whole_waiver, preferred_owner
 from .replacements import scope_confirmed
 from .returns import _applies, find_waiver, inspection_satisfied, pending_receipt_check, return_balance, return_outstanding, return_scope, waiver_pending
 from .service import assert_service_worker, service_text, whole
@@ -16,6 +16,8 @@ from .timing import validate_due
 
 RESULTS = {"Approve": "Approved", "Reject": "Rejected", "Need information": "Need information"}
 NO_ACCESS = "CS or Logistics permission within this country is required"
+SELF_REVIEW = "Self-review refused"
+SECOND_PERSON = "Nothing would come back under this waiver, so a different eligible manager must decide it."
 
 
 def waiver_snapshot(r):
@@ -25,7 +27,7 @@ def waiver_snapshot(r):
 
 
 def waiver_token(w):
-    return hashlib.sha256(js_json([w.get("version") or 1, w["status"], w["scope"], w["snapshot"], len(w.get("history") or [])]).encode()).hexdigest()[:32]
+    return hashlib.sha256(js_json([w.get("version") or 1, w["status"], w["scope"], w["snapshot"], len([h for h in w.get("history") or [] if h["action"] != SELF_REVIEW])]).encode()).hexdigest()[:32]
 
 
 def find_return(ws, return_id):
@@ -57,6 +59,16 @@ def may_ask(ws, user, ticket):
 
 def _manager(ws, user, ticket):
     return eligible_user(ws, user, "read", ticket) and manager_may_decide(user, ticket)
+
+
+def decision_owners(ws, r, waiver, ticket):
+    """Who may decide this waiver. A waiver of the whole return is never decided by somebody who asked for it."""
+    return [u for u in approvers(ws, ticket) if not own_whole_waiver(ws, r, waiver, u)]
+
+
+def _second_person(ws, r, waiver, owner_id):
+    if own_whole_waiver(ws, r, waiver, ws.users.get(owner_id)):
+        raise Refused(SECOND_PERSON + " Choose another manager.")
 
 
 def next_owners(ws, result, ticket):
@@ -109,6 +121,7 @@ def request_waiver(ws, r, user, *, version, lines, reason, evidence, owner_id, d
             selected.append({**pick(item, ("lineId", "productId", "name", "sku")), "quantity": quantity, "expected": item["expected"], "received": item["received"], "remainingAtRequest": item["remaining"]})
     if not selected:
         raise Refused("Select at least one outstanding item to waive.")
+    _second_person(ws, r, {"lines": selected, "requesterId": user["id"]}, owner_id)
     initialise_history(r)
     w = {"id": f"WV-{ws.next_id()}", "returnId": r["id"], "rma": r["rma"], "ticketId": r["ticketId"], "requestId": request["id"], "revision": request["revision"], "scope": return_scope(r), "snapshot": waiver_snapshot(r),
          "lines": selected, "reason": reason, "evidence": evidence, "requesterId": user["id"], "requestedBy": user["name"], "requestedAt": ws.now, "ownerId": owner_id, "dueAt": due, "status": "Pending decision",
@@ -122,6 +135,11 @@ def request_waiver(ws, r, user, *, version, lines, reason, evidence, owner_id, d
 def _event(ws, w, user, action, note, **more):
     w["version"] = (w.get("version") or 1) + 1
     w["history"].append({"action": action, "actorId": user["id"], "actor": user["name"], **more, "at": ws.now, "note": note})
+
+
+def _refused(ws, waiver_id, user):
+    """The attempt stays on the waiver. It does not disturb a colleague who has the waiver open."""
+    find_waiver(ws, waiver_id)["history"].append({"action": SELF_REVIEW, "actorId": user["id"], "actor": user["name"], "roles": list(user["roles"]), "at": ws.now, "note": SECOND_PERSON})
 
 
 def decide_waiver(ws, waiver_id, user, *, token, result, note, confirmed, owner_id, due_at):
@@ -146,6 +164,8 @@ def decide_waiver(ws, waiver_id, user, *, token, result, note, confirmed, owner_
         raise Refused("The return changed since this waiver was requested. Withdraw it and submit a fresh request using the current quantities.")
     if result == "Approve" and confirmed is not True:
         raise Refused("Explicitly approve waiving collection of the quantities shown.")
+    if own_whole_waiver(ws, r, w, user):
+        raise Denied(SECOND_PERSON + " The request stays pending.", record=lambda ws: _refused(ws, waiver_id, user))
     w["status"] = RESULTS[result]
     _event(ws, w, user, w["status"], note, roles=list(user["roles"]))
     if result != "Need information":
@@ -172,6 +192,7 @@ def answer_waiver(ws, waiver_id, user, *, token, note, owner_id, due_at):
     note, due = service_text(note), ms(stamp(due_at))
     if not note or not _manager(ws, ws.users.get(owner_id), ticket) or due is None or due <= ms(ws.now):
         raise Refused("Record the information, an eligible decision owner and a future deadline.")
+    _second_person(ws, r, w, owner_id)
     w.update(status="Pending decision", ownerId=owner_id, dueAt=stamp(due_at))
     _event(ws, w, user, "Information supplied", note)
     TaskBook(ws, user).transition("waiver", w["id"], ticket["id"], "decision", f"Decide remaining return waiver · {r['rma']}", owner_id, due_at, "Information supplied: " + note)

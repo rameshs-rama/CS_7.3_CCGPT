@@ -38,6 +38,17 @@ def return_balance(r):
     return rows
 
 
+def ends_return(r, waiver):
+    """With this waiver nothing of the return would ever arrive: not one item was received and none stays due."""
+    asked = {x["lineId"]: x["quantity"] for x in waiver["lines"]}
+    return not any(i["received"] > 0 for i in r["items"]) and all(i["remaining"] <= asked.get(i["lineId"], 0) for i in return_balance(r))
+
+
+def waiver_askers(r, waiver):
+    """Everyone who asked for a part of what is waived. Two halves asked for apart are still one whole return."""
+    return [w.get("requesterId") for w in [waiver, *(w for w in r.get("waivers") or [] if w is not waiver and _applies(r, w))]]
+
+
 def return_outstanding(r):
     return bool(pending_receipt_check(r)) or bool(r.get("hold")) or any(i["remaining"] > 0 for i in return_balance(r))
 

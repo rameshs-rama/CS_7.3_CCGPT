@@ -29,6 +29,11 @@ def _checked(checked_order):
         raise Refused("Check the requested items and evidence.")
 
 
+def _pass_on(ws, r, user):
+    for x in refunds.pass_on(ws, r, user):
+        ticket_log(ws, ws.tickets.get(x["ticketId"]), user, "Refund follow-up", f"{x['id']}: original payment checked with {r['id']}")
+
+
 def submit_request(ws, user, ticket_id, *, ticket_version, checked_order, **values):
     _checked(checked_order)
     ticket = ws.tickets.get(ticket_id)
@@ -46,6 +51,7 @@ def submit_revision(ws, r, user, *, ticket_version, checked_order, **values):
 def decide(ws, r, user, *, decision, note, **values):
     refunds.decide_refund(ws, r, user, decision=decision, note=note, **values)
     refunds.refund_work(ws, r, user, "Refund decision: " + decision)
+    _pass_on(ws, r, user)
     ticket_log(ws, ws.tickets.get(r["ticketId"]), user, "Refund decision", f"{r['id']}: {decision}; {service_text(note)}")
     return r
 
@@ -60,6 +66,7 @@ def answer(ws, r, user, *, version, note):
 def record_source(ws, r, user, **values):
     refunds.verify_source(ws, r, user, **values)
     refunds.refund_work(ws, r, user, "Finance balance verified")
+    _pass_on(ws, r, user)
     ticket_log(ws, ws.tickets.get(r["ticketId"]), user, "Payment evidence", f"{r['id']} · verified ceiling {r['currency']} {r['proposedBalance']['remaining']:.2f}")
     return r
 

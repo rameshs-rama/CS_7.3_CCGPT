@@ -4,6 +4,7 @@ Capability, authority, market scope and record state are separate checks. `roles
 administration checks evaluate a proposed role definition before it is saved.
 """
 from ..errors import Denied, Refused
+from .returns import ends_return, find_waiver, waiver_askers
 from .revisions import up_to
 
 GLOBAL_SCOPES = ("All markets", "All warehouses")
@@ -116,6 +117,12 @@ def same_person(ws, left_id, right_id):
     return left["id"] == right["id"] or person_id(left) == person_id(right)
 
 
+def own_whole_waiver(ws, r, waiver, user):
+    """Waiving a whole return needs a second person: nobody who asked for it, under any account, may decide it."""
+    askers = waiver_askers(r, waiver)
+    return ends_return(r, waiver) and (any(not ws.users.get(a) for a in askers) or any(same_person(ws, a, user["id"]) for a in askers))
+
+
 def require_grant(ws, user, grant):
     """Screen-level capability, without a record."""
     if not can(ws, user, grant):
@@ -184,6 +191,10 @@ def task_owner_eligible(ws, user, task, roles=None):
         if request and request.get("kind") == "Replacement" and request.get("condition") == NO_RETURN:
             if not ws.users.get(request.get("requesterId")) or any(same_person(ws, asker, user["id"]) for asker in exception_askers(ws, request)):
                 return False
+    if kind == "waiver" and step == "decision":
+        waiver = find_waiver(ws, task["sourceId"])
+        if waiver and own_whole_waiver(ws, ws.returns.get(waiver["returnId"]), waiver, user):
+            return False
     if kind in ("request", "waiver", "refund") and step == "decision":
         return bool(record) and manager_may_decide(user, record)
     if step == "email-escalation":

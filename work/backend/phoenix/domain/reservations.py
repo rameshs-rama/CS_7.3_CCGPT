@@ -14,6 +14,9 @@ from .service import _known_elsewhere, service_text, whole
 REPEAT_REASONS = ("Defective replacement", "Lost shipment", "Incorrect product", "Other verified exception")
 OTHER_UNIT = "Different purchased unit"
 LINK_EXISTING = "Duplicate contact · link existing request"
+TOO_MANY = "Replacement quantity exceeds the verified purchased quantity."
+NOT_COUNTED = "More items would go out than come back, and no verified order shows how many were bought. Verify the Shopify order on this ticket or send no more than the items expected back."
+REPEAT_TOO_MANY = "A repeat replacement may not send more units than come back with it."
 QUEUE = {"id": "system", "name": "Manager queue", "roles": []}
 
 
@@ -129,9 +132,27 @@ def _source_lines(ws, ticket, request):
         if source["valid"] and not line:
             raise Refused("Verify the affected product against one purchased order line before continuing.")
         if line and (whole(line.get("quantity")) is None or line["quantity"] < quantity):
-            raise Refused("Replacement quantity exceeds the verified purchased quantity.")
+            raise Refused(TOO_MANY)
         rows.append({"productId": item["productId"], "lineId": line["id"] if line else "", "quantity": quantity, "purchased": line["quantity"] if line else None})
+    if request.get("itemLines"):
+        _cover_outgoing(rows, request.get("replacementLines") or [])
     return rows
+
+
+def _cover_outgoing(rows, out):
+    """With a return expected, no more units may go out than were bought of the returned items, whichever products they are.
+    Units sent beyond those coming back are reserved too, so a second request cannot send them again."""
+    sent = {}
+    for i in out:
+        sent[i["productId"]] = sent.get(i["productId"], 0) + i["expected"]
+    extra = sum(sent.values()) - sum(x["quantity"] for x in rows)
+    for wanted in (lambda x: sent.get(x["productId"], 0) - x["quantity"], lambda x: extra):  # first of the product that is sent, then of the others
+        for row in rows:
+            more = max(0, min(extra, wanted(row), (row["purchased"] or 0) - row["quantity"]))
+            row["quantity"] += more
+            extra -= more
+    if extra > 0:
+        raise Refused(TOO_MANY if all(x["purchased"] for x in rows) else NOT_COUNTED)
 
 
 def _same_line(a, b):
@@ -163,6 +184,8 @@ def replacement_plan(ws, ticket, request, reason="", evidence="", prior_request_
         matched = True
         allocation.append({**line, "units": _repeat_units(ws, ticket, line, reserved, held, reason, proof, prior_request_id)})
     repeat = {"reason": reason, "proof": proof} if matched else None
+    if repeat and reason != OTHER_UNIT and request.get("itemLines") and sum(x["quantity"] for x in lines) > sum(x["expected"] for x in request["itemLines"]):
+        raise Refused(REPEAT_TOO_MANY)
     if repeat and reason != OTHER_UNIT:
         first = next(q for q in prior if q["id"] == prior_request_id)
         repeat.update(priorRequestId=first["id"], priorShipment=first["shipment"]["reference"])

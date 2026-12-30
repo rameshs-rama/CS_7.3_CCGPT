@@ -1,0 +1,48 @@
+{
+ "suite": "owner-rules",
+ "at": "2026-12-30T08:28:42.603Z",
+ "passed": 8,
+ "failed": 0,
+ "rows": [
+  {
+   "label": "waiving everything: the asker is not offered as decision owner; for a part they are",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "the asker sees who must decide and has no decision form; a colleague decides",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "one back and two out: refused on the form with the reason, then sent with one",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "without a verified order no more goes out than comes back",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "two customers on one order number: the second refund waits while the original payments differ",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "Finance corrects the first amount without changing that refund; the second then continues",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "390 px: the new notes fit",
+   "result": "pass",
+   "seen": ""
+  },
+  {
+   "label": "320 px: the new notes fit",
+   "result": "pass",
+   "seen": ""
+  }
+ ]
+}

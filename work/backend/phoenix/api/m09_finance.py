@@ -190,6 +190,8 @@ def _refund_row(ws, r):
         note = "Evidence awaiting verification"
     elif r["status"] == "Pending decision" and not refunds.refund_limit(ws, r):
         note = "Finance proof needed"
+    elif r["status"] == "Pending decision" and refunds.differing_payments(ws, r):
+        note = "Original payment to settle"
     elif r["status"] == "Approved" and balance["available"] and refunds.payment_hold(ws, r):
         note = "Payment on hold"
     return {**{k: r.get(k) for k in ("id", "ticketId", "order", "status", "currency")}, "revision": r.get("revision") or 1, "note": note, **balance}
@@ -256,7 +258,7 @@ def refund_detail(refund_id: str, session=Session):
                 "decision": "Awaiting manager decision" if r["status"] == "Pending decision" else r.get("decisionNote") or decided.get("note") or "Awaiting manager decision", "issue": issue, "closed": terminal(t),
                 "allocations": [{**{k: x.get(k) for k in ("id", "ticketId", "requestId", "requestRevision", "status", "currency")}, **refund_balance(x)} for x in members],
                 "attempts": [_attempt_row(a) for a in r.get("attempts") or []], "history": [_trail(h) for h in [*(seen.get("history") or []), *(ledger.get("history") or [])]],
-                "may": _refund_flags(ws, r, user, t, limit, issue), "reverify": bool(r.get("sourceHistoryIncomplete") and not limit and balance["available"] > 0)}
+                "may": _refund_flags(ws, r, user, t, limit, issue), "differs": [{"id": x["id"], "ticketId": x["ticketId"]} for x in refunds.differing_payments(ws, r, "settle")], "reverify": bool(r.get("sourceHistoryIncomplete") and not limit and balance["available"] > 0)}
     return read(session, build)
 
 

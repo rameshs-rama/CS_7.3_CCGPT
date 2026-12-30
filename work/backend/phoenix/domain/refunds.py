@@ -30,6 +30,7 @@ SHOPIFY, EVIDENCE = "Shopify demo", "Finance evidence"
 CLOSED = "Provider confirmed closed"
 CHANGED = "Refund changed. Reopen the latest record."
 NO_FINANCE = "Finance permission in this market is required."
+SETTLE = "Settle the original payment with"
 OVER_ALLOCATED = "The allocations exceed the verified remaining balance, discounted goods or eligible shipping. Review prior credits and reservations."
 
 
@@ -137,6 +138,41 @@ def _original(source):
     return _together(cents(source["goods"]), cents(source["shipping"]))
 
 
+def differing_payments(ws, r, stage="approve"):
+    """Refunds of the same payment, in another customer's ledger, whose receipt evidence shows another original amount.
+
+    approve: evidence a manager accepted counts. When two accepted amounts are both being corrected, the proposed one counts as well, so that one can go first.
+    pay: the accepted evidence itself has to agree. Money never moves on a correction nobody approved.
+    settle: anything on record that disagrees, also an amount Finance has only proposed.
+    """
+    own, found = current_source(ws, r), {}
+    if not own or own["source"] == SHOPIFY:
+        return []
+    stage = "pay" if stage == "approve" and not _corrects_payment(ws, r) else stage
+    for x in refunds_of(ws, r):
+        accepted, offered = refund_source(ws, x), x.get("proposedBalance")
+        if x["ledgerId"] == r["ledgerId"] or not accepted and (stage != "settle" or not offered):
+            continue
+        agreed = [_original(s) == _original(own) for s in (accepted, offered) if s]
+        if not (agreed[0] if stage == "pay" else all(agreed) if stage == "settle" else any(agreed)):
+            found.setdefault(x["ledgerId"], x)
+    return list(found.values())
+
+
+def _corrects_payment(ws, r):
+    """Only the original payment behind an earlier approval is put right, on an order where another customer's refund differs from it. No more money is promised."""
+    before, accepted = (r.get("amendment") or {}).get("before"), (_ledger(ws, r) or {}).get("manualBalance")
+    if not before or not accepted or not r.get("proposedBalance") or cents(r["goods"]) > cents(before["goods"]) or cents(r["shipping"]) > cents(before["shipping"]):
+        return False
+    elsewhere = [s for x in refunds_of(ws, r) if x["ledgerId"] != r["ledgerId"] for s in (refund_source(ws, x), x.get("proposedBalance")) if s]
+    return any(_original(s) != _original(accepted) for s in elsewhere)
+
+
+def unsettled(ws, r, stage="approve"):
+    others = differing_payments(ws, r, stage)
+    return f"Refund on hold. {', '.join(x['id'] for x in others)} on this order records a different original payment. Finance must check the provider and correct the wrong amount before this refund can continue." if others else ""
+
+
 def _beyond_lines(ws, rows, source):
     """Whether the goods promised so far need more than the verified, discounted lines can give."""
     if source["source"] != SHOPIFY:
@@ -219,7 +255,7 @@ def refund_limit(ws, r):
         issue = OVER_ALLOCATED
     else:
         issue = ""
-    return {"source": source, "issue": purchase_conflict(ws, r) or issue, "remaining": available / 100, "otherAuthorisations": others / 100, "available": max(0, available - others) / 100}
+    return {"source": source, "issue": purchase_conflict(ws, r) or unsettled(ws, r) or issue, "remaining": available / 100, "otherAuthorisations": others / 100, "available": max(0, available - others) / 100}
 
 
 def _captured(ws, d):
@@ -308,7 +344,7 @@ def payment_hold(ws, r):
     pending = pending_payment_check(ws, r)
     if pending:
         return f"Refund on hold. Finance must verify the reported payment dispute in {pending['id']} before any further credit."
-    issue = purchase_conflict(ws, r) or other_service_hold(ws, r)
+    issue = purchase_conflict(ws, r) or unsettled(ws, r, "pay") or other_service_hold(ws, r)
     if issue:
         return issue
     key = payment_key(ws, r)
@@ -549,11 +585,12 @@ def _approvable(ws, r, user, checked_balance):
     limit = refund_limit(ws, r)
     if not limit:
         raise Refused("Finance must verify the original payment and previous refunds before a manager can approve.")
-    issue = other_service_hold(ws, r)
+    correction = _corrects_payment(ws, r)  # goods still on their way do not stop it: every payment checks them again
+    issue = "" if correction else other_service_hold(ws, r)
     if issue:
         raise Refused(issue)
     q = ws.requests.get(r.get("requestId"))
-    if q and q["kind"] == "Cancellation" and _too_late(q):
+    if q and q["kind"] == "Cancellation" and _too_late(q) and not correction:
         raise Refused("Cancellation is no longer possible. Use a linked alternative return for this refund.")
     source = limit["source"]
     if limit["issue"]:
@@ -660,7 +697,8 @@ def revise_refund(ws, r, user, *, version, request_id="", goods, shipping, reaso
         raise Refused("The revised total cannot be below the amount already paid.")
     recover = r.get("sourceHistoryIncomplete") and not current_source(ws, r) and balance["available"] > 0 and any(a["result"] == "Failed" for a in r["attempts"])
     same_scope = g == cents(r["goods"]) and s == cents(r["shipping"]) and (q["id"] if q else "") == (r.get("requestId") or "") and (q["revision"] if q else None) == (r.get("requestRevision") or None)
-    if not recover and same_scope and canonical(release) == canonical(r.get("release") or {"type": "Standard", "market": ticket["country"]}):
+    settle = same_scope and bool(differing_payments(ws, r, "settle"))  # the amount stays; Finance proposes the right original payment
+    if not recover and not settle and same_scope and canonical(release) == canonical(r.get("release") or {"type": "Standard", "market": ticket["country"]}):
         raise Refused("Change the amount or select the current approved service revision.")
     if not _manager(ws, ws.users.get(approver_id), ticket):
         raise Refused("Select an eligible manager.")
@@ -825,7 +863,7 @@ def apply_bank_credit(ws, r, user, *, version, dispute_id, amount, proof):
         raise Refused("Verify the reported payment dispute before allocating a bank credit.")
     if not r.get("final") or r["status"] != "Approved" or not same_json((r.get("authorization") or {}).get("scope"), refund_scope(r)) or refund_scope_issue(ws, r):
         raise Refused("Review the approved allocation and order before applying an existing credit.")
-    issue = other_service_hold(ws, r)
+    issue = unsettled(ws, r, "pay") or other_service_hold(ws, r)
     if issue:
         raise Refused(issue)
     limit = refund_limit(ws, r)
@@ -852,6 +890,9 @@ def refund_work(ws, r, user, reason):
     finance = [u["id"] for u in eligible_users(ws, "finance", ticket)]
     if r["status"] == "Pending decision":
         step, title, owner = ("decision", "Decide refund authorisation", r["approverId"]) if limit else ("reconcile", "Verify original payment and prior credits", preferred_owner(ws, "finance", ticket))
+        others = differing_payments(ws, r) if limit else []
+        if others and owner:  # a refund without a manager is refused here as always
+            step, title, owner = "reconcile", f"{SETTLE} {others[0]['id']}", preferred_owner(ws, "finance", ticket)
     elif r["status"] == "Need information":
         step, title, owner = "information", "Provide requested refund information", cs
     elif r["status"] == "Rejected":
@@ -875,3 +916,30 @@ def refund_work(ws, r, user, reason):
         task["remindAt"] = from_ms(max(ms(ws.now), min(ms(stamp(due)), ms(clock) - 4 * 3600000)))
     ticket["status"] = {"decision": "Pending review", "reconcile": "Waiting for finance"}.get(step, "In progress")
     return task
+
+
+def pass_on(ws, r, user):
+    """After this decision or evidence, another customer's waiting refund on the same payment may need Finance first, or may be ready for its manager again.
+
+    Returns the refunds whose follow-up moved. Their tickets keep the status that staff gave them.
+    """
+    moved = []
+    for x in refunds_of(ws, r):
+        ticket, task = _ticket(ws, x), next((t for t in ws.tasks.where(sourceType="refund", sourceId=x["id"], status="open")), None)
+        if x["ledgerId"] == r["ledgerId"] or x["status"] != "Pending decision" or not task or not ticket or terminal(ticket) or not current_source(ws, x):
+            continue
+        others = differing_payments(ws, x)
+        if f"{SETTLE} {others[0]['id']}" in task["title"] if others else SETTLE not in task["title"]:
+            continue
+        pool = [u["id"] for u in approvers(ws, ticket) if not same_person(ws, u["id"], x["requesterId"])]
+        if x["approverId"] not in pool:  # the chosen manager has left or changed role
+            checker = current_source(ws, x).get("actorId")
+            x["approverId"] = next((u for u in pool if u != checker), x["approverId"])
+        if not x["approverId"] or others and not eligible_users(ws, "finance", ticket):
+            continue
+        status = ticket["status"]
+        refund_work(ws, x, user, f"Original payment checked with {r['id']}")
+        if status not in ("Pending review", "Waiting for finance"):
+            ticket["status"] = status
+        moved.append(x)
+    return moved

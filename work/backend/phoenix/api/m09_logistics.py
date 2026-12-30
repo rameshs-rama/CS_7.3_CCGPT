@@ -155,7 +155,8 @@ def return_detail(return_id: str, session=Session):
                        "dispatch": q["kind"] == "Replacement" and eligible_user(ws, user, "logistics", t), "review": active and _may_review(ws, r, user, check)}}
         if out["may"]["waive"]:
             managers = approvers(ws, t)
-            out["form"] = {"version": t["version"], "due": ist_local(future(24, ws.now)), "owners": _people(ws, managers), "ownerId": managers[0]["id"] if managers else ""}
+            others = waivers.decision_owners(ws, r, {"lines": [{"lineId": i["lineId"], "quantity": i["remaining"]} for i in balance], "requesterId": user["id"]}, t)
+            out["form"] = {"independent": _people(ws, others), "version": t["version"], "due": ist_local(future(24, ws.now)), "owners": _people(ws, managers), "ownerId": managers[0]["id"] if managers else ""}
         return out
     return read(session, build)
 

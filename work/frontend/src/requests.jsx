@@ -57,7 +57,7 @@ function RequestForm({id,f,submit,join}){
  const choices=f.conditions[kind],chosen=choices.includes(condition)?condition:choices[0],replace=kind==='Replacement',exempt=replace&&chosen===NO_RETURN;
  const pool=exempt?f.independent:f.managers,manager=pool.some(u=>u.id===owner)?owner:exempt?f.independentId:f.managerId,shipped=f.prior.filter(q=>q.reference),before=shipped.some(q=>q.id===earlier)?earlier:shipped[0]?.id||'';
  const help=!replace?'One eligible manager decides before fulfilment.':exempt?pool.length?'No RMA will be created. A different eligible manager must approve this exception. Other returns remain due.':'No independent manager is available. Submit to escalate and retain the deadline. Dispatch stays blocked.'
-  :chosen===ADVANCE?'Dispatch after approval and RMA registration. The listed items must still be returned; delivery alone cannot close this ticket.':'Dispatch only after approval, complete warehouse receipt and an acceptable inspection.';
+  :chosen===ADVANCE?'Dispatch after approval and RMA registration. The listed items must still be returned; delivery alone cannot close this ticket. Send no more units in total than the customer bought of these items.':'Dispatch only after approval, complete warehouse receipt and an acceptable inspection. Send no more units in total than the customer bought of these items.';
  const plain=rows=>rows.map(r=>({lineId:r.lineId,productId:r.productId,expected:Number(r.expected)}));
  return <EditForm save={old?'Submit new revision':'Submit for decision'} submit={(v,on)=>submit({version:f.version,kind,condition:chosen,ownerId:manager,due:v.due,reason:v.reason,exceptionReason:exempt?exception:'',orderVerified:!!v.orderVerified,items:exempt?[]:plain(items),out:replace?plain(out):[],
    repeatReason:replace?repeat:'',repeatEvidence:replace&&repeat?proof:'',priorRequestId:replace&&repeat&&repeat!==OTHER_UNIT?before:'',previousId:old?.id||''},on)}>
@@ -79,7 +79,7 @@ function RequestForm({id,f,submit,join}){
 }
 
 function WaiverSummary({w}){
- const last=w.history.at(-1);
+ const last=w.history.filter(h=>h.action!=='Self-review refused').at(-1);
  return <><Badge>{w.status}</Badge>{last?.note&&<div className={'callout spaced'+(w.status==='Need information'?' warn':'')}><strong>{last.action}</strong><br/>{last.note}</div>}
   <dl className="fact-list spaced"><dt>RMA / ticket</dt><dd>{w.rma} · {w.ticketId}</dd><dt>Approved service scope</dt><dd>{w.requestId} · Revision {w.revision}</dd><dt>Requested by</dt><dd>{w.requestedBy} · {fmt(w.requestedAt)}</dd><dt>Reason</dt><dd>{w.reason}</dd><dt>Evidence</dt><dd>{w.evidence}</dd></dl>
   <h3 className="spaced">Requested waiver · original snapshot</h3><Table headers={['Item','Expected','Received then','Requested waiver']}>{w.lines.map(i=><tr key={i.lineId}><td>{i.name} · {i.sku}</td><td>{i.expected}</td><td>{i.received}</td><td>{i.quantity}</td></tr>)}</Table>
@@ -94,6 +94,18 @@ function WaiverForm({w,draft,next,withdraw}){
   <Area label="Decision note or question" name="note" value={draft.note} required maxLength={4000}/><Select key={result} label="Next task owner" name="ownerId" id="waiver-next-owner" options={people(info?f.any:f.work)} value={result===draft.result?draft.ownerId:info?f.anyOwner:f.workOwner}/>
   <Field label="Next task due (IST)" name="due" type="datetime-local" value={draft.due||f.due} required/>
   {result==='Approve'&&<label id="collection-assent" className="wide check"><input id="collection-confirmed" name="confirmed" type="checkbox" required defaultChecked={!changed&&draft.confirmed}/>I approve waiving collection of the quantities shown for this RMA.</label>}</EditForm>;
+}
+
+// Waiving everything needs a second person, so the choice of managers follows the quantities typed.
+function AskWaiver({r,submit}){
+ const [n,setN]=useState(()=>r.balance.map(i=>String(i.remaining)));
+ const whole=!r.received&&r.balance.every((i,k)=>Number(n[k])>=i.remaining),pool=whole?r.form.independent:r.form.owners,first=pool.some(u=>u.id===r.form.ownerId)?r.form.ownerId:pool[0]?.id;
+ return <EditForm save="Submit waiver request" submit={submit}>
+  <div className="wide"><strong>{r.rma} · {r.ticketId}</strong><Balance rows={r.balance}/><div className="callout warn spaced">This requests permission to stop collecting the selected quantities. It does not mark them received, approve a refund, or confirm replacement delivery.</div></div>
+  {r.balance.map((i,k)=><div key={i.lineId}><label htmlFor={'waive'+k}>{`Waive ${i.name} · ${i.sku} (up to ${i.remaining})`}</label><input id={'waive'+k} name={'waive'+k} type="number" min="0" max={i.remaining} step="1" required readOnly={!i.remaining} value={n[k]} onChange={e=>setN(n.map((x,m)=>m===k?e.target.value:x))}/></div>)}
+  <Area label="Reason for waiving collection" name="reason" required maxLength={4000}/><Area label="Supporting evidence" name="evidence" required maxLength={4000}/>
+  {pool.length?<Select key={whole} label="Decision owner" name="ownerId" id="waiver-owner" options={people(pool)} value={first}/>:<Note warn>No other manager can decide this waiver. Ask Super Admin to restore coverage before asking.</Note>}<Field label="Decision due (IST)" name="due" type="datetime-local" value={r.form.due} required/>
+  {whole&&<Note id="waiver-second-person" role="status">Nothing would come back. A manager who did not ask for this must decide it.</Note>}</EditForm>;
 }
 
 export function useService(){
@@ -158,19 +170,15 @@ export function useService(){
     <WaiverSummary w={w}/><p><strong>{draft.result}: {draft.note}</strong></p><p>Next owner: {[...w.form.any,...w.form.work].find(u=>u.id===draft.ownerId)?.name} · {fmt(draft.due)}</p></Confirm>);
    return first();
   }
-  modal('Return waiver · '+id,<><WaiverSummary w={w}/>{w.status==='Approved'&&<div className="callout good spaced">Approved by {w.actor} · {fmt(w.decidedAt)}<br/>{w.decisionNote}<br/>{w.notified?'Customer update recorded.':'Customer update still required. Open the ticket and record Customer update sent against this waiver follow-up.'}</div>}<WaiverHistory w={w}/></>,
+  modal('Return waiver · '+id,<><WaiverSummary w={w}/>{w.status==='Approved'&&<div className="callout good spaced">Approved by {w.actor} · {fmt(w.decidedAt)}<br/>{w.decisionNote}<br/>{w.notified?'Customer update recorded.':'Customer update still required. Open the ticket and record Customer update sent against this waiver follow-up.'}</div>}{w.own&&<div className="callout warn spaced" id="waiver-own">You asked for this waiver, or for a part already waived, and nothing would come back. A different eligible manager must decide it.</div>}<WaiverHistory w={w}/></>,
    <><Btn label="Open return" action="return" arg={w.returnId} onClick={()=>openReturn(w.returnId)}/>{toTicket(w.ticketId)}
     {w.may.answer&&<Btn label="Provide waiver information" action="waiver-answer" arg={id} cls="primary" onClick={()=>modal('Provide waiver information',<EditForm save="Return to manager" submit={async(v,{key,at})=>{await save(`/waivers/${id}/answer`,{token:w.token,...v},key);await refresh();if(at.here())waiver(id);}}>
      <Area label="Requested information / evidence" name="note" required maxLength={4000}/><Select label="Decision owner" name="ownerId" id="waiver-answer-owner" options={people(w.form.owners)} value={w.form.ownerId}/><Field label="Decision due (IST)" name="due" type="datetime-local" value={w.form.due} required/></EditForm>)}/>}
     {w.may.withdraw&&<Btn label="Withdraw undecided waiver" action="waiver-withdraw" arg={id} onClick={withdraw}/>}</>);
  });
 
- const askWaiver=r=>modal('Request remaining return waiver',<EditForm save="Submit waiver request" submit={async(v,{key,at})=>{
-   const done=await save(`/returns/${r.id}/waivers`,{version:r.form.version,lines:r.balance.map((i,n)=>({lineId:i.lineId,quantity:Number(v['waive'+n])})),reason:v.reason,evidence:v.evidence,ownerId:v.ownerId||'',due:v.due},key);await refresh();if(at.here())waiver(done.id);}}>
-  <div className="wide"><strong>{r.rma} · {r.ticketId}</strong><Balance rows={r.balance}/><div className="callout warn spaced">This requests permission to stop collecting the selected quantities. It does not mark them received, approve a refund, or confirm replacement delivery.</div></div>
-  {r.balance.map((i,n)=><Field key={i.lineId} label={`Waive ${i.name} · ${i.sku} (up to ${i.remaining})`} name={'waive'+n} type="number" min="0" max={i.remaining} step="1" required readOnly={!i.remaining} value={i.remaining}/>)}
-  <Area label="Reason for waiving collection" name="reason" required maxLength={4000}/><Area label="Supporting evidence" name="evidence" required maxLength={4000}/>
-  <Select label="Decision owner" name="ownerId" id="waiver-owner" options={people(r.form.owners)} value={r.form.ownerId}/><Field label="Decision due (IST)" name="due" type="datetime-local" value={r.form.due} required/></EditForm>);
+ const askWaiver=r=>modal('Request remaining return waiver',<AskWaiver r={r} submit={async(v,{key,at})=>{
+   const done=await save(`/returns/${r.id}/waivers`,{version:r.form.version,lines:r.balance.map((i,n)=>({lineId:i.lineId,quantity:Number(v['waive'+n])})),reason:v.reason,evidence:v.evidence,ownerId:v.ownerId||'',due:v.due},key);await refresh();if(at.here())waiver(done.id);}}/>);
 
  const openReturn=id=>load('/returns/'+idIn(id),r=>modal(r.rma+' · '+r.stage,<>{r.hold&&<div className="callout error">{r.hold}</div>}<DateChecks r={r} review={()=>goods.reviewDate(id)}/><h3>Return balance · {r.ticketId}</h3><Balance rows={r.balance}/>
   <div className="callout spaced">{!r.received?'No physical items received. Inspection is not required for waived items.':r.inspected?'Received items have an acceptable inspection.':'The physically received items still need an acceptable inspection.'}</div>
